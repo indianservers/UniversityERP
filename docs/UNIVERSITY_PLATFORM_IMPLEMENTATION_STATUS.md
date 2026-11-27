@@ -71,9 +71,10 @@ This is a living evidence map for the active university-platform goal. It preven
 - Communication, SMS and WhatsApp regression tests: 35 tests passed.
 - AI provider and answer-sheet encryption/key-rotation tests: 6 tests passed.
 - Faculty academic/research profile tests: 8 tests passed, including full publication metadata validation.
-- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 106 tests passed, 1 skipped (environmental/deprecation-only).
+- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 107 tests passed, 1 skipped (environmental/deprecation-only).
 - Frontend production build passed.
 - Updated backend modules compile successfully.
+- The repeatable regression runner now includes an OpenAPI route-contract check for canonical university and mobile-ready APIs, including auth, organization, communication, COE analytics, Alumni, faculty HR/research and provider callbacks.
 - COE lifecycle controls compile successfully and the 20-test COE regression suite remains green after the sealing/retention/access-audit upgrade.
 
 ## Remaining work before the full goal can be marked complete

@@ -17,11 +17,12 @@ $tests = @(
   'test_whatsapp_onboarding',
   'test_backup_jobs',
   'test_drive_backups'
+  'test_university_api_contract'
 )
 
 Push-Location $backendRoot
 try {
-  python -m py_compile AuthRouter.py UniversityCommunicationRouter.py UniversityOrganizationRouter.py FacultyHRMRouter.py
+  python -m py_compile AuthRouter.py UniversityCommunicationRouter.py UniversityOrganizationRouter.py FacultyHRMRouter.py main.py
   python -m unittest $tests -q
 } finally {
   Pop-Location
