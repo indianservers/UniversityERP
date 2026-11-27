@@ -19,7 +19,7 @@ This matrix is the completion checklist for the university-platform goal. It nam
 
 ## Verification snapshot
 
-The latest focused regression run covered COE, AI, MFA, research, alumni, organization, communication, SMS/WhatsApp, backup and Drive flows: **97 passed, 1 skipped**. The frontend production build also passed. The skip is an existing environment/deprecation condition, not a feature assertion.
+The latest focused regression run covered COE, AI, MFA, research, alumni, organization, communication, SMS/WhatsApp, backup and Drive flows: **97 passed, 1 skipped**. Reproduce it with `scripts/run-university-platform-regression.ps1`. The frontend production build also passed. The skip is an existing environment/deprecation condition, not a feature assertion.
 
 ## Non-claim boundary
 
