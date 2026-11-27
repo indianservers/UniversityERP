@@ -325,13 +325,22 @@ def decide_request(thread_id: int, payload: RequestDecision, user: dict = Depend
         raise HTTPException(503, "University database unavailable")
     try:
         _ensure_tables(conn)
-        cursor = conn.cursor()
+        cursor = conn.cursor(dictionary=True)
         try:
+            cursor.execute("SELECT * FROM university_message_threads WHERE id=%s AND thread_type='request'", (thread_id,))
+            thread = cursor.fetchone()
+            if not thread or (not _can_view(user, thread, conn) and not _recipient_can_view(cursor, thread, user, conn)):
+                raise HTTPException(404, "Request not found")
             cursor.execute("UPDATE university_message_threads SET status=%s WHERE id=%s AND thread_type='request'", (payload.status, thread_id))
             if cursor.rowcount != 1:
                 raise HTTPException(404, "Request not found")
             if payload.note:
                 cursor.execute("INSERT INTO university_messages(thread_id,sender_username,sender_role,body) VALUES(%s,%s,%s,%s)", (thread_id, user.get("username") or "unknown", role, payload.note.strip()))
+            cursor.execute("""INSERT INTO university_communication_audit
+                (thread_id,actor_username,actor_role,action,detail)
+                VALUES(%s,%s,%s,'decision',%s)""",
+                           (thread_id, user.get("username") or "unknown", role,
+                            json.dumps({"status": payload.status, "has_note": bool(payload.note)})))
             conn.commit()
             return {"status": payload.status, "thread_id": thread_id}
         finally:
