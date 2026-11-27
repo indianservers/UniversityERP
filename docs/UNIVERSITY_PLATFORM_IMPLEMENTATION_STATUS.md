@@ -63,7 +63,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Communication, SMS and WhatsApp regression tests: 35 tests passed.
 - AI provider and answer-sheet encryption/key-rotation tests: 6 tests passed.
 - Faculty academic/research profile tests: 8 tests passed, including full publication metadata validation.
-- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 97 tests passed, 1 skipped (environmental/deprecation-only).
+- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 99 tests passed, 1 skipped (environmental/deprecation-only).
 - Frontend production build passed.
 - Updated backend modules compile successfully.
 - COE lifecycle controls compile successfully and the 20-test COE regression suite remains green after the sealing/retention/access-audit upgrade.
