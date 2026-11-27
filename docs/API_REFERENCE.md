@@ -334,6 +334,8 @@ When debugging a frontend request, check this file before assuming page code is 
 
 - `POST /api/auth/mfa/setup`
   Generate a per-user TOTP enrollment secret and `otpauth://` URI; does not enable MFA.
+- `GET /api/auth/mfa/status`
+  Return the current user's MFA enrollment state without exposing the secret.
 - `POST /api/auth/mfa/enable`
   Confirm the authenticator code and enable MFA for the current user.
 - `POST /api/auth/mfa/disable`

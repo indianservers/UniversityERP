@@ -944,6 +944,20 @@ def mfa_setup(user: dict = Depends(get_current_user)):
     return {"status": "success", "secret": secret, "otpauth_uri": f"otpauth://totp/{quote(label)}?secret={secret}&issuer={quote(issuer)}"}
 
 
+@router.get("/auth/mfa/status")
+def mfa_status(user: dict = Depends(get_current_user)):
+    conn = get_db_connection()
+    if not conn:
+        raise HTTPException(503, "Database connection failed")
+    try:
+        with conn.cursor(dictionary=True) as cursor:
+            cursor.execute("SELECT COALESCE(mfa_enabled,0) AS mfa_enabled FROM ERP_Users WHERE username=%s", (user.get("username"),))
+            row = cursor.fetchone() or {}
+            return {"status": "success", "mfa_enabled": bool(int(row.get("mfa_enabled", 0) or 0))}
+    finally:
+        conn.close()
+
+
 @router.post("/auth/mfa/enable")
 def mfa_enable(payload: MFAEnableRequest, user: dict = Depends(get_current_user)):
     valid, counter = _valid_totp(payload.secret, payload.code)
