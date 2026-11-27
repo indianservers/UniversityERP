@@ -17,6 +17,7 @@ import COEEvaluationRouter
 import COEMarksRouter
 import COEReleaseRouter
 import COERouter
+import COEStorage
 import COEScansRouter
 import CollegeAcademicsRouter
 import CollegeExamWorkspaceRouter
@@ -117,6 +118,17 @@ class COEAccessTests(unittest.TestCase):
             result = COEScansRouter.storage_health({"role": "coe"})
             self.assertEqual(result["object_storage"], {"configured": True, "bucket_configured": True, "endpoint_configured": True,
                                                         "dependency_available": False, "ready": False, "backend": "s3-compatible"})
+
+    def test_document_reads_prefer_object_storage(self):
+        row = {"pdf": b"database-copy", "storage_backend": "s3", "storage_key": "coe/a.bin"}
+        with patch.object(COEStorage, "get", return_value=b"object-copy") as get_object:
+            self.assertEqual(COEScansRouter.document_content(row), b"object-copy")
+            get_object.assert_called_once_with("coe/a.bin")
+
+    def test_document_reads_database_fallback_when_object_unavailable(self):
+        row = {"pdf": b"database-copy", "storage_backend": "s3", "storage_key": "coe/a.bin"}
+        with patch.object(COEStorage, "get", side_effect=RuntimeError("unavailable")):
+            self.assertEqual(COEScansRouter.document_content(row), b"database-copy")
 
     def test_opening_script_invalidates_untouched_reassignment_preview(self):
         script = {
