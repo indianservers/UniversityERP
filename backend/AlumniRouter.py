@@ -42,6 +42,26 @@ class EventRegistration(BaseModel):
     response: str = Field(default="registered", pattern="^(registered|attended|cancelled)$")
 
 
+class MentorshipRequest(BaseModel):
+    mentor_profile_id: int = Field(gt=0)
+    mentee_student_id: str = Field(min_length=1, max_length=80)
+    focus_area: Optional[str] = Field(default=None, max_length=200)
+    notes: Optional[str] = Field(default=None, max_length=2000)
+
+
+class MentorshipUpdate(BaseModel):
+    status: str = Field(default="requested", pattern="^(requested|accepted|active|completed|declined|cancelled)$")
+    notes: Optional[str] = Field(default=None, max_length=2000)
+
+
+class AlumniDonation(BaseModel):
+    profile_id: int = Field(gt=0)
+    amount: float = Field(gt=0)
+    purpose: str = Field(min_length=2, max_length=160)
+    payment_reference: Optional[str] = Field(default=None, max_length=160)
+    status: str = Field(default="pledged", pattern="^(pledged|received|refunded|cancelled)$")
+
+
 def ensure_tables(conn):
     cursor = conn.cursor()
     try:
@@ -85,6 +105,25 @@ def ensure_tables(conn):
             record_type VARCHAR(40) NOT NULL, record_id BIGINT DEFAULT NULL, detail JSON DEFAULT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             KEY idx_alumni_audit_school_time(school_id,created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""")
+        cursor.execute("""CREATE TABLE IF NOT EXISTS university_alumni_mentorships (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY, school_id VARCHAR(80) NOT NULL,
+            mentor_profile_id BIGINT NOT NULL, mentee_student_id VARCHAR(80) NOT NULL,
+            focus_area VARCHAR(200) DEFAULT NULL, notes VARCHAR(2000) DEFAULT NULL,
+            status VARCHAR(20) NOT NULL DEFAULT 'requested',
+            created_by VARCHAR(120) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            KEY idx_alumni_mentorship_school_status(school_id,status),
+            CONSTRAINT fk_alumni_mentorship_mentor FOREIGN KEY(mentor_profile_id) REFERENCES university_alumni_profiles(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""")
+        cursor.execute("""CREATE TABLE IF NOT EXISTS university_alumni_donations (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY, school_id VARCHAR(80) NOT NULL,
+            profile_id BIGINT NOT NULL, amount DECIMAL(14,2) NOT NULL,
+            purpose VARCHAR(160) NOT NULL, payment_reference VARCHAR(160) DEFAULT NULL,
+            status VARCHAR(20) NOT NULL DEFAULT 'pledged', created_by VARCHAR(120) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            KEY idx_alumni_donations_school_status(school_id,status),
+            CONSTRAINT fk_alumni_donation_profile FOREIGN KEY(profile_id) REFERENCES university_alumni_profiles(id) ON DELETE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""")
         conn.commit()
     finally:
@@ -238,6 +277,111 @@ def register_event(event_id: int, payload: EventRegistration, user: dict = Depen
             _audit(cursor, user, "registered", "event_registration", event_id, {"profile_id": payload.profile_id, "response": payload.response})
             conn.commit()
             return {"status": "registered", "event_id": event_id, "profile_id": payload.profile_id, "response": payload.response}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.get("/mentorships")
+def list_mentorships(user: dict = Depends(get_current_user)):
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("""SELECT m.*,p.student_id AS mentor_student_id,p.username AS mentor_username
+                FROM university_alumni_mentorships m JOIN university_alumni_profiles p ON p.id=m.mentor_profile_id
+                WHERE m.school_id=%s ORDER BY m.updated_at DESC,m.id DESC""", (_school_id(user),))
+            rows = cursor.fetchall()
+            if not _can_manage(user):
+                rows = [row for row in rows if row.get("mentor_username") == user.get("username")]
+            return {"mentorships": rows}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.post("/mentorships", status_code=201)
+def create_mentorship(payload: MentorshipRequest, user: dict = Depends(get_current_user)):
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT id,username FROM university_alumni_profiles WHERE id=%s AND school_id=%s", (payload.mentor_profile_id, _school_id(user)))
+            mentor = cursor.fetchone()
+            if not mentor or (not _can_manage(user) and mentor.get("username") != user.get("username")):
+                raise HTTPException(403, "You may only create mentorship from your own alumni profile")
+            cursor.execute("""INSERT INTO university_alumni_mentorships
+                (school_id,mentor_profile_id,mentee_student_id,focus_area,notes,status,created_by) VALUES(%s,%s,%s,%s,%s,'requested',%s)""",
+                (_school_id(user), payload.mentor_profile_id, payload.mentee_student_id, payload.focus_area, payload.notes, user.get("username") or "unknown"))
+            _audit(cursor, user, "created", "mentorship", cursor.lastrowid, payload.model_dump())
+            conn.commit()
+            return {"status": "created", "id": cursor.lastrowid}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.put("/mentorships/{mentorship_id}")
+def update_mentorship(mentorship_id: int, payload: MentorshipUpdate, user: dict = Depends(get_current_user)):
+    if not _can_manage(user):
+        raise HTTPException(403, "Mentorship management access required")
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT id FROM university_alumni_mentorships WHERE id=%s AND school_id=%s", (mentorship_id, _school_id(user)))
+            if not cursor.fetchone():
+                raise HTTPException(404, "Mentorship record not found")
+            cursor.execute("UPDATE university_alumni_mentorships SET status=%s,notes=%s WHERE id=%s AND school_id=%s", (payload.status, payload.notes, mentorship_id, _school_id(user)))
+            _audit(cursor, user, "updated", "mentorship", mentorship_id, payload.model_dump())
+            conn.commit()
+            return {"status": "updated", "id": mentorship_id}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.get("/donations")
+def list_donations(user: dict = Depends(get_current_user)):
+    if not _can_manage(user) and str(user.get("role") or "").lower() != "alumni":
+        raise HTTPException(403, "Alumni access required")
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            sql = """SELECT d.*,p.student_id,p.username FROM university_alumni_donations d
+                JOIN university_alumni_profiles p ON p.id=d.profile_id WHERE d.school_id=%s"""
+            params = [_school_id(user)]
+            if not _can_manage(user):
+                sql += " AND p.username=%s"; params.append(user.get("username"))
+            cursor.execute(sql + " ORDER BY d.created_at DESC,d.id DESC", tuple(params))
+            return {"donations": cursor.fetchall()}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.post("/donations", status_code=201)
+def create_donation(payload: AlumniDonation, user: dict = Depends(get_current_user)):
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT id,username FROM university_alumni_profiles WHERE id=%s AND school_id=%s", (payload.profile_id, _school_id(user)))
+            profile = cursor.fetchone()
+            if not profile or (not _can_manage(user) and profile.get("username") != user.get("username")):
+                raise HTTPException(403, "You may only submit a donation for your own alumni profile")
+            cursor.execute("""INSERT INTO university_alumni_donations
+                (school_id,profile_id,amount,purpose,payment_reference,status,created_by) VALUES(%s,%s,%s,%s,%s,%s,%s)""",
+                (_school_id(user), payload.profile_id, payload.amount, payload.purpose, payload.payment_reference, payload.status, user.get("username") or "unknown"))
+            _audit(cursor, user, "created", "donation", cursor.lastrowid, payload.model_dump())
+            conn.commit()
+            return {"status": "created", "id": cursor.lastrowid}
         finally:
             cursor.close()
     finally:

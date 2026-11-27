@@ -410,6 +410,12 @@ All new endpoints reuse centralized authentication, tenant/workspace authorizati
 
 ### `backend/AlumniRouter.py`
 
+In addition to profiles, events and registrations, the router exposes tenant-scoped engagement endpoints that reuse existing alumni/student identifiers:
+
+- `GET/POST /api/alumni/mentorships` — list or create mentorship requests.
+- `PUT /api/alumni/mentorships/{mentorship_id}` — manager-only status/notes update.
+- `GET/POST /api/alumni/donations` — list or create donation pledges.
+
 - `GET /api/alumni/profiles`
   Search tenant-scoped alumni profiles.
 - `POST /api/alumni/profiles`

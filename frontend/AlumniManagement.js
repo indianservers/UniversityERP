@@ -18,8 +18,17 @@ async function load() {
     apiClient.get(`/alumni/profiles?search=${encodeURIComponent(search)}`),
     apiClient.get('/alumni/events'),
   ]);
+  const [mentorshipResult, donationResult] = await Promise.allSettled([
+    apiClient.get('/alumni/mentorships'),
+    apiClient.get('/alumni/donations'),
+  ]);
+  const mentorships = mentorshipResult.status === 'fulfilled' ? mentorshipResult.value : { mentorships: [] };
+  const donations = donationResult.status === 'fulfilled' ? donationResult.value : { donations: [] };
   state.profiles = profiles.profiles || [];
   state.events = events.events || [];
+  document.querySelectorAll('#mentor-profile,#donor-profile').forEach(select => { select.innerHTML = state.profiles.map(profile => `<option value="${Number(profile.id)}">${escapeHtml(profile.student_id)}${profile.username ? ` — ${escapeHtml(profile.username)}` : ''}</option>`).join(''); });
+  document.getElementById('mentorship-list').innerHTML = (mentorships.mentorships || []).map(row => `<p>${escapeHtml(row.mentor_student_id)} → ${escapeHtml(row.mentee_student_id)} · ${escapeHtml(row.status)}${row.focus_area ? ` · ${escapeHtml(row.focus_area)}` : ''}</p>`).join('') || '<p>No mentorship records.</p>';
+  document.getElementById('donation-list').innerHTML = (donations.donations || []).map(row => `<p>${escapeHtml(row.student_id)} · ${escapeHtml(row.amount)} · ${escapeHtml(row.purpose)} · ${escapeHtml(row.status)}</p>`).join('') || '<p>No donations recorded.</p>';
   document.getElementById('alumni-rows').innerHTML = state.profiles.length
     ? state.profiles.map(row => `<tr data-profile-id="${Number(row.id)}" tabindex="0"><td>${escapeHtml(row.student_id)}</td><td>${escapeHtml(row.programme || '—')}</td><td>${escapeHtml(row.graduation_year || '—')}</td><td>${escapeHtml(row.employer || '—')}</td><td>${escapeHtml(row.city || '—')}</td><td>${row.consent_to_contact ? 'Yes' : 'No'}</td></tr>`).join('')
     : '<tr><td colspan="6">No alumni profiles found.</td></tr>';
@@ -53,5 +62,13 @@ form?.addEventListener('submit', async event => {
     showToast('Alumni profile saved', 'success');
     await load();
   } catch (error) { showToast(error.message || 'Unable to save alumni profile', 'error'); }
+});
+document.getElementById('mentorship-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  try { await apiClient.post('/alumni/mentorships', { mentor_profile_id: Number(document.getElementById('mentor-profile').value), mentee_student_id: document.getElementById('mentee-student').value.trim(), focus_area: document.getElementById('mentee-focus').value.trim() || null }); showToast('Mentorship request saved', 'success'); event.target.reset(); await load(); } catch (error) { showToast(error.message || 'Unable to save mentorship', 'error'); }
+});
+document.getElementById('donation-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  try { await apiClient.post('/alumni/donations', { profile_id: Number(document.getElementById('donor-profile').value), amount: Number(document.getElementById('donation-amount').value), purpose: document.getElementById('donation-purpose').value.trim(), payment_reference: document.getElementById('donation-reference').value.trim() || null }); showToast('Donation pledge saved', 'success'); event.target.reset(); await load(); } catch (error) { showToast(error.message || 'Unable to save donation', 'error'); }
 });
 load().catch(error => { document.getElementById('alumni-status').textContent = error.message || 'Unable to load alumni data'; });

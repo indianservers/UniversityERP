@@ -12,14 +12,14 @@ This matrix is the completion checklist for the university-platform goal. It nam
 | College-wise communication and scoped visibility | `backend/UniversityCommunicationRouter.py`, `frontend/StrongCommunication.*` | Communication regression tests | Implemented with organization scope binding and access enforcement |
 | Delivery receipts and provider callbacks | `backend/MegaCommunicationRouter.py` | SMS/WhatsApp/communication regression tests | Implemented through signed normalized webhook; provider-specific deployment adapters remain |
 | Faculty research papers and book publications | `backend/FacultyHRMRouter.py`, existing Faculty Profile 360 | Faculty academic/research tests | Implemented by enhancing the existing publication editor and tables |
-| Alumni profiles and engagement | `backend/AlumniRouter.py`, `frontend/AlumniManagement.*` | Alumni regression tests | Profiles, events and registrations implemented; mentoring/donations remain future extensions |
+| Alumni profiles and engagement | `backend/AlumniRouter.py`, `frontend/AlumniManagement.*` | Alumni regression tests | Profiles, events, registrations, tenant-scoped mentoring requests and donation pledges implemented; broader engagement can extend these canonical records |
 | MFA and tenant-aware authentication | `backend/AuthRouter.py`, `frontend/SecurityMFA.*` | MFA and consolidated regression tests | TOTP setup/enable/disable and login enforcement implemented |
 | Admissions, academics, registration, timetable, HR, fees, hostel, transport, library, placements, certificates, grievances, dashboards | Existing canonical routers listed in `docs/UNIVERSITY_MODULE_COVERAGE_AUDIT.md` | Module-specific suites and coverage audit | Existing modules reused; full university-wide browser/mobile audit remains |
 | Backups, monitoring, DR and privacy | `backend/AdminRouter.py`, `docs/DISASTER_RECOVERY_RUNBOOK.md` | Health/backup regression tests | Readiness and runbook implemented; production drill and managed secret/key custody remain operational evidence |
 
 ## Verification snapshot
 
-The latest focused regression run covered COE, AI, MFA, research, alumni, organization, communication, SMS/WhatsApp, backup and Drive flows: **97 passed, 1 skipped**. Reproduce it with `scripts/run-university-platform-regression.ps1`. The frontend production build also passed. The skip is an existing environment/deprecation condition, not a feature assertion.
+The latest focused regression run covered COE, AI, MFA, research, alumni, organization, communication, SMS/WhatsApp, backup and Drive flows. Reproduce it with `scripts/run-university-platform-regression.ps1`; the frontend production build is also part of the verification. Any skip is an existing environment/deprecation condition, not a feature assertion.
 
 ## Non-claim boundary
 

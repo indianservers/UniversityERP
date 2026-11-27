@@ -1,6 +1,6 @@
 import unittest
 
-from AlumniRouter import AlumniEvent, AlumniProfile, _can_manage, _school_id
+from AlumniRouter import AlumniDonation, AlumniEvent, AlumniProfile, MentorshipRequest, MentorshipUpdate, _can_manage, _school_id
 
 
 class AlumniRouterTests(unittest.TestCase):
@@ -19,6 +19,13 @@ class AlumniRouterTests(unittest.TestCase):
     def test_event_payload_supports_tenant_engagement(self):
         event = AlumniEvent(title="Alumni Reunion", event_date="2027-02-20", location="Main Campus")
         self.assertEqual(event.title, "Alumni Reunion")
+
+    def test_mentoring_and_donation_payloads_support_engagement(self):
+        request = MentorshipRequest(mentor_profile_id=3, mentee_student_id="STU-200", focus_area="Placements")
+        self.assertEqual(request.focus_area, "Placements")
+        self.assertEqual(MentorshipUpdate(status="active").status, "active")
+        donation = AlumniDonation(profile_id=3, amount=2500, purpose="Scholarship fund")
+        self.assertEqual(donation.amount, 2500)
 
 
 if __name__ == "__main__":

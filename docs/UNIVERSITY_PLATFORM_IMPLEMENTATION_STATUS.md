@@ -49,6 +49,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Alumni schema repair is also registered in the existing startup bootstrap, not deferred to a first user request.
 - Alumni schema repair is registered in the explicit Setup/Repair flow as well as installation, so additive migrations remain consistent across deployment paths.
 - `frontend/AlumniManagement.html` and `AlumniManagement.js` provide the authenticated alumni profile search and event view through the existing shared frontend client and navigation.
+- Alumni engagement now includes tenant-scoped mentorship requests and donation pledges, reusing existing alumni profiles and student IDs, with role checks and audit records; the UI supports creating and reviewing both workflows.
 - `UniversityOrganizationRouter.py` adds one tenant-scoped, additive hierarchy for institution, college, campus, department, programme and batch metadata, with admin-managed CRUD, active filtering and an audit ledger; it reuses existing tenant authentication and does not duplicate student, faculty or login records.
 - The same organization module now stores audited user-to-node access grants and exposes grant/list/revoke APIs, providing a reusable scope source for college-wise permissions without duplicating login identities.
 - Downstream modules can reuse `user_has_node_access()`; a grant on a parent organization node covers active descendants, centralizing scope authorization instead of repeating hierarchy SQL.
@@ -74,7 +75,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Normalized question/sub-question analytics and learning-outcome reporting where JSON-only fields are insufficient.
 - Relationship adoption by every legacy student/faculty record and a richer hierarchy administration UI remain deployment/product rollout work; the canonical tenant-scoped hierarchy API and schema are now present.
 - Push-provider adapters and provider-specific payload adapters remain deployment work; normalized signed webhook reconciliation is implemented for configured providers through the existing channel receipt ledger.
-- University-wide admissions, registration, timetable, research, placements and mobile API completeness audit; alumni profiles, events and registrations are implemented, while mentoring, donations and broader engagement workflows remain to be audited.
+- University-wide admissions, registration, timetable, research, placements and mobile API completeness audit; alumni profiles, events, registrations, mentoring and donation workflows are implemented, while broader engagement and deployment-specific integrations remain to be audited.
 - Operational alerting, disaster recovery drills and production tenant-specific verification remain deployment evidence. MFA implementation is present; institutional rollout still requires administrators to enroll protected accounts and configure their authenticator policy.
 
 The goal must remain active until these remaining areas have implementation evidence or an explicitly approved scope decision.
