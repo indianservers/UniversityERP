@@ -147,7 +147,7 @@ class ScoreInput(AcademicInput):
 
 
 class AIRequest(AcademicInput):
-    provider: Literal["openai"] = "openai"
+    provider: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40, pattern=r"^[a-zA-Z0-9._-]+$")] = "openai"
     model: str = Field(default="", max_length=120)
     prompt_version: str = Field(default="v1", max_length=60)
     rubric_version: str = Field(default="v1", max_length=60)
@@ -262,7 +262,7 @@ def run_ai_evaluation(request_id: int, user: dict = Depends(get_current_user)):
             cursor.execute("SELECT setup FROM coe_paper_setups WHERE offering_id=%s", (row["offering_id"],))
             setup_row = cursor.fetchone()
             setup = json_object(setup_row["setup"]) if setup_row else {}
-            from coe_ai_provider import evaluate_with_openai, extract_pdf_text
+            from coe_ai_provider import evaluate_with_provider, extract_pdf_text
             extracted_text = row.get("extracted_text") or ""
             if not extracted_text:
                 cursor.execute("SELECT pdf,storage_backend,storage_key,content_encrypted,content_purged_at FROM coe_scripts WHERE id=%s AND withdrawn=0", (row["script_id"],))
@@ -271,7 +271,8 @@ def run_ai_evaluation(request_id: int, user: dict = Depends(get_current_user)):
                     raise RuntimeError("The answer script is unavailable for text extraction.")
                 record_document_access(cursor, row["script_id"], None, user, "ai_text_extraction")
                 extracted_text = extract_pdf_text(decrypt_document(document_content(script_pdf), bool(script_pdf.get("content_encrypted"))))
-            result = evaluate_with_openai(extracted_text=extracted_text, paper_setup=setup, model=row.get("model") or "")
+            result = evaluate_with_provider(provider=row.get("provider") or "openai", extracted_text=extracted_text,
+                                            paper_setup=setup, model=row.get("model") or "")
             scores = result.get("scores") if isinstance(result, dict) else None
             confidence = result.get("confidence") if isinstance(result, dict) else None
             review_status, threshold, low_confidence = ai_review_routing(confidence)

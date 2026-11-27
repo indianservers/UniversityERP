@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import Mock, patch, mock_open
 
-from coe_ai_provider import mask_student_identifiers, evaluate_with_openai, extract_pdf_text, max_completion_tokens
+from coe_ai_provider import mask_student_identifiers, evaluate_with_openai, evaluate_with_provider, extract_pdf_text, max_completion_tokens
 from COEEvaluationRouter import ai_daily_request_limit, ai_review_routing
 from COEScansRouter import encrypt_document, decrypt_document, _encrypt_with_key, _decrypt_with_key
 
@@ -85,6 +85,20 @@ class COEAIProviderTests(unittest.TestCase):
         body = json.loads(request.data)
         self.assertNotIn("STU20260017", body["messages"][0]["content"])
         self.assertEqual(request.headers["Authorization"], "Bearer test-key")
+
+    @patch("coe_ai_provider.urllib.request.urlopen")
+    def test_openai_compatible_provider_uses_configured_endpoint(self, urlopen):
+        response = Mock()
+        response.read.return_value = json.dumps({"choices": [{"message": {"content": '{"scores":{"1":3},"confidence":0.8}'}}]}).encode()
+        urlopen.return_value.__enter__.return_value = response
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "compatible-key", "COE_AI_PROVIDER_ENDPOINT": "https://ai.example/v1"}, clear=False):
+            result = evaluate_with_provider(provider="openai_compatible", extracted_text="answer", paper_setup={})
+        self.assertEqual(result["scores"], {"1": 3})
+        self.assertEqual(urlopen.call_args.args[0].full_url, "https://ai.example/v1/chat/completions")
+
+    def test_unknown_provider_fails_closed(self):
+        with self.assertRaisesRegex(RuntimeError, "Unsupported COE AI provider"):
+            evaluate_with_provider(provider="unknown", extracted_text="answer", paper_setup={})
 
 
 if __name__ == "__main__":

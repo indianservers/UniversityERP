@@ -29,6 +29,8 @@ The backend prefers the operating-system `pdftotext` executable on the service `
 
 Answer-sheet uploads use AES-GCM when `ERP_COE_DOCUMENT_KEY` is configured. The plaintext digest remains available for duplicate detection and integrity checks, while the database blob is encrypted and decrypted only inside the authenticated COE file path. Existing unencrypted rows remain readable for migration compatibility; configure the key before production uploads.
 
+AI requests use the configurable provider boundary in `coe_ai_provider.py`. `openai` uses the OpenAI API; `openai_compatible` (or `compatible`) uses `COE_AI_PROVIDER_ENDPOINT` with the same response contract and deployment-managed `OPENAI_API_KEY`. Provider names are validated, unknown providers fail closed, and all providers still return suggestions for human review only.
+
 Key rotation is available to the Controller through the bounded COE encryption-rotation endpoint. Configure the previous key as `ERP_COE_DOCUMENT_OLD_KEY`, preview the affected script IDs, apply rotation in batches, verify the result, and remove the old key. Never submit either key through the API or commit it to source control.
 
 The key must be restricted to the backend service account. Review institutional privacy, retention and data-processing requirements before enabling it for real answer scripts.

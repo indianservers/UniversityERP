@@ -110,3 +110,36 @@ def evaluate_with_openai(*, extracted_text: str, paper_setup: dict, model: str =
     parsed["usage"] = payload.get("usage") or {}
     parsed["input_hash"] = hashlib.sha256(safe_text.encode("utf-8")).hexdigest()
     return parsed
+
+
+def evaluate_with_provider(*, provider: str, extracted_text: str, paper_setup: dict, model: str = "") -> dict:
+    """Dispatch through the configured provider boundary without changing the AI safety contract."""
+    name = str(provider or "openai").strip().lower()
+    if name == "openai":
+        return evaluate_with_openai(extracted_text=extracted_text, paper_setup=paper_setup, model=model)
+    if name in {"openai_compatible", "compatible"}:
+        endpoint = os.getenv("COE_AI_PROVIDER_ENDPOINT", "").strip()
+        if not endpoint:
+            raise RuntimeError("COE_AI_PROVIDER_ENDPOINT is not configured for the OpenAI-compatible provider.")
+        # The compatible provider intentionally reuses the same request/response contract.
+        # Its endpoint and credential remain deployment configuration, never user input.
+        return _evaluate_with_endpoint(extracted_text=extracted_text, paper_setup=paper_setup, model=model,
+                                       endpoint=endpoint, api_key=os.getenv("OPENAI_API_KEY", ""))
+    raise RuntimeError(f"Unsupported COE AI provider: {provider}")
+
+
+def _evaluate_with_endpoint(*, extracted_text: str, paper_setup: dict, model: str, endpoint: str, api_key: str) -> dict:
+    """OpenAI-compatible transport; kept separate so provider dispatch remains testable."""
+    if not api_key.strip():
+        raise RuntimeError("OPENAI_API_KEY is not configured; AI evaluation remains queued.")
+    model = model.strip() or os.getenv("OPENAI_EVALUATION_MODEL", "gpt-4o-mini").strip()
+    safe_text = mask_student_identifiers(extracted_text)[:180000]
+    prompt = {"instruction": "Suggest question-wise marks using only the supplied paper setup and answer text. Return JSON with scores, confidence and flags. Never invent missing answers.", "paper_setup": paper_setup, "answer_text": safe_text}
+    body = {"model": model, "temperature": 0, "max_completion_tokens": max_completion_tokens(), "response_format": {"type": "json_object"}, "messages": [{"role": "user", "content": json.dumps(prompt, ensure_ascii=False)}]}
+    request = urllib.request.Request(endpoint.rstrip("/") + "/chat/completions", data=json.dumps(body).encode("utf-8"), headers={"content-type": "application/json", "authorization": f"Bearer {api_key}"}, method="POST")
+    with urllib.request.urlopen(request, timeout=60) as response:
+        payload = json.loads(response.read().decode("utf-8"))
+    content = payload.get("choices", [{}])[0].get("message", {}).get("content", "")
+    parsed = json.loads(content)
+    parsed.update(model=model, usage=payload.get("usage") or {}, input_hash=hashlib.sha256(safe_text.encode("utf-8")).hexdigest())
+    return parsed

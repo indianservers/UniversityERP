@@ -6,7 +6,7 @@ This checklist covers evidence that cannot be produced from the local source tre
 
 - [ ] Apply the additive `backend/migrations/20261128_coe_object_storage.sql` migration per tenant, then provision managed object storage for COE answer sheets; configure the tenant-specific bucket/container and authenticated private access. Set `ERP_COE_STORAGE_BUCKET`, optional `ERP_COE_STORAGE_ENDPOINT`/`ERP_COE_STORAGE_REGION`, and either the standard cloud credential chain or `ERP_COE_STORAGE_ACCESS_KEY`/`ERP_COE_STORAGE_SECRET_KEY`; keep `ERP_COE_STORAGE_SSE` at the provider-approved server-side encryption mode.
 - [ ] Store `ERP_AUTH_SECRET`, `ERP_COE_DOCUMENT_KEY`, `ERP_COMMUNICATION_WEBHOOK_SECRET`, database credentials and provider credentials in managed secret custody. Do not place them in Git or the database.
-- [ ] Configure `OPENAI_API_KEY`, model, daily request limit and completion-token cap only when the institution approves external AI processing.
+- [ ] Configure `OPENAI_API_KEY`, model, daily request limit and completion-token cap only when the institution approves external AI processing; for an OpenAI-compatible provider, set `COE_AI_PROVIDER_ENDPOINT` and request it with provider `openai_compatible`.
 - [ ] Configure email/SMS/WhatsApp provider callback URLs to `/api/mega-communication/provider/webhook` and sign the exact JSON body with the tenant webhook secret.
 - [ ] Configure the production domain, TLS, CORS allow-list, secure cookies, backup destination and log rotation.
 
