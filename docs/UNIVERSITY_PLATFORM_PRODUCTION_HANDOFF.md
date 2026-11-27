@@ -13,6 +13,7 @@ This checklist covers evidence that cannot be produced from the local source tre
 ## Tenant and security verification
 
 - [ ] Run the repository regression command: `scripts/run-university-platform-regression.ps1`.
+- [ ] For browser-level COE smoke verification, provision the QA Node runtime with the repository's Playwright module (`PLAYWRIGHT_MODULE`, default `playwright`) and its managed Chromium browser before running the existing browser scripts; record the browser version and screenshots in the acceptance record.
 - [ ] Run the existing tenant isolation checks from `scripts/qa-school-isolation.py` and record results for at least two tenants.
 - [ ] Enroll administrator, Controller, evaluator and college-manager accounts through `SecurityMFA.html`; verify login rejects missing/invalid `mfa_code`.
 - [ ] Create institution/college/campus/department/programme/batch nodes and grant scoped access through `UniversityOrganization.html`.
