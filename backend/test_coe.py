@@ -66,6 +66,21 @@ class COEAccessTests(unittest.TestCase):
         self.assertEqual(lo1["attempts"], 4)
         self.assertEqual(lo1["percentage"], Decimal("70"))
 
+    def test_reviewer_file_uses_decryption_and_access_audit(self):
+        self.cursor.fetchone.return_value = {
+            "id": 12, "pdf": b"encrypted", "content_encrypted": True,
+            "content_purged_at": None,
+        }
+        with patch.object(COEEvaluationRouter, "workspace", self.workspace), \
+                patch.object(COEEvaluationRouter, "decrypt_document", return_value=b"plain") as decrypt, \
+                patch.object(COEEvaluationRouter, "record_document_access") as audit, \
+                patch.object(COEEvaluationRouter, "pdf_response", return_value="response") as response:
+            result = COEEvaluationRouter.review_pdf(12, download=True, user={"id": 7})
+        self.assertEqual(result, "response")
+        decrypt.assert_called_once_with(b"encrypted", True)
+        audit.assert_called_once()
+        response.assert_called_once_with(b"plain", 12, True)
+
     def test_opening_script_invalidates_untouched_reassignment_preview(self):
         script = {
             "pdf": b"%PDF-1.4", "opened_at": None, "evaluator_id": 3, "evaluator": "faculty",

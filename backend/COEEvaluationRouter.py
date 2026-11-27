@@ -9,7 +9,7 @@ from pydantic import Field, StringConstraints
 
 import database
 from COERouter import audit, check_offering
-from COEScansRouter import FACULTY_SCOPE, decrypt_document, eligible_evaluator, notify_faculty, pdf_response, require_controller, require_evaluator
+from COEScansRouter import FACULTY_SCOPE, decrypt_document, eligible_evaluator, notify_faculty, pdf_response, record_document_access, require_controller, require_evaluator
 from AuthRouter import get_current_user
 from CollegeAcademicsRouter import AcademicInput, json_object, workspace
 
@@ -668,12 +668,13 @@ def review_work(script_id: int, user: dict = Depends(require_reviewer)):
 @router.get("/review/scripts/{script_id}/file")
 def review_pdf(script_id: int, download: bool = False, user: dict = Depends(require_reviewer)):
     with workspace(coe=True, coe_scans=True, coe_evaluation=True) as cursor:
-        cursor.execute("SELECT s.pdf " + REVIEW_SCOPE + " AND e.script_id=%s AND e.reviewer_id=d.user_id",
+        cursor.execute("SELECT s.id,s.pdf,s.content_encrypted,s.content_purged_at " + REVIEW_SCOPE + " AND e.script_id=%s AND e.reviewer_id=d.user_id",
                        (user["id"], user["id"], script_id))
         row = cursor.fetchone()
-        if not row:
+        if not row or row.get("content_purged_at"):
             raise HTTPException(404, "Evaluation not found.")
-        return pdf_response(row["pdf"], script_id, download)
+        record_document_access(cursor, row["id"], None, user, "download" if download else "view")
+        return pdf_response(decrypt_document(row["pdf"], bool(row.get("content_encrypted"))), script_id, download)
 
 
 def decide(cursor, row, payload, user, expected_state, moderation=None):
