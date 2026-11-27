@@ -4,7 +4,7 @@ This matrix is the completion checklist for the university-platform goal. It nam
 
 | Requirement | Canonical implementation | Evidence | Current state |
 |---|---|---|---|
-| Answer-sheet PDFs, immutable originals, hashes, retention, access audit | `backend/COEScansRouter.py` | COE regression suite; `docs/COE_AI_EVALUATION.md` | Implemented in the tenant database path; managed object storage migration remains deployment work |
+| Answer-sheet PDFs, immutable originals, hashes, retention, access audit | `backend/COEScansRouter.py`, `backend/COEStorage.py` | COE regression suite; `docs/COE_AI_EVALUATION.md` | Implemented with encrypted database fallback and optional configured S3-compatible object storage; production bucket provisioning remains deployment work |
 | Paper blueprint, subquestions, choices, rubrics, learning outcomes | `backend/COERouter.py`, `frontend/coe.js` | COE regression suite | Implemented with additive validation |
 | Manual question-wise evaluation and approvals | `backend/COEEvaluationRouter.py`, `frontend/coe-evaluation.js` | COE regression suite | Implemented; browser-level evaluator verification remains |
 | AI-assisted evaluation with human approval | `backend/coe_ai_provider.py`, `backend/COEEvaluationRouter.py` | AI/COE regression tests | Implemented; never publishes directly |
