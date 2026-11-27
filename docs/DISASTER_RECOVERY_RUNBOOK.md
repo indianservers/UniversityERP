@@ -19,6 +19,7 @@ Use the existing Admin data-transfer test-restore operation against a verified b
 2. Select the latest verified backup whose manifest and hash match the stored evidence.
 3. Restore only through the existing protected Admin restore endpoint and follow the deployment database approval process.
 4. Re-run `/api/admin/system-health`, setup readiness, tenant isolation checks, COE storage health and communication delivery checks.
+5. Confirm the restored deployment has the MFA issuer and communication webhook secret configured from `deploy/env/erp-backend.env.example`; never restore those secrets from the database or repository.
 5. Reconcile any records created after the backup timestamp before reopening publication, payment or communication workflows.
 
 ## COE answer-sheet controls
