@@ -1,6 +1,8 @@
 import unittest
+from unittest.mock import Mock, patch
+from fastapi import HTTPException
 
-from AlumniRouter import AlumniDonation, AlumniEvent, AlumniProfile, MentorshipRequest, MentorshipUpdate, _can_manage, _school_id
+from AlumniRouter import AlumniDonation, AlumniEvent, AlumniProfile, MentorshipRequest, MentorshipUpdate, _assert_student_reference, _can_manage, _school_id
 
 
 class AlumniRouterTests(unittest.TestCase):
@@ -26,6 +28,17 @@ class AlumniRouterTests(unittest.TestCase):
         self.assertEqual(MentorshipUpdate(status="active").status, "active")
         donation = AlumniDonation(profile_id=3, amount=2500, purpose="Scholarship fund")
         self.assertEqual(donation.amount, 2500)
+
+    def test_student_reference_reuses_canonical_register(self):
+        cursor = Mock()
+        cursor.fetchone.return_value = None
+        with patch("AlumniRouter.database._table_exists", return_value=True):
+            with self.assertRaises(HTTPException) as error:
+                _assert_student_reference(cursor, "UNKNOWN")
+        self.assertEqual(error.exception.status_code, 422)
+        cursor.fetchone.return_value = {"ok": 1}
+        with patch("AlumniRouter.database._table_exists", return_value=True):
+            _assert_student_reference(cursor, "STU-100")
 
 
 if __name__ == "__main__":

@@ -153,6 +153,15 @@ def _audit(cursor, user, action, record_type, record_id=None, detail=None):
          json.dumps(detail or {}, ensure_ascii=False)))
 
 
+def _assert_student_reference(cursor, student_id: str) -> None:
+    """Reuse the canonical student register when it is available; never create an alumni identity copy."""
+    if not database._table_exists(cursor, "studfulldetails"):
+        return
+    cursor.execute("SELECT 1 FROM studfulldetails WHERE Stud_ID=%s LIMIT 1", (student_id,))
+    if cursor.fetchone() is None:
+        raise HTTPException(422, "Student ID must reference an existing student record")
+
+
 @router.get("/profiles")
 def list_alumni(search: str = Query(default="", max_length=120), limit: int = Query(default=100, ge=1, le=500), user: dict = Depends(get_current_user)):
     conn = _connection()
@@ -186,6 +195,7 @@ def create_alumni(payload: AlumniProfile, user: dict = Depends(get_current_user)
     try:
         cursor = conn.cursor()
         try:
+            _assert_student_reference(cursor, payload.student_id)
             cursor.execute("""INSERT INTO university_alumni_profiles
                 (school_id,student_id,username,graduation_year,programme,employer,job_title,city,email,phone,linkedin_url,consent_to_contact,notes)
                 VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
@@ -218,6 +228,8 @@ def update_alumni(profile_id: int, payload: AlumniProfile, user: dict = Depends(
                 raise HTTPException(404, "Alumni profile not found")
             if not _can_manage(user) and row.get("username") != user.get("username"):
                 raise HTTPException(403, "You may only update your own alumni profile")
+            if payload.student_id != row.get("student_id"):
+                _assert_student_reference(cursor, payload.student_id)
             cursor.execute("""UPDATE university_alumni_profiles SET student_id=%s,username=%s,graduation_year=%s,programme=%s,
                 employer=%s,job_title=%s,city=%s,email=%s,phone=%s,linkedin_url=%s,consent_to_contact=%s,notes=%s WHERE id=%s AND school_id=%s""",
                 (payload.student_id, payload.username or row.get("username"), payload.graduation_year, payload.programme,
@@ -318,6 +330,7 @@ def create_mentorship(payload: MentorshipRequest, user: dict = Depends(get_curre
             mentor = cursor.fetchone()
             if not mentor or (not _can_manage(user) and mentor.get("username") != user.get("username")):
                 raise HTTPException(403, "You may only create mentorship from your own alumni profile")
+            _assert_student_reference(cursor, payload.mentee_student_id)
             cursor.execute("""INSERT INTO university_alumni_mentorships
                 (school_id,mentor_profile_id,mentee_student_id,focus_area,notes,status,created_by) VALUES(%s,%s,%s,%s,%s,'requested',%s)""",
                 (_school_id(user), payload.mentor_profile_id, payload.mentee_student_id, payload.focus_area, payload.notes, user.get("username") or "unknown"))

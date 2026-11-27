@@ -53,6 +53,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - `frontend/AlumniManagement.html` and `AlumniManagement.js` provide the authenticated alumni profile search and event view through the existing shared frontend client and navigation.
 - Alumni engagement now includes tenant-scoped mentorship requests and donation pledges, reusing existing alumni profiles and student IDs, with role checks and audit records; the UI supports creating and reviewing both workflows.
 - Alumni self-service profile listing is owner-scoped; institutional managers retain tenant-wide search while alumni users cannot enumerate other alumni profiles.
+- Alumni profile and mentorship references validate against the existing `studfulldetails` student register when present, preserving reuse-first identity integrity without creating a second student table.
 - `UniversityOrganizationRouter.py` adds one tenant-scoped, additive hierarchy for institution, college, campus, department, programme and batch metadata, with admin-managed CRUD, active filtering and an audit ledger; it reuses existing tenant authentication and does not duplicate student, faculty or login records.
 - The same organization module now stores audited user-to-node access grants and exposes grant/list/revoke APIs, providing a reusable scope source for college-wise permissions without duplicating login identities.
 - Downstream modules can reuse `user_has_node_access()`; a grant on a parent organization node covers active descendants, centralizing scope authorization instead of repeating hierarchy SQL.
@@ -66,7 +67,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Communication, SMS and WhatsApp regression tests: 35 tests passed.
 - AI provider and answer-sheet encryption/key-rotation tests: 6 tests passed.
 - Faculty academic/research profile tests: 8 tests passed, including full publication metadata validation.
-- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 103 tests passed, 1 skipped (environmental/deprecation-only).
+- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 104 tests passed, 1 skipped (environmental/deprecation-only).
 - Frontend production build passed.
 - Updated backend modules compile successfully.
 - COE lifecycle controls compile successfully and the 20-test COE regression suite remains green after the sealing/retention/access-audit upgrade.
