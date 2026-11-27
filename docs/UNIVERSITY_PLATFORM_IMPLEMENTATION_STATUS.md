@@ -37,6 +37,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Existing manual COE evaluation remains authoritative for marks, moderation, second evaluation, revaluation and publication.
 - Existing paper setup now carries validated sub-question blueprints, choices and learning-outcome mappings alongside question-wise maximum marks and rubrics; evaluation continues to score through the same question-wise API.
 - Paper setup validation also rejects non-positive sub-question maxima before a blueprint can be saved.
+- Paper setup validation also requires choices and learning-outcome labels to be non-blank and unique within each question.
 - COE now exposes normalized Controller analytics at `/api/coe/papers/{offering_id}/analytics`, aggregating question attempts/averages/percentages and learning-outcome performance from approved, non-withdrawn evaluations without changing the authoritative marks path.
 - AI assistance is queued in `coe_ai_evaluations`, uses a provider boundary, masks supported identifiers, records model/prompt/rubric/input/response/confidence/usage data and cannot publish marks.
 - AI results below `OPENAI_EVALUATION_CONFIDENCE_THRESHOLD` (default `0.70`) are explicitly routed to `manual_review`; the existing faculty decision endpoint remains required for every suggestion.
@@ -70,7 +71,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Communication, SMS and WhatsApp regression tests: 35 tests passed.
 - AI provider and answer-sheet encryption/key-rotation tests: 6 tests passed.
 - Faculty academic/research profile tests: 8 tests passed, including full publication metadata validation.
-- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 105 tests passed, 1 skipped (environmental/deprecation-only).
+- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 106 tests passed, 1 skipped (environmental/deprecation-only).
 - Frontend production build passed.
 - Updated backend modules compile successfully.
 - COE lifecycle controls compile successfully and the 20-test COE regression suite remains green after the sealing/retention/access-audit upgrade.

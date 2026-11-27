@@ -102,6 +102,10 @@ class Question(AcademicInput):
             raise ValueError("Sub-question marks cannot exceed the question maximum.")
         if any(not str(value).strip() for value in self.choices + self.learning_outcomes):
             raise ValueError("Choices and learning outcomes cannot be blank.")
+        for values, label in ((self.choices, "Choices"), (self.learning_outcomes, "Learning outcomes")):
+            normalized = [str(value).strip().casefold() for value in values]
+            if len(normalized) != len(set(normalized)):
+                raise ValueError(f"{label} must be unique within a question.")
         return self
 
 

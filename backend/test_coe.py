@@ -74,6 +74,12 @@ class COEAccessTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             COERouter.PaperSetup.model_validate(payload)
 
+    def test_question_rejects_duplicate_choices_and_learning_outcomes(self):
+        with self.assertRaises(ValidationError):
+            COERouter.Question(label="Q1", maximum=5, choices=["A", "a"])
+        with self.assertRaises(ValidationError):
+            COERouter.Question(label="Q1", maximum=5, learning_outcomes=["LO1", "LO1"])
+
     def test_reviewer_file_uses_decryption_and_access_audit(self):
         self.cursor.fetchone.return_value = {
             "id": 12, "pdf": b"encrypted", "content_encrypted": True,
