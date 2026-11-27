@@ -2,6 +2,7 @@ import os
 import unittest
 from contextlib import contextmanager
 from datetime import datetime
+from pathlib import Path
 from decimal import Decimal
 from unittest.mock import Mock, patch
 
@@ -129,6 +130,14 @@ class COEAccessTests(unittest.TestCase):
         row = {"pdf": b"database-copy", "storage_backend": "s3", "storage_key": "coe/a.bin"}
         with patch.object(COEStorage, "get", side_effect=RuntimeError("unavailable")):
             self.assertEqual(COEScansRouter.document_content(row), b"database-copy")
+
+    def test_object_storage_migration_preserves_database_recovery_columns(self):
+        sql = Path(__file__).with_name("migrations").joinpath("20261128_coe_object_storage.sql").read_text(encoding="utf-8").lower()
+        for table in ("coe_scripts", "coe_script_versions"):
+            self.assertIn(f"alter table {table}", sql)
+            for column in ("storage_backend", "storage_key", "storage_etag"):
+                self.assertIn(f"add column if not exists {column}", sql)
+        self.assertIn("existing pdf columns remain", sql)
 
     def test_opening_script_invalidates_untouched_reassignment_preview(self):
         script = {
