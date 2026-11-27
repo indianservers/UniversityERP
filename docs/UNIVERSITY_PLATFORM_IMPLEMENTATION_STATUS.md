@@ -36,6 +36,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Added `docs/DISASTER_RECOVERY_RUNBOOK.md` documenting the existing verified-backup, isolated test-restore, COE key/storage and post-recovery checks; an actual production drill remains deployment evidence.
 - Existing manual COE evaluation remains authoritative for marks, moderation, second evaluation, revaluation and publication.
 - Existing paper setup now carries validated sub-question blueprints, choices and learning-outcome mappings alongside question-wise maximum marks and rubrics; evaluation continues to score through the same question-wise API.
+- Paper setup validation also rejects non-positive sub-question maxima before a blueprint can be saved.
 - COE now exposes normalized Controller analytics at `/api/coe/papers/{offering_id}/analytics`, aggregating question attempts/averages/percentages and learning-outcome performance from approved, non-withdrawn evaluations without changing the authoritative marks path.
 - AI assistance is queued in `coe_ai_evaluations`, uses a provider boundary, masks supported identifiers, records model/prompt/rubric/input/response/confidence/usage data and cannot publish marks.
 - AI results below `OPENAI_EVALUATION_CONFIDENCE_THRESHOLD` (default `0.70`) are explicitly routed to `manual_review`; the existing faculty decision endpoint remains required for every suggestion.
@@ -69,7 +70,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Communication, SMS and WhatsApp regression tests: 35 tests passed.
 - AI provider and answer-sheet encryption/key-rotation tests: 6 tests passed.
 - Faculty academic/research profile tests: 8 tests passed, including full publication metadata validation.
-- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 104 tests passed, 1 skipped (environmental/deprecation-only).
+- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 105 tests passed, 1 skipped (environmental/deprecation-only).
 - Frontend production build passed.
 - Updated backend modules compile successfully.
 - COE lifecycle controls compile successfully and the 20-test COE regression suite remains green after the sealing/retention/access-audit upgrade.

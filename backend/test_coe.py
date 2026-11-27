@@ -66,6 +66,14 @@ class COEAccessTests(unittest.TestCase):
         self.assertEqual(lo1["attempts"], 4)
         self.assertEqual(lo1["percentage"], Decimal("70"))
 
+    def test_paper_setup_rejects_non_positive_subquestion_marks(self):
+        payload = {
+            "revision": 0, "maximum": 5, "marking_scheme": "Manual",
+            "questions": [{"label": "Q1", "maximum": 5, "sub_questions": [{"label": "a", "maximum": 0}]}],
+        }
+        with self.assertRaises(ValidationError):
+            COERouter.PaperSetup.model_validate(payload)
+
     def test_reviewer_file_uses_decryption_and_access_audit(self):
         self.cursor.fetchone.return_value = {
             "id": 12, "pdf": b"encrypted", "content_encrypted": True,

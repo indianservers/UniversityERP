@@ -92,9 +92,12 @@ class Question(AcademicInput):
                 raise ValueError("Sub-question labels must be present and unique.")
             labels.add(label.casefold())
             try:
-                sub_total += Decimal(str(item.get("maximum", 0)))
+                maximum = Decimal(str(item.get("maximum", 0)))
             except Exception as exc:
                 raise ValueError("Each sub-question needs a numeric maximum.") from exc
+            if maximum <= 0:
+                raise ValueError("Each sub-question maximum must be greater than zero.")
+            sub_total += maximum
         if sub_total > self.maximum:
             raise ValueError("Sub-question marks cannot exceed the question maximum.")
         if any(not str(value).strip() for value in self.choices + self.learning_outcomes):
