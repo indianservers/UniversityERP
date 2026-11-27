@@ -26,6 +26,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - COE provides bounded, Controller-only AES-GCM key rotation using an old-key environment variable, dry-run previews, and audit events for each re-encrypted script/version set.
 - COE intake, faculty evaluation, Controller monitoring, and AI text extraction all use the same decrypt-and-serve path, so encrypted scans are not bypassed by a secondary endpoint.
 - Controller storage health reports encryption coverage, OCR tool availability, expired-content backlog and access-token policy without exposing answer-sheet content.
+- Controller storage health also reports whether the configured external S3-compatible bucket/endpoint is ready, while clearly identifying the database fallback; credentials are never returned.
 - The existing backup scheduler now invokes bounded COE retention maintenance, records success/failure in the backup audit ledger, and exposes the result in the scheduler cycle response; the Controller preview/apply endpoint remains available for controlled operations.
 - The existing admin `/api/admin/system-health` endpoint is the canonical operational readiness surface for database reachability, backup scheduler state, disk capacity, logs, snapshots and restore evidence; no duplicate monitoring endpoint was added.
 - That health response now derives actionable alerts for database outages, backup-cycle failures, high disk usage and recent application errors, while retaining the underlying evidence for operator review.
@@ -71,7 +72,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Communication, SMS and WhatsApp regression tests: 35 tests passed.
 - AI provider and answer-sheet encryption/key-rotation tests: 6 tests passed.
 - Faculty academic/research profile tests: 8 tests passed, including full publication metadata validation.
-- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 107 tests passed, 1 skipped (environmental/deprecation-only).
+- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 108 tests passed, 1 skipped (environmental/deprecation-only).
 - Frontend production build passed.
 - Updated backend modules compile successfully.
 - The repeatable regression runner now includes an OpenAPI route-contract check for canonical university and mobile-ready APIs, including auth, organization, communication, COE analytics, Alumni, faculty HR/research and provider callbacks.

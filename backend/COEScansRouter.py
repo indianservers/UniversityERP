@@ -861,8 +861,12 @@ def storage_health(user: dict = Depends(require_controller)):
         encrypted = int((cursor.fetchone() or {}).get("n") or 0)
         cursor.execute("SELECT COUNT(*) AS n FROM coe_scripts")
         total = int((cursor.fetchone() or {}).get("n") or 0)
+    bucket = os.getenv("ERP_COE_STORAGE_BUCKET", "").strip()
+    endpoint = os.getenv("ERP_COE_STORAGE_ENDPOINT", "").strip()
     return {
         "encryption": {"configured": _document_key() is not None, "encrypted_scripts": encrypted, "total_scripts": total},
+        "object_storage": {"configured": bool(bucket), "bucket_configured": bool(bucket), "endpoint_configured": bool(endpoint),
+                           "backend": "s3-compatible" if bucket else "database"},
         "ocr": {"pdftotext": bool(shutil.which("pdftotext")), "pdftoppm": bool(shutil.which("pdftoppm")),
                 "tesseract": bool(shutil.which("tesseract"))},
         "retention": {"expired_content_pending": retention_due},
