@@ -40,6 +40,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - The existing COE evaluator AI panel now displays provider explanations and review flags beside question-wise suggestions before the faculty decision is recorded.
 - AI usage controls now enforce an optional daily request limit and a bounded completion-token budget through deployment configuration, while retaining provider usage in the existing AI evaluation ledger.
 - Faculty Profile 360 research records now persist the existing editor's full publication data: authors, book/chapter editors, DOI, ISBN/ISSN, publication date, volume/pages, indexing, URL, keywords and abstract, alongside books, chapters, patents and research projects.
+- Faculty research-project records now also persist research area/theme, funding agency, grant reference, project status, collaborators and grant amount through the same publication editor/table owner.
 - AI requests fail closed when OpenAI configuration or local PDF extraction is unavailable.
 - Additive schema repair is registered through existing startup, workspace and setup repair flows.
 - Alumni coverage now has a tenant-scoped `AlumniRouter.py` for profile/contact and engagement attributes, referencing existing student IDs and supporting authorized self-service updates without duplicating student records.

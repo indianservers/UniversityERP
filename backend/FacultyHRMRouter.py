@@ -205,6 +205,12 @@ class FacultyPublicationItem(BaseModel):
     keywords: Optional[str] = Field(default=None, max_length=500)
     abstract: Optional[str] = Field(default=None, max_length=4000)
     remarks: Optional[str] = Field(default=None, max_length=200)
+    research_area: Optional[str] = Field(default=None, max_length=200)
+    funding_agency: Optional[str] = Field(default=None, max_length=200)
+    grant_reference: Optional[str] = Field(default=None, max_length=120)
+    project_status: Optional[str] = Field(default=None, max_length=45)
+    collaborators: Optional[str] = Field(default=None, max_length=500)
+    grant_amount: Optional[str] = Field(default=None, max_length=45)
 
 
 class FacultyProfilePayload(BaseModel):
@@ -680,6 +686,12 @@ def ensure_faculty_hrm_tables(conn) -> None:
                 Keywords VARCHAR(500) NULL,
                 Abstract TEXT NULL,
                 Remarks VARCHAR(200) NULL,
+                ResearchArea VARCHAR(200) NULL,
+                FundingAgency VARCHAR(200) NULL,
+                GrantReference VARCHAR(120) NULL,
+                ProjectStatus VARCHAR(45) NULL,
+                Collaborators VARCHAR(500) NULL,
+                GrantAmount VARCHAR(45) NULL,
                 PRIMARY KEY (id),
                 KEY idx_faculty_publications_faculty (FacultyID)
             ) ENGINE=InnoDB DEFAULT CHARSET=latin1
@@ -695,6 +707,12 @@ def ensure_faculty_hrm_tables(conn) -> None:
             "PublicationURL": "PublicationURL VARCHAR(500) NULL",
             "Keywords": "Keywords VARCHAR(500) NULL",
             "Abstract": "Abstract TEXT NULL",
+            "ResearchArea": "ResearchArea VARCHAR(200) NULL",
+            "FundingAgency": "FundingAgency VARCHAR(200) NULL",
+            "GrantReference": "GrantReference VARCHAR(120) NULL",
+            "ProjectStatus": "ProjectStatus VARCHAR(45) NULL",
+            "Collaborators": "Collaborators VARCHAR(500) NULL",
+            "GrantAmount": "GrantAmount VARCHAR(45) NULL",
         })
         cursor.execute(
             """
@@ -2180,6 +2198,12 @@ def get_faculty_profile(cursor, faculty_id: str) -> dict:
             "keywords": row.get("Keywords"),
             "abstract": row.get("Abstract"),
             "remarks": row.get("Remarks"),
+            "research_area": row.get("ResearchArea"),
+            "funding_agency": row.get("FundingAgency"),
+            "grant_reference": row.get("GrantReference"),
+            "project_status": row.get("ProjectStatus"),
+            "collaborators": row.get("Collaborators"),
+            "grant_amount": row.get("GrantAmount"),
         }
         for row in cursor.fetchall()
     ]
@@ -2456,6 +2480,7 @@ def save_faculty_profile(cursor, payload: FacultyProfilePayload, is_update: bool
             "authors": "Authors", "book_title": "BookTitle", "editors": "Editors", "publication_date": "PublicationDate",
             "publication_year": "PublicationYear", "doi": "DOI", "isbn_issn": "ISBN_ISSN", "volume_pages": "VolumePages",
             "indexed_in": "IndexedIn", "url": "PublicationURL", "keywords": "Keywords", "abstract": "Abstract", "remarks": "Remarks",
+            "research_area": "ResearchArea", "funding_agency": "FundingAgency", "grant_reference": "GrantReference", "project_status": "ProjectStatus", "collaborators": "Collaborators", "grant_amount": "GrantAmount",
         })
 
 
