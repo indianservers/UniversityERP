@@ -415,6 +415,7 @@ In addition to profiles, events and registrations, the router exposes tenant-sco
 - `GET/POST /api/alumni/mentorships` — list or create mentorship requests.
 - `PUT /api/alumni/mentorships/{mentorship_id}` — manager-only status/notes update.
 - `GET/POST /api/alumni/donations` — list or create donation pledges.
+- `PUT /api/alumni/donations/{donation_id}` — manager-only status and payment-reference reconciliation with audit logging.
 
 ### `backend/COEEvaluationRouter.py`
 

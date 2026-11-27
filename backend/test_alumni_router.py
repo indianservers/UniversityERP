@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock, patch
 from fastapi import HTTPException
 
-from AlumniRouter import AlumniDonation, AlumniEvent, AlumniProfile, MentorshipRequest, MentorshipUpdate, _assert_student_reference, _can_manage, _school_id
+from AlumniRouter import AlumniDonation, AlumniDonationUpdate, AlumniEvent, AlumniProfile, MentorshipRequest, MentorshipUpdate, _assert_student_reference, _can_manage, _school_id
 
 
 class AlumniRouterTests(unittest.TestCase):
@@ -28,6 +28,7 @@ class AlumniRouterTests(unittest.TestCase):
         self.assertEqual(MentorshipUpdate(status="active").status, "active")
         donation = AlumniDonation(profile_id=3, amount=2500, purpose="Scholarship fund")
         self.assertEqual(donation.amount, 2500)
+        self.assertEqual(AlumniDonationUpdate(status="received", payment_reference="RCPT-1").status, "received")
 
     def test_student_reference_reuses_canonical_register(self):
         cursor = Mock()

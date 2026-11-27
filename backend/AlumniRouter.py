@@ -62,6 +62,11 @@ class AlumniDonation(BaseModel):
     status: str = Field(default="pledged", pattern="^(pledged|received|refunded|cancelled)$")
 
 
+class AlumniDonationUpdate(BaseModel):
+    status: str = Field(pattern="^(pledged|received|refunded|cancelled)$")
+    payment_reference: Optional[str] = Field(default=None, max_length=160)
+
+
 def ensure_tables(conn):
     cursor = conn.cursor()
     try:
@@ -403,6 +408,28 @@ def create_donation(payload: AlumniDonation, user: dict = Depends(get_current_us
             _audit(cursor, user, "created", "donation", cursor.lastrowid, payload.model_dump())
             conn.commit()
             return {"status": "created", "id": cursor.lastrowid}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.put("/donations/{donation_id}")
+def update_donation(donation_id: int, payload: AlumniDonationUpdate, user: dict = Depends(get_current_user)):
+    if not _can_manage(user):
+        raise HTTPException(403, "Only institutional managers may update donation status")
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT id FROM university_alumni_donations WHERE id=%s AND school_id=%s", (donation_id, _school_id(user)))
+            if not cursor.fetchone():
+                raise HTTPException(404, "Donation not found")
+            cursor.execute("""UPDATE university_alumni_donations SET status=%s,payment_reference=%s
+                WHERE id=%s AND school_id=%s""", (payload.status, payload.payment_reference, donation_id, _school_id(user)))
+            _audit(cursor, user, "updated", "donation", donation_id, payload.model_dump())
+            conn.commit()
+            return {"status": "updated", "id": donation_id}
         finally:
             cursor.close()
     finally:
