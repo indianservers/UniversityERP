@@ -160,9 +160,15 @@ def list_alumni(search: str = Query(default="", max_length=120), limit: int = Qu
         cursor = conn.cursor(dictionary=True)
         try:
             term = f"%{search.strip()}%"
-            cursor.execute("""SELECT * FROM university_alumni_profiles
-                WHERE school_id=%s AND (%s='' OR student_id LIKE %s OR username LIKE %s OR programme LIKE %s OR employer LIKE %s)
-                ORDER BY updated_at DESC, id DESC LIMIT %s""", (_school_id(user), search.strip(), term, term, term, term, limit))
+            sql = """SELECT * FROM university_alumni_profiles
+                WHERE school_id=%s AND (%s='' OR student_id LIKE %s OR username LIKE %s OR programme LIKE %s OR employer LIKE %s)"""
+            params = [_school_id(user), search.strip(), term, term, term, term]
+            if not _can_manage(user):
+                sql += " AND username=%s"
+                params.append(user.get("username"))
+            sql += " ORDER BY updated_at DESC, id DESC LIMIT %s"
+            params.append(limit)
+            cursor.execute(sql, tuple(params))
             return {"profiles": cursor.fetchall(), "count": cursor.rowcount}
         finally:
             cursor.close()
