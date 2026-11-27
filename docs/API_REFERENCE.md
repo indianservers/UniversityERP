@@ -370,8 +370,8 @@ Enabled users provide `mfa_code` in the existing `/api/auth/login` payload. No a
   Create a scoped message using the existing communication audit path. Optional `organization_node_id` binds the thread to an organization scope and validates the sender's existing grant.
 - `POST /api/university-communication/requests`
   Create a request requiring an approval decision.
-- `PUT /api/university-communication/requests/{message_id}`
-  Approve, reject or escalate a request.
+- `PUT /api/university-communication/requests/{thread_id}`
+  Approve, reject, move to review or close a request after the same tenant, recipient and organization-scope checks used by thread reads; the decision is written to the communication audit ledger.
 
 ### `backend/MegaCommunicationRouter.py`
 

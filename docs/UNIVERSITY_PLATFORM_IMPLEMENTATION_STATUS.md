@@ -56,6 +56,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Downstream modules can reuse `user_has_node_access()`; a grant on a parent organization node covers active descendants, centralizing scope authorization instead of repeating hierarchy SQL.
 - University Communication now accepts an optional `organization_node_id` on messages/requests and validates the sender through that shared scope helper, persisting the scope on the existing thread rather than creating a parallel college-communication store.
 - Scoped communication visibility now applies the same grant check when listing, opening, replying to or marking threads, preventing organization-bound threads from falling through to broad university visibility.
+- Direct-recipient inboxes now resolve through the existing recipient ledger, while request decisions re-check thread/organization visibility and append a decision audit event before committing the status change.
 
 ## Evidence completed
 
