@@ -31,6 +31,8 @@ Answer-sheet uploads use AES-GCM when `ERP_COE_DOCUMENT_KEY` is configured. The 
 
 AI requests use the configurable provider boundary in `coe_ai_provider.py`. `openai` uses the OpenAI API; `openai_compatible` (or `compatible`) uses `COE_AI_PROVIDER_ENDPOINT` with the same response contract and deployment-managed `OPENAI_API_KEY`. Provider names are validated, unknown providers fail closed, and all providers still return suggestions for human review only.
 
+The evaluator frontend reads the optional deployment global `window.ERP_COE_AI_PROVIDER`; when absent it submits `openai`. This reuses the existing runtime configuration mechanism and does not create a second settings store.
+
 Key rotation is available to the Controller through the bounded COE encryption-rotation endpoint. Configure the previous key as `ERP_COE_DOCUMENT_OLD_KEY`, preview the affected script IDs, apply rotation in batches, verify the result, and remove the old key. Never submit either key through the API or commit it to source control.
 
 The key must be restricted to the backend service account. Review institutional privacy, retention and data-processing requirements before enabling it for real answer scripts.

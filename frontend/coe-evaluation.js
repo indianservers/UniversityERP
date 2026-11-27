@@ -1,4 +1,4 @@
-import { API_BASE } from './common/runtime-config.js';
+import { API_BASE, COE_AI_PROVIDER } from './common/runtime-config.js';
 import { createEvaluationOperations } from './coe-evaluation-ops.js';
 import { compareDrafts, describeDraftValue } from './coe-draft.js';
 import { deadline, queueClock } from './coe-live.js';
@@ -445,7 +445,7 @@ export function createEvaluationViews(ui) {
             aiStatus.textContent = 'Queueing AI assistance…';
             try {
                 const queued = await request(`/coe/ai/scripts/${script}/request`,'POST',{
-                    provider:'openai', model:'', prompt_version:'v1', rubric_version:'v1', extracted_text:''
+                    provider:COE_AI_PROVIDER, model:'', prompt_version:'v1', rubric_version:'v1', extracted_text:''
                 });
                 aiRequestId = queued.request_id;
                 aiStatus.textContent = 'Running provider…';

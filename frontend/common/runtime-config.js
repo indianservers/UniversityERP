@@ -46,3 +46,5 @@ export const API_BASE_CANDIDATES = Array.from(new Set([
 export const API_BASE = API_BASE_CANDIDATES[0];
 
 export const ERP_SOFTWARE_VERSION = 'ERP 2.4.16';
+// Deployment may select the configured COE provider; OpenAI remains the safe default.
+export const COE_AI_PROVIDER = String(window.ERP_COE_AI_PROVIDER || 'openai').trim() || 'openai';
