@@ -93,7 +93,11 @@ def persist_object(script_id: int, digest: bytes, stored: bytes) -> tuple[str | 
     if not COEStorage.configured():
         return None, None
     key = f"coe/answer-sheets/{script_id}/{digest.hex()}.bin"
-    return key, COEStorage.put(key, stored)
+    try:
+        return key, COEStorage.put(key, stored)
+    except Exception:
+        # Keep the encrypted database blob authoritative until object storage is ready.
+        return None, None
 
 
 def ensure_tables(conn):
