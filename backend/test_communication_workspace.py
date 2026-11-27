@@ -2,11 +2,12 @@ import json
 import base64
 import unittest
 from datetime import datetime, timedelta, timezone
-from unittest.mock import Mock, patch
+from unittest.mock import MagicMock, Mock, patch
 
 from fastapi import HTTPException
 from MegaCommunicationRouter import validate_scheduled_at
 from WhatsAppFees import send_whatsapp
+from UniversityCommunicationRouter import _recipient_can_view
 
 
 class CommunicationWorkspaceTests(unittest.TestCase):
@@ -61,6 +62,14 @@ class CommunicationWorkspaceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Choose a PDF'):
             send_whatsapp(Mock(), {'mobile_number': '+919618222220', 'attachment_json': '{"attachments":[{"title":"report.pdf"}]}'})
         urlopen.assert_not_called()
+
+    def test_direct_recipient_visibility_reuses_tenant_scope(self):
+        cursor = MagicMock()
+        cursor.fetchone.return_value = {"ok": 1}
+        conn = MagicMock()
+        row = {"id": 42, "organization_node_id": None}
+        self.assertTrue(_recipient_can_view(cursor, row, {"username": "faculty@college", "college_code": "C1"}, conn))
+        cursor.execute.assert_called_once()
 
 
 if __name__ == '__main__':

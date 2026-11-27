@@ -146,6 +146,20 @@ def _can_view(user: dict, row: dict, conn=None) -> bool:
     return row.get("target_code") == scope
 
 
+def _is_recipient(cursor, thread_id: int, user: dict) -> bool:
+    cursor.execute("""SELECT 1 FROM university_message_recipients
+        WHERE thread_id=%s AND (recipient_username=%s OR recipient_code=%s) LIMIT 1""",
+                   (thread_id, user.get("username"), _scope(user)))
+    return cursor.fetchone() is not None
+
+
+def _recipient_can_view(cursor, row: dict, user: dict, conn) -> bool:
+    node_id = row.get("organization_node_id")
+    if node_id is not None and not user_has_node_access(conn, str(user.get("username") or ""), int(node_id)):
+        return False
+    return _is_recipient(cursor, int(row["id"]), user)
+
+
 @router.get("/threads")
 def list_threads(user: dict = Depends(get_current_user), status: str = ""):
     conn = database.get_db_connection()
@@ -162,7 +176,8 @@ def list_threads(user: dict = Depends(get_current_user), status: str = ""):
                 params.append(status)
             sql += " ORDER BY updated_at DESC, id DESC LIMIT 200"
             cursor.execute(sql, params)
-            rows = [row for row in cursor.fetchall() if _can_view(user, row, conn)]
+            rows = [row for row in cursor.fetchall()
+                    if _can_view(user, row, conn) or _recipient_can_view(cursor, row, user, conn)]
             return {"threads": rows, "count": len(rows), "scope": _scope(user)}
         finally:
             cursor.close()
@@ -181,12 +196,8 @@ def get_thread(thread_id: int, user: dict = Depends(get_current_user)):
         try:
             cursor.execute("SELECT * FROM university_message_threads WHERE id=%s", (thread_id,))
             thread = cursor.fetchone()
-            if not thread or not _can_view(user, thread, conn):
-                raise HTTPException(404, "Conversation not found")
-            cursor.execute("""SELECT 1 FROM university_message_recipients
-                WHERE thread_id=%s AND (recipient_username=%s OR recipient_code=%s)
-                LIMIT 1""", (thread_id, user.get("username"), _scope(user)))
-            if not _can_view(user, thread, conn) and cursor.fetchone() is None:
+            recipient = _recipient_can_view(cursor, thread, user, conn) if thread else False
+            if not thread or (not _can_view(user, thread, conn) and not recipient):
                 raise HTTPException(404, "Conversation not found")
             cursor.execute("SELECT * FROM university_messages WHERE thread_id=%s ORDER BY created_at, id", (thread_id,))
             messages = cursor.fetchall()
