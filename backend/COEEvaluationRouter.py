@@ -269,13 +269,14 @@ def run_ai_evaluation(request_id: int, user: dict = Depends(get_current_user)):
                 script_pdf = cursor.fetchone()
                 if not script_pdf or script_pdf.get("content_purged_at"):
                     raise RuntimeError("The answer script is unavailable for text extraction.")
+                record_document_access(cursor, row["script_id"], None, user, "ai_text_extraction")
                 extracted_text = extract_pdf_text(decrypt_document(script_pdf["pdf"], bool(script_pdf.get("content_encrypted"))))
             result = evaluate_with_openai(extracted_text=extracted_text, paper_setup=setup, model=row.get("model") or "")
             scores = result.get("scores") if isinstance(result, dict) else None
             confidence = result.get("confidence") if isinstance(result, dict) else None
             review_status, threshold, low_confidence = ai_review_routing(confidence)
             cursor.execute("""UPDATE coe_ai_evaluations SET status=%s, model=%s,
-                input_hash=%s,response=%s,suggested_scores=%s,usage_json=%s,confidence=%s,completed_at=CURRENT_TIMESTAMP
+                input_hash=%s,response=%s,suggested_scores=%s,usage_json=%s,confidence=%s,completed_at=CURRENT_TIMESTAMP,
                 confidence_threshold=%s,review_required=%s WHERE id=%s""", (review_status, result.get("model"), result.get("input_hash"), sql_json(result),
                                   sql_json(scores or {}), sql_json(result.get("usage") or {}), confidence, threshold, low_confidence, request_id))
             audit(cursor, row["offering_id"], user, "AI evaluation routed for human review", {"script_id": row["script_id"], "request_id": request_id, "human_approval_required": True, "review_required": low_confidence, "confidence": confidence, "threshold": threshold})
