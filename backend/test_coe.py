@@ -81,9 +81,24 @@ class COEAccessTests(unittest.TestCase):
         audit.assert_called_once()
         response.assert_called_once_with(b"plain", 12, True)
 
+    def test_controller_monitor_file_records_access_audit(self):
+        self.cursor.fetchone.return_value = {
+            "id": 13, "pdf": b"encrypted", "content_encrypted": True,
+            "content_purged_at": None,
+        }
+        with patch.object(COEEvaluationRouter, "workspace", self.workspace), \
+                patch.object(COEEvaluationRouter, "decrypt_document", return_value=b"plain") as decrypt, \
+                patch.object(COEEvaluationRouter, "record_document_access") as audit, \
+                patch.object(COEEvaluationRouter, "pdf_response", return_value="response") as response:
+            result = COEEvaluationRouter.monitor_pdf(9, 13, user={"id": 8})
+        self.assertEqual(result, "response")
+        decrypt.assert_called_once_with(b"encrypted", True)
+        audit.assert_called_once()
+        response.assert_called_once_with(b"plain", 13, False)
+
     def test_opening_script_invalidates_untouched_reassignment_preview(self):
         script = {
-            "pdf": b"%PDF-1.4", "opened_at": None, "evaluator_id": 3, "evaluator": "faculty",
+            "id": 2, "pdf": b"%PDF-1.4", "opened_at": None, "evaluator_id": 3, "evaluator": "faculty",
             "due_date": None, "revision": None, "state": None, "response": None, "paper_setup": None,
         }
         opened_at = datetime(2026, 11, 20, 10, 0)

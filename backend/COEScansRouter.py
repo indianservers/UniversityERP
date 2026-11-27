@@ -959,10 +959,11 @@ def next_script(script_id: int, queue: Queue = "all", sort: QueueSort = "recent"
 @router.get("/evaluation/scripts/{script_id}/file")
 def evaluation_file(script_id: int, download: bool = False, user: dict = Depends(require_evaluator)):
     with workspace(write=True, coe=True, coe_scans=True) as cursor:
-        cursor.execute("SELECT s.pdf,s.opened_at,s.content_purged_at,s.content_encrypted " + FACULTY_SCOPE + " AND s.id=%s", (user["id"], script_id))
+        cursor.execute("SELECT s.id,s.pdf,s.opened_at,s.content_purged_at,s.content_encrypted " + FACULTY_SCOPE + " AND s.id=%s", (user["id"], script_id))
         row = cursor.fetchone()
         if not row or row.get("content_purged_at"):
             raise HTTPException(404, "Script not found.")
         if row["opened_at"] is None:
             cursor.execute("UPDATE coe_scripts SET opened_at=CURRENT_TIMESTAMP WHERE id=%s", (script_id,))
+        record_document_access(cursor, row["id"], None, user, "download" if download else "view")
         return pdf_response(decrypt_document(row["pdf"], bool(row.get("content_encrypted"))), script_id, download)

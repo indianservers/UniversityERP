@@ -804,11 +804,12 @@ def monitor_work(offering_id: int, script_id: int, user: dict = Depends(require_
 @router.get("/papers/{offering_id}/evaluations/{script_id}/file")
 def monitor_pdf(offering_id: int, script_id: int, download: bool = False, user: dict = Depends(require_controller)):
     with workspace(coe=True, coe_scans=True, coe_evaluation=True) as cursor:
-        cursor.execute("""SELECT s.pdf,s.content_encrypted,s.content_purged_at FROM coe_scripts s JOIN coe_scan_batches b ON b.id=s.batch_id
+        cursor.execute("""SELECT s.id,s.pdf,s.content_encrypted,s.content_purged_at FROM coe_scripts s JOIN coe_scan_batches b ON b.id=s.batch_id
             WHERE s.id=%s AND s.offering_id=%s AND b.status='approved' AND s.withdrawn=0""", (script_id, offering_id))
         row = cursor.fetchone()
         if not row or row.get("content_purged_at"):
             raise HTTPException(404, "Script not found.")
+        record_document_access(cursor, row["id"], None, user, "download" if download else "view")
         return pdf_response(decrypt_document(row["pdf"], bool(row.get("content_encrypted"))), script_id, download)
 
 
