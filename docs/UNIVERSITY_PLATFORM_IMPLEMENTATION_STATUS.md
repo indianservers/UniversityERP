@@ -32,6 +32,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - System-health alert derivation is covered by dedicated regression tests alongside backup/Drive backup tests.
 - System health also warns administrators when `ERP_AUTH_SECRET` is absent or shorter than 32 characters; it does not expose the secret value.
 - Existing authentication now supports optional per-user TOTP MFA through `/api/auth/mfa/setup`, `/api/auth/mfa/enable` and `/api/auth/mfa/disable`; enabled users must provide `mfa_code` on the existing login request, while session and tenant validation remain unchanged.
+- Remembered parent-device login now also requires a valid TOTP code when that parent account has MFA enabled, closing the passwordless-device bypass while preserving the existing device-token flow for accounts without MFA.
 - Added `docs/DISASTER_RECOVERY_RUNBOOK.md` documenting the existing verified-backup, isolated test-restore, COE key/storage and post-recovery checks; an actual production drill remains deployment evidence.
 - Existing manual COE evaluation remains authoritative for marks, moderation, second evaluation, revaluation and publication.
 - Existing paper setup now carries validated sub-question blueprints, choices and learning-outcome mappings alongside question-wise maximum marks and rubrics; evaluation continues to score through the same question-wise API.
@@ -64,7 +65,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Communication, SMS and WhatsApp regression tests: 35 tests passed.
 - AI provider and answer-sheet encryption/key-rotation tests: 6 tests passed.
 - Faculty academic/research profile tests: 8 tests passed, including full publication metadata validation.
-- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 102 tests passed, 1 skipped (environmental/deprecation-only).
+- Consolidated regression set across COE, AI, MFA, research, alumni, organization, communication, SMS and WhatsApp: 103 tests passed, 1 skipped (environmental/deprecation-only).
 - Frontend production build passed.
 - Updated backend modules compile successfully.
 - COE lifecycle controls compile successfully and the 20-test COE regression suite remains green after the sealing/retention/access-audit upgrade.

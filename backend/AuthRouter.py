@@ -65,6 +65,7 @@ class COELoginRequest(LoginRequest):
 class ParentDeviceLoginRequest(BaseModel):
     school_code: str
     device_token: str
+    mfa_code: Optional[str] = None
 
 class ParentForgotPasswordRequest(BaseModel):
     identifier: str
@@ -1131,6 +1132,10 @@ async def parent_device_login(req: ParentDeviceLoginRequest, response: Response,
             account = cursor.fetchone()
             if not account or not int(account.get('is_active', 1) or 0):
                 raise HTTPException(status_code=401, detail="Remembered device is no longer valid")
+            if int(account.get("mfa_enabled", 0) or 0):
+                valid, _ = _valid_totp(account.get("mfa_secret"), req.mfa_code)
+                if not valid:
+                    raise HTTPException(status_code=401, detail="MFA code required")
             _create_session(cursor, row["username"], request, response, school.get("id", 1), "parent")
             cursor.execute(
                 "UPDATE Parent_Device_Tokens SET last_used_at=%s, ip_address=%s, user_agent=%s WHERE token_hash=%s",

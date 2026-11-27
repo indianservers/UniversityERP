@@ -20,6 +20,10 @@ class MFATests(unittest.TestCase):
         self.assertTrue(auth._mfa_credentials_valid(request, {"mfa_enabled": 0}))
         self.assertFalse(auth._mfa_credentials_valid(request, {"mfa_enabled": 1, "mfa_secret": "JBSWY3DPEHPK3PXP"}))
 
+    def test_remembered_parent_device_payload_can_carry_mfa_code(self):
+        request = auth.ParentDeviceLoginRequest(school_code="C1", device_token="device", mfa_code="123456")
+        self.assertEqual(request.mfa_code, "123456")
+
 
 if __name__ == "__main__":
     unittest.main()
