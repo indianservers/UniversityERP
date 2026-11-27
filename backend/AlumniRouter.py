@@ -387,6 +387,8 @@ def list_donations(user: dict = Depends(get_current_user)):
 
 @router.post("/donations", status_code=201)
 def create_donation(payload: AlumniDonation, user: dict = Depends(get_current_user)):
+    if not _can_manage(user) and payload.status != "pledged":
+        raise HTTPException(403, "Alumni users may only create pledged donations; institutional staff must update status")
     conn = _connection()
     try:
         cursor = conn.cursor(dictionary=True)

@@ -54,6 +54,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Alumni engagement now includes tenant-scoped mentorship requests and donation pledges, reusing existing alumni profiles and student IDs, with role checks and audit records; the UI supports creating and reviewing both workflows.
 - Alumni self-service profile listing is owner-scoped; institutional managers retain tenant-wide search while alumni users cannot enumerate other alumni profiles.
 - Alumni profile and mentorship references validate against the existing `studfulldetails` student register when present, preserving reuse-first identity integrity without creating a second student table.
+- Alumni donation submission is limited to `pledged`; institutional managers retain control of received, refunded and cancelled status transitions.
 - `UniversityOrganizationRouter.py` adds one tenant-scoped, additive hierarchy for institution, college, campus, department, programme and batch metadata, with admin-managed CRUD, active filtering and an audit ledger; it reuses existing tenant authentication and does not duplicate student, faculty or login records.
 - The same organization module now stores audited user-to-node access grants and exposes grant/list/revoke APIs, providing a reusable scope source for college-wise permissions without duplicating login identities.
 - Downstream modules can reuse `user_has_node_access()`; a grant on a parent organization node covers active descendants, centralizing scope authorization instead of repeating hierarchy SQL.
