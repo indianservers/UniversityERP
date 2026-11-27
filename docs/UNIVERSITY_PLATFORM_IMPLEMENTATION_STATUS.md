@@ -23,6 +23,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - The canonical COE file endpoint can issue five-minute, user-bound signed access tokens for embedded/download workflows while retaining normal session authorization.
 - COE now provides a Controller-only retention preview/apply operation that purges expired PDF content only when no active evaluation is pending, while retaining hashes, version metadata and audit history; purged content is no longer served.
 - COE uploads support AES-GCM content-at-rest encryption through the deployment key, with plaintext digests retained for integrity/deduplication and backward-compatible reads for older rows.
+- COE now has an additive S3-compatible storage adapter (`backend/COEStorage.py`): configured deployments write encrypted blobs and prefer object reads, while the existing database blob remains the recovery fallback; key rotation updates both stores and readiness reports dependency status.
 - COE provides bounded, Controller-only AES-GCM key rotation using an old-key environment variable, dry-run previews, and audit events for each re-encrypted script/version set.
 - COE intake, faculty evaluation, Controller monitoring, and AI text extraction all use the same decrypt-and-serve path, so encrypted scans are not bypassed by a secondary endpoint.
 - Controller storage health reports encryption coverage, OCR tool availability, expired-content backlog and access-token policy without exposing answer-sheet content.

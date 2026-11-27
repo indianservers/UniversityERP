@@ -9,7 +9,7 @@ from pydantic import Field, StringConstraints
 
 import database
 from COERouter import audit, check_offering
-from COEScansRouter import FACULTY_SCOPE, decrypt_document, eligible_evaluator, notify_faculty, pdf_response, record_document_access, require_controller, require_evaluator
+from COEScansRouter import FACULTY_SCOPE, decrypt_document, document_content, eligible_evaluator, notify_faculty, pdf_response, record_document_access, require_controller, require_evaluator
 from AuthRouter import get_current_user
 from CollegeAcademicsRouter import AcademicInput, json_object, workspace
 
@@ -265,12 +265,12 @@ def run_ai_evaluation(request_id: int, user: dict = Depends(get_current_user)):
             from coe_ai_provider import evaluate_with_openai, extract_pdf_text
             extracted_text = row.get("extracted_text") or ""
             if not extracted_text:
-                cursor.execute("SELECT pdf,content_encrypted,content_purged_at FROM coe_scripts WHERE id=%s AND withdrawn=0", (row["script_id"],))
+                cursor.execute("SELECT pdf,storage_backend,storage_key,content_encrypted,content_purged_at FROM coe_scripts WHERE id=%s AND withdrawn=0", (row["script_id"],))
                 script_pdf = cursor.fetchone()
                 if not script_pdf or script_pdf.get("content_purged_at"):
                     raise RuntimeError("The answer script is unavailable for text extraction.")
                 record_document_access(cursor, row["script_id"], None, user, "ai_text_extraction")
-                extracted_text = extract_pdf_text(decrypt_document(script_pdf["pdf"], bool(script_pdf.get("content_encrypted"))))
+                extracted_text = extract_pdf_text(decrypt_document(document_content(script_pdf), bool(script_pdf.get("content_encrypted"))))
             result = evaluate_with_openai(extracted_text=extracted_text, paper_setup=setup, model=row.get("model") or "")
             scores = result.get("scores") if isinstance(result, dict) else None
             confidence = result.get("confidence") if isinstance(result, dict) else None
@@ -669,13 +669,13 @@ def review_work(script_id: int, user: dict = Depends(require_reviewer)):
 @router.get("/review/scripts/{script_id}/file")
 def review_pdf(script_id: int, download: bool = False, user: dict = Depends(require_reviewer)):
     with workspace(coe=True, coe_scans=True, coe_evaluation=True) as cursor:
-        cursor.execute("SELECT s.id,s.pdf,s.content_encrypted,s.content_purged_at " + REVIEW_SCOPE + " AND e.script_id=%s AND e.reviewer_id=d.user_id",
+        cursor.execute("SELECT s.id,s.pdf,s.storage_backend,s.storage_key,s.content_encrypted,s.content_purged_at " + REVIEW_SCOPE + " AND e.script_id=%s AND e.reviewer_id=d.user_id",
                        (user["id"], user["id"], script_id))
         row = cursor.fetchone()
         if not row or row.get("content_purged_at"):
             raise HTTPException(404, "Evaluation not found.")
         record_document_access(cursor, row["id"], None, user, "download" if download else "view")
-        return pdf_response(decrypt_document(row["pdf"], bool(row.get("content_encrypted"))), script_id, download)
+        return pdf_response(decrypt_document(document_content(row), bool(row.get("content_encrypted"))), script_id, download)
 
 
 def decide(cursor, row, payload, user, expected_state, moderation=None):
@@ -805,13 +805,13 @@ def monitor_work(offering_id: int, script_id: int, user: dict = Depends(require_
 @router.get("/papers/{offering_id}/evaluations/{script_id}/file")
 def monitor_pdf(offering_id: int, script_id: int, download: bool = False, user: dict = Depends(require_controller)):
     with workspace(coe=True, coe_scans=True, coe_evaluation=True) as cursor:
-        cursor.execute("""SELECT s.id,s.pdf,s.content_encrypted,s.content_purged_at FROM coe_scripts s JOIN coe_scan_batches b ON b.id=s.batch_id
+        cursor.execute("""SELECT s.id,s.pdf,s.storage_backend,s.storage_key,s.content_encrypted,s.content_purged_at FROM coe_scripts s JOIN coe_scan_batches b ON b.id=s.batch_id
             WHERE s.id=%s AND s.offering_id=%s AND b.status='approved' AND s.withdrawn=0""", (script_id, offering_id))
         row = cursor.fetchone()
         if not row or row.get("content_purged_at"):
             raise HTTPException(404, "Script not found.")
         record_document_access(cursor, row["id"], None, user, "download" if download else "view")
-        return pdf_response(decrypt_document(row["pdf"], bool(row.get("content_encrypted"))), script_id, download)
+        return pdf_response(decrypt_document(document_content(row), bool(row.get("content_encrypted"))), script_id, download)
 
 
 def controller_row(cursor, offering_id, script_id):

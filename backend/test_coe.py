@@ -115,7 +115,8 @@ class COEAccessTests(unittest.TestCase):
         with patch.object(COEScansRouter, "workspace", self.workspace), \
                 patch.dict(os.environ, {"ERP_COE_STORAGE_BUCKET": "answer-sheets", "ERP_COE_STORAGE_ENDPOINT": "https://s3.example"}, clear=False):
             result = COEScansRouter.storage_health({"role": "coe"})
-        self.assertEqual(result["object_storage"], {"configured": True, "bucket_configured": True, "endpoint_configured": True, "backend": "s3-compatible"})
+            self.assertEqual(result["object_storage"], {"configured": True, "bucket_configured": True, "endpoint_configured": True,
+                                                        "dependency_available": False, "ready": False, "backend": "s3-compatible"})
 
     def test_opening_script_invalidates_untouched_reassignment_preview(self):
         script = {

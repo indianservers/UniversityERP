@@ -14,6 +14,7 @@ from starlette.responses import Response
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 import database
+import COEStorage
 from AuthRouter import _sign_payload, _verify_signed_payload, get_current_user
 from CollegeAcademicsRouter import AcademicInput, ShortCode, json_object, workspace
 from COERouter import Label, audit, check_offering
@@ -76,6 +77,25 @@ def _encrypt_with_key(raw: bytes, key: bytes) -> bytes:
     return nonce + AESGCM(key).encrypt(nonce, raw, None)
 
 
+def document_content(row: dict) -> bytes:
+    """Read the encrypted blob from object storage when configured, else DB fallback."""
+    key = row.get("storage_key")
+    if key and row.get("storage_backend") == "s3":
+        try:
+            return COEStorage.get(key)
+        except Exception:
+            # The encrypted DB copy is the deliberate recovery path.
+            pass
+    return row.get("pdf") or b""
+
+
+def persist_object(script_id: int, digest: bytes, stored: bytes) -> tuple[str | None, str | None]:
+    if not COEStorage.configured():
+        return None, None
+    key = f"coe/answer-sheets/{script_id}/{digest.hex()}.bin"
+    return key, COEStorage.put(key, stored)
+
+
 def ensure_tables(conn):
     with conn.cursor() as cursor:
         cursor.execute("""CREATE TABLE IF NOT EXISTS coe_scan_batches (
@@ -126,9 +146,15 @@ def ensure_tables(conn):
             "retention_until": "retention_until DATE NULL", "sealed_at": "sealed_at DATETIME NULL",
             "content_purged_at": "content_purged_at DATETIME NULL",
             "content_encrypted": "content_encrypted BOOLEAN NOT NULL DEFAULT FALSE",
+            "storage_backend": "storage_backend VARCHAR(16) NULL",
+            "storage_key": "storage_key VARCHAR(512) NULL",
+            "storage_etag": "storage_etag VARCHAR(255) NULL",
         })
         database._ensure_columns(cursor, "coe_script_versions", {
             "content_encrypted": "content_encrypted BOOLEAN NOT NULL DEFAULT FALSE",
+            "storage_backend": "storage_backend VARCHAR(16) NULL",
+            "storage_key": "storage_key VARCHAR(512) NULL",
+            "storage_etag": "storage_etag VARCHAR(255) NULL",
         })
         for statement in (
             """CREATE TABLE IF NOT EXISTS coe_assignment_settings (
@@ -404,10 +430,15 @@ def upload_script(batch_id: int, upload: Annotated[UploadFile, File()], user: di
         cursor.execute("INSERT INTO coe_scripts (batch_id,offering_id,digest,pdf,filename,content_encrypted) VALUES (%s,%s,%s,%s,%s,%s)",
                        (batch_id, batch["offering_id"], digest, stored, scan_filename(upload), encrypted))
         script_id = cursor.lastrowid
+        storage_key, storage_etag = persist_object(script_id, digest, stored)
+        if storage_key:
+            cursor.execute("UPDATE coe_scripts SET storage_backend='s3',storage_key=%s,storage_etag=%s WHERE id=%s",
+                           (storage_key, storage_etag, script_id))
         cursor.execute("""INSERT INTO coe_script_versions
-            (script_id,version_no,digest,pdf,filename,reason,created_by,content_encrypted)
-            VALUES(%s,1,%s,%s,%s,'original scan',%s,%s)""",
-                       (script_id, digest, stored, scan_filename(upload), user.get("username") or "unknown", encrypted))
+            (script_id,version_no,digest,pdf,filename,reason,created_by,content_encrypted,storage_backend,storage_key,storage_etag)
+            VALUES(%s,1,%s,%s,%s,'original scan',%s,%s,%s,%s,%s)""",
+                       (script_id, digest, stored, scan_filename(upload), user.get("username") or "unknown", encrypted,
+                        "s3" if storage_key else None, storage_key, storage_etag))
         audit(cursor, batch["offering_id"], user, "Scan uploaded", {"batch_id": batch_id, "script_id": script_id})
         return {"id": script_id}
 
@@ -472,12 +503,15 @@ def replace_script(batch_id: int, script_id: int, upload: Annotated[UploadFile, 
                        (script_id, script_id))
         previous = cursor.fetchone()
         next_version = int(previous["version_no"] or 0) + 1
+        storage_key, storage_etag = persist_object(script_id, digest, stored)
         cursor.execute("""INSERT INTO coe_script_versions
-            (script_id,version_no,digest,pdf,filename,reason,created_by,content_encrypted)
-            VALUES(%s,%s,%s,%s,%s,'replacement scan',%s,%s)""",
-                       (script_id, next_version, digest, stored, scan_filename(upload), user.get("username") or "unknown", encrypted))
-        cursor.execute("UPDATE coe_scripts SET digest=%s, pdf=%s, filename=%s, content_encrypted=%s, verified=0, sealed_at=NULL WHERE id=%s",
-                       (digest, stored, scan_filename(upload), encrypted, script_id))
+            (script_id,version_no,digest,pdf,filename,reason,created_by,content_encrypted,storage_backend,storage_key,storage_etag)
+            VALUES(%s,%s,%s,%s,%s,'replacement scan',%s,%s,%s,%s,%s)""",
+                       (script_id, next_version, digest, stored, scan_filename(upload), user.get("username") or "unknown", encrypted,
+                        "s3" if storage_key else None, storage_key, storage_etag))
+        cursor.execute("UPDATE coe_scripts SET digest=%s, pdf=%s, filename=%s, content_encrypted=%s, storage_backend=%s, storage_key=%s, storage_etag=%s, verified=0, sealed_at=NULL WHERE id=%s",
+                       (digest, stored, scan_filename(upload), encrypted, "s3" if storage_key else None, storage_key,
+                        storage_etag, script_id))
         audit(cursor, batch["offering_id"], user, "Scan replaced", {"batch_id": batch_id, "script_id": script_id})
         return {"id": script_id, "replaced": True}
 
@@ -744,12 +778,12 @@ def intake_file(batch_id: int, script_id: int, download: bool = False, access_to
             if not claims or claims.get("purpose") != "coe-pdf" or int(claims.get("batch_id", 0)) != batch_id or int(claims.get("script_id", 0)) != script_id \
                     or claims.get("username") != user.get("username"):
                 raise HTTPException(403, "This document link is invalid or expired.")
-        cursor.execute("SELECT pdf,content_purged_at,content_encrypted FROM coe_scripts WHERE id=%s AND batch_id=%s", (script_id, batch_id))
+        cursor.execute("SELECT pdf,storage_backend,storage_key,content_purged_at,content_encrypted FROM coe_scripts WHERE id=%s AND batch_id=%s", (script_id, batch_id))
         row = cursor.fetchone()
         if not row or row.get("content_purged_at"):
             raise HTTPException(404, "Script not found.")
         record_document_access(cursor, script_id, None, user, "download" if download else "view")
-        return pdf_response(decrypt_document(row["pdf"], bool(row.get("content_encrypted"))), script_id, download)
+        return pdf_response(decrypt_document(document_content(row), bool(row.get("content_encrypted"))), script_id, download)
 
 
 @router.post("/scans/batches/{batch_id}/scripts/{script_id}/file-token")
@@ -831,19 +865,23 @@ def rotate_document_key(payload: KeyRotationRun, user: dict = Depends(require_co
     if not current or not old:
         raise HTTPException(503, "Configure both ERP_COE_DOCUMENT_KEY and ERP_COE_DOCUMENT_OLD_KEY before rotation.")
     with workspace(write=payload.apply, coe=True, coe_scans=True) as cursor:
-        cursor.execute("""SELECT id,offering_id,pdf FROM coe_scripts
+        cursor.execute("""SELECT id,offering_id,pdf,storage_backend,storage_key FROM coe_scripts
             WHERE content_encrypted=1 AND content_purged_at IS NULL ORDER BY id LIMIT %s""", (payload.limit,))
         scripts = cursor.fetchall()
         if not payload.apply:
             return {"dry_run": True, "eligible": len(scripts), "script_ids": [row["id"] for row in scripts]}
         for row in scripts:
             plaintext = _decrypt_with_key(row["pdf"], old)
-            cursor.execute("UPDATE coe_scripts SET pdf=%s WHERE id=%s", (_encrypt_with_key(plaintext, current), row["id"]))
-            cursor.execute("SELECT id,pdf FROM coe_script_versions WHERE script_id=%s AND content_encrypted=1",
+            reencrypted = _encrypt_with_key(plaintext, current)
+            etag = COEStorage.put(row["storage_key"], reencrypted) if row.get("storage_backend") == "s3" and row.get("storage_key") else None
+            cursor.execute("UPDATE coe_scripts SET pdf=%s,storage_etag=COALESCE(%s,storage_etag) WHERE id=%s", (reencrypted, etag, row["id"]))
+            cursor.execute("SELECT id,pdf,storage_backend,storage_key FROM coe_script_versions WHERE script_id=%s AND content_encrypted=1",
                            (row["id"],))
             for version in cursor.fetchall():
-                cursor.execute("UPDATE coe_script_versions SET pdf=%s WHERE id=%s",
-                               (_encrypt_with_key(_decrypt_with_key(version["pdf"], old), current), version["id"]))
+                version_blob = _encrypt_with_key(_decrypt_with_key(version["pdf"], old), current)
+                version_etag = COEStorage.put(version["storage_key"], version_blob) if version.get("storage_backend") == "s3" and version.get("storage_key") else None
+                cursor.execute("UPDATE coe_script_versions SET pdf=%s,storage_etag=COALESCE(%s,storage_etag) WHERE id=%s",
+                               (version_blob, version_etag, version["id"]))
             audit(cursor, row["offering_id"], user, "Answer-sheet encryption key rotated", {
                 "script_id": row["id"], "versions_reencrypted": True})
         return {"dry_run": False, "rotated": len(scripts), "script_ids": [row["id"] for row in scripts]}
@@ -866,6 +904,7 @@ def storage_health(user: dict = Depends(require_controller)):
     return {
         "encryption": {"configured": _document_key() is not None, "encrypted_scripts": encrypted, "total_scripts": total},
         "object_storage": {"configured": bool(bucket), "bucket_configured": bool(bucket), "endpoint_configured": bool(endpoint),
+                           **COEStorage.health(),
                            "backend": "s3-compatible" if bucket else "database"},
         "ocr": {"pdftotext": bool(shutil.which("pdftotext")), "pdftoppm": bool(shutil.which("pdftoppm")),
                 "tesseract": bool(shutil.which("tesseract"))},
@@ -963,11 +1002,11 @@ def next_script(script_id: int, queue: Queue = "all", sort: QueueSort = "recent"
 @router.get("/evaluation/scripts/{script_id}/file")
 def evaluation_file(script_id: int, download: bool = False, user: dict = Depends(require_evaluator)):
     with workspace(write=True, coe=True, coe_scans=True) as cursor:
-        cursor.execute("SELECT s.id,s.pdf,s.opened_at,s.content_purged_at,s.content_encrypted " + FACULTY_SCOPE + " AND s.id=%s", (user["id"], script_id))
+        cursor.execute("SELECT s.id,s.pdf,s.storage_backend,s.storage_key,s.opened_at,s.content_purged_at,s.content_encrypted " + FACULTY_SCOPE + " AND s.id=%s", (user["id"], script_id))
         row = cursor.fetchone()
         if not row or row.get("content_purged_at"):
             raise HTTPException(404, "Script not found.")
         if row["opened_at"] is None:
             cursor.execute("UPDATE coe_scripts SET opened_at=CURRENT_TIMESTAMP WHERE id=%s", (script_id,))
         record_document_access(cursor, row["id"], None, user, "download" if download else "view")
-        return pdf_response(decrypt_document(row["pdf"], bool(row.get("content_encrypted"))), script_id, download)
+        return pdf_response(decrypt_document(document_content(row), bool(row.get("content_encrypted"))), script_id, download)
