@@ -35,6 +35,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Added `docs/DISASTER_RECOVERY_RUNBOOK.md` documenting the existing verified-backup, isolated test-restore, COE key/storage and post-recovery checks; an actual production drill remains deployment evidence.
 - Existing manual COE evaluation remains authoritative for marks, moderation, second evaluation, revaluation and publication.
 - Existing paper setup now carries validated sub-question blueprints, choices and learning-outcome mappings alongside question-wise maximum marks and rubrics; evaluation continues to score through the same question-wise API.
+- COE now exposes normalized Controller analytics at `/api/coe/papers/{offering_id}/analytics`, aggregating question attempts/averages/percentages and learning-outcome performance from approved, non-withdrawn evaluations without changing the authoritative marks path.
 - AI assistance is queued in `coe_ai_evaluations`, uses a provider boundary, masks supported identifiers, records model/prompt/rubric/input/response/confidence/usage data and cannot publish marks.
 - AI results below `OPENAI_EVALUATION_CONFIDENCE_THRESHOLD` (default `0.70`) are explicitly routed to `manual_review`; the existing faculty decision endpoint remains required for every suggestion.
 - The existing COE evaluator AI panel now displays provider explanations and review flags beside question-wise suggestions before the faculty decision is recorded.
@@ -72,7 +73,7 @@ This is a living evidence map for the active university-platform goal. It preven
 - Production hardening and multilingual OCR operations (the provider now has a bounded local `pdftoppm` + `tesseract` fallback for image-only scans).
 - Complete document/object-storage migration for large PDFs, managed secret storage/key custody and external signed URLs. The canonical database path now has optional AES-GCM encryption, bounded key rotation, sealing, retention metadata, access audit controls, short-lived signed access tokens, an explicit retention worker endpoint and backup-scheduler wiring.
 - Faculty-facing AI comparison UI is present in the existing COE evaluator workspace with suggested question marks, confidence display, explicit accept/override/reject decisions, and manual-review routing; browser-level verification remains outstanding.
-- Normalized question/sub-question analytics and learning-outcome reporting where JSON-only fields are insufficient.
+- Further normalized question/sub-question warehouse reporting may still be added for institution-scale BI; the operational question and learning-outcome analytics endpoint is implemented.
 - Relationship adoption by every legacy student/faculty record and a richer hierarchy administration UI remain deployment/product rollout work; the canonical tenant-scoped hierarchy API and schema are now present.
 - Push-provider adapters and provider-specific payload adapters remain deployment work; normalized signed webhook reconciliation is implemented for configured providers through the existing channel receipt ledger.
 - University-wide admissions, registration, timetable, research, placements and mobile API completeness audit; alumni profiles, events, registrations, mentoring and donation workflows are implemented, while broader engagement and deployment-specific integrations remain to be audited.

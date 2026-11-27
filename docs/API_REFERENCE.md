@@ -416,6 +416,10 @@ In addition to profiles, events and registrations, the router exposes tenant-sco
 - `PUT /api/alumni/mentorships/{mentorship_id}` — manager-only status/notes update.
 - `GET/POST /api/alumni/donations` — list or create donation pledges.
 
+### `backend/COEEvaluationRouter.py`
+
+- `GET /api/coe/papers/{offering_id}/analytics` — Controller-only normalized question and learning-outcome analytics over approved, verified evaluations.
+
 - `GET /api/alumni/profiles`
   Search tenant-scoped alumni profiles.
 - `POST /api/alumni/profiles`

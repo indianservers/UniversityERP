@@ -48,6 +48,24 @@ class COEAccessTests(unittest.TestCase):
         self.assertTrue(any("SET withdrawn=1" in statement for statement in statements))
         self.assertFalse(any(statement.startswith("DELETE FROM coe_scripts") for statement in statements))
 
+    def test_question_analytics_normalizes_scores_and_learning_outcomes(self):
+        result = COEEvaluationRouter.build_question_analytics([
+            {"paper_setup": {"questions": [
+                {"label": "Q1", "maximum": 10, "learning_outcomes": ["LO1"]},
+                {"label": "Q2", "maximum": 5, "learning_outcomes": ["LO1", "LO2"]},
+            ]}, "response": {"scores": {"Q1": "8", "Q2": "4"}}},
+            {"paper_setup": {"questions": [
+                {"label": "Q1", "maximum": 10, "learning_outcomes": ["LO1"]},
+                {"label": "Q2", "maximum": 5, "learning_outcomes": ["LO1", "LO2"]},
+            ]}, "response": {"scores": {"Q1": "6", "Q2": "3"}}},
+        ])
+        self.assertEqual(result["scripts"], 2)
+        self.assertEqual(result["questions"][0]["label"], "Q1")
+        self.assertEqual(result["questions"][0]["average"], Decimal("7"))
+        lo1 = next(item for item in result["learning_outcomes"] if item["learning_outcome"] == "LO1")
+        self.assertEqual(lo1["attempts"], 4)
+        self.assertEqual(lo1["percentage"], Decimal("70"))
+
     def test_opening_script_invalidates_untouched_reassignment_preview(self):
         script = {
             "pdf": b"%PDF-1.4", "opened_at": None, "evaluator_id": 3, "evaluator": "faculty",

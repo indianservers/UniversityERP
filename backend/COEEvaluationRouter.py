@@ -369,6 +369,84 @@ def public_evaluation(row):
     return result
 
 
+def build_question_analytics(rows):
+    """Aggregate persisted question scores and learning outcomes without changing marks."""
+    questions = {}
+    for row in rows:
+        setup = row.get("paper_setup") or {}
+        for question in setup.get("questions", ()):
+            label = str(question.get("label", "")).strip()
+            if not label:
+                continue
+            maximum = Decimal(str(question.get("maximum", 0)))
+            item = questions.setdefault(label, {
+                "label": label, "maximum": maximum, "attempts": 0,
+                "total": Decimal(0), "learning_outcomes": set(),
+            })
+            item["learning_outcomes"].update(str(value).strip() for value in question.get("learning_outcomes", ()) if str(value).strip())
+        response = row.get("response") or {}
+        scores = response.get("scores") or {}
+        for label, score in scores.items():
+            if label not in questions:
+                continue
+            try:
+                value = Decimal(str(score))
+            except Exception:
+                continue
+            questions[label]["attempts"] += 1
+            questions[label]["total"] += value
+    result = []
+    outcomes = {}
+    for item in questions.values():
+        attempts = item["attempts"]
+        average = item["total"] / attempts if attempts else None
+        row_result = {
+            "label": item["label"], "maximum": item["maximum"], "attempts": attempts,
+            "average": average, "percentage": (average * 100 / item["maximum"] if average is not None and item["maximum"] else None),
+            "learning_outcomes": sorted(item["learning_outcomes"]),
+        }
+        result.append(row_result)
+        for outcome in item["learning_outcomes"]:
+            bucket = outcomes.setdefault(outcome, {"learning_outcome": outcome, "questions": 0, "attempts": 0, "total": Decimal(0), "maximum": Decimal(0)})
+            bucket["questions"] += 1
+            bucket["attempts"] += attempts
+            bucket["total"] += item["total"]
+            bucket["maximum"] += item["maximum"] * attempts
+    outcome_result = []
+    for item in outcomes.values():
+        total = item.pop("total")
+        item["average"] = total / item["attempts"] if item["attempts"] else None
+        item["percentage"] = total * 100 / item["maximum"] if item["attempts"] and item["maximum"] else None
+        item.pop("maximum", None)
+        outcome_result.append(item)
+    return {"scripts": len(rows), "questions": result, "learning_outcomes": outcome_result}
+
+
+def _analytics_json(value):
+    if isinstance(value, dict):
+        return value
+    return json_object(value) or {}
+
+
+@router.get("/papers/{offering_id}/analytics")
+def question_analytics(offering_id: int, user: dict = Depends(require_controller)):
+    with workspace(coe=True, coe_scans=True, coe_evaluation=True) as cursor:
+        check_offering(cursor, offering_id)
+        cursor.execute("SELECT setup FROM coe_paper_setups WHERE offering_id=%s", (offering_id,))
+        setup_row = cursor.fetchone()
+        if not setup_row:
+            raise HTTPException(409, "The Controller must complete Paper Setup before analytics are available.")
+        cursor.execute("""SELECT e.paper_setup, e.response
+            FROM coe_evaluations e JOIN coe_scripts s ON s.id=e.script_id
+            JOIN coe_scan_batches b ON b.id=s.batch_id
+            WHERE e.offering_id=%s AND e.state IN ('submitted','approved','escalated')
+              AND b.status='approved' AND s.verified=1 AND s.withdrawn=0""", (offering_id,))
+        rows = [{"paper_setup": _analytics_json(row["paper_setup"]), "response": _analytics_json(row["response"])} for row in cursor.fetchall()]
+        result = build_question_analytics(rows)
+        result["offering_id"] = offering_id
+        return result
+
+
 @router.get("/evaluation/scripts/{script_id}/work")
 def get_work(script_id: int, user: dict = Depends(require_evaluator)):
     with workspace(coe=True, coe_scans=True, coe_evaluation=True) as cursor:
