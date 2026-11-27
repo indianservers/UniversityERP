@@ -18,7 +18,7 @@ This audit records the repository's existing canonical module owners before any 
 | Certificates and verification | `CertificateRecordsRouter.py`, `TransferCertificateRouter.py` | Existing certificate records, templates, issue and transfer certificate paths. |
 | Grievances and student support | `StudentSupportRouter.py`, `StudentWellbeingRouter.py` | Existing support, grievance and wellbeing owners. |
 | Alumni and institution communication | `AlumniRouter.py`, `UniversityCommunicationRouter.py`, `MegaCommunicationRouter.py` | Tenant-scoped alumni profiles reference existing student IDs without duplicating the student register; communication remains the canonical threaded and multi-channel workflow. |
-| Dashboards and mobile-ready access | `StatisticsRouter.py`, `UsageRouter.py`, existing `/api/*` routers | Existing API-first modules and dashboards; a complete mobile client and end-to-end contract audit remain outstanding. |
+| Dashboards and mobile-ready access | `StatisticsRouter.py`, `UsageRouter.py`, existing `/api/*` routers | Existing API-first modules and dashboards; all canonical Mobile SMS bootstrap, roster, recipient, dashboard, channel, contact and ETag sync routes now have OpenAPI contract coverage. A complete mobile client/device audit remains deployment work. |
 
 ## Rules for future work
 

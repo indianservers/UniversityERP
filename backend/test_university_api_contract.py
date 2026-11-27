@@ -26,6 +26,12 @@ class UniversityApiContractTests(unittest.TestCase):
             ("GET", "/api/faculty-hrm/manage/{faculty_id}"),
             ("POST", "/api/mega-communication/provider/webhook"),
             ("GET", "/api/mobile/sms/bootstrap"),
+            ("POST", "/api/mobile/sms/students"),
+            ("GET", "/api/mobile/sms/groups"),
+            ("POST", "/api/mobile/sms/recipients"),
+            ("PATCH", "/api/mobile/sms/students/{stud_id}/contact"),
+            ("GET", "/api/mobile/sms/dashboard"),
+            ("GET", "/api/mobile/sms/channels"),
             ("GET", "/api/mobile/sms/sync/{resource}"),
         ):
             self.assert_route(method, path)
