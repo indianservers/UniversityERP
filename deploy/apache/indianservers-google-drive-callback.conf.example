@@ -1,0 +1,19 @@
+# Add this to the indianservers.com / erp.indianservers.com Apache vhost
+# on the server that receives the Google OAuth redirect.
+#
+# The callback must reach the same FastAPI backend code that includes
+# backend/GoogleDriveBackupRouter.py. It does not need every school domain.
+#
+# Replace 127.0.0.1:8000 if the ERP backend runs on another host/port.
+
+ProxyPreserveHost On
+ProxyRequests Off
+
+ProxyPass /api/integrations/google-drive/callback http://127.0.0.1:8000/api/integrations/google-drive/callback retry=0
+ProxyPassReverse /api/integrations/google-drive/callback http://127.0.0.1:8000/api/integrations/google-drive/callback
+
+# Optional: if the same indianservers.com host should expose all Google Drive
+# integration endpoints, proxy the whole integration prefix instead:
+#
+# ProxyPass /api/integrations/google-drive/ http://127.0.0.1:8000/api/integrations/google-drive/ retry=0
+# ProxyPassReverse /api/integrations/google-drive/ http://127.0.0.1:8000/api/integrations/google-drive/

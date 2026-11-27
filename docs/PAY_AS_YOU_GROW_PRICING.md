@@ -1,0 +1,17 @@
+# BestSchool pricing page
+
+Public entry: `frontend/client-pages/Pricing.html`. School administrators view live billing in `frontend/Usage.html`; company administrators use `Usage.html?company=1` and select a school.
+
+The single editable catalogue is `frontend/public/pricing-catalog.json`, imported by the public calculator and read by `backend/school_billing.py`. Monthly school tiers: up to 100 students free, 101–200 ₹499, 201–400 ₹899, 401–700 ₹1,499, 701–1,500 ₹2,499. Larger schools require a custom quote. Every automatic tier includes 5,000 requests per UTC calendar month, with overage at ₹20 per 1,000 requests, proportionally and rounded to paise. Taxes are excluded. Deploy the catalogue with the backend as well as the frontend.
+
+Live tiers use `SELECT COUNT(*) FROM studfulldetails` in the explicitly selected school database. This includes inactive current records, excludes deleted-student archives, and does not use application estimates or browser inputs. The current count determines the current monthly base price with no proration or historical peak/snapshot. Database failure returns an unavailable count and unknown base price, never a silent Free plan. More than 1,500 students also has an unknown base price until an override is configured. Monthly estimates remain available for explicit custom plans even if the count is unavailable.
+
+Existing company-admin `usage_plans` rows remain explicit overrides. Choose `Automatic` in the company Usage page to remove an override and resume student-based pricing. Schools cannot change their own pricing or request another school's data. The public usage card remains clearly labeled sample data; live figures are in the authenticated dashboard.
+
+All school-attributed HTTP API requests now count: success, redirect, client/server errors, usage reports, setup, health, frontend logs and OPTIONS. Subscription/auth/maintenance rejections are attributed before returning. Static pages/assets do not count. Unknown hosts and platform-wide requests without a school identity have no school to charge. Known school hosts calling platform APIs still count even when access is rejected. The legacy `billable` ledger field continues to hold successful HTTP 200–399 responses for existing outcome analytics; all billing uses `requests` instead.
+
+`GET /api/usage` returns the actual `plan` plus `billing`: requests used, free requests remaining, extra requests, base price, extra usage cost, estimated monthly INR, cycle/reset, and payment-collection status. Billing always uses the current UTC month regardless of chart range. Requests are recorded after completion, so a report's own request appears on the next refresh. Company usage, company operations and school statistics use the same pricing/charge functions.
+
+The bill is the current base plus actual usage to date, not a projected end-of-month total. Earlier recorded requests, including errors, are included; previously excluded calls cannot be reconstructed. `all_requests_started_at` in usage metadata records the coverage change, shown in the dashboard. The ledger remains aggregate-only with no student records, request bodies, query strings or identities stored.
+
+No payment collection, invoicing, student-limit enforcement or access blocking is enabled by these estimates. Annual billing is still an illustrative calculator option and is not automatically activated for tenants. SMS/WhatsApp delivery, AI tokens, gateway fees and storage are outside this bill.

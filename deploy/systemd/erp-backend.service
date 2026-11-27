@@ -1,0 +1,18 @@
+[Unit]
+Description=Indian Servers School ERP FastAPI Backend
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/erp-school/backend
+EnvironmentFile=/etc/erp-school/erp-backend.env
+ExecStart=/var/www/erp-school/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/erp-school/backend.log
+StandardError=append:/var/log/erp-school/backend-error.log
+
+[Install]
+WantedBy=multi-user.target

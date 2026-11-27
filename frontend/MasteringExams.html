@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Mastering Exams</title>
+    <!-- App Styles -->
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="ExamsMarks.css"> 
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="mastering-exams-theme.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="mastering-exams-page">
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Exam configuration workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="erp-page-purpose">
+        <div class="me-purpose-copy">
+            <span class="me-purpose-icon" aria-hidden="true"><i class="ph-fill ph-graduation-cap"></i></span>
+            <div>
+            <h1>Exams Info</h1>
+            <p>Setup exams, subjects, maximum marks and passing marks by class.</p>
+            </div>
+        </div>
+        <div class="erp-page-purpose__actions">
+            <a href="MasteringMarks.html" class="erp-nav-chip"><i class="ph ph-note-pencil"></i> Marks Entry</a>
+            <a href="StudentPerformance.html" class="erp-nav-chip"><i class="ph ph-chart-line-up"></i> Performance</a>
+            <a href="ClasswiseAnalysis.html" class="erp-nav-chip"><i class="ph ph-chart-bar"></i> Class Analysis</a>
+        </div>
+    </section>
+
+    <div class="admin-container">
+        <main class="admin-content active" id="mastering-exams" style="width: 100%;">
+            <div class="me-workspace">
+            <aside class="me-setup-column">
+            <div class="me-section-title">Course &amp; Exam Setup</div>
+            <div class="filter-bar flat-card me-toolbar">
+                <div class="filter-group">
+                    <label for="me-course">Select Course <span class="required">*</span></label>
+                    <select id="me-course"></select>
+                </div>
+                <div class="filter-group">
+                    <label><i class="ph ph-calendar-dots" aria-hidden="true"></i> Current Academic Year</label>
+                    <div class="me-year-label" id="me-current-year-label"><i class="ph ph-calendar"></i> ---</div>
+                </div>
+            </div>
+
+            <div class="me-course-guidance" id="me-course-guidance" role="status"><i class="ph ph-hand-pointing" aria-hidden="true"></i><div><strong>Start by selecting a course</strong><span>Then set the default paper count, add exams, and configure their subjects.</span></div><button class="btn btn-secondary" type="button" onclick="document.getElementById('me-course').focus()">Select Course <i class="ph ph-arrow-up"></i></button></div>
+            <div class="me-default-toolbar">
+                <p id="me-default-description">Select a course to set its default number of papers.</p>
+            </div>
+            <form id="me-default-panel" class="me-default-panel">
+                <div><label for="me-default-papers">Default paper count for this course</label><p>Used for every exam in this course and academic year. You can change it here anytime.</p></div>
+                <select id="me-default-papers" required aria-label="Default paper count"><option value="">Select count</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+                <button id="me-default-save" class="btn btn-primary erp-action-save" type="submit"><i class="ph ph-floppy-disk"></i> Save Default</button>
+            </form>
+
+            <div class="me-summary-strip" id="me-summary-strip">
+                <div class="me-summary-item"><i class="ph ph-graduation-cap me-summary-icon" aria-hidden="true"></i><span>Course</span><strong id="me-summary-course">---</strong></div>
+                <div class="me-summary-item"><i class="ph ph-article me-summary-icon" aria-hidden="true"></i><span>Exams</span><strong id="me-summary-exams">0</strong></div>
+                <div class="me-summary-item"><i class="ph ph-stack me-summary-icon" aria-hidden="true"></i><span>Papers</span><strong id="me-summary-papers">---</strong></div>
+                <div class="me-summary-item"><i class="ph ph-gear me-summary-icon" aria-hidden="true"></i><span>Configured</span><strong id="me-summary-configured">0</strong></div>
+            </div>
+
+                <div class="settings-card">
+                    <div class="card-header" style="justify-content: space-between;">
+                        <h3><i class="ph ph-calendar-dots"></i> Exams List <span class="me-count-badge" id="me-exam-count">0</span></h3>
+                        <div class="me-list-tools">
+                            <input type="search" id="me-exam-search" disabled aria-label="Search exams" placeholder="Search exams" class="add-input" />
+                            <button class="btn btn-secondary btn-sm" type="button" onclick="examsEngine.clearSearch()" title="Clear search" aria-label="Clear search"><i class="ph ph-x"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <ul id="me-exam-list" class="selectable-list">
+                            <li class="empty-state">Select a course to view exams</li>
+                        </ul>
+                        <form class="add-form mt-2" id="me-add-exam-form">
+                            <input type="text" id="me-new-exam-name" list="me-exam-suggestions" maxlength="45" aria-describedby="me-exam-name-feedback" disabled aria-label="New exam name" placeholder="Name (e.g. Mid-Term 1)" class="add-input" />
+                            <button id="me-add-exam-btn" disabled type="submit" class="btn btn-primary btn-sm"><i class="ph ph-plus"></i> Add</button>
+                        </form>
+                        <p id="me-exam-name-feedback" class="me-field-feedback" role="status"></p>
+                        <datalist id="me-exam-suggestions"><option value="Formative Assessment 1"></option><option value="Formative Assessment 2"></option><option value="Mid-Term"></option><option value="Term 1"></option><option value="Term 2"></option><option value="Final Exam"></option></datalist>
+                    </div>
+                </div>
+            </aside>
+            <section class="me-papers-column">
+                <div class="settings-card" id="me-papers-card" style="display: none;">
+                    <div class="card-header" style="justify-content: space-between;">
+                        <div class="me-papers-heading"><h3 id="me-papers-title"><i class="ph ph-stack"></i> Papers Configuration</h3><p class="me-paper-description">Define subjects, maximum marks, and minimum passing marks for this exam.</p></div>
+                        <div class="me-card-actions">
+                            <span class="me-selected-pill" id="me-selected-exam-pill"><i class="ph ph-exam"></i> No exam selected</span>
+                            <span class="me-dirty-pill hidden" id="me-dirty-pill"><i class="ph ph-warning-circle"></i> Unsaved</span>
+                            <span class="me-subject-count-label"><i class="ph ph-books"></i> Total Subjects: <strong id="me-total-papers-label">---</strong></span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="me-ux-toolbar">
+                            <label>Copy from exam <select id="me-copy-source"><option value="">Choose exam</option></select></label><button type="button" class="btn btn-secondary" id="me-copy-papers"><i class="ph ph-copy"></i> Copy Subjects</button>
+                            <label>Subject template <select id="me-template"><option value="">Choose template</option></select></label><button type="button" class="btn btn-secondary" id="me-use-template">Use Template</button><button type="button" class="btn btn-secondary erp-action-save" id="me-save-template">Save as Template</button><button type="button" class="btn btn-secondary" id="me-delete-template">Remove Custom Template</button>
+                        </div>
+                        <div class="me-ux-toolbar">
+                            <label>Max for all <input id="me-bulk-max" type="number" min="1" step="1" value="100"></label><label>Pass for all <input id="me-bulk-pass" type="number" min="0" step="1" value="35"></label><button type="button" class="btn btn-secondary" id="me-bulk-marks">Apply Marks to Rows</button>
+                            <button type="button" class="btn btn-secondary" id="me-paste-toggle"><i class="ph ph-clipboard-text"></i> Paste from Excel</button>
+                            <button type="button" class="btn btn-secondary" id="me-history-toggle"><i class="ph ph-clock-counter-clockwise"></i> History / Restore</button>
+                        </div>
+                        <div id="me-paste-panel" class="me-ux-panel hidden"><label for="me-paste-data">Paste subject names, or three Excel columns: Subject, Max Marks, Pass Marks</label><textarea id="me-paste-data" rows="5" placeholder="English&#9;100&#9;35&#10;Maths&#9;100&#9;35"></textarea><button type="button" class="btn btn-primary" id="me-import-paste">Import Rows</button><p id="me-paste-feedback" role="status"></p></div>
+                        <div id="me-history-panel" class="me-ux-panel hidden"><h4>Saved configurations</h4><p>Restoring a version updates this exam's subjects and the paper count for this class. Scores remain unchanged.</p><label for="me-history-version">Version</label><select id="me-history-version"></select><button type="button" class="btn btn-secondary" id="me-restore-version">Restore Version</button></div>
+                        <p id="me-draft-status" class="me-field-feedback" role="status"></p><button type="button" class="btn btn-secondary hidden" id="me-discard-draft">Discard Draft</button><p id="me-validation-summary" role="status" class="me-validation-summary"></p>
+                        <div class="table-responsive">
+                            <table class="data-table styled-table compact-table w-100">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 50px;">#</th>
+                                        <th>Subject / Paper Name</th>
+                                        <th style="width: 120px;">Max Marks</th>
+                                        <th style="width: 120px;">Pass Marks</th><th class="me-row-tools-heading">Row actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="me-papers-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="me-footer-actions mt-3 flex-row">
+                            <span id="me-last-updated" role="status">No saved changes yet</span><button type="button" class="btn btn-secondary" id="me-undo-save" disabled><i class="ph ph-arrow-counter-clockwise"></i> Undo Last Save</button>
+                            <button type="button" class="btn btn-secondary" id="me-apply-selected">Apply to Selected Exams</button>
+                            <button class="btn btn-secondary" type="button" onclick="examsEngine.renameSelectedExam()"><i class="ph ph-pencil"></i> Rename</button>
+                            <button class="btn btn-secondary" type="button" onclick="examsEngine.duplicateSelectedExam()"><i class="ph ph-copy"></i> Duplicate</button>
+                            <button class="btn btn-danger" type="button" onclick="examsEngine.savePapersToAll()"><i class="ph ph-copy-simple"></i> Apply to All Exams</button>
+                            <button class="btn btn-primary erp-action-save" id="me-save-btn" disabled onclick="examsEngine.savePapers()"><i class="ph ph-floppy-disk"></i> Save Configuration</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Generic Full screen Loading overlay -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loader-text">Loading...</div>
+    </div>
+    
+    <div id="toast" class="toast hidden"></div>
+    <datalist id="me-subject-options"></datalist>
+    <div id="me-apply-backdrop" class="me-modal-backdrop hidden"><section class="me-modal me-apply-modal" role="dialog" aria-modal="true" aria-labelledby="me-apply-title"><h3 id="me-apply-title">Preview Paper Changes</h3><p id="me-apply-context"></p><div id="me-apply-targets"></div><div id="me-apply-preview" class="table-responsive"></div><p id="me-apply-feedback" role="status"></p><div class="me-modal-actions"><button type="button" class="btn btn-secondary" id="me-apply-cancel">Cancel</button><button type="button" class="btn btn-danger" id="me-apply-confirm">Apply Changes</button></div></section></div>
+    <div id="me-modal-backdrop" class="me-modal-backdrop hidden">
+        <div class="me-modal" role="dialog" aria-modal="true" aria-labelledby="me-modal-title">
+            <h3 id="me-modal-title">Confirm Action</h3>
+            <p id="me-modal-message"></p>
+            <input id="me-modal-input" class="form-control hidden" />
+            <div class="me-modal-actions">
+                <button class="btn btn-secondary" id="me-modal-cancel" type="button">Cancel</button>
+                <button class="btn btn-primary" id="me-modal-confirm" type="button">Confirm</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="theme-fab-wrap">
+        <button class="theme-fab-btn" id="themeFabToggle" type="button" aria-label="Theme settings">
+            <span>🎨</span>
+        </button>
+        <div class="theme-fab-panel hidden" id="themeFabPanel">
+            <label for="globalThemeSelect">Theme</label>
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="MasteringExamsUX.js?v=20261105-ux20"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

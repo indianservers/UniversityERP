@@ -1,0 +1,289 @@
+/* Registration workspace. Scoped so editStudent and shared ERP pages retain their layouts. */
+.student-registration {
+  --registration-surface: #fff;
+  --registration-soft: #f5f8ff;
+  --registration-heading: #eaf2ff;
+  --registration-border: #dce6f5;
+  --registration-text: #14233d;
+  --registration-muted: #64748b;
+  --registration-shadow: 0 4px 14px #2346760b, 0 1px 3px #2346760a;
+  background: radial-gradient(ellipse at 75% 0%, #dceaff 0, transparent 42%), #f5f8ff;
+  color: var(--registration-text);
+}
+.student-registration[class*="theme-"]:not(.theme-light):not(.theme-arctic-breeze) {
+  --registration-surface: var(--bg-glass, #172338);
+  --registration-soft: var(--bg-main, #101b2e);
+  --registration-heading: var(--input-bg, #21324c);
+  --registration-border: var(--border-glass, #34465f);
+  --registration-text: var(--text-main, #e8efff);
+  --registration-muted: var(--text-muted, #a6b6cc);
+  background: var(--bg-main);
+}
+.student-registration #app { padding: 0 0 12px; }
+.student-registration .erp-page-topbar,
+.student-registration .erp-page-purpose,
+.student-registration .registration-breadcrumb,
+.student-registration .registration-workspace { width: min(1500px, calc(100% - 64px)); max-width: 1500px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.student-registration .erp-page-topbar { margin-top: 14px; margin-bottom: 12px; }
+.student-registration .cw-school-brand { gap: 14px; }
+.student-registration .cw-school-brand h2 { font-size: clamp(18px, 1.7vw, 25px); line-height: 1.15; }
+.student-registration .cw-school-brand p { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; }
+.student-registration .cw-school-brand span { font-size: 12px; }
+.student-registration .cw-school-logo { width: 58px; height: 58px; border-radius: 16px; }
+.student-registration .erp-page-purpose { padding: 14px 20px; border: 1px solid var(--registration-border); border-radius: 14px; background: linear-gradient(115deg,var(--registration-surface),var(--registration-heading)); box-shadow: var(--registration-shadow); margin-bottom: 9px; }
+.student-registration .erp-page-purpose h1 { font-size: 26px; font-weight: 700; color: var(--registration-text); display: flex; gap: 12px; align-items: center; letter-spacing: -.025em; }
+.student-registration .erp-page-purpose h1 i { color: #2563eb; }
+.student-registration .erp-page-purpose p { font-size: 13px; color: var(--registration-muted); margin-top: 3px; }
+.student-registration .registration-breadcrumb { display: flex; align-items: center; gap: 12px; padding: 8px 14px; font-size: 13px; border: 1px solid var(--registration-border); border-radius: 9px; color: var(--registration-muted); }
+.registration-breadcrumb a { text-decoration: none; color: #2563eb; display: inline-flex; gap: 6px; align-items: center; }
+.registration-breadcrumb strong { color: var(--registration-text); }
+.registration-breadcrumb .registration-edit-link { margin-left: auto; font-size: 12px; }
+.student-registration .registration-workspace { padding: 0; gap: 14px; margin-top: 14px; }
+.student-registration #student-global-search-host { width: min(1080px,100%); margin: 0 auto; }
+.student-registration .student-ux-bar { padding: 10px 12px; border: 1px solid var(--registration-border); background: var(--registration-surface); border-radius: 14px; box-shadow: var(--registration-shadow); gap: 10px; flex-wrap: nowrap; }
+.student-registration .student-ux-search { flex: 1; min-width: 0; }
+.student-registration .student-ux-input { min-height: 38px; height: 38px; font-size: 13px; background: var(--registration-soft); color: var(--registration-text); border-color: var(--registration-border); }
+.student-registration .student-ux-meta { gap: 8px; flex-shrink: 0; }
+.student-registration .student-ux-chip { background: var(--registration-heading); border: 1px solid var(--registration-border); border-radius: 30px; color: var(--registration-text); font-size: 12px; padding: 9px 12px; }
+.student-registration .tabs-container { background: transparent; border: 0; box-shadow: none; overflow: visible; gap: 12px; }
+.student-registration .tabs-header { border: 1px solid var(--registration-border); border-radius: 13px; background: var(--registration-surface); box-shadow: var(--registration-shadow); }
+.student-registration .tab-link { padding: 16px 12px; font-size: 14px; font-weight: 600; color: var(--registration-muted); border-bottom: 0; transition: background .18s, color .18s; }
+.student-registration .tab-link + .tab-link { border-left: 1px solid var(--registration-border); }
+.student-registration .tab-link i { font-size: 22px; }
+.student-registration .tab-link.active { color: #1556ef; background: linear-gradient(var(--registration-surface),var(--registration-heading)); border-radius: 11px; }
+.student-registration .tab-link.active::after { background: #2563eb; height: 3px; }
+.student-registration #addStudentForm { border: 1px solid var(--registration-border); border-radius: 15px; background: var(--registration-surface); box-shadow: var(--registration-shadow); overflow: hidden; }
+.student-registration .tab-content { padding: 16px; animation: registration-reveal .18s ease; }
+.student-registration #tab-personal.active,
+.student-registration #tab-family.active,
+.student-registration #tab-certificates.active { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 16px; align-items: stretch; }
+.registration-main, .registration-sidebar { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.registration-sidebar { padding: 12px; background: var(--registration-soft); border: 1px solid var(--registration-border); border-radius: 13px; }
+.student-registration .registration-card { min-width: 0; border: 1px solid var(--registration-border); border-radius: 12px; background: var(--registration-surface); overflow: hidden; box-shadow: 0 2px 5px #23467608; }
+.student-registration .tab-content > .registration-card + .registration-card { margin-top: 14px; }
+.student-registration .registration-card > h2,
+.student-registration .registration-card > h3 { font-size: 18px; font-weight: 650; color: var(--registration-text); display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 16px; border: 0; background: linear-gradient(155deg,var(--registration-heading) 75%,var(--registration-soft) 75%,var(--registration-heading) 86%); }
+.student-registration .registration-card > h2 i,
+.student-registration .registration-card > h3 i { font-size: 23px; color: #2563eb; }
+.student-registration .registration-card .form-grid { padding: 16px 20px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 26px; }
+.student-registration .registration-card .form-grid.two-columns { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.student-registration .input-group { min-width: 0; margin: 0; gap: 6px; }
+.student-registration .input-group label { color: var(--registration-text); font-size: 12px; font-weight: 600; line-height: 1.5; }
+.student-registration .input-group input:not([type=checkbox]),
+.student-registration .input-group select,
+.student-registration .input-group textarea,
+.student-registration .grid-table input { width: 100%; min-width: 0; min-height: 36px; padding: 7px 12px; border: 1px solid #bfcee4; border-radius: 7px; background-color: var(--registration-surface) !important; color: var(--registration-text) !important; -webkit-text-fill-color: var(--registration-text) !important; font: inherit; font-size: 13px; box-shadow: 0 2px 4px #203d6809; transition: border-color .18s,box-shadow .18s; box-sizing: border-box; }
+.student-registration select option { background: var(--registration-surface) !important; color: var(--registration-text) !important; }
+.student-registration input::placeholder, .student-registration textarea::placeholder { color: var(--registration-muted); opacity: .85; }
+.student-registration input:focus, .student-registration select:focus, .student-registration textarea:focus { border-color: #2563eb; outline: none; box-shadow: 0 0 0 3px #2563eb1a; }
+.student-registration :focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.required-mark { color: #dc2626; }
+.student-registration .split-address-fields { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 22px; }
+.student-registration .checkbox-row { align-self: end; min-height: 36px; padding: 8px 10px; background: var(--registration-soft); border-color: var(--registration-border); }
+.student-registration .checkbox-row label { margin: 0; font-size: 12px; }
+.student-registration .helper-text { color: var(--registration-muted); font-size: 13px; padding: 0 20px; line-height: 1.5; }
+.student-registration .registration-card > .helper-text { margin: 12px 0 0; }
+.student-registration .registration-sidebar h3 { font-size: 16px; padding: 10px 12px; }
+.photo-drop { margin: 16px; padding: 22px 10px 16px; border: 1px dashed #9bbafb; border-radius: 12px; background: var(--registration-soft); text-align: center; }
+.photo-avatar { width: 88px; height: 88px; margin: 0 auto 12px; background: #dce8ff; color: #81a5f2; border-radius: 50%; overflow: hidden; display: grid; place-items: center; position: relative; }
+.photo-avatar i { font-size: 64px; }
+.photo-avatar img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.photo-drop strong { font-size: 14px; }
+.photo-drop p { font-size: 12px; color: var(--registration-muted); margin: 8px 0 12px; }
+#photoControlHost label { display: none; }
+.student-registration #StudentPhoto { font-size: 11px; padding: 6px; background: transparent!important; border: 0; box-shadow: none; }
+#StudentPhoto::file-selector-button { font: inherit; border: 1px solid #adc5fc; background: #eaf2ff; color: #1556ef; border-radius: 6px; padding: 8px; cursor: pointer; }
+.student-registration #photoError { color: #dc2626; margin-bottom: 0; }
+.registration-note { display: flex; align-items: flex-start; gap: 10px; margin: 12px; padding: 12px; background: var(--registration-heading); border: 1px solid var(--registration-border); border-radius: 9px; font-size: 12px; line-height: 1.5; color: var(--registration-text); }
+.registration-note i { color: #2563eb; font-size: 18px; }
+.insight-intro { display: flex; gap: 12px; padding: 18px 14px; background: var(--registration-soft); }
+.insight-intro > i { color: #2563eb; font-size: 36px; }
+.insight-intro strong { font-size: 14px; }
+.insight-intro p { margin: 4px 0 0; color: var(--registration-muted); font-size: 12px; line-height: 1.5; }
+.insight-list { padding: 4px 16px 12px; margin: 0; }
+.insight-list > div { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--registration-border); font-size: 13px; }
+.insight-list > div:last-child { border: 0; }
+.insight-list dd { margin: 0; padding: 3px 8px; background: var(--registration-heading); color: #2563eb; border-radius: 6px; text-align: right; overflow-wrap: anywhere; max-width: 55%; }
+.issuance-notes { list-style: none; padding: 6px 14px; font-size: 13px; line-height: 1.5; color: var(--registration-muted); }
+.issuance-notes li { padding: 9px 0 9px 25px; position: relative; }
+.issuance-notes li::before { content: '✓'; position: absolute; left: 0; color: #2563eb; font-weight: 700; }
+.student-registration #refreshCertificateActivity { margin: 14px; font-size: 12px; }
+.student-registration .academic-grid-panel { padding: 0 20px 16px; margin: 0; box-sizing: border-box; }
+.student-registration .grid-table { background: var(--registration-surface); box-shadow: none; min-width: 720px; }
+.student-registration .grid-table th { padding: 10px; background: var(--registration-heading); color: var(--registration-text); font-size: 12px; border: 1px solid var(--registration-border); }
+.student-registration .grid-table td { padding: 8px; border-bottom: 1px solid var(--registration-border); }
+.qualification-empty { padding: 24px 16px; border: 1px dashed var(--registration-border); border-radius: 9px; text-align: center; font-size: 13px; color: var(--registration-muted); }
+.qualification-empty i { display: block; color: #2563eb; font-size: 28px; margin-bottom: 6px; }
+.qualification-empty strong { display: block; color: var(--registration-text); margin-bottom: 4px; }
+.student-registration .tab-wizard-nav { padding: 10px 16px; border-color: var(--registration-border); background: var(--registration-soft); }
+.student-registration .tab-wizard-status { color: var(--registration-text); font-size: 13px; }
+.student-registration .add-student-actions { margin: 0; padding: 10px 16px; background: var(--registration-soft); border-color: var(--registration-border); }
+.student-registration .btn-primary,
+.student-registration .btn-outline,
+.student-registration .erp-nav-chip { min-height: 36px; padding: 8px 14px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.3; transition: background .18s, box-shadow .18s; }
+.student-registration .btn-primary { background: linear-gradient(#2878ff,#0750ee); color: #fff; border: 1px solid #2563eb; box-shadow: 0 3px 7px #2563eb24; }
+.student-registration .btn-primary:hover { background: #1d4ed8; }
+.student-registration .btn-outline { background: var(--registration-surface); color: var(--registration-text); border: 1px solid var(--registration-border); box-shadow: 0 2px 4px #23467609; }
+.student-registration #btnSaveStudent { background: linear-gradient(#0aaf75,#008452); border-color: #059669; color: white; min-width: 240px; }
+.student-registration button:disabled { opacity: .48; cursor: not-allowed; transform: none; box-shadow: none; }
+.student-registration .registration-card > .form-actions { padding: 0 20px 16px; margin: 0; background: transparent; border: 0; justify-content: flex-start; flex-wrap: wrap; }
+.student-registration .student-setup-blocker { color: var(--registration-text); background: #fef3c7; }
+.student-registration .student-setup-blocker strong { color: #92400e; }
+.student-registration .student-id-warning { background: #fff7ed; color: #92400e; border-radius: 9px; box-shadow: none; font-size: 12px; }
+.student-registration .student-id-warning p, .student-registration .student-id-warning span { color: #92400e; }
+.registration-loading { padding: 48px 20px; text-align: center; border-radius: 14px; background: var(--registration-surface); color: var(--registration-muted); }
+.registration-loading::before { content: ''; display: block; width: 28px; height: 28px; margin: 0 auto 16px; border: 3px solid #dce6f5; border-top-color: #2563eb; border-radius: 50%; animation: registration-spin 1s linear infinite; }
+.student-registration #registration-documents .drive-doc-panel { margin: 0; border-radius: 13px; border-color: var(--registration-border); background: var(--registration-surface); }
+.student-registration #registration-documents:empty { display: none; }
+.student-registration .erp-company-footer { margin-top: 12px; }
+@keyframes registration-spin { to { transform: rotate(360deg); } }
+@keyframes registration-reveal { from { opacity: .6; } to { opacity: 1; } }
+@media(min-width:1101px) { .student-registration .tab-link { flex: 1; min-width: 0; } }
+@media(max-width:1100px) {
+  .student-registration .erp-page-topbar,.student-registration .erp-page-purpose,.student-registration .registration-breadcrumb,.student-registration .registration-workspace { width: calc(100% - 32px); }
+  .student-registration #tab-personal.active,.student-registration #tab-family.active,.student-registration #tab-certificates.active { grid-template-columns: minmax(0,1fr) 255px; }
+  .student-registration .registration-card .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; padding: 16px; }
+  .student-registration .student-ux-bar { flex-wrap: wrap; }
+}
+@media(max-width:800px) {
+  .student-registration #tab-personal.active,.student-registration #tab-family.active,.student-registration #tab-certificates.active { grid-template-columns: 1fr; }
+  .registration-sidebar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+  .photo-card { grid-column: 1 / -1; }
+  .photo-drop { padding: 14px; }
+  .student-registration .erp-page-purpose h1 { font-size: 23px; }
+}
+@media(max-width:560px) {
+  .student-registration .erp-page-topbar,.student-registration .erp-page-purpose,.student-registration .registration-breadcrumb,.student-registration .registration-workspace { width: calc(100% - 20px); }
+  .student-registration .erp-page-topbar { gap: 10px; }
+  .student-registration .cw-school-brand h2 { font-size: 17px; }
+  .student-registration .cw-school-logo { width: 44px; height: 44px; }
+  .student-registration .cw-school-brand p { font-size: 9px; }
+  .student-registration .erp-page-purpose { padding: 12px; }
+  .student-registration .registration-breadcrumb { flex-wrap: wrap; gap: 8px; font-size: 12px; }
+  .registration-breadcrumb .registration-edit-link { margin-left: 0; width: 100%; }
+  .student-registration .student-ux-meta { width: 100%; justify-content: space-between; }
+  .student-registration .student-ux-search { width: 100%; }
+  .student-registration .student-ux-chip { font-size: 11px; padding: 8px; }
+  .student-registration .tab-content { padding: 10px; }
+  .student-registration .registration-card .form-grid,.student-registration .registration-card .form-grid.two-columns,.registration-sidebar { grid-template-columns: 1fr; }
+  .student-registration .registration-card h2,.student-registration .registration-card h3 { font-size: 17px; padding: 10px 12px; }
+  .student-registration .split-address-fields { grid-template-columns: 1fr; gap: 10px; }
+  .student-registration .tab-wizard-nav { gap: 8px; }
+  .student-registration .tab-wizard-nav .btn-primary,.student-registration .tab-wizard-nav .btn-outline { flex-basis: calc(50% - 8px); font-size: 12px; padding: 9px; }
+  .student-registration .add-student-actions { gap: 8px; }
+  .student-registration #btnSaveStudent { min-width: 0; }
+  .student-registration input:not([type=checkbox]),.student-registration select,.student-registration textarea { font-size: 16px!important; }
+}
+@media(prefers-reduced-motion:reduce) { .student-registration *, .student-registration *::before,.student-registration *::after { animation: none!important; transition: none!important; scroll-behavior: auto!important; } }
+/* Shared ERP guards use !important; keep the registration palette legible. */
+.student-registration [hidden] { display: none !important; }
+.student-registration .registration-breadcrumb.erp-breadcrumbs { width: min(1500px,calc(100% - 64px))!important; margin: 0 auto!important; min-height: 34px; }
+.student-registration .erp-page-topbar { padding: 0 12px; min-height: 64px; background: transparent!important; border: 0; box-shadow: none; }
+.student-registration .cw-school-brand { padding: 0; background: transparent; border: 0; box-shadow: none; }
+.student-registration .erp-page-purpose { background: linear-gradient(115deg,var(--registration-surface),var(--registration-heading))!important; }
+.student-registration .student-ux-bar { margin: 0; }
+.student-registration .tabs-container.glass-panel { padding: 0; }
+.student-registration .tabs-container .registration-card :is(h2,h3,label) { color: var(--registration-text)!important; -webkit-text-fill-color: currentColor!important; }
+.student-registration .tabs-container .registration-card :is(h2,h3) i { color: #2563eb!important; -webkit-text-fill-color: currentColor!important; }
+.student-registration .input-group { background: transparent; padding: 0; border: 0; box-shadow: none; }
+.student-registration .checkbox-row { padding: 8px 10px; border: 1px solid var(--registration-border); }
+.student-registration [aria-invalid="true"] { border-color: #dc2626!important; }
+.registration-field-error { color: #dc2626; font-size: 12px; line-height: 1.4; }
+.student-registration #registration-documents .drive-doc-panel > header { padding: 12px; background: linear-gradient(110deg,var(--registration-heading),var(--registration-surface)); border-radius: 9px; }
+.student-registration #registration-documents .drive-doc-panel h2 { font-size: 17px; }
+@media(max-width:1100px) { .student-registration .registration-breadcrumb.erp-breadcrumbs { width: calc(100% - 32px)!important; } }
+@media(max-width:560px) { .student-registration .registration-breadcrumb.erp-breadcrumbs { width: calc(100% - 20px)!important; } }
+/* Layout primitives formerly shared with the legacy editor. */
+.student-registration .tabs-container { display: flex; flex-direction: column; width: 100%; padding: 0; }
+.student-registration .tabs-header { display: flex; overflow-x: auto; scrollbar-width: thin; }
+.student-registration .tab-link { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1; white-space: nowrap; cursor: pointer; background: transparent; border: 0; font-family: inherit; }
+.student-registration .tab-link::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: transparent; }
+.student-registration .tab-content { display: none; min-width: 0; }
+.student-registration .tab-content.active { display: block; }
+.student-registration .col-span-full { grid-column: 1 / -1; }
+.student-registration .checkbox-row { display: flex; flex-direction: row; }
+.student-registration .checkbox-row label { display: flex; align-items: center; gap: 8px; }
+.student-registration .checkbox-row input { width: 16px; height: 16px; accent-color: #2563eb; }
+.student-registration .tab-wizard-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--registration-border); }
+.student-registration .tab-wizard-status { font-weight: 600; text-align: center; }
+.student-registration .add-student-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--registration-border); }
+.student-registration .add-student-status { margin-right: auto; font-size: 13px; color: var(--registration-text); }
+.student-registration .academic-grid-panel { width: 100%; overflow-x: auto; }
+.student-registration .grid-table { width: 100%; border-collapse: collapse; }
+.student-registration .btn-row-remove { color: #dc2626; }
+.student-registration .registration-card > .form-actions { display: flex; gap: 10px; align-items: center; }
+.student-registration .student-id-warning { padding: 12px; margin-top: 8px; border: 1px solid #fed7aa; }
+.student-registration .student-id-warning strong { display: block; }
+.student-registration .student-id-warning.hidden { display: none; }
+.student-registration .student-id-conflict { border-color: #dc2626!important; }
+.student-registration .student-setup-blocker { padding: 16px; border: 1px solid #f59e0b; border-radius: 10px; }
+.student-registration .student-setup-blocker a { display: inline-block; margin-top: 8px; }
+.student-registration .mt-1 { margin-top: 8px; }
+.student-registration #btnPrintStudyCertificate[hidden] { display: none!important; }
+.student-registration .tabs-container .registration-card :is(h2,h3,label) { color: var(--registration-text)!important; -webkit-text-fill-color: currentColor!important; }
+@media(max-width:1100px) { .student-registration .tab-link { flex: 0 0 auto; min-width: 180px; } }
+@media(max-width:560px) {
+  .student-registration .tab-link { min-width: 175px; padding: 14px 10px; }
+  .student-registration .tab-wizard-nav { flex-wrap: wrap; }
+  .student-registration .tab-wizard-status { order: -1; width: 100%; }
+  .student-registration .tab-wizard-nav button { flex: 1; }
+  .student-registration .add-student-actions { flex-wrap: wrap; }
+  .student-registration .add-student-status { width: 100%; }
+  .student-registration .add-student-actions button { flex: 1 1 auto; }
+}
+.student-registration .cw-school-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.student-registration .theme-fab-wrap { position: relative; right: auto; bottom: auto; z-index: 100; }
+.student-registration .theme-fab-btn { min-height: 36px; height: auto; padding: 8px 12px; font-size: 13px; border-radius: 8px; }
+.student-registration .theme-fab-panel { top: calc(100% + 8px); bottom: auto; right: 0; }
+.student-registration[class*="theme-"]:not(.theme-light):not(.theme-arctic-breeze) { background: var(--bg-dark); }
+.student-registration .registration-card, .student-registration .registration-sidebar { color: var(--registration-text); }
+.student-registration .insight-list dd { color: var(--registration-text); }
+.student-registration .registration-breadcrumb { background: var(--registration-surface); }
+.student-registration .erp-page-purpose { background: linear-gradient(115deg,#fff,#eaf2ff)!important; }
+.student-registration .student-ux-input { background: var(--registration-soft)!important; color: var(--registration-text)!important; -webkit-text-fill-color: var(--registration-text)!important; }
+.student-registration .student-ux-input::placeholder { color: var(--registration-muted)!important; -webkit-text-fill-color: var(--registration-muted)!important; }
+.student-registration #registration-documents .drive-doc-panel { color: var(--registration-text); }
+.student-registration #registration-documents .drive-doc-panel > header :is(h2,p), .student-registration #registration-documents .drive-doc-message { color: var(--registration-text); }
+.student-registration #registration-documents .drive-doc-upload { background: var(--registration-soft); color: var(--registration-text); border-color: var(--registration-border); }
+.student-registration #registration-documents .drive-doc-upload :is(input,select) { background: var(--registration-surface)!important; color: var(--registration-text)!important; -webkit-text-fill-color: var(--registration-text)!important; }
+.student-registration #registration-documents .drive-doc-upload label { color: var(--registration-text); }
+@media(max-width:560px) { .student-registration .theme-fab-panel { right: auto; left: 0; max-width: calc(100vw - 24px); } }
+.student-registration #registration-documents .drive-doc-context { color: var(--registration-muted); }
+.student-registration #registration-documents input::file-selector-button { background: #eaf2ff; color: #14233d; -webkit-text-fill-color: #14233d; border: 1px solid #bfcee4; border-radius: 5px; padding: 5px 8px; }
+.student-registration[class*="theme-"]:not(.theme-light):not(.theme-arctic-breeze) .tab-link.active,
+.student-registration[class*="theme-"]:not(.theme-light):not(.theme-arctic-breeze) .registration-breadcrumb a { color: var(--registration-text); }
+/* Edit workspace shares the registration design and retains its four existing sections. */
+.student-edit .edit-student-lookup { border: 1px solid var(--registration-border); background: var(--registration-surface); border-radius: 10px; font-size: 12px; color: var(--registration-muted); }
+.student-edit .edit-student-lookup > summary { padding: 10px 14px; cursor: pointer; }
+.student-edit .edit-student-search { padding: 0 14px 14px; background: transparent!important; border: 0; box-shadow: none; }
+.student-edit .edit-student-search-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; margin-top: 6px; }
+.student-edit .edit-record-banner { display: flex; align-items: center; gap: 14px; border: 1px solid var(--registration-border); border-radius: 12px; padding: 14px 18px; background: linear-gradient(110deg,var(--registration-heading),var(--registration-surface)); }
+.student-edit .edit-record-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--registration-surface); color: #2563eb; flex-shrink: 0; font-size: 23px; }
+.student-edit .edit-record-banner strong { display: block; font-size: 16px; color: var(--registration-text); }
+.student-edit .edit-record-banner p { font-size: 12px; margin: 3px 0 0; color: var(--registration-muted); overflow-wrap: anywhere; }
+.student-edit .edit-record-state { margin-left: auto; flex-shrink: 0; padding: 6px 10px; border-radius: 30px; background: var(--registration-surface); font-size: 12px; color: var(--registration-text); border: 1px solid var(--registration-border); }
+.student-edit .edit-search-results { padding: 14px; border: 1px solid var(--registration-border); border-radius: 12px; background: var(--registration-surface); }
+.student-edit #editSearchMessage { font-size: 13px; color: var(--registration-muted); margin: 0 0 10px; }
+.student-edit #editSearchList { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.student-edit .edit-search-result { text-align: left; padding: 12px; border: 1px solid var(--registration-border); border-radius: 9px; background: var(--registration-soft); color: var(--registration-text); cursor: pointer; font: inherit; }
+.student-edit .edit-search-result:hover { border-color: #2563eb; }
+.student-edit .edit-search-result strong,.student-edit .edit-search-result span { display: block; overflow-wrap: anywhere; }
+.student-edit .edit-search-result strong { font-size: 14px; }
+.student-edit .edit-search-result span { margin-top: 4px; color: var(--registration-muted); font-size: 12px; }
+.student-edit #btnUpdateStudent { background: linear-gradient(#0aaf75,#008452)!important; border-color: #059669!important; color: #fff; min-width: 190px; }
+.student-edit #btnDeleteStudent { background: #fff5f5!important; border-color: #fecaca!important; color: #b91c1c!important; -webkit-text-fill-color: #b91c1c!important; }
+.student-edit .input-group input[readonly] { background: var(--registration-soft)!important; color: var(--registration-muted)!important; cursor: default; }
+.student-edit .field-hint { color: var(--registration-muted); font-size: 11px; font-weight: 400; }
+.student-edit .input-group:has(#StudDeactive) { grid-column: 1 / -1; }
+.student-edit .input-group :disabled { background: var(--registration-soft)!important; color: var(--registration-muted)!important; opacity: .75; }
+.student-edit .registration-loading.has-error::before { display: none; }
+.student-edit .registration-loading.has-error { color: #dc2626; }
+@media(max-width:1100px) { .student-edit #editSearchList { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:560px) {
+  .student-edit .edit-record-banner { flex-wrap: wrap; gap: 10px; padding: 12px; }
+  .student-edit .edit-record-banner > div:nth-child(2) { flex: 1; min-width: 0; }
+  .student-edit .edit-record-state { margin-left: 50px; }
+  .student-edit #editSearchList { grid-template-columns: 1fr; }
+  .student-edit #btnUpdateStudent { min-width: 0; }
+  .student-edit .edit-student-actions #btnCancelEdit { flex-basis: 100%; }
+}

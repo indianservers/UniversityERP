@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>University Communication</title><link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css"><style>
+:root{font-family:Inter,system-ui,sans-serif;color:#172033;background:#f5f8fc}*{box-sizing:border-box}body{margin:0}.shell{width:min(1180px,calc(100% - 32px));margin:auto;padding:28px 0 48px}.top{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.eyebrow{color:#2563eb;font-weight:800;text-transform:uppercase;font-size:12px}.top h1{margin:8px 0 4px;font-size:34px}.top p{margin:0;color:#64748b}.top a{color:#2563eb;text-decoration:none;font-weight:700}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.panel{border:1px solid #dbe4f0;border-radius:20px;background:#fff;padding:22px;box-shadow:0 14px 35px #1720330d}.panel h2{margin:0 0 16px}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button,.filter{border:1px solid #dbe4f0;background:#f8fafc;padding:9px 12px;border-radius:10px;cursor:pointer}.tabs button.active{background:#2563eb;color:white}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;font-weight:800}.field input,.field textarea,.field select{font:inherit;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;width:100%}.field textarea{min-height:130px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{border:0;border-radius:10px;padding:12px 16px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer}.status{min-height:20px;margin:12px 0;color:#2563eb}.thread{padding:15px 0;border-bottom:1px solid #e5e7eb;cursor:pointer}.thread strong{display:block}.thread small,.message small{color:#64748b}.badge{padding:3px 8px;border-radius:20px;background:#dbeafe;color:#1d4ed8;font-size:11px}.message{padding:12px;margin:8px 0;background:#f8fafc;border-radius:12px}.empty{color:#64748b;padding:20px 0}@media(max-width:800px){.grid{grid-template-columns:1fr}.top{display:block}.row{grid-template-columns:1fr}}
+</style></head><body><main class="shell"><header class="top"><div><div class="eyebrow">University ERP</div><h1>Communication &amp; Approvals</h1><p>Connect University members, COE, and affiliated colleges in one auditable workspace.</p></div><a href="index.html">← Dashboard</a></header><div class="grid"><section class="panel"><div class="tabs"><button class="active" data-kind="message">Message</button><button data-kind="request">Request / Approval</button></div><form id="composer"><div class="row"><div class="field"><label for="target_type">Send to</label><select id="target_type"><option value="university">University Members</option><option value="coe">Controller of Examinations</option><option value="college">Affiliated College</option><option value="college_group">College Group</option></select></div><div class="field"><label for="target_code">College / group code</label><input id="target_code" placeholder="Optional"></div></div><div class="field"><label for="subject">Subject</label><input id="subject" required maxlength="240" placeholder="Semester registration clarification"></div><div class="field" id="request_type_wrap" hidden><label for="request_type">Request type</label><select id="request_type"><option value="academic_change">Academic change</option><option value="exam_request">Examination request</option><option value="approval">Approval request</option><option value="general">General request</option></select></div><div class="field"><label for="body">Message</label><textarea id="body" required placeholder="Write a clear message or request..."></textarea></div><button class="primary" type="submit">Send securely</button><div class="status" id="status" role="status"></div></form></section><section class="panel"><h2>Inbox &amp; Requests</h2><div class="row"><button class="filter" id="refresh">Refresh inbox</button><select class="filter" id="status_filter"><option value="">All statuses</option><option value="open">Open requests</option><option value="in_review">In review</option><option value="approved">Approved</option><option value="closed">Closed</option></select></div><div id="threads" class="empty">Loading conversations…</div><div id="detail"></div></section></div></main>
+<script type="module">
+import {apiClient} from './common/common.js';
+const originalUniversityGet = apiClient.get.bind(apiClient);
+apiClient.get = async (...args) => {
+  const result = await originalUniversityGet(...args);
+  if (String(args[0] || '').includes('/university-communication/threads/')) window.__universityThreadAttachments = (result.messages || []).map(message => message.attachments || []);
+  return result;
+};
+new MutationObserver(() => {
+  const attachments = window.__universityThreadAttachments || [];
+  document.querySelectorAll('#detail .message').forEach((message, index) => {
+    if (message.dataset.attachmentsRendered || !attachments[index]?.length) return;
+    const box = document.createElement('div');
+    box.className = 'message-attachments';
+    attachments[index].forEach(attachment => {
+      const link = document.createElement('a');
+      link.href = `/api/drive-documents/documents/${encodeURIComponent(attachment.document_id)}/content`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `Attachment: ${attachment.filename || 'Open document'}`;
+      box.append(link);
+    });
+    message.append(box);
+    message.dataset.attachmentsRendered = 'true';
+  });
+}).observe(document.querySelector('#detail'), {childList:true, subtree:true});
+(() => {
+  const form = document.querySelector('#composer');
+  const body = document.querySelector('#body');
+  const field = document.createElement('div');
+  field.className = 'field';
+  field.innerHTML = '<label for="attachment">Attachment (optional)</label><input id="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx">';
+  body.closest('.field').after(field);
+  const status = document.querySelector('#status');
+  const json = async (url, options) => { const response = await fetch('/api' + url, {credentials:'include', ...options}); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.detail || 'Communication request failed.'); return data; };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    status.textContent = 'Uploading attachment and sending…';
+    try {
+      const file = document.querySelector('#attachment').files[0];
+      let attachment_json = '';
+      if (file) {
+        const record_id = crypto.randomUUID();
+        const metadata = JSON.stringify({record_type:'university_communication', record_id, category:'communication', source_ref:record_id});
+        const formData = new FormData();
+        formData.append('metadata', metadata);
+        formData.append('file', file);
+        const uploaded = await json('/drive-documents/documents', {method:'POST', body:formData, headers:{'Idempotency-Key':record_id}});
+        attachment_json = JSON.stringify({documents:[{document_id:uploaded.id, filename:file.name, category:'communication'}]});
+      }
+      const payload = {subject:document.querySelector('#subject').value, body:body.value, target_type:document.querySelector('#target_type').value, target_code:document.querySelector('#target_code').value || null, attachment_json};
+      const activeKind = document.querySelector('[data-kind].active')?.dataset.kind;
+      const endpoint = activeKind === 'request' ? '/university-communication/requests' : '/university-communication/messages';
+      if (activeKind === 'request') payload.request_type = document.querySelector('#request_type').value;
+      await json(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+      status.textContent = activeKind === 'request' ? 'Request submitted for review.' : 'Message sent.';
+      form.reset();
+      setTimeout(() => window.location.reload(), 350);
+    } catch (error) { status.textContent = error.message; }
+  }, true);
+})();
+</script><script type="module">
+import {apiClient,verifySessionAsync} from './common/common.js';
+const form=document.querySelector('#composer'),status=document.querySelector('#status'),list=document.querySelector('#threads'),detail=document.querySelector('#detail');let kind='message';
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('#request_type_wrap').hidden=kind!=='request'}));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){try{const q=document.querySelector('#status_filter').value;const d=await apiClient.get(`/university-communication/threads${q?`?status=${encodeURIComponent(q)}`:''}`);list.innerHTML=d.threads?.length?d.threads.map(t=>`<article class="thread" data-id="${t.id}"><strong>${esc(t.subject)} <span class="badge">${esc(t.status)}</span></strong><small>${esc(t.thread_type)} · ${esc(t.source_scope)} → ${esc(t.target_type)}</small></article>`).join(''):'<div class="empty">No conversations yet.</div>';list.querySelectorAll('[data-id]').forEach(x=>x.addEventListener('click',()=>openThread(x.dataset.id)))}catch(e){list.textContent=e.message}}
+async function openThread(id){try{const d=await apiClient.get(`/university-communication/threads/${id}`);await apiClient.post(`/university-communication/threads/${id}/read`,{});const isRequest=d.thread?.thread_type==='request'&&['open','in_review'].includes(d.thread?.status);detail.innerHTML=`<h3>${esc(d.thread.subject)}</h3>`+(d.messages||[]).map(m=>`<div class="message"><small>${esc(m.sender_username)} · ${esc(m.sender_role)}</small><div>${esc(m.body)}</div></div>`).join('')+`<form id="thread_reply" class="field"><label for="reply_body">Reply</label><textarea id="reply_body" required maxlength="12000" placeholder="Add a reply..."></textarea><button class="primary" type="submit">Send reply</button></form>`+(isRequest?`<div class="row"><button class="primary" type="button" data-decision="approved">Approve</button><button class="filter" type="button" data-decision="in_review">Mark in review</button><button class="filter" type="button" data-decision="rejected">Reject</button></div>`:'');document.querySelector('#thread_reply')?.addEventListener('submit',async e=>{e.preventDefault();const body=document.querySelector('#reply_body').value;await apiClient.post(`/university-communication/threads/${id}/messages`,{body});await openThread(id)});detail.querySelectorAll('[data-decision]').forEach(b=>b.addEventListener('click',async()=>{const note=window.prompt('Decision note (optional):','')??'';await apiClient.put(`/university-communication/requests/${id}`,{status:b.dataset.decision,note});await load();await openThread(id)}))}catch(e){detail.textContent=e.message}}
+form.addEventListener('submit',async e=>{e.preventDefault();status.textContent='Sending…';const p={subject:document.querySelector('#subject').value,body:document.querySelector('#body').value,target_type:document.querySelector('#target_type').value,target_code:document.querySelector('#target_code').value||null};const endpoint=kind==='request'?'/university-communication/requests':'/university-communication/messages';if(kind==='request')p.request_type=document.querySelector('#request_type').value;try{await apiClient.post(endpoint,p);status.textContent=kind==='request'?'Request submitted for review.':'Message sent.';form.reset();load()}catch(e){status.textContent=e.message}});document.querySelector('#refresh').addEventListener('click',load);document.querySelector('#status_filter').addEventListener('change',load);verifySessionAsync().then(load).catch(()=>{});
+</script></body></html>

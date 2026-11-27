@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Students</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="BrowserStudents.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link href="priority-workspaces.css" rel="stylesheet"/><link href="ui-batch-three.css" rel="stylesheet"/></head>
+<body class="ui-batch-three ui-browser ui-workspace" data-default-theme="theme-light">
+    <header class="bs-topbar erp-page-topbar">
+        <div class="bs-brand">
+            <div class="bs-brand-mark"><i class="ph ph-chats-circle"></i></div>
+            <div>
+                <p id="bs-school-name">Institute ERP</p>
+                <h1>Browser Students</h1>
+            </div>
+        </div>
+        <a href="index.html" class="bs-back"><i class="ph ph-arrow-left"></i><span>Dashboard</span></a>
+    </header>
+    <main class="bs-shell">
+        <aside class="bs-sidebar">
+            <section class="bs-panel bs-directory">
+                <div class="bs-panel-head">
+                    <div>
+                        <p>Directory</p>
+                        <h2>Classes</h2>
+                    </div>
+                    <button type="button" class="bs-icon-btn" id="bs-refresh" title="Refresh" aria-label="Refresh">
+                        <i class="ph ph-arrows-clockwise"></i>
+                    </button>
+                </div>
+                <div class="bs-search">
+                    <i class="ph ph-magnifying-glass"></i>
+<input aria-label="Search classes or sections" id="bs-class-search" placeholder="Search class or section" type="search"/>
+                </div>
+                <div id="bs-class-list" class="bs-class-list" aria-live="polite"></div>
+            </section>
+        </aside>
+        <section class="bs-students">
+            <section class="bs-panel bs-roster">
+                <div class="bs-panel-head bs-roster-head">
+                    <button type="button" class="bs-mobile-back" id="bs-mobile-back" aria-label="Back to classes">
+                        <i class="ph ph-arrow-left"></i>
+                        <span>Classes</span>
+                    </button>
+                    <div class="bs-roster-title-wrap">
+                        <p id="bs-roster-kicker">Select Class</p>
+                        <h2 id="bs-roster-title">Students</h2>
+                    </div>
+                    <span id="bs-roster-count" class="bs-count">0</span>
+                </div>
+                <div class="bs-search">
+                    <i class="ph ph-magnifying-glass"></i>
+<input aria-label="Search students in this class" id="bs-student-search" placeholder="Search student" type="search"/>
+                </div>
+                <div id="bs-student-list" class="bs-student-list" aria-live="polite">
+                    <div class="bs-empty">
+                        <i class="ph ph-student"></i>
+                        <h3>Select a class or section</h3>
+                        <p>Tap a class to list all students, or expand it and choose a section.</p>
+<button class="b3-button" data-b3-focus="bs-class-search" type="button">Find a class or section</button></div>
+                </div>
+            </section>
+        </section>
+        <section class="bs-details">
+            <section class="bs-panel bs-profile" id="bs-profile-panel">
+                <div class="bs-empty bs-profile-empty">
+                    <i class="ph ph-address-book-tabs"></i>
+                    <h3>Student record</h3>
+                    <p>Tap a student to view ID, name, phone call action, and family details.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+    <div class="bs-bottom-back-wrap" aria-label="Bottom navigation">
+        <a href="index.html" class="bs-bottom-back">
+            <i class="ph ph-arrow-left"></i>
+            <span>Back to Dashboard</span>
+        </a>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="BrowserStudents.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+<script src="ui-batch-three.mjs" type="module"></script></body>
+</html>

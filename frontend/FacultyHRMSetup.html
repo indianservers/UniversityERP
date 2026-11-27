@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty HRM Setup</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="FacultyHRM.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="dark-theme faculty-hrm-body">
+    <main class="faculty-shell">
+        <div class="faculty-topbar">
+            <div class="faculty-brand">
+                <h1>Faculty HRM Setup</h1>
+                <p>One place for leave rules, salary components, payroll formulas, and institute HR defaults.</p>
+            </div>
+            <div class="faculty-top-actions">
+                <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-arrow-left"></i> HRM Overview</a>
+                <button class="faculty-chip" id="hrsetup-refresh-btn" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+            </div>
+        </div>
+
+        <div class="faculty-nav">
+            <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-squares-four"></i> Faculty HRM</a>
+            <a class="faculty-chip active" href="FacultyHRMSetup.html"><i class="ph ph-sliders-horizontal"></i> HRM Setup</a>
+            <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-identification-card"></i> Faculty Management</a>
+            <a class="faculty-chip" href="FacultyAttendance.html"><i class="ph ph-user-list"></i> Faculty Attendance</a>
+            <a class="faculty-chip" href="FacultyLeaves.html"><i class="ph ph-file-text"></i> Faculty Leaves</a>
+            <a class="faculty-chip" href="FacultyPayroll.html"><i class="ph ph-wallet"></i> Faculty Payroll</a>
+        </div>
+
+        <section class="faculty-grid kpis">
+            <div class="faculty-kpi"><p>Leave Types</p><h3 id="kpi-leave-types">0</h3><small>Active and inactive</small></div>
+            <div class="faculty-kpi"><p>Salary Components</p><h3 id="kpi-components">0</h3><small>Earnings and deductions</small></div>
+            <div class="faculty-kpi"><p>Payroll Formulas</p><h3 id="kpi-formulas">0</h3><small>Calculation rules</small></div>
+            <div class="faculty-kpi"><p>Ready</p><h3 id="kpi-ready">No</h3><small>Setup status</small></div>
+        </section>
+
+        <section class="faculty-grid three" style="margin-bottom:18px;">
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Leave Setup</h3><p>Define institute leave categories and default yearly quota.</p></div></div>
+                <div class="faculty-form-grid two">
+                    <div class="faculty-field"><label for="leave-name">Leave Type</label><input id="leave-name" class="faculty-input" type="text" placeholder="Casual Leave"></div>
+                    <div class="faculty-field"><label for="leave-days">Default Days</label><input id="leave-days" class="faculty-input" type="number" min="0" step="0.5" value="0"></div>
+                    <div class="faculty-field"><label for="leave-status">Status</label><select id="leave-status" class="faculty-select"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+                    <div class="faculty-field"><label for="leave-desc">Description</label><input id="leave-desc" class="faculty-input" type="text" placeholder="Used for normal short absence"></div>
+                </div>
+                <div class="faculty-inline-actions" style="margin-top:12px;">
+                    <label class="faculty-mini-check"><input id="leave-paid" type="checkbox" checked> Paid</label>
+                    <label class="faculty-mini-check"><input id="leave-carry" type="checkbox"> Carry Forward</label>
+                    <label class="faculty-mini-check"><input id="leave-approval" type="checkbox" checked> Approval Required</label>
+                </div>
+                <button class="faculty-button primary erp-action-save" id="leave-save-btn" type="button" style="margin-top:14px;"><i class="ph ph-floppy-disk"></i> Save Leave</button>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Salary Component</h3><p>Define earning or deduction heads used in salary setup.</p></div></div>
+                <div class="faculty-form-grid two">
+                    <div class="faculty-field"><label for="component-name">Component</label><input id="component-name" class="faculty-input" type="text" placeholder="HRA"></div>
+                    <div class="faculty-field"><label for="component-type">Type</label><select id="component-type" class="faculty-select"><option value="earning">Earning</option><option value="deduction">Deduction</option></select></div>
+                    <div class="faculty-field"><label for="component-calc">Calculation</label><select id="component-calc" class="faculty-select"><option>Fixed</option><option>Percent of Basic</option><option>Percent of Gross</option><option>Formula</option><option>Manual Monthly</option></select></div>
+                    <div class="faculty-field"><label for="component-value">Default Value</label><input id="component-value" class="faculty-input" type="number" min="0" step="0.01" value="0"></div>
+                    <div class="faculty-field"><label for="component-active">Status</label><select id="component-active" class="faculty-select"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+                    <div class="faculty-field"><label for="component-taxable">Taxable</label><select id="component-taxable" class="faculty-select"><option value="true">Yes</option><option value="false">No</option></select></div>
+                </div>
+                <div class="faculty-field" style="margin-top:12px;"><label for="component-desc">Description</label><input id="component-desc" class="faculty-input" type="text" placeholder="Shown to payroll users"></div>
+                <button class="faculty-button primary erp-action-save" id="component-save-btn" type="button" style="margin-top:14px;"><i class="ph ph-floppy-disk"></i> Save Component</button>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Salary Formula</h3><p>Keep formula text readable for payroll staff.</p></div></div>
+                <div class="faculty-form-grid two">
+                    <div class="faculty-field"><label for="formula-name">Formula Name</label><input id="formula-name" class="faculty-input" type="text" placeholder="Net Salary"></div>
+                    <div class="faculty-field"><label for="formula-key">Formula Key</label><input id="formula-key" class="faculty-input" type="text" placeholder="net_salary"></div>
+                    <div class="faculty-field"><label for="formula-applies">Applies To</label><input id="formula-applies" class="faculty-input" type="text" value="All Faculty"></div>
+                    <div class="faculty-field"><label for="formula-active">Status</label><select id="formula-active" class="faculty-select"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+                </div>
+                <div class="faculty-field" style="margin-top:12px;"><label for="formula-text">Formula</label><textarea id="formula-text" class="faculty-textarea" placeholder="Gross Salary - Deductions"></textarea></div>
+                <div class="faculty-field" style="margin-top:12px;"><label for="formula-desc">Description</label><input id="formula-desc" class="faculty-input" type="text" placeholder="How payroll should understand this rule"></div>
+                <button class="faculty-button primary erp-action-save" id="formula-save-btn" type="button" style="margin-top:14px;"><i class="ph ph-floppy-disk"></i> Save Formula</button>
+            </div>
+        </section>
+
+        <section class="faculty-grid three">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Leave Types</h3><p>Configured leave metadata.</p></div></div>
+                <div class="faculty-table-wrap"><table class="faculty-table"><thead><tr><th>Leave</th><th>Days</th><th>Rules</th></tr></thead><tbody id="leave-table"></tbody></table></div>
+            </div>
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Salary Components</h3><p>Configured earning and deduction heads.</p></div></div>
+                <div class="faculty-table-wrap"><table class="faculty-table"><thead><tr><th>Component</th><th>Type</th><th>Calculation</th></tr></thead><tbody id="component-table"></tbody></table></div>
+            </div>
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Salary Formulas</h3><p>Payroll formula reference.</p></div></div>
+                <div class="faculty-table-wrap"><table class="faculty-table"><thead><tr><th>Formula</th><th>Rule</th><th>Status</th></tr></thead><tbody id="formula-table"></tbody></table></div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FacultyHRMSetup.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

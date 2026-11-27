@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Academic Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="CampusOperations.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="AIAcademicIntelligence.css">
+</head>
+<body class="ai-page" data-default-theme="theme-light">
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">AI academic intelligence</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        <div class="erp-page-purpose__actions">
+            <select class="theme-select" id="globalThemeSelect" aria-label="Color theme">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+            <button class="erp-nav-chip" id="ai-intel-refresh" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+            <a href="AcademicIntelligence3D.html" class="erp-nav-chip"><i class="ph ph-cube-transparent"></i> 3D View</a>
+        </div>
+        </div>
+    </section>
+
+    <main class="ai-shell">
+        <nav class="ai-breadcrumb" aria-label="Breadcrumb"><a href="index.html"><i class="ph ph-house"></i> Home</a><span>/</span><span>Exams</span><span>/</span><strong>AI Academic Intelligence</strong></nav>
+        <section class="ai-hero"><div class="ai-chip" aria-hidden="true"><i class="ph ph-cpu"></i><span>AI</span></div><div><p class="ai-eyebrow">YOUR CAMPUS. CONNECTED.</p><h1><span>AI</span> Academic Intelligence</h1><p>Review academic signals, readiness gaps, and intelligence priorities in one board.</p></div><i class="ph ph-buildings ai-campus" aria-hidden="true"></i></section>
+        <div class="ai-status"><span><span class="ai-live-dot"></span> Live operational signals · Rules-based insights</span><span id="ai-updated" role="status">Connecting to your school…</span></div>
+        <div id="ai-error" role="alert" hidden></div>
+        <section class="ai-executive" aria-label="Executive overview"><div class="ai-kpis"><a class="ai-kpi ai-students" href="SearchStudent.html"><i class="ph ph-users-three"></i><div><span>Students</span><strong id="ai-students" class="ai-loading">—</strong></div><i class="ph ph-arrow-up-right ai-kpi-arrow"></i></a>
+            <a class="ai-kpi ai-hostlers" href="HostelManagement.html"><i class="ph ph-bed"></i><div><span>Hostlers</span><strong id="ai-hostlers" class="ai-loading">—</strong></div><i class="ph ph-arrow-up-right ai-kpi-arrow"></i></a>
+            <a class="ai-kpi ai-fee-realized" href="FeeReports.html"><i class="ph ph-coins"></i><div><span>Fee Realized</span><strong id="ai-fee-realized" class="ai-loading">—</strong></div><i class="ph ph-arrow-up-right ai-kpi-arrow"></i></a>
+            <a class="ai-kpi ai-leads" href="AdmissionsPipeline.html"><i class="ph ph-target"></i><div><span>Leads</span><strong id="ai-leads" class="ai-loading">—</strong></div><i class="ph ph-arrow-up-right ai-kpi-arrow"></i></a>
+            <a class="ai-kpi ai-visitors" href="VisitorManagement.html"><i class="ph ph-users"></i><div><span>Visitors Today</span><strong id="ai-visitors" class="ai-loading">—</strong></div><i class="ph ph-arrow-up-right ai-kpi-arrow"></i></a>
+            <a class="ai-kpi ai-events" href="SchoolEventPlanner.html"><i class="ph ph-calendar-dots"></i><div><span>Upcoming Events</span><strong id="ai-events" class="ai-loading">—</strong></div><i class="ph ph-arrow-up-right ai-kpi-arrow"></i></a></div><article class="ai-readiness"><div class="ai-readiness-top"><div class="ai-ring" id="ai-ring"><strong id="ai-readiness">—</strong></div><div><h2>Operational Readiness</h2><p id="ai-readiness-copy">Waiting for operational signals.</p></div></div><details><summary title="Deterministic operational score, not a model prediction">How is this calculated?</summary><p>Base 55 + up to 25 for total leads + up to 10 active hostel profiles + up to 10 for upcoming events (2 each), less up to 20 for overdue leads (3 each) and up to 20 for overdue event tasks (2 each). The result is limited to 0–100.</p><p id="ai-readiness-breakdown"></p></details></article></section>
+        <div class="ai-workspace"><section class="ai-panel ai-priority-panel"><header class="ai-panel-head"><h2><i class="ph ph-brain"></i> AI Priorities</h2><span>Short-term intelligence focus</span></header><div id="ai-priorities" class="ai-priorities" aria-live="polite"></div></section>
+        <section class="ai-panel ai-roadmap-panel"><header class="ai-panel-head"><h2><i class="ph ph-stack"></i> Rollout Roadmap</h2><span>Future intelligence layers</span></header><div id="ai-roadmap" class="ai-timeline"></div></section>
+        <section class="ai-monitors" aria-label="Intelligence monitoring"><article class="ai-panel ai-monitor"><header class="ai-panel-head"><h2><i class="ph ph-target"></i> Lead Watchlist</h2><a href="AdmissionsPipeline.html" aria-label="View all lead records">View all <i class="ph ph-arrow-right"></i></a></header><div id="ai-lead-watchlist" class="ai-records"></div></article>
+            <article class="ai-panel ai-monitor"><header class="ai-panel-head"><h2><i class="ph ph-calendar-dots"></i> Event Horizon</h2><a href="SchoolEventPlanner.html" aria-label="View all event records">View all <i class="ph ph-arrow-right"></i></a></header><div id="ai-event-watchlist" class="ai-records"></div></article>
+            <article class="ai-panel ai-monitor"><header class="ai-panel-head"><h2><i class="ph ph-users-three"></i> Visitor Radar</h2><a href="VisitorManagement.html" aria-label="View all visitor records">View all <i class="ph ph-arrow-right"></i></a></header><div id="ai-visitor-watchlist" class="ai-records"></div></article></section></div><section class="ai-bottom"><article class="ai-panel"><header class="ai-panel-head"><h2><i class="ph ph-bed"></i> Hostel Distribution</h2><a href="HostelManagement.html">View hostels ↗</a></header><p class="ai-caption">Active resident profiles by hostel · Capacity is not supplied by this overview.</p><div id="ai-hostel-split" class="ops-chart-list"></div></article>
+            <article class="ai-panel"><header class="ai-panel-head"><h2><i class="ph ph-rocket-launch"></i> What Started</h2><span>Intelligence foundations</span></header><div class="ai-foundations"><div><i class="ph ph-stack"></i><h3>Cross-module signal board</h3><p>Admissions, students, finance, hostel, events, and visitors in one operational view.</p></div><div><i class="ph ph-lightning"></i><h3>Action-first focus</h3><p>Live follow-up and coordination signals point to the work requiring attention.</p></div><div><i class="ph ph-tree-structure"></i><h3>Rollout structure</h3><p>A phased path to predictive and prescriptive intelligence as data becomes available.</p></div></div></article></section>
+        <section class="ai-panel ai-student-support"><div><h2><i class="ph ph-graduation-cap"></i> Student Intelligence</h2><p>Available browser-based tools. Select exam results or attendance records in each tool; analysis runs on your device.</p></div><a href="MarksAnalysis.html">Academic Early-Warning Assistant <i class="ph ph-arrow-up-right"></i></a><a href="AttendanceAnalysis.html">Attendance Pattern Insights <i class="ph ph-arrow-up-right"></i></a></section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="AIAcademicIntelligence.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

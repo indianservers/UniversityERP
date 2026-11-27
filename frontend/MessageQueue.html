@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Queue</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="MegaCommunication.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Full width workspace - dock the mid panel */
+        .mega-workspace.primary {
+            grid-template-columns: 1fr;
+        }
+
+        /* Hide side-card from right pane initially */
+        .mega-workspace.primary .glass-card.side-card {
+            display: none;
+        }
+
+        /* Make Queue Notes full width section below */
+        main > .glass-card.side-card {
+            margin-top: 0;
+            padding: 24px;
+        }
+
+        /* Table container optimization */
+        .table-wrap {
+            overflow-x: auto;
+            overflow-y: auto;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 18px;
+            background: rgba(248, 250, 252, 0.96);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        }
+
+        /* Table column resizing */
+        .data-grid {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: auto;
+        }
+
+        .data-grid thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: linear-gradient(145deg, #102033, #1f3b57);
+        }
+
+        .data-grid thead th {
+            position: relative;
+            user-select: none;
+            color: #ffffff;
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            white-space: nowrap;
+            padding: 12px 10px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        .data-grid thead th:last-child {
+            border-right: none;
+        }
+
+        .data-grid tbody td {
+            padding: 12px 10px;
+            color: #102033;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+            background: rgba(255, 255, 255, 0.94);
+            font-weight: 650;
+            vertical-align: top;
+        }
+
+        .data-grid tbody tr:nth-child(even) td {
+            background: #f3f8fc;
+        }
+
+        .data-grid tbody tr:hover td {
+            color: #07131f;
+            background: #e6f6ff;
+        }
+
+        .data-grid tbody td strong {
+            color: #07131f;
+            font-weight: 900;
+        }
+
+        .data-grid .recipient-note {
+            margin-top: 4px;
+            color: #4b6478;
+            font-size: 0.78rem;
+            font-weight: 750;
+            line-height: 1.35;
+        }
+
+        .data-grid .queue-message {
+            max-width: 460px;
+            color: #102033;
+            font-size: 0.88rem;
+            font-weight: 750;
+            line-height: 1.45;
+            white-space: normal;
+        }
+
+        .data-grid .queue-error {
+            margin-top: 7px;
+            padding: 7px 9px;
+            border: 1px solid rgba(220, 38, 38, 0.28);
+            border-radius: 10px;
+            color: #991b1b;
+            background: #fef2f2;
+            font-size: 0.76rem;
+            font-weight: 850;
+            line-height: 1.35;
+        }
+
+        .data-grid .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            color: #102033;
+            background: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            font-size: 0.76rem;
+            font-weight: 900;
+            text-transform: capitalize;
+        }
+
+        .data-grid .pill-badge.ok {
+            color: #065f46;
+            background: #d1fae5;
+            border-color: #86efac;
+        }
+
+        .data-grid .pill-badge.warn {
+            color: #991b1b;
+            background: #fee2e2;
+            border-color: #fecaca;
+        }
+
+        .data-grid .pill-badge.soon {
+            color: #854d0e;
+            background: #fef3c7;
+            border-color: #fde68a;
+        }
+
+        .data-grid .compact-input {
+            min-width: 132px;
+            color: #102033;
+            background: #ffffff;
+            border: 1px solid #9fb3c8;
+            font-weight: 800;
+        }
+
+        .data-grid .compact-input::placeholder {
+            color: #64748b;
+        }
+
+        .data-grid input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #0f766e;
+        }
+
+        .data-grid .empty-state {
+            color: #334155;
+            background: #f8fafc;
+            font-weight: 850;
+            text-align: center;
+        }
+
+        /* Resizer handle */
+        .column-resizer {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            cursor: col-resize;
+            background: transparent;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .column-resizer:hover {
+            background: rgba(117, 237, 255, 0.5);
+            width: 5px;
+        }
+
+        .column-resizer.active,
+        thead th.resizing .column-resizer {
+            background: rgba(117, 237, 255, 0.6);
+        }
+
+        /* Mobile number column width */
+        .data-grid thead th:nth-child(6) {
+            width: 120px;
+            min-width: 100px;
+        }
+
+        /* Other column min widths */
+        .data-grid thead th:nth-child(2),  /* Status */
+        .data-grid thead th:nth-child(3),  /* Campaign */
+        .data-grid thead th:nth-child(7) { /* Channel */
+            min-width: 90px;
+        }
+
+        .data-grid thead th:nth-child(4),  /* Student */
+        .data-grid thead th:nth-child(5) { /* Recipient */
+            min-width: 120px;
+        }
+
+        /* Mobile responsive adjustments */
+        @media (max-width: 768px) {
+            .data-grid thead th {
+                font-size: 0.75rem;
+                padding: 8px 6px;
+            }
+
+            .data-grid tbody td {
+                font-size: 0.75rem;
+                padding: 8px 6px;
+            }
+
+            .data-grid thead th:nth-child(6) {
+                width: 100px;
+                min-width: 80px;
+            }
+
+            .queue-wrap {
+                max-height: 60vh;
+            }
+        }
+
+        .waiting-stats-panel {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .waiting-stat-card {
+            min-height: 116px;
+            padding: 18px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(30, 41, 59, 0.72));
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 18px 42px rgba(2, 6, 23, 0.22);
+        }
+
+        .waiting-stat-card .stat-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            color: #e0f2fe;
+            background: rgba(14, 165, 233, 0.22);
+            border: 1px solid rgba(125, 211, 252, 0.24);
+        }
+
+        .waiting-stat-card strong {
+            display: block;
+            color: #ffffff;
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .waiting-stat-card span {
+            display: block;
+            margin-top: 7px;
+            color: rgba(226, 232, 240, 0.78);
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        .waiting-stat-card small {
+            display: block;
+            margin-top: 5px;
+            color: rgba(148, 163, 184, 0.82);
+            line-height: 1.35;
+        }
+
+        .waiting-stat-card.warn .stat-icon {
+            color: #fef3c7;
+            background: rgba(245, 158, 11, 0.2);
+            border-color: rgba(252, 211, 77, 0.28);
+        }
+
+        .waiting-stat-card.danger .stat-icon {
+            color: #fee2e2;
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(248, 113, 113, 0.28);
+        }
+
+        .waiting-channel-card {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        .waiting-channel-card h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .waiting-channel-card p {
+            margin: 4px 0 0;
+            color: rgba(203, 213, 225, 0.72);
+            font-size: 0.86rem;
+        }
+
+        .waiting-channel-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .waiting-channel-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 36px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            color: #dbeafe;
+            background: rgba(37, 99, 235, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.24);
+            font-weight: 800;
+        }
+
+        .waiting-channel-pill strong {
+            color: #ffffff;
+        }
+
+        @media (max-width: 1180px) {
+            .waiting-stats-panel {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .waiting-stats-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .waiting-channel-card {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .waiting-channel-list {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="priority-workspaces.css">
+    <link rel="stylesheet" href="communication-workspace.css">
+    <link rel="stylesheet" href="bottom-ten.css">
+</head>
+<body class="ui-workspace ui-communication ui-queue">
+    <div class="mega-ambient"></div>
+    <main class="mega-shell">
+        <section class="mega-hero glass-card">
+            <div class="hero-copy">
+                <span class="hero-tag">Communication Ops</span>
+                <h1>Message Queue</h1>
+                <p>Review pending messages, investigate failures, and choose the next action for each delivery channel.</p>
+                <p id="mq-live-phone" role="status">Checking SMS phone…</p>
+                <div class="hero-meta">
+                    <span class="meta-pill"><i class="ph ph-stack"></i> <strong id="mq-total-count">0</strong> rows</span>
+                    <span class="meta-pill"><i class="ph ph-hourglass-medium"></i> <strong id="mq-waiting-count">0</strong> pending</span>
+                    <span class="meta-pill"><i class="ph ph-check-circle"></i> <strong id="mq-sent-count">0</strong> sent</span>
+                </div>
+            </div>
+
+        </section>
+
+        <details class="queue-summary"><summary>Queue statistics &amp; channel breakdown</summary><div class="hero-grid">
+                <article class="hero-stat"><span>Draft</span><strong id="mq-draft-count">0</strong><small>saved rows</small></article>
+                <article class="hero-stat"><span>Failed</span><strong id="mq-failed-count">0</strong><small>needs retry</small></article>
+                <article class="hero-stat"><span>Parent</span><strong id="mq-parent-count">0</strong><small>parent targets</small></article>
+                <article class="hero-stat"><span>Student</span><strong id="mq-student-count">0</strong><small>student targets</small></article>
+            </div><section class="waiting-stats-panel" aria-label="Waiting message statistics">
+            <article class="waiting-stat-card">
+                <div class="stat-icon"><i class="ph ph-hourglass-medium"></i></div>
+                <strong id="mq-waiting-only-count">0</strong>
+                <span>Waiting messages</span>
+                <small>Ready rows paused before dispatch.</small>
+            </article>
+            <article class="waiting-stat-card">
+                <div class="stat-icon"><i class="ph ph-clock-countdown"></i></div>
+                <strong id="mq-queued-count">0</strong>
+                <span>Queued to send</span>
+                <small>Rows already handed to queue flow.</small>
+            </article>
+            <article class="waiting-stat-card warn">
+                <div class="stat-icon"><i class="ph ph-note-pencil"></i></div>
+                <strong id="mq-waiting-draft-count">0</strong>
+                <span>Draft messages</span>
+                <small>Saved rows still not ready to send.</small>
+            </article>
+            <article class="waiting-stat-card danger">
+                <div class="stat-icon"><i class="ph ph-phone-x"></i></div>
+                <strong id="mq-waiting-missing-mobile-count">0</strong>
+                <span>Missing mobile</span>
+                <small>Pending rows needing recipient numbers.</small>
+            </article>
+            <article class="waiting-stat-card">
+                <div class="stat-icon"><i class="ph ph-timer"></i></div>
+                <strong id="mq-oldest-waiting-age">--</strong>
+                <span>Oldest pending age</span>
+                <small id="mq-oldest-waiting-note">No waiting rows yet.</small>
+            </article>
+            <article class="waiting-channel-card">
+                <div>
+                    <h3><i class="ph ph-chart-pie-slice"></i> Waiting by Channel</h3>
+                    <p>Only draft, waiting, and queued rows are counted here.</p>
+                </div>
+                <div id="mq-waiting-channel-breakdown" class="waiting-channel-list">
+                    <span class="waiting-channel-pill">No pending rows</span>
+                </div>
+            </article>
+        </section></details>
+
+        <section class="mega-workspace primary">
+            <article class="glass-card campaign-card">
+                <div class="panel-head">
+                    <div>
+                        <h3><i class="ph ph-tabs"></i> Queue Operations</h3>
+                        <p>Use tabs to separate pending work, retry failed rows, and resend previously delivered messages.</p>
+                    </div>
+                </div>
+
+                <div class="mega-tabs" id="mq-tabs" role="tablist" aria-label="Message queue tabs">
+                    <button class="mega-tab active" type="button" data-mq-tab="all" aria-selected="true"><i class="ph ph-stack"></i> All Queue</button>
+                    <button class="mega-tab" type="button" data-mq-tab="pending" aria-selected="false"><i class="ph ph-hourglass-medium"></i> Pending Queue</button>
+                    <button class="mega-tab" type="button" data-mq-tab="failed" aria-selected="false"><i class="ph ph-warning-circle"></i> Failed / Retry</button>
+                    <button class="mega-tab" type="button" data-mq-tab="sent" aria-selected="false"><i class="ph ph-arrow-counter-clockwise"></i> Sent / Resend</button>
+                </div>
+
+                <div class="mq-subtabs" id="mq-channel-tabs">
+                    <button class="mq-subtab active" type="button" data-channel="all"><i class="ph ph-stack"></i> All Channels</button>
+                    <button class="mq-subtab" type="button" data-channel="portal"><i class="ph ph-house"></i> Portal</button>
+                    <button class="mq-subtab" type="button" data-channel="sms"><i class="ph ph-chat-circle-text"></i> SMS</button>
+                    <button class="mq-subtab" type="button" data-channel="whatsapp"><i class="ph ph-whatsapp-logo"></i> WhatsApp</button>
+                    <button class="mq-subtab" type="button" data-channel="parent_app"><i class="ph ph-users-three"></i> Parent App</button>
+                    <button class="mq-subtab" type="button" data-channel="email"><i class="ph ph-envelope-simple"></i> Email</button>
+                </div>
+
+                <section class="tab-intelligence active" data-mq-panel="all">
+                    <div class="tab-copy">
+                        <h4>All Queue Rows</h4>
+                        <p>See the full queue first, then narrow into pending, failed, or sent flows using the tabs.</p>
+                    </div>
+                    <div class="tab-meta">
+                        <span class="meta-chip"><i class="ph ph-list-bullets"></i> Full register</span>
+                        <span class="meta-chip"><i class="ph ph-funnel"></i> Filter by channel or campaign</span>
+                    </div>
+                </section>
+
+                <section class="tab-intelligence" data-mq-panel="pending">
+                    <div class="tab-copy">
+                        <h4>Pending Dispatch</h4>
+                        <p>Rows in draft, waiting, or queued state. Prepare these for the dedicated send layer and push selected rows when ready.</p>
+                    </div>
+                    <div class="tab-meta">
+                        <span class="meta-chip"><i class="ph ph-stack"></i> Queue first</span>
+                        <span class="meta-chip"><i class="ph ph-paper-plane-tilt"></i> Send from this tab</span>
+                    </div>
+                </section>
+
+                <section class="tab-intelligence" data-mq-panel="failed">
+                    <div class="tab-copy">
+                        <h4>Retry Failed Messages</h4>
+                        <p>Fix mobile numbers, verify recipients, and move selected failed rows back through the send flow.</p>
+                    </div>
+                    <div class="tab-meta">
+                        <span class="meta-chip"><i class="ph ph-pencil-simple"></i> Correct target</span>
+                        <span class="meta-chip"><i class="ph ph-arrow-clockwise"></i> Retry selected</span>
+                    </div>
+                </section>
+
+                <section class="tab-intelligence" data-mq-panel="sent">
+                    <div class="tab-copy">
+                        <h4>Resend Delivered Messages</h4>
+                        <p>Take sent rows, recreate the same message in queue, and hand it back to the dedicated sending pipeline.</p>
+                    </div>
+                    <div class="tab-meta">
+                        <span class="meta-chip"><i class="ph ph-copy"></i> Clone as new queue row</span>
+                        <span class="meta-chip"><i class="ph ph-repeat"></i> Resend selected</span>
+                    </div>
+                </section>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="mq-filter-campaign">Campaign</label>
+                        <select id="mq-filter-campaign" class="add-input">
+                            <option value="">All Campaigns</option>
+                            <option value="absentees">Attendance</option>
+                            <option value="fee_reminders">Fee</option>
+                            <option value="exam_results">Exams</option>
+                            <option value="greetings">Greetings</option>
+                            <option value="college_daily_absence" hidden>Daily Absences</option>
+                            <option value="college_subject_attendance" hidden>Subject-wise Attendance</option>
+                            <option value="college_marks" hidden>Published Marks</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="mq-filter-search">Search</label>
+                        <input id="mq-filter-search" class="add-input" type="text" placeholder="Student, mobile, parent, message">
+                    </div>
+                </div>
+
+                <div class="toolbar-row">
+                    <button id="mq-refresh-btn" class="btn btn-primary"><i class="ph ph-arrows-clockwise"></i> Refresh Queue</button>
+                    <button id="mq-select-visible-btn" class="btn btn-secondary"><i class="ph ph-check-square-offset"></i> Select Visible</button>
+                    <button id="mq-clear-btn" class="btn btn-secondary"><i class="ph ph-square"></i> Clear Selection</button>
+                    <button id="mq-action-btn" class="btn btn-primary"><i class="ph ph-paper-plane-right"></i> Send Selected</button>
+                    <button id="mq-delete-btn" class="btn btn-danger"><i class="ph ph-trash"></i> Delete Selected</button>
+                    <span id="mq-status" role="status" aria-live="polite" class="status-inline">Queue not loaded yet.</span>
+                </div>
+
+                <div class="table-wrap queue-wrap">
+                    <table class="data-grid">
+                        <thead>
+                            <tr>
+                                <th><input id="mq-master-checkbox" type="checkbox" aria-label="Select all visible messages"></th>
+                                <th>Status</th>
+                                <th>Campaign</th>
+                                <th>Student</th>
+                                <th>Recipient</th>
+                                <th>Mobile</th>
+                                <th>Channel</th>
+                                <th>Message</th>
+                                <th>When</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mq-body"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <details class="glass-card side-card queue-notes"><summary>Queue operations guide</summary>
+            <div class="panel-head">
+                <div>
+                    <h3><i class="ph ph-broadcast"></i> Queue Notes</h3>
+                    <p>Queue rows are staged first, then handed to the dedicated sending workflow.</p>
+                </div>
+            </div>
+            <div class="shortcut-list">
+                <article class="shortcut-card">
+                    <h4>Pending Queue</h4>
+                    <p>Draft, waiting, and queued messages stay here until you explicitly process them from the queue screen.</p>
+                </article>
+                <article class="shortcut-card">
+                    <h4>Retry Failed</h4>
+                    <p>Failed rows keep their error notes. Fix the number, then use the retry tab action to send them again.</p>
+                </article>
+                <article class="shortcut-card">
+                    <h4>Resend Same Message</h4>
+                    <p>Sent rows can be cloned back into waiting state, preserving the same message and target details for resend.</p>
+                </article>
+            </div>
+        </details>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="MessageQueue.js"></script>
+    <script>
+        // Enhanced column resize functionality with proper event handling
+        document.addEventListener('DOMContentLoaded', function() {
+            const table = document.querySelector('.data-grid');
+            if (!table) return;
+
+            const headers = table.querySelectorAll('thead th');
+            let resizingState = {
+                active: false,
+                header: null,
+                startX: 0,
+                startWidth: 0
+            };
+
+            // Initialize each header with resizer
+            headers.forEach((header, idx) => {
+                header.style.position = 'relative';
+
+                const resizer = document.createElement('div');
+                resizer.className = 'column-resizer';
+                header.appendChild(resizer);
+
+                // Mouse down - start resize
+                resizer.addEventListener('mousedown', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    resizingState.active = true;
+                    resizingState.header = header;
+                    resizingState.startX = e.clientX;
+                    resizingState.startWidth = header.offsetWidth;
+
+                    header.classList.add('resizing');
+                    document.body.style.userSelect = 'none';
+                    document.body.style.cursor = 'col-resize';
+
+                    // Bind move and up handlers
+                    document.addEventListener('mousemove', handleMouseMove);
+                    document.addEventListener('mouseup', handleMouseUp);
+                });
+
+                function handleMouseMove(e) {
+                    if (!resizingState.active || !resizingState.header) return;
+
+                    const diff = e.clientX - resizingState.startX;
+                    const newWidth = Math.max(50, resizingState.startWidth + diff);
+
+                    resizingState.header.style.width = newWidth + 'px';
+                    resizingState.header.style.minWidth = newWidth + 'px';
+                }
+
+                function handleMouseUp(e) {
+                    if (!resizingState.active) return;
+
+                    resizingState.active = false;
+                    if (resizingState.header) {
+                        resizingState.header.classList.remove('resizing');
+                        resizingState.header = null;
+                    }
+
+                    document.body.style.userSelect = '';
+                    document.body.style.cursor = '';
+
+                    document.removeEventListener('mousemove', handleMouseMove);
+                    document.removeEventListener('mouseup', handleMouseUp);
+                }
+            });
+        });
+    </script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

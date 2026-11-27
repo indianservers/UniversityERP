@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Department Reports</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-defer-offline-warmup="true" data-college-operation="reports">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>College Department Reports</h1><p>Export cohort figures for academic review and accreditation reporting.</p></div>
+        <a id="operation-back" class="ca-button secondary" href="./CollegeAcademics.html">College academics</a>
+    </header>
+    <p id="attendance-status" role="status" aria-live="polite" hidden></p>
+    <section class="ca-panel">
+        <form id="operation-filter" class="ca-fields">
+            <label>Academic year<select name="year" required></select></label>
+            <label>Curriculum<select name="curriculum"></select></label>
+            <button class="ca-button primary">Load report</button>
+            <button id="export-report" class="ca-button secondary" type="button" disabled>Download CSV</button>
+        </form>
+        <p>Pass rate uses published student–subject outcomes. Programme completion uses the configured completion policy. Placement figures come from the recorded cohort totals.</p>
+        <div id="operation-table" class="ca-table-scroll"></div>
+    </section>
+    <details id="placement-panel" class="ca-panel" hidden>
+        <summary>Record cohort placement outcomes</summary>
+        <form id="placement-form" class="ca-fields">
+            <label>Academic year<select name="year" required></select></label>
+            <label>Curriculum<select name="curriculum" required></select></label>
+            <label>Eligible students<input name="eligible" type="number" min="0" required></label>
+            <label>Students placed<input name="placed" type="number" min="0" required></label>
+            <label>Source or reference<input name="evidence" maxlength="255" required></label>
+            <button class="ca-button primary">Save outcomes</button>
+        </form>
+    </details>
+</main>
+<script type="module" src="./college-operations.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+[
+  {
+    "slot": "logo",
+    "file": "logo.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 805040,
+    "sha256": "c82df8fef88b94a084bdf506ee80610a62b0cc30d0047eac19ddd41576e314b8",
+    "upload_file": "logo.webp",
+    "upload_bytes": 472842,
+    "upload_sha256": "321c4fc991583f3f4b5f4aabf8532b0c3259752d087b6f984e1c690f53061403"
+  },
+  {
+    "slot": "header",
+    "file": "header.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1562571,
+    "sha256": "5fd986a026a05532866a8cb16f04c518457abc109ff18b492e0da472835ff3c5",
+    "upload_file": "header.webp",
+    "upload_bytes": 50624,
+    "upload_sha256": "3ccd8569a75547453d6e2cb93da96662e8b94a64a813eff5b123778a34e50cdb"
+  },
+  {
+    "slot": "left",
+    "file": "left.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1822811,
+    "sha256": "393ac9bebf4a1f10ae822eea6e92e56fa6f051b67788c77663269f2198237e3e",
+    "upload_file": "left.webp",
+    "upload_bytes": 118604,
+    "upload_sha256": "db679c9f2dfba9a28c4ce4b7b79ec9dcb3eefb223358fc07f6c05b3aca12fa66"
+  },
+  {
+    "slot": "footer",
+    "file": "footer.png",
+    "width": 2172,
+    "height": 724,
+    "bytes": 1492029,
+    "sha256": "08a4f6ce31212b694aeea37fa3365d8fa547c983e6afd540269788d4f3ff7d3a",
+    "upload_file": "footer.webp",
+    "upload_bytes": 73818,
+    "upload_sha256": "dc01aabff5060a28b81dc2aff485ba34f8b45588d602cfca307f088595c32e2e"
+  }
+]

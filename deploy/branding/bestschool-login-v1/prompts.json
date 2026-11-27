@@ -1,0 +1,26 @@
+{
+  "generator": "Built-in imagegen",
+  "generated_on": "2026-11-09",
+  "assets": [
+    {
+      "key": "logo",
+      "transparent": true,
+      "prompt": "Use case: logo-brand. Create a beautiful professional BestSchool platform logo asset for a school ERP login page. A crisp premium geometric open-book emblem subtly combined with the exact uppercase letters \"BS\", with one small warm gold guiding star above. Sophisticated emerald teal and white with a restrained gold accent, designed to read at 80 pixels on a dark navy background. Flat polished vector-like raster illustration, balanced confident rounded forms, exceptionally clean edges, centered generous padding, square 1:1 composition. Transparent background, no enclosing square or mockup, no full words, no watermark, no extra symbols. This is an original educational brand mark, not an imitation of any existing company logo."
+    },
+    {
+      "key": "header",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset: square header illustration for BestSchool school ERP login, shown at 132 by 132 pixels. Generate a refined premium 3D editorial emblem: an elegant ivory open book with emerald-teal page edges, a tiny warm gold star floating above, and a subtle luminous teal orbit suggesting discovery. Centered single sculptural object, beautiful soft lighting, matte tactile materials, deep midnight navy background matching #101827, restrained emerald and gold accents. Calm, modern, welcoming, impressive but minimal; large clear shapes, plenty of breathing room so square cropping never cuts the object. 1:1 square composition. No text, no letters, no logos, no watermark, no UI mockup."
+    },
+    {
+      "key": "left",
+      "transparent": false,
+      "prompt": "Use case: illustration-story. Asset: tall portrait background illustration for the left panel of BestSchool, a premium Indian school management platform login page. Create an exceptionally attractive sophisticated editorial 3D illustration of a welcoming modern school campus emerging from an elegant open book in the lower third, with warm lit windows, a few emerald trees, gently curving paths and very subtle gold learning sparks. Midnight navy, rich deep teal, emerald and warm gold, beautiful atmospheric lighting, softly detailed matte architectural forms, aspirational trustworthy education, refined rather than childish. Portrait 2:3 composition. IMPORTANT actual login interface overlays white school name and account information across the upper and middle center: keep the upper 55 percent and central vertical area spacious, dark navy and visually quiet for legibility. Place the beautiful campus and open book mainly along the lower edge and lower right, subtle tonal interest toward side edges. No people, no text, no labels, no watermark, no UI, no borders."
+    },
+    {
+      "key": "footer",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset: very wide short decorative footer banner for BestSchool login, displayed at 360 by 72 pixels, aspect ratio 5:1. Create an exquisite restrained education-themed panoramic illustration: an elegant flowing emerald and warm-gold ribbon of light across a deep midnight navy background, opening from a tiny sculptural ivory book at the far left into a subtle constellation and small guiding star at the far right. Fine layered paper-like curves, a very faint distant school silhouette along the bottom, premium modern editorial 3D finish, cohesive emerald/navy/gold visual identity, calm and polished. Keep the focal elements within the central horizontal strip so a wide 5:1 center crop preserves them. Wide panorama, not a square poster. No text, no lettering, no people, no watermark, no UI."
+    }
+  ]
+}

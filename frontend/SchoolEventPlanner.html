@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute Event Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="CampusOperations.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .ops-view-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 18px;
+        }
+
+        .ops-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(160px, 1fr));
+            gap: 14px;
+        }
+
+        .ops-highlight {
+            padding: 18px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(14, 165, 233, 0.08), rgba(124, 58, 237, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.18);
+        }
+
+        .ops-highlight h4 {
+            margin: 0 0 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.02rem;
+        }
+
+        .ops-highlight p {
+            margin: 0;
+            color: #64748b;
+        }
+
+        .ops-event-card-list,
+        .ops-task-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .ops-event-card,
+        .ops-task-card {
+            padding: 16px;
+            border-radius: 18px;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            background: rgba(248, 250, 252, 0.92);
+        }
+
+        .ops-event-card.is-active {
+            border-color: rgba(14, 165, 233, 0.42);
+            box-shadow: 0 14px 26px rgba(14, 165, 233, 0.1);
+        }
+
+        .ops-event-card-head,
+        .ops-split-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .ops-meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .ops-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .ops-detail-box {
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(248, 250, 252, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+        }
+
+        .ops-detail-box strong,
+        .ops-detail-box span {
+            display: block;
+        }
+
+        .ops-detail-box span {
+            color: #64748b;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .ops-detail-box strong {
+            color: #0f172a;
+            font-size: 0.98rem;
+        }
+
+        .ops-progress {
+            margin-top: 10px;
+        }
+
+        .ops-progress-track {
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.2);
+            overflow: hidden;
+        }
+
+        .ops-progress-fill {
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #0ea5e9, #22c55e);
+        }
+
+        .ops-empty-panel {
+            padding: 28px 18px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media (max-width: 1100px) {
+            .ops-view-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ops-kpi-grid {
+                grid-template-columns: repeat(2, minmax(160px, 1fr));
+            }
+        }
+
+        @media (max-width: 680px) {
+            .ops-kpi-grid,
+            .ops-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="logo-area">
+            <i class="ph ph-calendar-plus" style="font-size:1.8rem;color:#7c3aed;"></i>
+            <div>
+                <h2>Institute Event Calendar</h2>
+                <p class="ops-subtle">View institute occasions, celebrations, holidays, meetings, and execution readiness from one board.</p>
+            </div>
+        </div>
+        <div class="actions">
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+            <a href="SchoolEventPlannerManage.html" class="nav-link"><i class="ph ph-pencil-simple-line"></i> Manage Events</a>
+            <a href="index.html" class="nav-link"><i class="ph ph-house"></i> Home</a>
+        </div>
+    </header>
+
+    <main class="ops-shell">
+        <section class="ops-hero">
+            <div>
+                <p class="ops-eyebrow">Event Operations Board</p>
+                <h1>Track annual day, Independence Day, farewell, PTM, exams, and every institute event with live task readiness</h1>
+                <p class="ops-copy">This page is for viewing and monitoring. Filter real events, open any event, check coordinator, audience, venue, budget, checklist, and task completion without entering edit mode.</p>
+                <div class="ops-meta-pills">
+                    <span class="ops-pill"><i class="ph ph-flag-banner"></i> National days</span>
+                    <span class="ops-pill"><i class="ph ph-microphone-stage"></i> Annual day & cultural</span>
+                    <span class="ops-pill"><i class="ph ph-users-three"></i> PTM & meetings</span>
+                    <span class="ops-pill"><i class="ph ph-notepad"></i> Exams & academic events</span>
+                </div>
+            </div>
+            <div class="ops-kpi-grid">
+                <article class="ops-metric"><span>Total Events</span><strong id="event-total">0</strong></article>
+                <article class="ops-metric"><span>Pipeline</span><strong id="event-pipeline">0</strong></article>
+                <article class="ops-metric"><span>Upcoming</span><strong id="event-upcoming">0</strong></article>
+                <article class="ops-metric"><span>Overdue Tasks</span><strong id="event-overdue">0</strong></article>
+            </div>
+        </section>
+
+        <section class="ops-card">
+            <div class="ops-card-head">
+                <div>
+                    <h3><i class="ph ph-funnel"></i> Filter Events</h3>
+                    <p>Search by event title, venue, coordinator, status, or month.</p>
+                </div>
+                <div class="ops-filter-row">
+                    <input id="event-search" class="ops-input" type="text" placeholder="Search Independence Day, Annual Day, PTM, Hall, Coordinator">
+                    <select id="event-filter-status" class="ops-select">
+                        <option value="">All Status</option>
+                        <option value="planning">Planning</option>
+                        <option value="approval">Approval</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <input id="event-filter-month" class="ops-input" type="month">
+                    <button class="btn btn-secondary" id="event-refresh-btn"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="ops-highlight">
+                <h4>Usage</h4>
+                <p>Use this board for viewing only. For adding new events, editing descriptions, assigning tasks, or deleting records, open <strong>Manage Events</strong>.</p>
+            </div>
+        </section>
+
+        <section class="ops-view-grid">
+            <article class="ops-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-calendar-blank"></i> Event Schedule Board</h3>
+                        <p>Open an event to see its full operational detail.</p>
+                    </div>
+                    <span class="ops-pill" id="events-loaded-count">0 events</span>
+                </div>
+                <div class="ops-event-card-list" id="events-board"></div>
+            </article>
+
+            <aside class="ops-sidebar-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-binoculars"></i> Selected Event</h3>
+                        <p>Quick operational snapshot for the selected event.</p>
+                    </div>
+                    <span class="ops-pill" id="selected-event-status">No event</span>
+                </div>
+                <div id="selected-event-panel" class="ops-empty-panel">Select an event from the board to view details.</div>
+            </aside>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="SchoolEventPlanner.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

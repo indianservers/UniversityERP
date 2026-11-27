@@ -1,0 +1,20 @@
+<resources>
+    <style name="Theme.BestSchool" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#0755F4</item>
+        <item name="android:colorControlActivated">#0755F4</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F4F7FB</item>
+        <item name="android:navigationBarColor">#123D67</item>
+        <item name="android:windowBackground">#F4F7FB</item>
+    </style>
+    <style name="PopupDatePickerTheme" parent="android:style/Theme.Material.Light">
+        <item name="android:colorAccent">#0755F4</item>
+        <item name="android:datePickerStyle">@style/PopupDatePickerWidget</item>
+    </style>
+    <style name="PopupDatePickerWidget" parent="android:style/Widget.Material.Light.DatePicker">
+        <item name="android:datePickerMode">spinner</item>
+        <item name="android:calendarViewShown">false</item>
+        <item name="android:spinnersShown">true</item>
+    </style>
+</resources>

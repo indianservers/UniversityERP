@@ -1,0 +1,80 @@
+// Browser acceptance with real QA roster data. Save/decision requests are intercepted: no marks are changed.
+const fs=require('fs');
+const path=require('path');
+const assert=require('node:assert/strict');
+let playwright;
+try{playwright=require('playwright');}catch{playwright=require('C:/Users/Sai Satish/AppData/Local/npm-cache/_npx/420ff84f11983ee5/node_modules/playwright');}
+const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts','mastering-marks-workspace');
+fs.mkdirSync(out,{recursive:true});
+(async()=>{
+ const browser=await playwright.chromium.launch();
+ try{
+  const context=await browser.newContext({viewport:{width:1440,height:1000}});
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'artifacts/ten-school-qa/manifest.json')));
+  const login=await context.request.post('http://127.0.0.1:5218/api/auth/login',{data:{username:'qa_admin',password:manifest.password}});assert(login.ok(),'QA login');
+  const page=await context.newPage(),errors=[],checks=[];
+  page.on('pageerror',error=>errors.push(error.message));page.on('dialog',d=>d.accept());
+  const dist=path.join(out,'dist');fs.cpSync(path.join(root,'frontend/dist'),dist,{recursive:true});
+  await page.route('http://127.0.0.1:5218/**',async route=>{
+   const url=new URL(route.request().url());if(url.pathname.startsWith('/api/'))return route.continue();
+   const local=path.resolve(dist,'.'+decodeURIComponent(url.pathname));
+   if(!local.startsWith(dist+path.sep)||!fs.existsSync(local)||fs.statSync(local).isDirectory())return route.continue();
+   const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
+   return route.fulfill({contentType:types[path.extname(local)]||'application/octet-stream',body:fs.readFileSync(local)});
+  });
+  await page.goto('http://127.0.0.1:5218/MasteringMarks.html');await page.locator('#mm-next-missing').waitFor();
+  await page.selectOption('#mm-course',{label:'Class 1'});await page.waitForFunction(()=>document.querySelector('#mm-exam').options.length>1);
+  if(!await page.locator('#mm-section').inputValue())await page.selectOption('#mm-section',{index:1});
+  await page.selectOption('#mm-exam',{index:1});await page.locator('#mm-load-hint').waitFor({state:'visible'});
+  await page.click('#mm-load-marksheet');await page.locator('.mm-score').first().waitFor();
+  const scope=await page.evaluate(()=>Object.fromEntries(['course','section','exam'].map(k=>[k,document.querySelector('#mm-'+k).value])));
+  scope.academic_year=(await page.locator('#mm-current-year-note').textContent()).replace('Current Academic Year: ','').trim();
+  const correctionList=await context.request.get('http://127.0.0.1:5218/api/marks/corrections?'+new URLSearchParams(scope));assert(correctionList.ok(),'Live correction endpoint');assert(Array.isArray((await correctionList.json()).requests));
+  const input=page.locator('#mm-grid .mm-score').first();const original=await input.inputValue();
+  await input.fill('');await page.click('#mm-next-missing');assert.equal(await input.evaluate(el=>el===document.activeElement),true);await input.fill(original);checks.push('Next missing cell navigation');
+  await input.fill('999999');await page.click('#mm-errors');await page.locator('.mm-error-link').first().click();
+  assert.equal(await page.locator('.mm-score[aria-invalid=true]').count(),1);checks.push('Clickable validation list focuses invalid cell');
+  await page.locator('.mm-score[aria-invalid=true]').fill(original==='12'?'13':'12');
+  await page.waitForFunction(()=>document.querySelector('#mm-draft-status').textContent.includes('saved'));
+  const id=await input.getAttribute('data-row'),field=await input.getAttribute('data-field');
+  await page.selectOption('#mm-subject-focus',{index:1});assert(await page.locator('.mm-subject-completion').first().textContent());
+  await page.click('#mm-density');assert.equal(await page.locator('#mm-density').getAttribute('aria-pressed'),'true');checks.push('Subject focus, per-subject completion and compact rows');
+  const templateDownload=page.waitForEvent('download');await page.click('#mm-template');await(await templateDownload).saveAs(path.join(out,'marks-template.xlsx'));checks.push('Blank Excel template download');
+  await page.reload();await page.locator('#mm-next-missing').waitFor();await page.waitForFunction(()=>document.querySelector('#mm-exam').value!=='');
+  assert.equal(await page.locator('#mm-exam').inputValue(),scope.exam);await page.click('#mm-load-marksheet');await page.locator('#mm-dialog-title').filter({hasText:'Recover unsaved draft'}).waitFor();
+  await page.getByRole('button',{name:'Review recovery',exact:true}).click();await page.getByRole('button',{name:'Apply reviewed choices',exact:true}).click();
+  assert.equal(await page.locator(`#mm-grid input[data-row="${id}"][data-field="${field}"]`).inputValue(),original==='12'?'13':'12');checks.push('Remembered selection and unsaved draft recovery');
+  await page.route('**/api/marks/save',route=>route.fulfill({status:409,json:{detail:'Another staff member changed these marks.'}}));
+  const comparisonResponse=await context.request.get('http://127.0.0.1:5218/api/marks/list?'+new URLSearchParams(scope));const comparisonData=await comparisonResponse.json();comparisonData.marks.find(row=>String(row.id)===id)[field]=33;
+  await page.route('**/api/marks/list?**',route=>route.fulfill({json:comparisonData}));
+  await page.click('#mm-save');await page.getByRole('button',{name:'Compare with saved marks',exact:true}).click();
+  await page.selectOption('#mm-conflict-0','local');
+  await page.getByRole('button',{name:'Apply reviewed choices',exact:true}).click();checks.push('Conflict comparison keeps non-conflicting local edits');
+  await page.unroute('**/api/marks/list?**');
+  await page.unroute('**/api/marks/save');await page.route('**/api/marks/save',route=>{const payload=route.request().postDataJSON();return route.fulfill({json:{saved:payload.entries.map(e=>({id:e.id,version:'browser-test'})),workflow:{status:'draft',revision:1}}});});
+  await page.click('#mm-save');await page.locator('#mm-next-actions').waitFor({state:'visible'});assert.equal(new URL(await page.locator('#mm-next-report').getAttribute('href'),'http://localhost').searchParams.get('exam'),scope.exam);checks.push('Save status and contextual next actions');
+  await page.click('#mm-next-review');assert.equal(await page.locator('.mm-checklist li').count(),7);await page.getByRole('button',{name:'Close',exact:true}).click();checks.push('Combined submission checklist');
+  await page.setViewportSize({width:390,height:844});await page.locator('#mm-mobile-card .mm-score').first().waitFor();await page.click('#mm-mobile-next');assert.equal(await page.locator('#mm-mobile-prev').isEnabled(),true);checks.push('Mobile previous/next student navigation');
+  await page.screenshot({path:path.join(out,'mobile.png'),fullPage:true});
+  await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:path.join(out,'desktop.png'),fullPage:true});
+  await page.click('#mm-fullscreen');await page.waitForFunction(()=>!!document.fullscreenElement);await page.click('#mm-fullscreen');checks.push('Fullscreen entry mode');
+  await page.click('#mm-tools-toggle');
+  const subject=await page.locator('.mm-subject-completion').first().evaluate(el=>el.parentElement.querySelector('span').textContent);
+  await page.locator('#mm-import-file').setInputFiles({name:'invalid.csv',mimeType:'text/csv',buffer:Buffer.from(`Student ID,${subject}\nUNKNOWN-ID,999999`)});
+  const errorDownload=page.waitForEvent('download');await page.getByRole('button',{name:'Download errors',exact:true}).click();await(await errorDownload).saveAs(path.join(out,'import-errors.xlsx'));await page.getByRole('button',{name:'Close',exact:true}).click();checks.push('Rejected import entries download with correction reasons');
+  const reportHref=await page.locator('#mm-next-report').getAttribute('href'),analysisHref=await page.locator('#mm-next-analysis').getAttribute('href');
+  const actual=await context.request.get('http://127.0.0.1:5218/api/marks/list?'+new URLSearchParams(scope));assert(actual.ok());const data=await actual.json();
+  // A separate browser-only locked snapshot exercises the correction forms without changing school marks.
+  await page.route('**/api/marks/list?**',route=>route.fulfill({json:{...data,workflow:{...data.workflow,status:'locked'},can_approve:true}}));
+  const requests=[];let decided=false;
+  await page.route('**/api/marks/corrections?**',route=>route.fulfill({json:{requests}}));
+  await page.route('**/api/marks/corrections',route=>{const body=route.request().postDataJSON();assert.equal(body.course,scope.course);assert.equal(body.reason,'Rechecked paper total');requests.push({id:123,student:data.marks[0].name,subject:data.papers[0].name,old_value:data.marks[0].mark1,new_value:body.value,status:'pending',reason:body.reason,requested_by:'qa_admin',created_at:'Browser test'});return route.fulfill({json:{id:123,status:'pending'}});});
+  await page.route('**/api/marks/corrections/123/decision',route=>{const body=route.request().postDataJSON();assert.equal(body.action,'approve');assert(body.reason.length>=5);decided=true;return route.fulfill({json:{status:'approved'}});});
+  await page.click('#mm-load-marksheet');await page.waitForFunction(()=>document.querySelector('#mm-review-state').textContent==='Locked');
+  await page.click('#mm-corrections');await page.click('#mm-new-correction');await page.fill('#mm-correction-value',data.marks[0].mark1===98?'97':'98');await page.fill('#mm-correction-reason','Rechecked paper total');await page.getByRole('button',{name:'Submit request',exact:true}).click();
+  await page.getByRole('button',{name:'Review & approve',exact:true}).click();await page.fill('#mm-correction-decision','Checked signed paper');await page.getByRole('button',{name:'Approve & apply correction',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('#mm-dialog').open);assert(decided);checks.push('Locked-sheet correction request and administrator decision forms');
+  await page.goto('http://127.0.0.1:5218/'+reportHref);await page.waitForFunction(()=>document.querySelector('#pr-student').options.length>1);assert.equal(await page.locator('#pr-course').inputValue(),scope.course);assert.equal(await page.locator('#pr-section').inputValue(),scope.section);assert.deepEqual(await page.locator('#pr-exam-list input:checked').evaluateAll(inputs=>inputs.map(i=>i.value)),[scope.exam]);checks.push('Progress Report shortcut retains class, section and exam');
+  await page.goto('http://127.0.0.1:5218/'+analysisHref);await page.waitForFunction(()=>document.querySelector('#sa-section').options.length>0);assert.equal(await page.locator('#sa-course').inputValue(),scope.course);assert.equal(await page.locator('#sa-section').inputValue(),scope.section);assert.deepEqual(await page.locator('#ma-exam-picker input:checked').evaluateAll(inputs=>inputs.map(i=>i.dataset.exam)),[scope.exam]);checks.push('Marks Analysis shortcut retains class, section and exam');
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({checks,errors},null,2));console.log(JSON.stringify({checks,errors},null,2));
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error.message);process.exitCode=1;});

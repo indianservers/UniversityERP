@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - WhatsApp API Setup</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        body { margin: 0; background: linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%); font-family: 'Inter', sans-serif; color: #0f172a; }
+        .shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+        .topbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; margin-bottom: 22px; }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand-badge { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(37,99,235,.16), rgba(14,165,233,.14)); color: #2563eb; font-size: 1.55rem; }
+        .brand h1 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+        .brand p { margin: 4px 0 0; color: #64748b; }
+        .nav-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: #0f172a; background: rgba(255,255,255,.82); border: 1px solid rgba(148,163,184,.22); }
+        .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; margin-bottom: 24px; }
+        .card, .panel { background: #fff; border: 1px solid rgba(148,163,184,.22); border-radius: 24px; box-shadow: 0 24px 60px rgba(15,23,42,.08); }
+        .card { padding: 28px; }
+        .card h2 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+        .card p { margin: 12px 0 0; color: #475569; line-height: 1.65; }
+        .tip-list { padding: 24px; display: grid; gap: 12px; }
+        .tip { padding: 14px 16px; border-radius: 16px; background: #f8fbff; border: 1px solid rgba(37,99,235,.08); }
+        .tip strong { display: block; margin-bottom: 4px; color: #1d4ed8; }
+        .content { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 20px; align-items: start; }
+        .content > * { min-width: 0; }
+        .panel { padding: 24px; }
+        .panel h3 { margin: 0 0 18px; font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .form-group { display: grid; gap: 6px; }
+        .form-group label { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; font-weight: 700; }
+        .form-group input, .form-group textarea { width: 100%; box-sizing: border-box; border: 1px solid rgba(148,163,184,.22); border-radius: 14px; padding: 12px 14px; font: inherit; background: #fff; }
+        .form-group textarea { resize: vertical; min-height: 98px; }
+        .wide { grid-column: 1 / -1; }
+        .toggle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .toggle-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(148,163,184,.18); background: #f8fbff; }
+        .toggle-card input { width: 18px; height: 18px; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+        .btn { border: none; border-radius: 14px; padding: 12px 18px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }
+        .btn-secondary { background: #e2e8f0; color: #0f172a; }
+        .status { margin-top: 12px; color: #475569; }
+        [hidden] { display: none !important; }
+        .preview-card { border-radius: 22px; border: 1px solid rgba(37,99,235,.12); background: radial-gradient(circle at top right, rgba(37,99,235,.1), transparent 28%), #fff; padding: 22px; display: grid; gap: 16px; }
+        .preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+        .preview-badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 12px; background: rgba(37,99,235,.1); color: #1d4ed8; font-weight: 700; font-size: .82rem; }
+        .preview-list { display: grid; gap: 10px; }
+        .preview-item { padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(148,163,184,.16); background: #f8fbff; overflow-wrap: anywhere; }
+        .preview-item strong { color: #0f172a; display: block; margin-bottom: 4px; }
+        .preview-item span { color: #475569; font-size: .92rem; }
+        @media (max-width: 980px) { .hero, .content, .topbar, .form-grid, .toggle-grid { grid-template-columns: 1fr; } }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+<link href="priority-workspaces.css" rel="stylesheet"/><link href="ui-batch-three.css" rel="stylesheet"/></head>
+<body class="ui-batch-three ui-wa-setup ui-workspace">
+<div class="shell"><div class="topbar">
+            <div class="brand">
+                <div class="brand-badge"><i class="ph ph-whatsapp-logo"></i></div>
+                <div>
+                    <h1>WhatsApp API Setup</h1>
+                    <p>Connect your school's WhatsApp account and configure approved fee notifications.</p>
+                </div>
+            </div>
+            <a class="nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+<section aria-labelledby="wa-self-service-title" class="panel" style="margin-bottom:24px">
+<h2 id="wa-self-service-title">Connect your school’s WhatsApp</h2>
+<p>Authorize your school’s WhatsApp Business Account through Meta. Your credentials stay on the server.</p>
+<label for="wa-registration-pin">Six-digit registration PIN (new numbers only)</label>
+<input autocomplete="new-password" id="wa-registration-pin" inputmode="numeric" maxlength="6" type="password"/>
+<div class="actions">
+<button class="btn btn-primary" disabled="" id="wa-connect-meta" type="button">Connect with Meta</button>
+<button class="btn btn-secondary" hidden="" id="wa-cancel-meta" type="button">Cancel signup</button>
+<button class="btn btn-secondary" disabled="" id="wa-verify-meta" type="button">Verify connection</button>
+</div>
+<p aria-live="polite" id="wa-onboarding-status" role="status">Checking connection setup…</p>
+</section>
+
+<details class="b3-setup-help"><summary>Before you connect: approvals and messaging limits</summary><section class="hero">
+            <div class="card">
+                <h2>School WhatsApp messaging</h2>
+                <p>Connect through Meta above, then save the approved utility templates for payment confirmations and pending fee reminders. Connecting an account does not approve its display name, templates, or messaging limits; Meta must approve these before delivery can begin.</p>
+            </div>
+            <div class="panel tip-list">
+                <div class="tip"><strong>Payment confirmations</strong>Use an approved template with the student name, amount paid, and receipt number.</div>
+                <div class="tip"><strong>Pending fee reminders</strong>Use an approved template with the student name and outstanding balance.</div>
+                <div class="tip"><strong>Media preferences</strong>Image and PDF preferences are retained for future integrations. This sender currently supports text and fee templates.</div>
+            </div>
+</section></details>
+<details class="b3-advanced-settings"><summary>Messaging templates &amp; advanced settings</summary><section class="content">
+            <div class="panel">
+<h3>API Credentials &amp; Capabilities</h3>
+                <form id="whatsapp-settings-form">
+                    <div class="form-grid">
+                        <div class="form-group"><label for="wa-provider-name">Provider Name</label><input type="text" id="wa-provider-name" placeholder="Meta Cloud API / Interakt / Gupshup / AiSensy"></div>
+                        <div class="form-group"><label for="wa-api-base-url">API Base URL</label><input type="url" id="wa-api-base-url" placeholder="https://graph.facebook.com/..."></div>
+                        <div class="form-group"><label for="wa-instance-id">App ID</label><input type="text" id="wa-instance-id" placeholder="Instance or application id"></div>
+                        <div class="form-group"><label for="wa-business-account-id">Business Account ID</label><input type="text" id="wa-business-account-id" placeholder="Meta business account id"></div>
+                        <div class="form-group"><label for="wa-sender-phone">Meta Phone Number ID</label><input type="text" id="wa-sender-phone" placeholder="Phone number id or sender number"></div>
+                        <div class="form-group"><label for="wa-default-country-code">Default Country Code</label><input type="text" id="wa-default-country-code" placeholder="+91"></div>
+                        <div class="form-group wide"><label for="wa-access-token">Access Token / API Key</label><textarea id="wa-access-token" placeholder="Paste the WhatsApp provider token or API key"></textarea></div>
+                        <div class="form-group"><label for="wa-webhook-url">Webhook URL</label><input type="url" id="wa-webhook-url" placeholder="https://yourdomain.com/webhooks/whatsapp"></div>
+                        <div class="form-group"><label for="wa-status-callback-url">Status Callback URL</label><input type="url" id="wa-status-callback-url" placeholder="Delivery status callback URL"></div>
+                        <div class="form-group wide"><label for="wa-template-namespace">Template Namespace / Notes</label><input type="text" id="wa-template-namespace" placeholder="Optional namespace or provider template mapping"></div>
+                        <div class="form-group wide"><label>Supported Sending Modes</label><div class="toggle-grid"><label class="toggle-card"><input type="checkbox" id="wa-allow-text"> <span>Send Text Messages</span></label><label class="toggle-card"><input type="checkbox" id="wa-allow-image"> <span>Send Images</span></label><label class="toggle-card"><input type="checkbox" id="wa-allow-pdf"> <span>Send PDF Files</span></label></div></div>
+                        <div class="form-group wide"><label for="wa-media-notes">Media Routing Notes</label><textarea id="wa-media-notes" placeholder="Optional notes about image upload endpoints, PDF limits, CDN path, signed URLs, or media approval rules"></textarea></div>
+                    </div>
+                    <h3>Fee notifications</h3>
+                    <p>Meta approved utility templates are required. Payment body parameters: student name, amount paid, receipt number. Pending fee body parameters: student name, balance. Messages use the student's registered mobile number.</p>
+                    <div class="form-grid">
+                        <label><input type="checkbox" id="wa-payment-enabled"> Send payment confirmation automatically</label>
+                        <label><input type="checkbox" id="wa-pending-enabled"> Enable pending fee reminders</label>
+                        <div class="form-group"><label for="wa-payment-template">Approved payment template name</label><input id="wa-payment-template" type="text"></div>
+                        <div class="form-group"><label for="wa-pending-template">Approved pending fee template name</label><input id="wa-pending-template" type="text"></div>
+                        <div class="form-group"><label for="wa-template-language">Template language code</label><input id="wa-template-language" type="text" placeholder="en_US"></div>
+                    </div>
+                    <section id="wa-college-templates" hidden>
+                        <h3>College notifications</h3>
+                        <p>Use approved templates with three body parameters in order: student name, date or exam name, and attendance or marks details.</p>
+                        <div class="form-grid">
+                            <div class="form-group"><label for="wa-college-daily">Daily absences template name</label><input id="wa-college-daily" type="text" pattern="[a-z0-9_]+"></div>
+                            <div class="form-group"><label for="wa-college-subject">Subject-wise attendance template name</label><input id="wa-college-subject" type="text" pattern="[a-z0-9_]+"></div>
+                            <div class="form-group"><label for="wa-college-marks">Published marks template name</label><input id="wa-college-marks" type="text" pattern="[a-z0-9_]+"></div>
+                        </div>
+                    </section>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary erp-action-save"><i class="ph ph-floppy-disk"></i> Save WhatsApp Setup</button>
+                        <button type="button" class="btn btn-secondary" id="wa-refresh-btn"><i class="ph ph-arrow-clockwise"></i> Reload Saved Settings</button>
+                    </div>
+                    <div id="wa-settings-status" class="status"></div>
+                </form>
+            </div>
+            <div class="preview-card">
+                <div class="preview-head">
+                    <div>
+                        <h3 style="margin:0;font-family:'Outfit',sans-serif;font-size:1.3rem;">Readiness Snapshot</h3>
+                        <p style="margin:8px 0 0;color:#64748b;">Saved settings are used for WhatsApp delivery.</p>
+                    </div>
+                    <span class="preview-badge"><i class="ph ph-plugs-connected"></i> Stored in Database</span>
+                </div>
+                <div class="preview-list">
+                    <div class="preview-item"><strong id="wa-preview-provider">Provider not set</strong><span id="wa-preview-url">API base URL will appear here</span></div>
+                    <div class="preview-item"><strong>Delivery Modes</strong><span id="wa-preview-capabilities">Text, image, and PDF support summary will appear here</span></div>
+                    <div class="preview-item"><strong>Sender Identity</strong><span id="wa-preview-sender">Sender number and business account details will appear here</span></div>
+                    <div class="preview-item"><strong>Callbacks</strong><span id="wa-preview-webhooks">Webhook and status callback URLs will appear here</span></div>
+                </div>
+            </div>
+</section></details>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="WhatsAppApiSetup.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+<script src="ui-batch-three.mjs" type="module"></script></body>
+</html>

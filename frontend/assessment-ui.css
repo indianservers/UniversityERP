@@ -1,0 +1,122 @@
+/* Shared assessment presentation. Screen-only: report printing keeps each page's original rules. */
+@media screen {
+body.assessment-ui {
+    --text-main: #14213e; --text-muted: #485b7e; --primary: #164df4;
+    --border-glass: #d6dffd; --input-bg: #fff; --input-color: #172442;
+    --bg-main: #f8faff; --bg-card: #fff; --border-color: #d5dff2;
+    --text-primary: #14213e; --text-secondary: #485b7e;
+    color-scheme: light;
+    background: radial-gradient(ellipse at 65% 0,#eef1ff,transparent 45%),#fcfdff !important;
+    color: #14213e !important; font-family: Inter, sans-serif;
+}
+body.assessment-ui :is(.cw-school-strip,.erp-page-purpose,.admin-container,.grades-shell,.app-shell,.app-grid,.progress-layout,.cem-shell,.cem-topbar) { width: min(1440px,calc(100% - 64px)); margin-inline: auto; }
+body.assessment-ui :is(.admin-container,.admin-content,.main-content,.app-shell,.app-grid) { background: transparent !important; }
+body.assessment-ui .admin-container { padding: 0 !important; }
+body.assessment-ui .admin-content { padding: 0 !important; }
+body.assessment-ui .cw-school-strip.erp-page-topbar { background: transparent !important; border: 0 !important; border-bottom: 1px solid #e0e6f7 !important; border-radius: 0; box-shadow: none !important; padding: 8px 6px; margin-top: 0; min-height: 64px; }
+body.assessment-ui .cw-school-brand h2 { font-size: 18px; color: #101c3c !important; -webkit-text-fill-color: #101c3c !important; }
+body.assessment-ui .cw-school-brand p { color: #0644e9 !important; -webkit-text-fill-color: #0644e9 !important; letter-spacing: .1em; font-size: 11px; }
+body.assessment-ui .cw-school-brand span { color: #43567b !important; }
+body.assessment-ui .cw-school-logo { border-radius: 10px; background: #fff; border: 1px solid #e2e7f5; color: #164df4; box-shadow: 0 3px 7px #163c8f16; }
+body.assessment-ui :is(.erp-nav-chip,.erp-compact-index__toggle,.cem-back) { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(160deg,#3875ff,#0934d6) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 1px solid #2356ee !important; border-radius: 10px; box-shadow: 0 4px 7px #164df423; min-height: 38px; font-size: 13px; font-weight: 700; padding: 9px 16px; }
+body.assessment-ui .erp-page-purpose { position: relative; overflow: hidden; margin-top: 12px; margin-bottom: 14px; border: 1px solid #cbd7ff !important; border-radius: 13px; padding: 12px 22px; background: linear-gradient(115deg,#f7f8ff 8%,#e7efff 60%,#dbe9ff) !important; box-shadow: 0 4px 10px #315ae417; }
+body.assessment-ui :is(.app-shell,.app-grid) .erp-page-purpose { width: 100%; }
+.assessment-purpose-copy { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.assessment-purpose-icon { width: 52px; height: 50px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0; font-size: 29px; color: #164df4; background: linear-gradient(145deg,#eff3ff,#d9e2ff); box-shadow: 0 3px 5px #183b8c12; }
+body.assessment-ui .erp-page-purpose h1 { color: #101c3c !important; -webkit-text-fill-color: #101c3c !important; font-size: 23px; font-weight: 800; letter-spacing: -.5px; }
+body.assessment-ui .erp-page-purpose p { color: #43567b !important; -webkit-text-fill-color: #43567b !important; font-size: 13px; }
+body.assessment-ui .erp-page-purpose__actions .erp-nav-chip { background: linear-gradient(155deg,#637ecb,#2d47a5) !important; border-color: #667fcc !important; }
+body.assessment-ui .erp-breadcrumbs { width: 100%; max-width: none; margin: 0 0 12px; padding: 8px 16px; background: linear-gradient(100deg,#f8faff,#dce9fc); border: 1px solid #d6e1f7; border-radius: 11px; color: #43567b; font-size: 13px; }
+body.assessment-ui :is(.settings-card,.flat-card,.glass-panel,.panel,.filter-card,.chart-card,.data-card,.chart-mini-card,.comparison-card,.narrative-card,.rules-card,.student-list-card,.cem-panel,.cem-chart-card) { color: #14213e !important; background: linear-gradient(120deg,#fff,#f9fbff) !important; border: 1px solid #ccd8f7 !important; border-radius: 14px !important; box-shadow: 0 5px 12px #1f3c7f09 !important; }
+body.assessment-ui :is(.hero-card,.hero-side,.grades-hero,.controls-hero,.exam-hero,.hero-panel) { color: #14213e !important; background: linear-gradient(115deg,#f7f8ff,#e4edff) !important; border-color: #ccd8f7 !important; border-radius: 14px; box-shadow: 0 5px 12px #1f3c7f09; }
+body.assessment-ui :is(.pane-header,.card-header,.panel-header-row,.card-head,.cem-panel-head) { color: #14213e !important; background: transparent !important; border-bottom-color: #e2e8f5 !important; }
+body.assessment-ui :is(h1,h2,h3,h4) { color: #14213e !important; -webkit-text-fill-color: #14213e !important; text-shadow: none !important; }
+body.assessment-ui :is(h2,h3,h4) i { color: #164df4 !important; -webkit-text-fill-color: #164df4 !important; }
+body.assessment-ui :is(.pane-header,.card-header) h2 { font-size: 24px; letter-spacing: -.5px; }
+body.assessment-ui :is(.card-header,.card-head,.panel-header-row) h3 { font-size: 18px; letter-spacing: -.3px; }
+body.assessment-ui :is(p,label,.helper-text,.grid-note,.filter-hint,.sub,.hero-subtitle,.panel-copy,.narrative-body,.compare-note,.empty-state,.analysis-empty-state,.empty-hint,.cem-empty) { color: #485b7e !important; -webkit-text-fill-color: #485b7e !important; }
+body.assessment-ui :is(.text-slate-400,.text-slate-500,.text-slate-600) { color: #536585 !important; }
+body.assessment-ui :is(.filter-bar,.filter-card,.analysis-filter) { background: linear-gradient(120deg,#fff,#f9fbff) !important; border-radius: 13px !important; border-color: #ccd8f7 !important; }
+body.assessment-ui :is(.filter-group,.form-group) label { font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: none; }
+body.assessment-ui input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']), body.assessment-ui select, body.assessment-ui textarea { background: linear-gradient(#fff,#f5f7fc) !important; color: #172442 !important; -webkit-text-fill-color: #172442 !important; border: 1px solid #bccbe4 !important; border-radius: 8px !important; box-shadow: 0 2px 4px #1425480a; font-family: inherit; font-size: 13px; font-weight: 500 !important; }
+body.assessment-ui select { appearance: auto !important; -webkit-appearance: auto !important; min-height: 36px; cursor: pointer; }
+body.assessment-ui select option { color: #172442 !important; background: #fff !important; }
+body.assessment-ui input::placeholder,body.assessment-ui textarea::placeholder { color: #617397 !important; -webkit-text-fill-color: #617397 !important; opacity: 1; }
+body.assessment-ui :is(input,select,textarea,button,a):focus-visible { outline: 3px solid #89a8ff !important; outline-offset: 3px; }
+body.assessment-ui :is(.btn,.btn-modern,.btn-analyze,.btn-export-pdf,.cem-action,.toolbar-mini) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 8px 16px; border: 1px solid #cbd6ef !important; border-radius: 10px !important; background: linear-gradient(#f2f5fc,#dce4f3) !important; color: #233758 !important; -webkit-text-fill-color: #233758 !important; font: 700 13px Inter,sans-serif; box-shadow: 0 3px 5px #183c7914 !important; transition: filter .15s,transform .15s; cursor: pointer; }
+body.assessment-ui :is(.btn-primary,.btn-analyze,.btn-generate) { background: linear-gradient(155deg,#3975ff,#1643da) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border-color: #2459ef !important; }
+body.assessment-ui :is(.btn-success,[onclick*='saveMarks'],[onclick*='saveRule'],#mg-save-btn) { background: linear-gradient(#16b22b,#008c17) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border-color: #0ca129 !important; }
+body.assessment-ui .btn-danger { background: linear-gradient(#ff434c,#e50016) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border-color: #ee1d31 !important; }
+body.assessment-ui :is(.btn,.btn-modern,.cem-action) i { color: inherit !important; -webkit-text-fill-color: currentColor !important; font-size: 18px; }
+body.assessment-ui button:hover:not(:disabled) { filter: brightness(1.04); }
+body.assessment-ui button:disabled { opacity: .5; cursor: not-allowed; }
+body.assessment-ui :is(.tab-nav,.tab-bar,.analysis-tabs,.subtab-row,.addons-tab-nav,.scope-selector) { background: #eef3ff !important; border-color: #d6dff5 !important; border-radius: 12px; }
+body.assessment-ui :is(.tab-btn,.tab-item,.analysis-tab,.analysis-subtab,.addons-tab-btn,.scope-btn,.preset-btn,.btn-chip) { color: #43567b !important; -webkit-text-fill-color: #43567b !important; border-color: #d4dff4 !important; border-radius: 9px; }
+body.assessment-ui :is(.tab-btn,.tab-item,.analysis-tab,.analysis-subtab,.addons-tab-btn,.scope-btn,.preset-btn,.btn-chip).active { background: linear-gradient(110deg,#3473f1,#6234ee) !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border-color: #4e62ee !important; box-shadow: 0 3px 6px #3558e324; }
+body.assessment-ui :is(.stat-box,.kpi-tile,.kpi-card,.summary-card,.proficiency-stat,.executive-fact,.info-card,.cem-summary-grid > div) { background: linear-gradient(115deg,#f8fbff,#e1efff) !important; border: 1px solid #c5d9ff !important; border-radius: 13px !important; color: #14213e !important; box-shadow: 0 4px 8px #234c9d09; }
+body.assessment-ui :is(.stat-box,.kpi-tile,.kpi-card,.summary-card,.proficiency-stat,.executive-fact,.info-card):nth-child(3n+2) { background: linear-gradient(115deg,#fafaff,#e8e5ff) !important; border-color: #d8d1ff !important; }
+body.assessment-ui :is(.stat-box,.kpi-tile,.kpi-card,.summary-card,.proficiency-stat,.executive-fact,.info-card):nth-child(3n) { background: linear-gradient(115deg,#f6fffd,#def8f5) !important; border-color: #bdece7 !important; }
+body.assessment-ui :is(.stat-label,.kpi-tile .label,.kpi-card .label,.summary-card .label) { color: #485b7e !important; }
+body.assessment-ui :is(.stat-value,.kpi-tile .value,.kpi-card .value,.summary-card strong,.stat-banner) { color: #14213e !important; -webkit-text-fill-color: #14213e !important; }
+body.assessment-ui :is(.hero-chip,.hero-badge,.mini-chip,.mode-pill,.cem-year-chip,.cem-count) { background: #e5edff !important; color: #153e92 !important; border-color: #c8d7ff !important; border-radius: 20px; }
+body.assessment-ui :is(.insight-card,.selection-card,.compare-note,.filter-shell-summary,.student-picker,.course-picker,.exam-selector,.cem-collapse-panel) { background: #f6f9ff !important; color: #233758 !important; border-color: #d6e0f5 !important; }
+body.assessment-ui :is(.student-picker-head,.student-picker-body,.course-checklist,.exam-checklist,.student-modal__head,.student-modal__panel) { background: #f9fbff !important; color: #233758 !important; border-color: #d6e0f5 !important; }
+body.assessment-ui :is(.data-table,.marks-table,.heat-table,.mini-table,.rules-table-wrap table) { color: #172442 !important; border-color: #d5dff2 !important; }
+body.assessment-ui :is(.data-table,.marks-table,.heat-table,.mini-table,.rules-table-wrap table) th { background: linear-gradient(110deg,#dfe8ff,#d6dafa) !important; color: #163178 !important; -webkit-text-fill-color: #163178 !important; border-color: #ccd7ee !important; text-transform: none; font-size: 12px; }
+body.assessment-ui :is(.data-table,.marks-table,.heat-table,.mini-table,.rules-table-wrap table) td { background: #fcfdff !important; color: #172442 !important; -webkit-text-fill-color: #172442 !important; border-color: #e3e8f1 !important; }
+body.assessment-ui :is(.data-table,.marks-table,.heat-table,.mini-table,.rules-table-wrap table) tr:nth-child(even) td { background: #f5f8fe !important; }
+body.assessment-ui :is(.ag-theme-quartz-dark,.ag-theme-quartz,.ag-theme-alpine,.ag-theme-alpine-dark) {
+    --ag-background-color: #fcfdff; --ag-foreground-color: #172442; --ag-data-color: #172442;
+    --ag-header-background-color: #dfe7ff; --ag-header-foreground-color: #163178;
+    --ag-odd-row-background-color: #f5f8fe; --ag-row-hover-color: #eaf0ff;
+    --ag-border-color: #d0dbef; --ag-secondary-border-color: #e3e8f1;
+    --ag-selected-row-background-color: #e1eaff; --ag-input-focus-border-color: #3975ff;
+    --ag-control-panel-background-color: #f5f8fe; --ag-font-family: Inter,sans-serif;
+    border: 1px solid #ccd8f7 !important; border-radius: 12px; overflow: hidden;
+}
+body.assessment-ui .ag-header-cell-label { font-weight: 700; }
+body.assessment-ui .ag-cell { color: #172442 !important; }
+body.assessment-ui .ag-root-wrapper { background: #fcfdff !important; border-color: #d0dbef !important; }
+body.assessment-ui .erp-company-footer.erp-support-footer { width: min(1440px,calc(100% - 64px)); background: #edf1f8 !important; border: 1px solid #e5eaf4; color: #233758 !important; box-shadow: none !important; border-radius: 10px; padding: 10px 16px; font-size: 11px; margin: 16px auto 10px; }
+body.assessment-ui .erp-company-footer__inner { width: 100%; max-width: none; margin: 0; padding: 0; background: transparent !important; box-shadow: none !important; border: 0 !important; }
+body.assessment-ui .erp-company-footer :is(span,strong) { color: #233758 !important; }
+body.assessment-ui .erp-company-footer a { color: #1143ed !important; }
+body.assessment-ui .theme-fab-panel { background: #fff !important; color: #14213e !important; border-color: #ccd8f7 !important; }
+body.assessment-ui #mastering-marks { height: auto !important; min-height: 0; }
+body.assessment-ui .cem-topbar { background: transparent !important; border-bottom: 1px solid #e0e6f7; box-shadow: none; }
+body.assessment-ui .cem-brand-mark { color: #164df4; background: #e0eaff; border-radius: 12px; }
+body.assessment-ui :is(.cem-class-item,.cem-exam-item,.cem-student-item) { background: #f6f9ff; color: #233758; border-color: #d6e0f5; }
+body.assessment-ui :is(.cem-class-item,.cem-exam-item,.cem-student-item).is-active { color: #fff; background: linear-gradient(110deg,#3473f1,#6234ee); }
+@media (max-width: 1100px) {
+    body.assessment-ui :is(.cw-school-strip,.erp-page-purpose,.admin-container,.grades-shell,.app-shell,.app-grid,.progress-layout,.cem-shell,.cem-topbar) { width: calc(100% - 32px); }
+    body.assessment-ui .erp-page-purpose { flex-wrap: wrap; gap: 14px; }
+    body.assessment-ui .erp-page-purpose__actions { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+    body.assessment-ui :is(.cw-school-strip,.erp-page-purpose,.admin-container,.grades-shell,.app-shell,.app-grid,.progress-layout,.cem-shell,.cem-topbar) { width: calc(100% - 20px); }
+    body.assessment-ui .cw-school-strip { flex-direction: column; align-items: stretch; }
+    body.assessment-ui .cw-school-brand h2 { font-size: 15px; }
+    body.assessment-ui .erp-page-purpose { padding: 12px; }
+    body.assessment-ui .erp-page-purpose h1 { font-size: 20px; }
+    .assessment-purpose-icon { width: 42px; height: 44px; font-size: 25px; }
+    .assessment-purpose-copy { gap: 10px; }
+    body.assessment-ui .erp-page-purpose__actions { gap: 6px; }
+    body.assessment-ui .erp-page-purpose__actions .erp-nav-chip { font-size: 11px; padding: 8px 10px; }
+    body.assessment-ui .action-bar { flex-wrap: wrap; gap: 10px; }
+    body.assessment-ui .erp-company-footer.erp-support-footer { width: calc(100% - 20px); }
+}
+}
+@media screen {
+body.assessment-ui > .erp-breadcrumbs { width: min(1440px,calc(100% - 64px)); margin-inline: auto; }
+body.assessment-ui #mastering-marks .filter-bar { padding: 16px 18px; flex-wrap: wrap; align-items: flex-end; }
+body.assessment-ui #mastering-marks .filter-group { flex: 1; min-width: 160px; }
+body.assessment-ui #mastering-marks .filter-group select { width: 100%; }
+body.assessment-ui #mastering-marks .pane-header { margin-bottom: 14px; }
+body.assessment-ui #mastering-marks .btn-secondary, body.assessment-ui #mastering-marks .btn-secondary * { color: #233758 !important; -webkit-text-fill-color: #233758 !important; }
+body.assessment-ui .btn-secondary:disabled { color: #43567b !important; -webkit-text-fill-color: #43567b !important; opacity: .65; }
+body.assessment-ui select { box-shadow: 0 2px 4px #1425480a !important; }
+body.assessment-ui select[multiple] { appearance: none !important; -webkit-appearance: none !important; }
+body.assessment-ui .cem-search input { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+@media (max-width: 1100px) { body.assessment-ui > .erp-breadcrumbs { width: calc(100% - 32px); } }
+@media (max-width: 640px) { body.assessment-ui > .erp-breadcrumbs { width: calc(100% - 20px); } }
+}

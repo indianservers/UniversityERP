@@ -1,0 +1,19 @@
+{
+  "version": "1.1.0",
+  "type": "small-icon-library",
+  "basePath": "/assets/visual-library/icons/",
+  "assets": [
+    { "name": "Fee Payment", "file": "fee-payment.svg", "recommendedUse": "Fee collection and receipt screens" },
+    { "name": "Fee Report", "file": "fee-report.svg", "recommendedUse": "Fee reports, audit logs, cashbook summaries" },
+    { "name": "Student", "file": "student.svg", "recommendedUse": "Student profile, search, admissions, parent pages" },
+    { "name": "Attendance", "file": "attendance.svg", "recommendedUse": "Student and faculty attendance pages" },
+    { "name": "Academics", "file": "academics.svg", "recommendedUse": "Marks, grades, exams, progress reports" },
+    { "name": "Communication", "file": "communication.svg", "recommendedUse": "SMS, WhatsApp, Telegram, message queue pages" },
+    { "name": "Transport", "file": "transport.svg", "recommendedUse": "Transport management pages" },
+    { "name": "Hostel", "file": "hostel.svg", "recommendedUse": "Hostel management pages" },
+    { "name": "Admin", "file": "admin.svg", "recommendedUse": "Administration and setup pages" },
+    { "name": "Security", "file": "security.svg", "recommendedUse": "Login, users, transfer, and access-control pages" },
+    { "name": "Analytics", "file": "analytics.svg", "recommendedUse": "Statistics and intelligence dashboards" },
+    { "name": "Settings", "file": "settings.svg", "recommendedUse": "Configuration and integration setup pages" }
+  ]
+}

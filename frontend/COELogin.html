@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>COE Sign In</title>
+    <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="./coe.css">
+    <script type="module" src="./coe-login.js"></script>
+</head>
+<body class="coe-login">
+    <main class="coe-login-layout">
+        <section class="coe-login-brand" aria-labelledby="app-name">
+            <span class="brand-mark"><i class="ph ph-graduation-cap" aria-hidden="true"></i></span>
+            <h1 id="app-name">Examination Control</h1>
+            <p>Manage exam papers, answer scripts, evaluations, and results.</p>
+        </section>
+        <section class="coe-login-form" aria-labelledby="sign-in">
+            <h2 id="sign-in">Staff sign in</h2>
+            <form id="coe-sign-in" method="post">
+                <label>Institute code<input name="school_code" autocomplete="organization" required></label>
+                <label>Username<input name="username" autocomplete="username" required></label>
+                <div>
+                    <label for="coe-password">Password</label>
+                    <div class="password-control">
+                        <input id="coe-password" name="password" type="password" autocomplete="current-password" required>
+                        <button id="show-password" type="button" aria-controls="coe-password" aria-pressed="false">Show password</button>
+                    </div>
+                </div>
+                <button class="primary" type="submit">Sign in</button>
+                <p id="sign-in-error" role="alert" hidden></p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

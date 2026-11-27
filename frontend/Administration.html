@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Advanced Administration</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="Administration.css">
+    <link rel="stylesheet" href="common/campus-masters.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="mobile-ready.css">
+<link rel="stylesheet" href="common/setup-guide.css">
+<script type="module" src="common/setup-guide.js"></script>
+<link rel="stylesheet" href="administration-theme.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+<link href="priority-workspaces.css" rel="stylesheet"/><link href="ui-batch-three.css" rel="stylesheet"/></head>
+<body class="ui-batch-three ui-admin ui-workspace">
+    <!-- Top Navigation -->
+    <header class="top-nav erp-page-topbar">
+<div class="logo-area erp-page-brand"><strong data-school-name="">School workspace</strong></div>
+        <div class="actions">
+            <a class="nav-link administration-dashboard-link" href="index.html" aria-label="Back to Dashboard"><i class="ph ph-arrow-left" aria-hidden="true"></i> Back to Dashboard</a>
+        </div>
+    </header>
+    <div class="admin-container">
+        <!-- Sidebar Tabs -->
+<details class="admin-navigation" open=""><summary>Browse administration settings</summary><aside class="admin-sidebar" id="adminSidebar"><a class="settings-brand" href="index.html"><i class="ph ph-graduation-cap"></i><span>ERP Suite<small>Academics · Admin</small></span></a>
+            <div class="sidebar-group">
+                <h3>Academics</h3>
+                <button class="tab-btn active" data-target="course-section"><i class="ph ph-books"></i> Add Class or Course</button>
+<button class="tab-btn" data-target="semesters-tab"><i class="ph ph-calendar-blank"></i> Semesters &amp; Years</button>
+<button class="tab-btn" data-target="exams-tab"><i class="ph ph-exam"></i> Exams &amp; Formats</button>
+<a class="tab-btn" href="ExamSeating.html"><i class="ph ph-chair"></i> Exam Seating Arrangement</a>
+            </div>
+            <div class="sidebar-group">
+                <h3>Student Profiles</h3>
+                <button class="tab-btn" data-target="demographics"><i class="ph ph-globe-hemisphere-west"></i> Demographics</button>
+                <button class="tab-btn" data-target="languages"><i class="ph ph-translate"></i> Languages</button>
+                <button class="tab-btn" data-target="categories"><i class="ph ph-list-dashes"></i> Categories</button>
+            </div>
+            <div class="sidebar-group">
+<h3>Facilities &amp; Rules</h3>
+<button class="tab-btn" data-target="library-tab"><i class="ph ph-book-open"></i> Library — Books &amp; Racks</button>
+<button class="tab-btn" data-target="hostel-tab"><i class="ph ph-bed"></i> Hostel — Rooms &amp; Beds</button>
+<button class="tab-btn" data-target="finance-tab"><i class="ph ph-bank"></i> Finance &amp; Banks</button>
+                <button class="tab-btn" data-target="misc-tab"><i class="ph ph-gear"></i> System Defaults</button>
+            </div>
+            <div class="sidebar-group">
+                <h3>Communications</h3>
+                <button class="tab-btn" data-target="notifications-tab"><i class="ph ph-megaphone"></i> Notifications</button>
+            </div>
+            <div class="sidebar-group danger-group">
+                <h3>Danger Zone</h3>
+                <button class="tab-btn danger-tab-btn" data-target="danger-zone"><i class="ph ph-warning"></i> Data Wipes</button>
+            </div>
+</aside></details>
+        <!-- Main Content Area -->
+<main class="admin-content" id="adminContent"><section class="b3-intro"><h1>School administration</h1><p>Manage your academic structure, school settings, and daily administration.</p></section><section aria-live="polite" class="setup-guide" hidden="" id="setupGuide"><p>Checking school setup...</p></section>
+            <!-- Courses & Sections Tab -->
+            <section class="tab-pane active" id="course-section">
+                <div class="pane-header">
+                    <h2><i class="ph ph-books"></i> Add Class or Course</h2>
+                    <p>Create classes or courses, then add sections for each class.</p>
+                </div>
+                <div class="course-components-anchor quick-tip" id="courseComponentsAnchor"><i class="ph ph-lightbulb"></i><div><strong>Quick Tip</strong><p>Add a class or course, then create its sections. Class and course mean the same thing in your ERP.</p></div></div>
+                <div class="grid-2-col">
+                    <div id="course-container"></div>
+                    <div id="section-container"></div>
+                </div>
+            </section>
+            <!-- Semesters & Years Tab -->
+            <section class="tab-pane" id="semesters-tab">
+                <div class="pane-header">
+                    <h2><i class="ph ph-calendar-blank"></i> Timelines</h2>
+                    <p>Add academic years once, then choose which one the ERP should use as the active/current year.</p>
+                </div>
+                <div class="academic-year-layout">
+                    <div id="academic-year-container"></div>
+                    <div class="settings-card current-year-card accent-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-star"></i> Current Academic Year</h3>
+                            <span class="badge current-year-badge" id="current-academic-year-badge">Not set</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="current-year-copy">
+                                <strong>Used by reports, attendance, exams, fees, parent portal, and communication templates.</strong>
+                                <span>Select from the Academic Years list on the left. If a year is missing, add it there first.</span>
+                            </div>
+                            <div class="current-year-picker">
+                                <label for="global-academic-year">Choose active academic year</label>
+                                <select id="global-academic-year"></select>
+                                <button class="btn btn-primary current-year-save" onclick="adminEngine.saveCurrentAcademicYear()">
+                                    <i class="ph ph-check-circle"></i> Set Current Year
+                                </button>
+                            </div>
+                            <div class="current-year-note" id="current-academic-year-note">
+                                Loading academic years...
+                            </div>
+                            <a id="school-promotion-link" href="./SchoolPromotion.html" hidden>Review student promotions</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-2-col mt-4">
+                     <div id="semesters-container"></div>
+                     <div id="batches-container"></div>
+                </div>
+            </section>
+            <section class="tab-pane" id="exams-tab">
+                <div class="pane-header">
+<h2><i class="ph ph-exam"></i> Exams &amp; Formats</h2>
+                </div>
+                <div class="grid-2-col">
+                    <div id="attended-exams-container"></div>
+                </div>
+            </section>
+            <!-- Demographics Tab -->
+            <section class="tab-pane" id="demographics">
+                <div class="pane-header">
+                    <h2><i class="ph ph-globe-hemisphere-west"></i> System Demographics</h2>
+                </div>
+                <div class="grid-3-col">
+                    <div id="nationality-container"></div>
+                    <div id="religion-container"></div>
+                </div>
+            </section>
+            <!-- Languages Tab -->
+            <section class="tab-pane" id="languages">
+                <div class="pane-header">
+<h2><i class="ph ph-translate"></i> Languages &amp; Medium</h2>
+                </div>
+                <div class="grid-3-col">
+                    <div id="mothertongue-container"></div>
+                    <div id="firstlanguage-container"></div>
+                    <div id="secondlanguage-container"></div>
+                </div>
+                <div class="grid-3-col mt-4">
+                    <div id="medium-container"></div>
+                </div>
+            </section>
+            <!-- Categories Tab -->
+            <section class="tab-pane" id="categories">
+                <div class="pane-header">
+                    <h2><i class="ph ph-list-dashes"></i> Registration Categories</h2>
+                </div>
+                <div class="grid-2-col">
+                    <div id="category-container"></div>
+                    <div id="subcat-container"></div>
+                </div>
+                <div class="grid-2-col mt-4">
+                    <div id="seattype-container"></div>
+                    <div id="shifts-container"></div>
+                </div>
+            </section>
+            <!-- Shared operational masters: these are the same records used in the modules. -->
+            <section class="tab-pane" id="library-tab"><div id="admin-library-masters"></div></section>
+            <section class="tab-pane" id="hostel-tab"><div id="admin-hostel-masters"></div></section>
+            <!-- Finance Tab -->
+            <section class="tab-pane" id="finance-tab">
+                <div class="pane-header">
+<h2><i class="ph ph-bank"></i> Fiscal &amp; Fee Properties</h2>
+                </div>
+                <div class="grid-2-col">
+                    <div id="banks-container"></div>
+                    <div></div>
+                </div>
+                <div class="grid-2-col mt-4">
+                    <div id="misc-groups-container"></div>
+                    <div id="misc-subgroups-container"></div>
+                </div>
+            </section>
+            <!-- Misc Settings Tab -->
+            <section class="tab-pane" id="misc-tab">
+                <div class="pane-header">
+<h2><i class="ph ph-gear"></i> Staff &amp; Operations</h2>
+                </div>
+                <div class="grid-2-col">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-buildings"></i> Institute Profile</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="school-profile-form" class="school-profile-form">
+                                <div class="school-profile-grid">
+                                    <div class="form-group">
+                                        <label for="school-name">Institute Name</label>
+                                        <input type="text" id="school-name" name="school_name" placeholder="Institute name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-sub-line">Sub Line</label>
+                                        <input type="text" id="school-sub-line" name="sub_line" placeholder="Subtitle under institute name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-address-1">Address Line 1</label>
+                                        <input type="text" id="school-address-1" name="address_line1" placeholder="Building / Street">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-address-2">Address Line 2</label>
+                                        <input type="text" id="school-address-2" name="address_line2" placeholder="Area / Landmark">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-address-3">Address Line 3</label>
+                                        <input type="text" id="school-address-3" name="address_line3" placeholder="City / PIN">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-contact">Contact Line</label>
+                                        <input type="text" id="school-contact" name="contact_info" placeholder="Phone / Email / Website">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-receipt-note">Receipt Note</label>
+                                        <input type="text" id="school-receipt-note" name="receipt_note" placeholder="Thank you note for receipts">
+                                    </div>
+                                    <div class="form-group wide">
+                                        <label for="login-ticker-text">Login Scrolling Lines</label>
+                                        <textarea id="login-ticker-text" name="login_ticker_text" placeholder="Enter one login page scrolling line per row"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-sign-left">Signature Label Left</label>
+                                        <input type="text" id="school-sign-left" name="signature_left" placeholder="Class Teacher">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-sign-center">Signature Label Center</label>
+                                        <input type="text" id="school-sign-center" name="signature_center" placeholder="Principal">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-sign-right">Signature Label Right</label>
+                                        <input type="text" id="school-sign-right" name="signature_right" placeholder="Parent / Guardian">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="school-logo">Logo</label>
+                                        <input type="file" id="school-logo" name="logo" accept="image/*">
+                                    </div>
+                                </div>
+                                <div class="school-profile-preview">
+                                    <img id="school-logo-preview" class="school-logo-preview hidden" alt="Institute logo preview">
+                                    <label class="school-logo-clear">
+                                        <input type="checkbox" id="school-logo-clear" name="clear_logo">
+                                        Remove current logo
+                                    </label>
+                                </div>
+                                <div class="form-group row">
+                                    <button type="submit" class="btn btn-primary erp-action-save"><i class="ph ph-floppy-disk"></i> Save Institute Profile</button>
+                                    <span id="school-profile-status" class="text-gray"></span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="departments-container"></div><section class="settings-card"><div class="card-header"><h3>Google Drive backups &amp; documents</h3></div><div class="card-body"><p>Connect your school's Google account for database backups and private documents.</p><a class="btn btn-primary" href="GoogleDriveDocuments.html">Manage Drive integration</a><a class="nav-link" href="DocumentLibrary.html">Open document library</a></div></section>
+                </div>
+                <div class="grid-2-col">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-info"></i> Print Usage</h3>
+                        </div>
+                        <div class="card-body">
+                            <p>The fee receipt and progress report now read the institute header, address, subtitle, signatures, and logo only from this saved profile.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Notifications Tab -->
+            <section class="tab-pane" id="notifications-tab">
+                <div class="pane-header">
+                    <h2><i class="ph ph-megaphone"></i> Institute Notifications</h2>
+                    <p>Send notifications to students by class, section, category, or individually.</p>
+                </div>
+                <div class="notifications-container">
+                    <!-- Create Notification Form -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-pencil-simple-line"></i> Create New Notification</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="notificationForm">
+                                <div class="form-group">
+                                    <label for="notif-message">Message</label>
+<textarea id="notif-message" placeholder="Enter notification message..." required="" style="min-height: 100px;"></textarea>
+                                </div>
+                                <div class="form-group grid-2-col">
+                                    <div>
+                                        <label for="notif-target-type">Target Type</label>
+<select id="notif-target-type" onchange="window.notificationsUI.handleTargetTypeChange()" required="">
+                                            <option value="">Select Target...</option>
+                                            <option value="all">All Students in Institute</option>
+                                            <option value="class">Specific Class</option>
+                                            <option value="section">Specific Section</option>
+                                            <option value="student">Specific Student</option>
+                                            <option value="category">Student Category (Club/NCC)</option>
+                                        </select>
+                                    </div>
+                                    <div id="target-value-container">
+                                        <label for="notif-target-value">Target Value</label>
+                                        <input type="text" id="notif-target-value" placeholder="Will show based on target type" />
+                                    </div>
+                                </div>
+                                <div class="form-group row" style="gap: 10px;">
+                                    <button type="submit" class="btn btn-primary"><i class="ph ph-paper-plane"></i> Send Notification</button>
+                                    <button type="reset" class="btn btn-secondary"><i class="ph ph-arrows-clockwise"></i> Clear</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Notifications List -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-list"></i> Recent Notifications</h3>
+                            <button class="btn btn-sm btn-secondary" onclick="window.notificationsUI.loadNotifications()"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                        </div>
+                        <div class="card-body">
+                            <div id="notifications-list" style="max-height: 500px; overflow-y: auto;">
+                                <p class="text-gray">Loading notifications...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Danger Zone Tab -->
+            <section class="tab-pane" id="danger-zone">
+                <div class="pane-header danger-header">
+                    <h2><i class="ph ph-warning-octagon"></i> Danger Zone</h2>
+                    <p>Actions here are non-reversible and cause permanent data loss.</p>
+                </div>
+                <div class="settings-card border-danger">
+                    <div class="card-header danger-bg">
+                        <h3>Wipe Entire Course Population</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-danger">WARNING: This will completely erase all students, fee schedules, exams, attendances, and associated complaints tracking within a given Course. Proceed with extreme caution.</p>
+                        <div class="form-group row">
+                            <select id="danger-course-select">
+                                <option value="">Select Course to Wipe</option>
+                            </select>
+                            <button class="btn btn-danger" onclick="adminEngine.wipeCourse()">DELETE ALL</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Generic Full screen Loading overlay -->
+    <div id="admin-loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loader-text">Processing...</div>
+    </div>
+    <!-- UI Template for dynamic cards (hidden) -->
+    <template id="settings-card-template">
+        <div class="settings-card">
+            <div class="card-header">
+                <h3><i class="ph ph-table"></i> <span class="card-title">Settings Name</span></h3>
+                <span class="badge"><span class="item-count">0</span> items</span>
+            </div>
+            <div class="card-body">
+                <p class="card-description"></p>
+                <div class="items-list">
+                    <!-- Dynamic Items -->
+                </div>
+                <form class="add-form">
+<input class="add-input" placeholder="Add new..." required="" type="text"/>
+                    <!-- Inject additional inputs if multiple columns mapped -->
+                    <div class="dynamic-inputs"></div>
+                    <button type="submit" class="add-btn"><i class="ph ph-plus"></i><span class="add-btn-label">Add</span></button>
+                </form>
+            </div>
+        </div>
+    </template>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="Administration.js?v=sample-data-v1"></script>
+    <script type="module" src="common/sample-data.js?v=3"></script>
+    <script type="module" src="AdminNotificationsUI.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+<script src="ui-batch-three.mjs" type="module"></script></body>
+</html>

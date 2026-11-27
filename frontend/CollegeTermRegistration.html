@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Term Registration</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-defer-offline-warmup="true">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>College Term Registration</h1><p>Confirm required subjects and choose electives for the next term.</p></div>
+        <a class="ca-button secondary" id="registration-home" href="./CollegePortal.html">College portal</a>
+    </header>
+    <p id="attendance-status" role="status" hidden></p>
+    <section class="ca-panel">
+        <h2>Term enrolments</h2>
+        <form class="ca-toolbar" id="registration-search" hidden>
+            <label>Find enrolments<input type="search" name="search" maxlength="120" placeholder="Student ID, name, department, or year"></label>
+            <button type="submit" class="ca-button secondary">Search</button>
+        </form>
+        <div id="registration-list" class="ca-table-scroll"></div>
+    </section>
+    <form class="ca-panel" id="registration-form" hidden>
+        <h2 id="registration-title"></h2>
+        <p id="registration-credits"></p>
+        <p id="registration-backlogs"></p>
+        <div id="registration-subjects" class="ca-table-scroll"></div>
+        <p><button type="submit" class="ca-button primary" id="save-registration">Submit Subject Choices</button>
+        <button type="button" class="ca-button success" id="approve-registration" hidden>Approve Term Registration</button></p>
+    </form>
+</main>
+<script type="module" src="./CollegeTermRegistration.js"></script>
+</body>
+</html>

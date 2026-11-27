@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parent Meetings & Student Support</title>
+<link rel="stylesheet" href="common/common.css">
+<link rel="stylesheet" href="StudentSupport.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+<div id="header-container">
+</div>
+<datalist id="support-students">
+</datalist>
+<datalist id="support-staff">
+</datalist>
+<main class="support-page">
+<header>
+<h1>Parent Meetings & Student Support</h1>
+<p>Student feedback, meeting notes, grievances and follow-ups in one workspace.</p>
+<a href="GrievanceManagement.html">Open full grievance register</a>
+</header>
+<p id="support-message" role="status" aria-live="polite">
+</p>
+<section class="support-card">
+<h2>Find records</h2>
+<form id="support-filters" class="support-grid">
+<label>Student ID<input list="support-students" name="stud_id">
+</label>
+<label>Teacher<input list="support-staff" name="teacher">
+</label>
+<label>Class<select name="course">
+<option value="">All classes</option>
+</select>
+</label>
+<label>Section<select name="section">
+<option value="">All sections</option>
+</select>
+</label>
+<label>View<select name="view">
+<option value="all">All records</option>
+<option value="overdue">Overdue actions</option>
+<option value="meeting">Meetings</option>
+<option value="feedback">Student feedback</option>
+</select>
+</label>
+<label>Search notes / student<input name="q" maxlength="180"></label>
+<label>Meeting status<select name="status"><option value="">All statuses</option><option>scheduled</option><option>completed</option><option>absent</option><option>rescheduled</option><option>cancelled</option></select></label>
+<label>Priority<select name="priority"><option value="">All priorities</option><option>low</option><option>medium</option><option>high</option><option>urgent</option></select></label>
+<label>From date<input name="date_from" type="date"></label>
+<label>To date<input name="date_to" type="date"></label>
+<label>Register<select name="scope"><option value="active">Active</option><option value="archived">Archived</option><option value="deleted">Trash</option></select></label>
+<button class="btn btn-primary">Apply filters</button>
+</form>
+<p id="support-counts">
+</p>
+<label>Group records by<select id="support-group">
+<option value="student">Student</option>
+<option value="teacher">Teacher</option>
+<option value="classroom">Classroom</option>
+</select>
+</label>
+<div id="support-groups" class="support-grid">
+</div>
+<div id="support-records">
+</div>
+</section>
+<section class="support-card">
+<h2 id="support-editor-title">New meeting / feedback</h2>
+<form id="support-editor">
+<div class="support-grid">
+<label>Student ID<input list="support-students" name="stud_id" type="text" required maxlength="45">
+</label>
+<label>Title<input name="title" type="text" required maxlength="180">
+</label>
+<label>Meeting / feedback date<input name="meeting_date" type="date" required maxlength="180">
+</label>
+<label>Responsible teacher / staff username<input list="support-staff" name="teacher" type="text" required maxlength="180">
+<small>Use the teacher's login to make this meeting available in their portal.</small>
+</label>
+<label>Parent / participants<input name="participants" type="text" maxlength="1000">
+</label>
+<label>Next review<input name="next_review" type="date"  maxlength="180">
+</label>
+<label>Record type<select name="kind">
+<option value="meeting">Meeting</option>
+<option value="feedback">Feedback</option>
+</select>
+</label>
+<label>Meeting status<select name="status">
+<option value="scheduled">Scheduled</option>
+<option value="completed">Completed</option>
+<option value="absent">Absent</option>
+<option value="rescheduled">Rescheduled</option>
+<option value="cancelled">Cancelled</option>
+</select>
+</label>
+<label>Meeting mode<select name="mode">
+<option value="in_person">In Person</option>
+<option value="phone">Phone</option>
+<option value="online">Online</option>
+</select>
+</label>
+<label>Linked grievance<select name="grievance_id">
+<option value="">None</option>
+</select>
+</label>
+<label>Start time (school local time)<input name="start_time" type="time"></label>
+<label>Duration (minutes)<input name="duration_minutes" type="number" min="5" max="240" value="15" required></label>
+<label>Room / meeting location<input name="location" maxlength="500"></label>
+<label>Category<select name="category"><option>general</option><option>academic</option><option>attendance</option><option>behaviour</option><option>wellbeing</option><option>appreciation</option><option>other</option></select></label>
+<label>Priority<select name="priority"><option>low</option><option selected>medium</option><option>high</option><option>urgent</option></select></label>
+<label>Parent confirmation (staff-recorded)<select name="parent_response"><option value="invited">Invited</option><option value="confirmed">Confirmed</option><option value="declined">Declined</option><option value="no_response">No response</option></select></label>
+<label>Parent attendance<select name="attendance"><option value="unmarked">Unmarked</option><option value="present">Present</option><option value="absent">Absent</option></select></label>
+<label>Acknowledged by parent / guardian<input name="acknowledged_by" maxlength="180"></label>
+<label>Acknowledgement date (staff-recorded)<input name="acknowledged_on" type="date"></label>
+<label>Parent satisfaction<select name="parent_rating"><option value="">Not recorded</option><option value="1">1 — Very dissatisfied</option><option value="2">2 — Dissatisfied</option><option value="3">3 — Neutral</option><option value="4">4 — Satisfied</option><option value="5">5 — Very satisfied</option></select></label>
+<label>Agenda template<select id="support-template"><option value="">Choose a template</option><option value="academic">Academic review</option><option value="attendance">Attendance support</option><option value="wellbeing">Student wellbeing</option><option value="appreciation">Appreciation</option></select></label>
+<label>Discussion agenda<textarea name="agenda" rows="5" maxlength="8000"></textarea></label>
+<label>Strengths / achievements<textarea name="strengths" rows="3" maxlength="8000"></textarea>
+</label>
+<label>Concerns / teacher observations<textarea name="concerns" rows="3" maxlength="8000"></textarea>
+</label>
+<label>Parent feedback<textarea name="parent_feedback" rows="3" maxlength="8000"></textarea>
+</label>
+<label>Individual student feedback<textarea name="student_feedback" rows="3" maxlength="8000"></textarea>
+</label>
+<label>Internal staff notes<textarea name="internal_notes" rows="3" maxlength="8000"></textarea>
+</label>
+<label>Parent summary<textarea name="parent_summary" rows="3" maxlength="8000"></textarea>
+</label>
+</div>
+<h3>Contact-attempt log</h3><p>Record contact attempts made by school staff. This does not send messages.</p><div id="support-contacts"></div><button type="button" id="support-add-contact" class="btn btn-secondary">Add contact attempt</button>
+<h3>Agreed actions & follow-ups</h3>
+<p>Each action needs an owner and due date. Completed actions need an outcome.</p>
+<p>Select Parent or Teacher as the portal owner to let them update a follow-up. Staff and Student tasks remain read-only in those portals.</p>
+<div id="support-actions">
+</div>
+<button type="button" id="support-add-action" class="btn btn-secondary">Add action</button>
+<div class="support-toolbar">
+<button id="support-save" class="btn btn-primary erp-action-save">Save record</button>
+<button type="button" id="support-new" class="btn btn-secondary">New record</button>
+</div>
+<p>Notes are available to authorised school staff. The parent summary is stored separately for review; saving does not send it.</p>
+</form>
+</section>
+<section class="support-card">
+<h2>Linked student grievances</h2>
+<p>Select a student ID in the editor to see their existing tickets.</p>
+<div id="support-grievances">
+</div>
+</section>
+</main>
+<dialog id="support-summary" aria-labelledby="support-summary-title"><h2 id="support-summary-title">Parent meeting summary</h2><div id="support-summary-body"></div><div class="support-toolbar no-print"><button id="support-print" class="btn btn-primary" type="button">Print summary</button><form method="dialog"><button class="btn btn-secondary">Close</button></form></div></dialog>
+<dialog id="support-history" aria-labelledby="support-history-title"><h2 id="support-history-title">Record history</h2><div id="support-history-body"></div><form method="dialog"><button class="btn btn-secondary">Close</button></form></dialog>
+<script type="module" src="common/common.js">
+</script>
+<script type="module" src="StudentSupport.js">
+</script>
+</body>
+</html>

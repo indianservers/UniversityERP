@@ -1,0 +1,330 @@
+[
+  {
+    "href": "AdvancedHome.html",
+    "label": "Advanced"
+  },
+  {
+    "href": "AdmissionsPipeline.html",
+    "label": "Lead Funnel Admissions Pipeline Track enquiries, parent counselling, and follow-up actions before admission."
+  },
+  {
+    "href": "addStudent.html",
+    "label": "Add Student"
+  },
+  {
+    "href": "editStudent.html",
+    "label": "Edit Student"
+  },
+  {
+    "href": "SearchStudent.html",
+    "label": "Search Student"
+  },
+  {
+    "href": "BrowserStudents.html",
+    "label": "Students Browser"
+  },
+  {
+    "href": "ClassExamMarks.html",
+    "label": "Class Marks Browser"
+  },
+  {
+    "href": "ClasswiseView.html",
+    "label": "Classwise View"
+  },
+  {
+    "href": "StudentDetailedView.html",
+    "label": "Profiles Student Detail View Open comprehensive 360\u00b0 student profile and records."
+  },
+  {
+    "href": "HostelManagement.html",
+    "label": "Hostel"
+  },
+  {
+    "href": "GrievanceManagement.html",
+    "label": "Grievance"
+  },
+  {
+    "href": "CertificateTemplates.html",
+    "label": "Documents Certificate Studio Design, manage, and print certificate templates."
+  },
+  {
+    "href": "TransferCertificate.html",
+    "label": "Transfer Certificate"
+  },
+  {
+    "href": "FeePayment.html",
+    "label": "Fee Payment"
+  },
+  {
+    "href": "FeeReports.html",
+    "label": "Fee Reports"
+  },
+  {
+    "href": "FeeIntelligence.html",
+    "label": "Intelligence Fee Intelligence Track realization rates, outstanding balances, and trends."
+  },
+  {
+    "href": "FeeAuditLog.html",
+    "label": "Audit Fee Audit Log Review every edit, deletion, and receipt transaction trail."
+  },
+  {
+    "href": "Statistics.html",
+    "label": "Overview Statistics Dashboard Key institutional metrics \u2014 enrolment, collections, and operations."
+  },
+  {
+    "href": "FeeMastering.html",
+    "label": "Fee Mastering"
+  },
+  {
+    "href": "PaymentGatewaySetup.html",
+    "label": "Integration Payment Gateway Setup Configure online payment processor credentials and keys."
+  },
+  {
+    "href": "MasteringExams.html",
+    "label": "Master Exams"
+  },
+  {
+    "href": "MasteringMarks.html",
+    "label": "Entry Mastering Marks Manage the detailed mark-entry workflow per subject."
+  },
+  {
+    "href": "MasteringGrades.html",
+    "label": "Setup Mastering Grades Configure grading scales, bands, and pass criteria."
+  },
+  {
+    "href": "HallTickets.html",
+    "label": "Hall Tickets"
+  },
+  {
+    "href": "MarksAnalysis.html",
+    "label": "Marks Analysis"
+  },
+  {
+    "href": "ClasswiseAnalysis.html",
+    "label": "Academic Classwise Analysis Cross-class academic performance comparison and trend reports."
+  },
+  {
+    "href": "ProgressReport.html",
+    "label": "Progress Report"
+  },
+  {
+    "href": "AssignmentTracker.html",
+    "label": "Assignments Homework & Learning Goals Plan homework, review submissions and track learning goals."
+  },
+  {
+    "href": "StudentPerformance.html",
+    "label": "Performance Student Performance Review individual student growth and performance trends."
+  },
+  {
+    "href": "AcademicIntelligence3D.html",
+    "label": "AI Intelligence Academic Intelligence 3D 3D visualizations of academic performance powered by AI analytics."
+  },
+  {
+    "href": "AIAcademicIntelligence.html",
+    "label": "AI Starter AI Academic Intelligence Operational AI board blending admissions, hostel, visitor, event, and ERP-wide signals."
+  },
+  {
+    "href": "ClassAttendance.html",
+    "label": "ClassAttendance: date-wise working days, holidays and monthly totals"
+  },
+  {
+    "href": "StudentAttendance.html",
+    "label": "Student Attendance"
+  },
+  {
+    "href": "AttendanceAnalysis.html",
+    "label": "Attendance Analysis"
+  },
+  {
+    "href": "AttendanceAbsenteesShare.html",
+    "label": "Attendance Info Sharing Prepare class-wise absentee lists and share-ready attendance summaries."
+  },
+  {
+    "href": "FaceAttendanceViewer.html",
+    "label": "Face Attendance"
+  },
+  {
+    "href": "TimetableBuilder.html",
+    "label": "Timetable"
+  },
+  {
+    "href": "TimetableBuilder2.html",
+    "label": "Scheduling 2.0 Timetable Builder 2.0 Same timetable workflow, now DB-backed and connected to lesson planning."
+  },
+  {
+    "href": "TransportManagement.html",
+    "label": "Transport"
+  },
+  {
+    "href": "FacultyManagement.html",
+    "label": "Profiles Faculty Management Manage staff and faculty profiles, subjects, and classes."
+  },
+  {
+    "href": "FacultyRegistration.html",
+    "label": "Add New Faculty Academic registration, qualifications, skills and credentials."
+  },
+  {
+    "href": "FacultyProfile360.html",
+    "label": "360\u00b0 View Faculty Profile 360 Comprehensive individual staff performance and history view."
+  },
+  {
+    "href": "FacultyDocumentVault.html",
+    "label": "Documents Faculty Document Vault Secure upload and access to staff certificates and documents."
+  },
+  {
+    "href": "FacultyHRM.html",
+    "label": "HR Operations Faculty HRM Centralized HR \u2014 attendance, leaves, payroll, and actions."
+  },
+  {
+    "href": "FacultyAttendance.html",
+    "label": "Faculty Attendance"
+  },
+  {
+    "href": "FacultyLeaves.html",
+    "label": "Leaves Faculty Leaves Submit, review, and approve staff leave requests."
+  },
+  {
+    "href": "FacultyPayroll.html",
+    "label": "Payroll Faculty Payroll Process monthly salary, deductions, and pay-slips."
+  },
+  {
+    "href": "LessonsPlan.html",
+    "label": "Teaching Lessons Plan Create lesson plans, execute periods live, and keep faculty teaching traces."
+  },
+  {
+    "href": "MegaCommunication.html",
+    "label": "Mega Communication"
+  },
+  {
+    "href": "WhatsAppWebCommunication.html",
+    "label": "WhatsApp Web"
+  },
+  {
+    "href": "MessageQueue.html",
+    "label": "Message Queue"
+  },
+  {
+    "href": "MessageTemplates.html",
+    "label": "Templates"
+  },
+  {
+    "href": "SmsBridgeConsole.html",
+    "label": "SMS SMS Bridge Console Queue and send single or batch SMS via connected phones."
+  },
+  {
+    "href": "SmsApiSetup.html",
+    "label": "Integration SMS API Setup Configure SMS gateway provider keys and settings."
+  },
+  {
+    "href": "WhatsAppApiSetup.html",
+    "label": "Integration WhatsApp API Setup Manage WhatsApp Business API integration and webhooks."
+  },
+  {
+    "href": "TelegramBotConnector.html",
+    "label": "AI Agent Telegram Bot Connector Start or stop Telegram bot replies for fee, attendance, marks, receipts, notices, and support notes."
+  },
+  {
+    "href": "ParentDashboard.html",
+    "label": "Parent Dashboard"
+  },
+  {
+    "href": "ParentLogin.html",
+    "label": "Parent Login"
+  },
+  {
+    "href": "ParentManagement.html",
+    "label": "Parent Management"
+  },
+  {
+    "href": "Cashbook.html",
+    "label": "Cashbook"
+  },
+  {
+    "href": "Inventory.html",
+    "label": "Open Inventory"
+  },
+  {
+    "href": "Inventory.html#items",
+    "label": "Items"
+  },
+  {
+    "href": "Inventory.html#purchases",
+    "label": "Purchases"
+  },
+  {
+    "href": "Inventory.html#sales",
+    "label": "Sales"
+  },
+  {
+    "href": "Inventory.html#reports",
+    "label": "Reports"
+  },
+  {
+    "href": "SetUpSchoolDetails.html",
+    "label": "Institute Details"
+  },
+  {
+    "href": "UserManagement.html",
+    "label": "User Management"
+  },
+  {
+    "href": "VisitorManagement.html",
+    "label": "Visitors"
+  },
+  {
+    "href": "SchoolEventPlanner.html",
+    "label": "Planner Event Calendar View View institute events, readiness, task completion, venue, and coordinator details."
+  },
+  {
+    "href": "SchoolEventPlannerManage.html",
+    "label": "Planner Event Management Add, edit, and operate real event workflows with tasks and institute scenarios."
+  },
+  {
+    "href": "ImportFromExcel.html",
+    "label": "Import Excel"
+  },
+  {
+    "href": "DataTransfer.html",
+    "label": "Data Transfer Center JSON backups, secure ZIP bundles, restore, snapshots and Google Drive."
+  },
+  {
+    "href": "Administration.html",
+    "label": "Administration"
+  },
+  {
+    "href": "ApplicationLogs.html",
+    "label": "Diagnostics Application Logs View backend API logs and frontend diagnostics."
+  },
+  {
+    "href": "ProjectGovernance.html",
+    "label": "Project Governance"
+  },
+  {
+    "href": "AdminResetCenter.html",
+    "label": "Admin Reset Center"
+  },
+  {
+    "href": "Reinstall.html",
+    "label": "Maintenance Repair Database Verify and repair the ERP database schema safely."
+  },
+  {
+    "href": "ProjectGuide.html",
+    "label": "Help Project Guide ERP documentation, feature guides, and usage references."
+  },
+  {
+    "href": "index.html",
+    "label": "Simple Home"
+  },
+  {
+    "href": "FaceAttendanceSyncSettings.html",
+    "label": "Android Sync Face Sync Settings Generate the branch token and copy Android sync URLs."
+  },
+  {
+    "href": "Install.html",
+    "label": "Install Install Wizard Initial system installation and database setup wizard."
+  },
+  {
+    "href": "ProjectGuide.html#user-guide",
+    "label": "Help User Guidebook Open the complete module-wise handbook for admins, faculty, accounts, and office staff."
+  }
+]

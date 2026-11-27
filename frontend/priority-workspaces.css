@@ -1,0 +1,18 @@
+/* Page-owned surfaces keep text and backgrounds together across shared themes. */
+body.ui-workspace { --ui-bg:#f5f7fb; --ui-surface:#fff; --ui-soft:#edf2fa; --ui-text:#172b46; --ui-muted:#52657e; --ui-line:#d9e2ed; --ui-accent:#245cd4; --ui-on-accent:#fff; --ui-positive:#176449; margin:0; background:var(--ui-bg); color:var(--ui-text); font-family:Inter,system-ui,sans-serif; font-size:14px; line-height:1.5; }
+body.ui-workspace:not(.theme-light):not(.theme-arctic-breeze):not(.theme-neo-tactile) { --ui-bg:#101a2b; --ui-surface:#18253a; --ui-soft:#22334b; --ui-text:#edf3fc; --ui-muted:#b6c7df; --ui-line:#3a4c65; --ui-accent:#a8c7ff; --ui-on-accent:#172b46; --ui-positive:#9de5c4; }
+.ui-workspace * { box-sizing:border-box; }
+.ui-workspace :is(h1,h2,h3,h4,strong,label) { color:var(--ui-text); }
+.ui-workspace :is(h1,h2,h3,h4,p) { overflow-wrap:break-word; }
+.ui-workspace a { color:var(--ui-accent); }
+.ui-workspace :is(button,input,select,textarea,a) { font:inherit; }
+.ui-workspace :is(button,input,select,textarea) { min-height:44px; }
+.ui-workspace :is(input,select,textarea) { max-width:100%; border:1px solid var(--ui-line); border-radius:8px; padding:10px 12px; color:var(--ui-text); background:var(--ui-surface); }
+.ui-workspace :is(input,textarea)::placeholder { color:var(--ui-muted); opacity:1; }
+.ui-workspace :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible { outline:3px solid var(--ui-accent); outline-offset:3px; }
+.ui-workspace button { cursor:pointer; }
+.ui-workspace button:disabled { cursor:not-allowed; opacity:.65; }
+.ui-workspace .ui-skip { position:absolute;left:16px;top:-100px;z-index:10000;background:var(--ui-surface);padding:12px 16px;border:2px solid var(--ui-accent);border-radius:8px; }
+.ui-workspace .ui-skip:focus { top:12px; }
+.ui-workspace .erp-support-footer { position:static; margin:24px auto 0; }
+@media(prefers-reduced-motion:reduce) { .ui-workspace *, .ui-workspace *::before { animation:none!important;transition:none!important;scroll-behavior:auto!important; } }

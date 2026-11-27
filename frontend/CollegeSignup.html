@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Request a campus workspace from Indian Servers.">
+  <title>Institution application · Indian Servers</title>
+  <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+  <link rel="stylesheet" href="./college-campus.css">
+</head>
+<body class="campus-page campus-onboarding">
+  <header class="campus-nav">
+    <a class="campus-brand" href="CollegeSignup.html"><span class="campus-mark"><i class="ph ph-buildings" aria-hidden="true"></i></span><div><strong>Indian Servers</strong><small>Campus applications</small></div></a>
+    <a class="campus-secondary" href="Login.html">Sign in <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+  </header>
+  <main class="campus-shell application-layout">
+    <aside class="application-aside">
+      <div class="campus-hero application-hero">
+        <div class="application-hero-content"><p class="campus-eyebrow"><i class="ph ph-graduation-cap" aria-hidden="true"></i> Campus access</p><h1>Bring your campus online.</h1><p>Apply for a workspace for admissions, attendance, exams and fees.</p></div>
+      </div>
+      <section class="application-steps" aria-labelledby="application-process"><h2 id="application-process">What happens next</h2>
+        <div><i class="ph ph-clipboard-text" aria-hidden="true"></i><span><strong>Submit an application</strong><small>Tell us about your institution and the modules you need.</small></span></div>
+        <div><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span><strong>Application review</strong><small>We verify the request and email you a private status link.</small></span></div>
+        <div><i class="ph ph-key" aria-hidden="true"></i><span><strong>Activate your workspace</strong><small>If approved, your administrator receives an invitation to sign in.</small></span></div>
+      </section>
+    </aside>
+    <section class="campus-panel application-form" aria-labelledby="signup-heading">
+      <div class="campus-panel-head"><span class="campus-panel-icon"><i class="ph ph-file-text" aria-hidden="true"></i></span><div><h2 id="signup-heading">Institution application</h2><p>For an authorized representative of your institution.</p></div></div>
+      <form id="signupForm" novalidate>
+        <ol class="application-progress" aria-label="Application progress">
+          <li><button type="button" data-go-step="0" aria-current="step"><b>1</b> Institution</button></li>
+          <li><button type="button" data-go-step="1" disabled><b>2</b> Contact</button></li>
+          <li><button type="button" data-go-step="2" disabled><b>3</b> Access</button></li>
+        </ol>
+        <section class="application-stage" data-stage="0" aria-labelledby="stage-campus">
+          <h3 id="stage-campus" tabindex="-1">Institution details</h3>
+          <div class="application-fields">
+            <label class="application-wide">Institution name<input name="college" autocomplete="organization" required minlength="2" maxlength="255" placeholder="Full institution name"></label>
+            <label>Institution type<select name="institution_type" required><option value="college">College</option><option value="university">University</option><option value="school">School</option><option value="other">Other</option></select></label>
+            <label>Board or curriculum<select name="curriculum" required><option>University</option><option>CBSE</option><option>ICSE</option><option>State Board</option><option>IB</option><option>Other</option></select></label>
+            <label class="application-wide">Address<input name="address" required minlength="5" maxlength="500" autocomplete="street-address"></label>
+            <label>City<input name="city" autocomplete="address-level2" required minlength="2" maxlength="150"></label>
+            <label>Postal code<input name="postal_code" required minlength="2" maxlength="20" autocomplete="postal-code"></label>
+            <label>State or province<input name="state" required minlength="2" maxlength="100" autocomplete="address-level1"></label>
+            <label>Country<input name="country" required minlength="2" maxlength="100" autocomplete="country-name"></label>
+          </div>
+        </section>
+        <section class="application-stage" data-stage="1" aria-labelledby="stage-contact" hidden>
+          <h3 id="stage-contact" tabindex="-1">Representative and campus size</h3>
+          <div class="application-fields">
+            <label>Your name<input name="contact" autocomplete="name" required minlength="2" maxlength="120"></label>
+            <label>Designation<input name="designation" required minlength="2" maxlength="120" placeholder="Principal or Director"></label>
+            <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@college.edu"></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="30" placeholder="+91 …"></label>
+            <label>Estimated students<input name="students" type="number" required min="0" max="1000000"></label>
+            <label>Estimated staff<input name="staff" type="number" required min="0" max="100000"></label>
+            <label>Campuses or branches<input name="campuses" type="number" required min="1" max="1000" value="1"></label>
+            <label>Institution website <span>(optional)</span><input name="website" type="url" maxlength="250" placeholder="https://"></label>
+          </div>
+        </section>
+        <section class="application-stage" data-stage="2" aria-labelledby="stage-access" hidden>
+          <h3 id="stage-access" tabindex="-1">Access and permissions</h3>
+          <div class="application-fields">
+            <label>Request type<select name="plan"><option value="trial">Trial</option><option value="demo">Demo</option><option value="standard">Standard plan</option><option value="custom">Custom plan</option></select></label>
+            <label>How did you hear about us? <span>(optional)</span><input name="source" maxlength="120"></label>
+            <fieldset id="requestedModules" class="application-wide"><legend>Requested modules</legend><p role="status">Loading module catalogue…</p></fieldset>
+            <label class="application-wide">What would you like to improve? <span>(optional)</span><textarea name="notes" maxlength="1500" rows="3" placeholder="Share your priorities, without student-level information."></textarea></label>
+          </div>
+          <div class="application-consents">
+            <label class="check"><input name="authorized" type="checkbox" required><span>I am authorized to represent this institution.</span></label>
+            <label class="check"><input type="checkbox" name="terms" required><span>I accept the <a href="SignupTerms.html" target="_blank" rel="noopener">application terms and privacy notice</a>.</span></label>
+            <label class="check"><input type="checkbox" name="consent" required><span>I consent to being contacted about this request.</span></label>
+          </div>
+          <p class="application-note">Submitting starts an application review. Access begins after approval.</p>
+        </section>
+        <label class="application-honeypot" aria-hidden="true">Leave empty<input name="website_confirm" tabindex="-1" autocomplete="off"></label>
+        <div class="application-form-actions">
+          <button type="button" id="signup-back" class="campus-secondary" hidden><i class="ph ph-arrow-left" aria-hidden="true"></i> Back</button>
+          <button type="button" id="signup-next" class="campus-primary">Continue <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+          <button type="submit" id="signup-submit" class="campus-primary" hidden>Submit application <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </form>
+      <p id="status" class="campus-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="campus-footer">Indian Servers Private Limited · <a href="SignupTerms.html">Application terms &amp; privacy</a></footer>
+  <script type="module" src="./CollegeSignup.js"></script>
+</body>
+</html>

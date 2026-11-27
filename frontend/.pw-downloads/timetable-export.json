@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "exportedAt": "2026-04-03T18:08:54.480Z",
+  "app": "erp-timetable-builder",
+  "state": {
+    "classes": [
+      {
+        "id": "c1",
+        "name": "Grade 7",
+        "section": "A",
+        "periods": 6,
+        "size": 40
+      },
+      {
+        "id": "c2",
+        "name": "Grade 8",
+        "section": "A",
+        "periods": 6,
+        "size": 35
+      }
+    ],
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Room 101",
+        "type": "classroom",
+        "capacity": 50
+      },
+      {
+        "id": "r2",
+        "name": "Room 102",
+        "type": "classroom",
+        "capacity": 50
+      },
+      {
+        "id": "lab1",
+        "name": "Physics Lab",
+        "type": "lab",
+        "capacity": 45
+      }
+    ],
+    "subjects": [
+      {
+        "id": "s1",
+        "name": "Mathematics",
+        "type": "theory",
+        "priority": "core",
+        "min": 5,
+        "max": 6,
+        "perDay": 1,
+        "blockSize": 1
+      },
+      {
+        "id": "s2",
+        "name": "English",
+        "type": "theory",
+        "priority": "core",
+        "min": 5,
+        "max": 6,
+        "perDay": 1,
+        "blockSize": 1
+      },
+      {
+        "id": "s3",
+        "name": "Art",
+        "type": "theory",
+        "priority": "soft",
+        "min": 3,
+        "max": 4,
+        "perDay": 1,
+        "blockSize": 1
+      },
+      {
+        "id": "s4",
+        "name": "Physics Lab",
+        "type": "lab",
+        "priority": "flexible",
+        "min": 3,
+        "max": 3,
+        "perDay": 1,
+        "blockSize": 3
+      }
+    ],
+    "teachers": [
+      {
+        "id": "t1",
+        "name": "Mr Math",
+        "maxDay": 4,
+        "expertise": [
+          "Mathematics"
+        ],
+        "unavailable": [
+          {
+            "day": "Tuesday",
+            "period": 0
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "name": "Ms English",
+        "maxDay": 4,
+        "expertise": [
+          "English"
+        ],
+        "unavailable": [
+          {
+            "day": "Wednesday",
+            "period": 4
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "name": "Ms Art",
+        "maxDay": 3,
+        "expertise": [
+          "Art"
+        ],
+        "unavailable": []
+      },
+      {
+        "id": "t4",
+        "name": "Dr Lab",
+        "maxDay": 6,
+        "expertise": [
+          "Physics Lab"
+        ],
+        "unavailable": [
+          {
+            "day": "Monday",
+            "period": 0
+          }
+        ]
+      }
+    ],
+    "mappings": [
+      {
+        "id": "m1",
+        "classId": "c1",
+        "subjectId": "s1",
+        "teacherId": "t1",
+        "roomId": "r1",
+        "primary": true
+      },
+      {
+        "id": "m2",
+        "classId": "c1",
+        "subjectId": "s2",
+        "teacherId": "t2",
+        "roomId": "r1",
+        "primary": true
+      },
+      {
+        "id": "m3",
+        "classId": "c1",
+        "subjectId": "s3",
+        "teacherId": "t3",
+        "roomId": "r1",
+        "primary": true
+      },
+      {
+        "id": "m4",
+        "classId": "c1",
+        "subjectId": "s4",
+        "teacherId": "t4",
+        "roomId": "lab1",
+        "primary": true
+      },
+      {
+        "id": "m5",
+        "classId": "c2",
+        "subjectId": "s1",
+        "teacherId": "t1",
+        "roomId": "r2",
+        "primary": true
+      },
+      {
+        "id": "m6",
+        "classId": "c2",
+        "subjectId": "s2",
+        "teacherId": "t2",
+        "roomId": "r2",
+        "primary": true
+      },
+      {
+        "id": "m7",
+        "classId": "c2",
+        "subjectId": "s3",
+        "teacherId": "t3",
+        "roomId": "r2",
+        "primary": true
+      },
+      {
+        "id": "m8",
+        "classId": "c2",
+        "subjectId": "s4",
+        "teacherId": "t4",
+        "roomId": "lab1",
+        "primary": true
+      }
+    ],
+    "timetable": {
+      "c1": {
+        "Monday": [
+          null,
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null,
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null,
+          null
+        ],
+        "Tuesday": [
+          null,
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null,
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          {
+            "subjectId": "s3",
+            "subjectName": "Art",
+            "teacherId": "t3",
+            "teacherName": "Ms Art",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null
+        ],
+        "Wednesday": [
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "Thursday": [
+          null,
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null,
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          {
+            "subjectId": "s3",
+            "subjectName": "Art",
+            "teacherId": "t3",
+            "teacherName": "Ms Art",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null
+        ],
+        "Friday": [
+          {
+            "subjectId": "s3",
+            "subjectName": "Art",
+            "teacherId": "t3",
+            "teacherName": "Ms Art",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null,
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r1",
+            "roomName": "Room 101"
+          },
+          null,
+          null
+        ]
+      },
+      "c2": {
+        "Monday": [
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          {
+            "subjectId": "s3",
+            "subjectName": "Art",
+            "teacherId": "t3",
+            "teacherName": "Ms Art",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          null
+        ],
+        "Tuesday": [
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          {
+            "subjectId": "s3",
+            "subjectName": "Art",
+            "teacherId": "t3",
+            "teacherName": "Ms Art",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          null
+        ],
+        "Wednesday": [
+          null,
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          null
+        ],
+        "Thursday": [
+          null,
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          null
+        ],
+        "Friday": [
+          {
+            "subjectId": "s1",
+            "subjectName": "Mathematics",
+            "teacherId": "t1",
+            "teacherName": "Mr Math",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          {
+            "subjectId": "s2",
+            "subjectName": "English",
+            "teacherId": "t2",
+            "teacherName": "Ms English",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          {
+            "subjectId": "s3",
+            "subjectName": "Art",
+            "teacherId": "t3",
+            "teacherName": "Ms Art",
+            "roomId": "r2",
+            "roomName": "Room 102"
+          },
+          null,
+          null
+        ]
+      }
+    },
+    "currentStep": 7,
+    "generationClassIds": [
+      "c1",
+      "c2"
+    ],
+    "constraints": {
+      "breakPeriods": [
+        3
+      ],
+      "defaultLabBlock": 3,
+      "maxFacultyConsecutive": 3,
+      "avoidLabFirstPeriod": true,
+      "avoidLabLastPeriod": true,
+      "avoidClassGaps": true,
+      "optimizerMode": "optimized",
+      "optimizerPasses": 20
+    },
+    "scheduleDays": [
+      {
+        "id": "d1",
+        "label": "Monday",
+        "active": true
+      },
+      {
+        "id": "d2",
+        "label": "Tuesday",
+        "active": true
+      },
+      {
+        "id": "d3",
+        "label": "Wednesday",
+        "active": true
+      },
+      {
+        "id": "d4",
+        "label": "Thursday",
+        "active": true
+      },
+      {
+        "id": "d5",
+        "label": "Friday",
+        "active": true
+      }
+    ]
+  }
+}

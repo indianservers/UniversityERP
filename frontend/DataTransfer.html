@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Data Transfer</title>
+    <script src="vendor/icons/phosphor/index.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="DataTransfer.css">
+    <link rel="stylesheet" href="SecureDataTransfer.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="data-transfer-reference.css">
+</head>
+<body class="dt-body theme-light" data-default-theme="theme-light" data-force-default-theme="true">
+    <main class="dt-shell">
+        <section class="dt-hero">
+            <div>
+                <p class="dt-kicker">Admin Only</p>
+                <h1>Data Transfer <span>Center</span></h1>
+                <p class="dt-copy">Export or import school data, or connect your school's Google Drive for backups and documents.</p>
+            </div>
+            <div class="dt-hero-art" aria-hidden="true"><span>{ }</span><i class="ph ph-cloud-arrow-up"></i><span>â†¥â†§</span></div>
+        </section>
+
+<nav class="dt-section-nav" aria-label="Transfer options"><a href="#json-backup"><i class="ph ph-file-code"></i>JSON Backup &amp; Import</a><a href="#secure-bundles"><i class="ph ph-shield-check"></i>Secure ZIP &amp; Restore</a><a href="#google-drive"><i class="ph ph-cloud"></i>Google Drive</a></nav><section class="dt-overview" aria-label="Transfer summary"><article class="dt-overview-card"><i class="ph ph-database" aria-hidden="true"></i><div><span>JSON Tables Selected</span><strong id="dt-selected-count">â€”</strong></div></article><article class="dt-overview-card"><i class="ph ph-table" aria-hidden="true"></i><div><span>Selected JSON Rows</span><strong id="dt-selected-rows">â€”</strong></div></article><article class="dt-overview-card"><i class="ph ph-cloud-arrow-up" aria-hidden="true"></i><div><span>Last Export</span><strong id="dt-last-export">Not exported this visit</strong></div></article><article class="dt-overview-card"><i class="ph ph-cloud-arrow-down" aria-hidden="true"></i><div><span>Last Import</span><strong id="dt-last-import">Not imported this visit</strong></div></article></section>
+        <section class="dt-grid" id="json-backup" aria-label="JSON backup and import">
+            <article class="dt-card">
+                <div class="dt-card-head">
+                    <div>
+                        <h2><i class="ph ph-upload-simple" aria-hidden="true"></i>Export JSON Backup</h2>
+                        <p>Export all available school data in one JSON backup.</p>
+                    </div>
+                    <button id="dt-refresh" class="dt-btn dt-btn-muted" type="button">
+                        <i class="ph ph-arrow-clockwise"></i> Refresh
+                    </button>
+                </div>
+
+                <div id="dt-table-list" class="dt-table-list"></div>
+
+
+                <div class="dt-export-actions"><button id="dt-export" class="dt-btn dt-btn-primary" type="button">
+                    <i class="ph ph-download-simple"></i> Export JSON
+                </button>
+
+                <button id="dt-full-backup" class="dt-btn dt-btn-backup" type="button">
+                    <i class="ph ph-database"></i> Complete DB Backup
+                </button></div>
+                <p id="dt-full-backup-note" class="dt-warning" hidden>Complete DB Backup is managed by the company operator in shared-server mode. Use Export JSON or Export Secure ZIP for your school’s data.</p>
+            </article>
+
+            <article class="dt-card">
+                <div class="dt-card-head">
+                    <div>
+                        <h2><i class="ph ph-download-simple" aria-hidden="true"></i>Import JSON Backup</h2>
+                        <p>Import a file created from this data transfer tool.</p>
+                    </div>
+                </div>
+
+                <label class="dt-upload" for="dt-import-file">
+                    <input id="dt-import-file" type="file" accept=".json,application/json">
+                    <i class="ph ph-file-arrow-up"></i>
+                    <span id="dt-import-file-name">Choose or drag &amp; drop JSON file</span><small>.json only</small>
+                </label>
+
+                <label class="dt-toggle">
+                    <input id="dt-overwrite" type="checkbox" checked>
+                    <span>Overwrite existing data in selected tables before import</span>
+                </label>
+
+                <div id="dt-import-meta" class="dt-import-meta hidden"></div>
+
+                <button id="dt-import" class="dt-btn dt-btn-danger" type="button">
+                    <i class="ph ph-upload-simple"></i> Import JSON
+                </button>
+
+                <div class="dt-warning">
+                    <i class="ph ph-info" aria-hidden="true"></i><strong>Heads up:</strong> importing with overwrite enabled will replace current data in the selected tables.
+                </div>
+            </article>
+        </section>
+
+        <section class="dt-drive-card" id="google-drive">
+            <div class="dt-card-head">
+                <div>
+                    <h2><i class="ph ph-cloud" aria-hidden="true"></i>Google Drive backups &amp; documents</h2>
+                    <p>Connect this school's own Google account for private documents and school database backups.</p>
+                </div>
+            </div>
+            <div class="dt-drive-actions">
+                <a id="dt-drive-connect" class="dt-btn dt-btn-muted" href="GoogleDriveDocuments.html">
+                    <i class="ph ph-plugs-connected" aria-hidden="true"></i> Connect / manage school Google Drive
+                </a>
+            </div>
+            <p>Choose your school's Google account in Drive settings. You can check the connection, manage documents and start a database backup there. Existing Drive files are preserved when you disconnect.</p>
+        </section>
+<div class="dt-section-title"><i class="ph ph-shield-check"></i><div><h2 id="secure-transfer-title">Secure ZIP Transfer &amp; Restore</h2><p>Signed bundles, complete database restore, and automatic snapshots.</p></div></div>        <section class="sdt-grid" id="secure-bundles" aria-labelledby="secure-transfer-title">
+            <article class="sdt-card">
+                <div class="sdt-card-head">
+                    <div>
+                        <h2>Export Signed ZIP Bundle</h2>
+                        <p>Choose the data to include in your signed ZIP backup.</p>
+                    </div>
+                    <button id="sdt-refresh" class="sdt-btn sdt-btn-muted" type="button">
+                        <i class="ph ph-arrow-clockwise"></i> Refresh
+                    </button>
+                </div>
+
+                <div id="sdt-presets" class="sdt-preset-grid"></div>
+
+                <div class="sdt-custom-head" hidden>
+                    <div>
+                        <h3>Custom Tables</h3>
+                        <p>Pick the exact tables to include when preset export is not enough.</p>
+                    </div>
+                    <div class="sdt-toolbar">
+                        <button id="sdt-select-all" class="sdt-btn sdt-btn-muted" type="button">Select All</button>
+                        <button id="sdt-clear-all" class="sdt-btn sdt-btn-muted" type="button">Clear All</button>
+                    </div>
+                </div>
+
+                <div id="sdt-table-list" class="sdt-table-list" hidden></div>
+
+                <div class="sdt-summary">
+                    <div class="sdt-stat">
+                        <span>Selected Mode</span>
+                        <strong id="sdt-selected-mode">Preset</strong>
+                    </div>
+                    <div class="sdt-stat">
+                        <span>Selected Tables</span>
+                        <strong id="sdt-selected-count">0</strong>
+                    </div>
+                    <div class="sdt-stat">
+                        <span>Total Rows</span>
+                        <strong id="sdt-selected-rows">0</strong>
+                    </div>
+                </div>
+
+                <button id="sdt-export" class="sdt-btn sdt-btn-primary" type="button">
+                    <i class="ph ph-download-simple"></i> Export Secure ZIP
+                </button>
+
+                <button id="sdt-full-backup" class="sdt-btn sdt-btn-backup" type="button">
+                    <i class="ph ph-database"></i> Complete DB Backup
+                </button>
+            </article>
+
+            <article class="sdt-card">
+                <div class="sdt-card-head">
+                    <div>
+                        <h2>Import Signed ZIP Bundle</h2>
+                        <p>Only ZIP exports created from this ERP can be imported back.</p>
+                    </div>
+                </div>
+
+                <label class="sdt-upload" for="sdt-import-file">
+                    <input id="sdt-import-file" type="file" accept=".zip,application/zip">
+                    <i class="ph ph-file-zip"></i>
+                    <span id="sdt-import-file-name">Choose signed ZIP file</span>
+                </label>
+
+                <label class="sdt-toggle">
+                    <input id="sdt-overwrite" type="checkbox" checked>
+                    <span>Overwrite existing rows in exported tables before import</span>
+                </label>
+
+                <div id="sdt-import-meta" class="sdt-import-meta hidden"></div>
+
+                <button id="sdt-import" class="sdt-btn sdt-btn-danger" type="button">
+                    <i class="ph ph-upload-simple"></i> Import Secure ZIP
+                </button>
+
+                <div class="sdt-warning">
+                    <strong>Security:</strong> imports are checked for signed manifest validity, table allow-list, per-file hash match, safe JSON shape, and schema-compatible columns before any insert is allowed.
+                </div>
+            </article>
+
+            <article class="sdt-card">
+                <div class="sdt-card-head">
+                    <div>
+                        <h2>Restore Complete DB Backup</h2>
+                        <p>Restore only server-created complete SQL backups after hash validation and automatic safety backup.</p>
+                    </div>
+                    <div class="sdt-toolbar">
+                        <button id="sdt-current-status" class="sdt-btn sdt-btn-muted" type="button">Current Status</button>
+                        <button id="sdt-create-snapshot" class="sdt-btn sdt-btn-backup" type="button">Take Snapshot</button>
+                        <button id="sdt-refresh-backups" class="sdt-btn sdt-btn-muted" type="button">Refresh</button>
+                    </div>
+                </div>
+
+                <div id="sdt-current-status-panel" class="sdt-import-meta hidden"></div>
+                <label class="sdt-upload sdt-upload-compact" for="sdt-backup-upload-file">
+                    <input id="sdt-backup-upload-file" type="file" accept=".sql,.zip,application/sql,application/zip">
+                    <i class="ph ph-file-arrow-up"></i>
+                    <span id="sdt-backup-upload-file-name">Upload SQL backup or ZIP snapshot</span>
+                </label>
+                <button id="sdt-upload-backup" class="sdt-btn sdt-btn-backup" type="button">
+                    <i class="ph ph-upload-simple"></i> Upload Backup For Restore
+                </button>
+                <div id="sdt-backup-list" class="sdt-table-list"></div>
+                <div id="sdt-restore-meta" class="sdt-import-meta hidden"></div>
+
+                <div class="sdt-warning">
+                    <strong>Restore guard:</strong> restore requires typing the exact confirmation text shown for the selected backup. A fresh safety backup is created before restore starts.
+                </div>
+            </article>
+
+            <article class="sdt-card sdt-card-wide">
+                <div class="sdt-card-head">
+                    <div>
+                        <h2>Automatic ZIP Snapshots</h2>
+                        <p>Morning and evening restore-ready ZIP snapshots are created automatically and grouped by month, week, and date.</p>
+                    </div>
+                    <div class="sdt-toolbar">
+                        <button id="sdt-refresh-auto-snapshots" class="sdt-btn sdt-btn-muted" type="button">Refresh Snapshots</button>
+                    </div>
+                </div>
+
+                <div id="sdt-auto-snapshot-summary" class="sdt-import-meta"></div>
+                <div id="sdt-auto-snapshot-list" class="sdt-auto-snapshot-list"></div>
+            </article>
+        </section>
+    <footer class="dt-footer"><strong>Powered By Indian Servers Private Limited</strong><span id="dt-version"></span><span>School ERP workspace</span></footer>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="DataTransfer.js"></script>
+    <script type="module" src="SecureDataTransfer.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

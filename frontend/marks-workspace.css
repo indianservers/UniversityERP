@@ -1,0 +1,37 @@
+.mm-enhanced-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:12px;border:1px solid #dbe5fb;border-radius:12px;background:#f8faff;color:#172554;font-size:13px}
+html:has(body.exam-master-page){scroll-padding-top:140px}
+body.exam-master-page :is(button,input,select,textarea,a){scroll-margin-top:140px}
+.mm-enhanced-tools label{display:flex;gap:8px;align-items:center;margin:0}
+.mm-enhanced-tools select{max-width:210px!important;width:auto!important;height:36px!important;min-height:36px!important;line-height:normal!important;padding:6px 26px 6px 10px!important;font-size:13px!important}
+.mm-subject-completion{display:block;font-size:11px;color:#2563eb;line-height:16px}
+#mm-save-near{font-size:12px;align-self:center;color:#334155;max-width:130px}
+#mm-draft-status{font-size:12px;color:#475569}
+.mm-error-link{display:block!important;text-align:left!important;margin:8px 0;white-space:normal!important}
+.mm-mobile-nav{display:flex;gap:10px;justify-content:space-between;margin:10px 0}
+.mm-mobile-nav>.btn{min-width:0;white-space:normal!important;line-height:1.4;overflow-wrap:anywhere}
+body.exam-master-page .mm-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.6fr);height:auto!important}
+body.exam-master-page .mm-stats>div{min-width:0!important;height:auto!important;min-height:90px}
+body.exam-master-page .mm-stats #mm-last-saved{overflow-wrap:anywhere}
+body.exam-master-page #mm-grid{height:clamp(320px,50vh,640px)!important;min-height:320px!important}
+body.exam-master-page .mm-tools select,body.exam-master-page .mm-mobile>select{height:40px!important;min-height:40px!important;line-height:normal!important;padding:7px 28px 7px 10px!important;box-sizing:border-box}
+.mm-checklist{padding:12px 28px;border:1px solid #dbeafe;background:#eff6ff;border-radius:10px;line-height:1.9}
+.mm-correction-item{padding:12px;margin:12px 0;border:1px solid #dbe5fb;border-radius:10px}
+.mm-correction-item button{margin:8px 8px 0 0}
+#mm-dialog label{display:grid;gap:6px;margin:12px 0}
+#mm-dialog textarea{min-height:80px;width:100%}
+#mm-dialog{box-sizing:border-box;width:min(760px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);margin:auto;padding:clamp(16px,3vw,24px)}
+#mm-dialog .btn-secondary{color:#182453!important;-webkit-text-fill-color:#182453!important}
+#mm-dialog input:not([type=checkbox]),#mm-dialog select,#mm-dialog textarea{max-width:100%;min-width:0;box-sizing:border-box}
+#mm-dialog select{height:40px!important;min-height:40px!important;line-height:normal!important;padding:7px 28px 7px 10px!important}
+#toast{animation:none;pointer-events:none;min-width:0;max-width:min(460px,calc(100vw - 24px));box-sizing:border-box;overflow-wrap:anywhere}
+body.mm-fullscreen .top-nav,body.mm-fullscreen .pane-header,body.mm-fullscreen .mm-breadcrumb{display:none!important}
+body.mm-fullscreen .admin-content{max-width:none!important;width:100%!important}
+body.mm-fullscreen #mm-grid{height:calc(100vh - 340px)!important;min-height:260px}
+body.mm-fullscreen .cw-school-strip,body.mm-fullscreen .erp-page-purpose,body.mm-fullscreen .mm-context,body.mm-fullscreen #mm-current-year-note,body.mm-fullscreen .mm-stats,body.mm-fullscreen .erp-company-footer{display:none!important}
+body.exam-master-page.mm-fullscreen #mm-grid{height:clamp(320px,calc(100dvh - 330px),1000px)!important}
+body.mm-compact #mm-grid .mm-score{height:30px!important;min-height:30px!important;padding:3px 8px!important}
+@media(min-width:701px){body.exam-master-page .filter-bar{position:sticky;top:0;z-index:10;background:#f8faff!important;padding:12px!important;border-radius:12px;box-shadow:0 3px 12px #1e3a8a12}}
+@media(max-width:1100px){body.exam-master-page .mm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){body.exam-master-page .mm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-mobile-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mm-mobile-nav>.btn{padding:9px 6px!important}}
+@media(max-width:700px){.mm-enhanced-tools{padding:9px;gap:7px}.mm-enhanced-tools .btn{flex:1 1 130px}.mm-enhanced-tools label{flex:1 1 100%}.mm-mobile-nav button{flex:1;font-size:12px}#mm-save-near{max-width:none}.mm-enhanced-tools select{max-width:100%!important}}
+[hidden]{display:none!important}

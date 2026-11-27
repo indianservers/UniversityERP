@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+for (const order of ['code-first', 'assets-first']) {
+    const dom = new JSDOM('<p id="status"></p><p id="school"></p><button id="continue" hidden></button>', {url:'https://edu.example/WhatsAppConnect.html#signed-ticket',runScripts:'outside-only'});
+    const w = dom.window, sent = [];
+    const opener = {postMessage:(data,origin)=>sent.push({data,origin})};
+    Object.defineProperty(w, 'opener', {value:opener});
+    w.fetch = async () => ({ok:true,json:async()=>({state:'s'.repeat(43),returnOrigin:'https://unique-school.example',appId:'123',configId:'456',apiVersion:'v26.0'})});
+    let callback;
+    w.FB = {init:()=>{},login:cb=>{callback=cb;}};
+    w.eval(readFileSync(new URL('./whatsapp-connect-central.js', import.meta.url),'utf8'));
+    await new Promise(setImmediate); w.fbAsyncInit(); await new Promise(setImmediate);
+    assert.equal(w.location.hash,'', 'Launch ticket must be removed from the address bar');
+    w.document.getElementById('continue').click();
+    const finish = origin => w.dispatchEvent(new w.MessageEvent('message',{origin,data:JSON.stringify({type:'WA_EMBEDDED_SIGNUP',event:'FINISH',data:{waba_id:'12345',phone_number_id:'67890'}})}));
+    finish('https://evil.example'); assert.equal(sent.length,0);
+    if(order==='code-first') callback({authResponse:{code:'one-use-code'}});
+    finish('https://www.facebook.com');
+    if(order==='assets-first') callback({authResponse:{code:'one-use-code'}});
+    finish('https://www.facebook.com');
+    assert.equal(sent.length,1); assert.equal(sent[0].origin,'https://unique-school.example');
+    assert.equal(sent[0].data.code,'one-use-code'); assert.equal(w.localStorage.length,0);
+    w.dispatchEvent(new w.MessageEvent('message',{origin:'https://evil.example',source:opener,data:{type:'SCHOOL_WHATSAPP_RESULT',state:'s'.repeat(43),success:true}}));
+    assert.doesNotMatch(w.document.getElementById('status').textContent,/WhatsApp connected/);
+    w.dispatchEvent(new w.MessageEvent('message',{origin:'https://unique-school.example',source:opener,data:{type:'SCHOOL_WHATSAPP_RESULT',state:'s'.repeat(43),success:true}}));
+    assert.match(w.document.getElementById('status').textContent,/WhatsApp connected/);
+    w.close();
+}
+console.log('PASS: central signup validates message origins, supports both callback orders, sends once to the exact school, clears launch fragment, and requires school acknowledgement.');

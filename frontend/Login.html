@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP 2.4.16 - Secure Access Gateway</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        /* ── RESET ─────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --lp: #6366f1;
+            --ls: #a855f7;
+            --la: #06b6d4;
+            --bg: #060910;
+            --glass: rgba(13,18,36,0.78);
+            --border: rgba(255,255,255,0.07);
+            --text: #f1f5f9;
+            --muted: #64748b;
+        }
+        body {
+            background: var(--bg);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            color: var(--text);
+            display: block;
+            transition: background 0.4s;
+        }
+        body.high-contrast { --bg: #000; filter: contrast(1.15); }
+
+        /* ── CANVAS PARTICLES ──────────────────────── */
+        #particleCanvas {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        }
+
+        /* ── AURORA ────────────────────────────────── */
+        .aurora {
+            position: fixed; border-radius: 50%;
+            filter: blur(90px); z-index: 1; pointer-events: none;
+            animation: auroraFloat linear infinite;
+        }
+        .aurora:nth-child(1) { width:700px;height:700px;top:-200px;left:-200px;background:radial-gradient(circle,rgba(99,102,241,.18),transparent 70%);animation-duration:22s; }
+        .aurora:nth-child(2) { width:600px;height:600px;bottom:-150px;right:-150px;background:radial-gradient(circle,rgba(168,85,247,.16),transparent 70%);animation-duration:28s;animation-direction:reverse; }
+        .aurora:nth-child(3) { width:350px;height:350px;top:40%;left:35%;background:radial-gradient(circle,rgba(6,182,212,.12),transparent 70%);animation-duration:16s;opacity:.7; }
+        @keyframes auroraFloat {
+            0%   { transform:translate(0,0) scale(1); }
+            33%  { transform:translate(40px,-30px) scale(1.08); }
+            66%  { transform:translate(-30px,40px) scale(0.94); }
+            100% { transform:translate(0,0) scale(1); }
+        }
+
+        /* ── DOT GRID ──────────────────────────────── */
+        .dot-grid {
+            position:fixed;inset:0;z-index:1;pointer-events:none;
+            background-image:radial-gradient(circle,rgba(255,255,255,.035) 1px,transparent 1px);
+            background-size:30px 30px;
+        }
+
+        /* ── GEO SHAPES ────────────────────────────── */
+        .geo-field { position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden; }
+        .geo-shape {
+            position:absolute;
+            border:1px solid rgba(99,102,241,.13);
+            animation:geoRise linear infinite;
+        }
+        .geo-shape.circle { border-radius:50%; }
+        .geo-shape.hex { clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);border:none;background:rgba(99,102,241,.06); }
+        .geo-shape.tri  { clip-path:polygon(50% 0%,100% 100%,0% 100%);border:none;background:rgba(168,85,247,.06); }
+        @keyframes geoRise {
+            0%   { transform:translateY(0) rotate(0deg);opacity:.5; }
+            50%  { opacity:1; }
+            100% { transform:translateY(-140px) rotate(360deg);opacity:0; }
+        }
+
+        /* ── BOKEH ─────────────────────────────────── */
+        .bokeh-field { position:fixed;inset:0;z-index:1;pointer-events:none; }
+        .bokeh-orb { position:absolute;border-radius:50%;filter:blur(35px);animation:bokehDrift ease-in-out infinite; }
+        @keyframes bokehDrift {
+            0%,100% { transform:translate(0,0) scale(1); }
+            33%     { transform:translate(24px,-18px) scale(1.1); }
+            66%     { transform:translate(-18px,24px) scale(0.9); }
+        }
+
+        /* ── SHOOTING STARS ────────────────────────── */
+        .shooting-star {
+            position:fixed;width:2px;height:90px;
+            background:linear-gradient(to bottom,rgba(255,255,255,.9),transparent);
+            z-index:2;pointer-events:none;
+            animation:shootStar .75s ease-out forwards;
+        }
+        @keyframes shootStar {
+            0%   { opacity:1;transform:translate(0,0) rotate(-45deg); }
+            100% { opacity:0;transform:translate(220px,220px) rotate(-45deg); }
+        }
+
+        /* ── SVG WAVE ──────────────────────────────── */
+        .bottom-wave { position:fixed;bottom:0;left:0;width:100%;z-index:2;pointer-events:none; }
+
+        /* ── SPLIT WRAPPER ─────────────────────────── */
+        .login-wrapper {
+            position:relative;z-index:10;
+            display:grid;
+            grid-template-columns:420px 1fr;
+            min-height:100vh;
+        }
+
+        /* ── LEFT — SCHOOL PANEL ───────────────────── */
+        .school-panel {
+            position:relative;display:flex;flex-direction:column;
+            justify-content:center;padding:48px 40px 88px;overflow:hidden;
+            background:rgba(6,9,16,.35);
+            border-right:1px solid var(--border);
+        }
+        .campus-bg {
+            position:absolute;inset:0;
+            background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(168,85,247,.07));
+            background-size:cover;background-position:center center;z-index:0;
+        }
+        .campus-bg.has-image::after {
+            content:'';position:absolute;inset:0;
+            background:linear-gradient(135deg,rgba(6,9,16,.8),rgba(15,23,42,.5));
+        }
+        .school-panel-inner { position:relative;z-index:2;display:flex;flex-direction:column;gap:15px; }
+        .school-panel.is-loading .school-panel-inner > :not(.school-skeleton) {
+            opacity:0;pointer-events:none;
+        }
+        .school-skeleton {
+            display:none;position:absolute;inset:0;z-index:3;
+            flex-direction:column;gap:14px;justify-content:center;
+        }
+        .school-panel.is-loading .school-skeleton { display:flex; }
+        .skel {
+            position:relative;overflow:hidden;border-radius:999px;
+            background:rgba(255,255,255,.075);
+            border:1px solid rgba(255,255,255,.045);
+        }
+        .skel::after {
+            content:'';position:absolute;inset:0;
+            transform:translateX(-100%);
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+            animation:skelShimmer 1.35s ease-in-out infinite;
+        }
+        .skel-logo { width:96px;height:96px;border-radius:50%;margin-bottom:4px; }
+        .skel-pill { width:118px;height:24px; }
+        .skel-title { width:min(300px,82%);height:34px;border-radius:12px; }
+        .skel-text { width:min(245px,72%);height:16px;border-radius:8px; }
+        .skel-text.short { width:min(190px,58%); }
+        .skel-line { width:100%;height:1px;background:rgba(255,255,255,.08);margin:3px 0; }
+        .skel-contact { width:min(260px,78%);height:17px;border-radius:8px; }
+        .skel-stat-row { display:flex;gap:14px;margin-top:2px; }
+        .skel-stat { width:74px;height:44px;border-radius:12px; }
+        @keyframes skelShimmer { to { transform:translateX(100%); } }
+
+        /* logo ring */
+        .logo-ring { position:relative;width:96px;height:96px;margin-bottom:4px; }
+        .logo-ring::before,.logo-ring::after {
+            content:'';position:absolute;inset:-4px;border-radius:50%;
+            background:conic-gradient(from 0deg,#6366f1,#a855f7,#06b6d4,#6366f1);
+            animation:ringRotate 3s linear infinite;
+        }
+        .logo-ring::after { filter:blur(14px);opacity:.45;z-index:0; }
+        .logo-ring::before { z-index:1; }
+        @keyframes ringRotate { to { transform:rotate(360deg); } }
+        .logo-inner {
+            position:absolute;inset:4px;border-radius:50%;z-index:2;
+            background:rgba(13,18,36,.9);display:grid;place-items:center;overflow:hidden;
+        }
+        .logo-inner img { width:100%;height:100%;object-fit:cover; }
+        #schoolLogoText {
+            font-family:'Outfit',sans-serif;font-size:2rem;font-weight:900;
+            background:linear-gradient(135deg,#6366f1,#a855f7);
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+        }
+
+        /* est badge */
+        .est-badge {
+            display:none;align-items:center;gap:5px;
+            padding:4px 10px;border-radius:999px;width:fit-content;
+            background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.28);
+            color:#fbbf24;font-size:.72rem;font-weight:700;letter-spacing:.05em;
+        }
+
+        /* school name shimmer */
+        .school-name {
+            font-family:'Outfit',sans-serif;
+            font-size:clamp(1.3rem,2.2vw,1.85rem);
+            font-weight:900;line-height:1.18;
+            background:linear-gradient(135deg,#f1f5f9 30%,#c7d2fe 70%,#f1f5f9);
+            background-size:200%;
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+            animation:nameShimmer 4s ease-in-out infinite;
+        }
+        @keyframes nameShimmer {
+            0%   { background-position:0% 50%; }
+            50%  { background-position:100% 50%; }
+            100% { background-position:0% 50%; }
+        }
+
+        .school-motto { font-style:italic;color:#94a3b8;font-size:.86rem;line-height:1.55; }
+
+        .board-badge {
+            display:none;align-items:center;gap:6px;width:fit-content;
+            padding:5px 12px;border-radius:999px;
+            background:rgba(16,185,129,.13);border:1px solid rgba(16,185,129,.26);
+            color:#34d399;font-size:.76rem;font-weight:700;letter-spacing:.05em;
+        }
+
+        .school-address {
+            display:none;align-items:flex-start;gap:8px;
+            color:#94a3b8;font-size:.83rem;line-height:1.55;
+        }
+        .school-address i { margin-top:2px;color:#6366f1;flex-shrink:0; }
+
+        .contact-strip { display:flex;flex-direction:column;gap:6px; }
+        .contact-item { display:flex;align-items:center;gap:8px;color:#94a3b8;font-size:.81rem; }
+        .contact-item i { color:#6366f1;font-size:.95rem;flex-shrink:0; }
+
+        .ay-badge {
+            display:inline-flex;align-items:center;gap:6px;width:fit-content;
+            padding:5px 12px;border-radius:999px;
+            background:rgba(99,102,241,.13);border:1px solid rgba(99,102,241,.26);
+            color:#c7d2fe;font-size:.76rem;font-weight:700;
+        }
+
+        .school-stats { display:flex;gap:18px;flex-wrap:wrap; }
+        .stat-item { display:flex;flex-direction:column; }
+        .stat-val { font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:900;color:#f1f5f9; }
+        .stat-lbl { font-size:.7rem;color:#64748b;text-transform:uppercase;letter-spacing:.06em; }
+
+        .panel-div { height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,.08),transparent);margin:2px 0; }
+        .announcement-ticker {
+            position:absolute;left:0;right:0;bottom:0;z-index:3;
+            height:46px;display:flex;align-items:center;overflow:hidden;
+            border-top:1px solid rgba(255,255,255,.08);
+            background:linear-gradient(90deg,rgba(99,102,241,.12),rgba(6,182,212,.08),rgba(168,85,247,.1));
+            color:#c7d2fe;font-size:.78rem;font-weight:700;letter-spacing:.02em;
+        }
+        .announcement-ticker::before {
+            content:'';position:absolute;inset:0;
+            background:linear-gradient(90deg,rgba(6,9,16,.92),transparent 14%,transparent 86%,rgba(6,9,16,.92));
+            pointer-events:none;z-index:2;
+        }
+        .ticker-track {
+            display:flex;align-items:center;gap:32px;white-space:nowrap;
+            min-width:max-content;padding-left:100%;
+            animation:tickerScroll 24s linear infinite;
+        }
+        .ticker-track span { display:inline-flex;align-items:center;gap:8px; }
+        .ticker-track i { color:#67e8f9;font-size:.9rem; }
+        @keyframes tickerScroll { to { transform:translateX(-100%); } }
+
+        /* ── RIGHT — FORM PANEL ────────────────────── */
+        .form-panel {
+            position:relative;display:flex;flex-direction:column;
+            justify-content:center;padding:48px;overflow-y:auto;max-height:100vh;
+            --glow-x:50%;
+            --glow-y:50%;
+            --glow-opacity:0;
+            isolation:isolate;
+        }
+        .form-panel::before {
+            content:'';
+            position:absolute;inset:0;z-index:0;pointer-events:none;
+            background:
+                radial-gradient(circle at var(--glow-x) var(--glow-y),
+                    rgba(125,211,252,.18) 0%,
+                    rgba(99,102,241,.14) 18%,
+                    rgba(168,85,247,.08) 34%,
+                    transparent 58%);
+            opacity:var(--glow-opacity);
+            transition:opacity .28s ease;
+        }
+        .form-panel > * {
+            position:relative;
+            z-index:1;
+        }
+
+        .login-header-image,.login-footer-image {
+            display:none;overflow:hidden;border-radius:20px;
+            border:1px solid rgba(255,255,255,.08);
+            background:rgba(255,255,255,.04);
+            box-shadow:0 18px 44px rgba(0,0,0,.18);
+        }
+        .login-header-image.has-image,.login-footer-image.has-image { display:block; }
+        .login-header-image {
+            width:min(132px,34vw);aspect-ratio:1 / 1;margin:0 auto 18px;
+            border-radius:24px;
+        }
+        .login-footer-image {
+            width:min(360px,100%);height:72px;margin:16px auto 0;
+        }
+        .login-header-image img,.login-footer-image img {
+            width:100%;height:100%;object-fit:cover;display:block;
+        }
+        .login-header-image img { object-position:center center; }
+        .login-footer-image img { object-position:center center; }
+
+        /* accessibility btn */
+        .a11y-btn {
+            position:absolute;top:18px;right:18px;
+            width:38px;height:38px;border-radius:50%;
+            background:rgba(255,255,255,.05) !important;
+            border:1px solid rgba(255,255,255,.1) !important;
+            color:#64748b;cursor:pointer;display:grid;place-items:center;
+            transition:all .2s !important;box-shadow:none !important;
+            min-width:0 !important;padding:0 !important;
+        }
+        .a11y-btn:hover { background:rgba(99,102,241,.2) !important;color:#c7d2fe; }
+
+        /* live clock */
+        .live-clock { position:absolute;top:18px;left:18px; }
+        #clockTime { display:block;font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;color:#c7d2fe;letter-spacing:.04em; }
+        #clockDate { display:block;font-size:.68rem;color:#475569;letter-spacing:.04em; }
+
+        /* erp brand */
+        .erp-brand { text-align:center;margin-bottom:10px; }
+        .logo-box {
+            font-family:'Outfit',sans-serif;font-size:2.8rem;font-weight:900;
+            letter-spacing:-2px;line-height:1;
+            background:linear-gradient(90deg,#6366f1,#a855f7,#06b6d4);
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+        }
+        .ver-badge {
+            display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+            padding:5px 12px;border-radius:999px;
+            background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.22);
+            color:#bae6fd;font-size:.74rem;font-weight:700;
+        }
+
+        /* mobile school pill */
+        .school-pill {
+            display:none;align-items:center;justify-content:center;gap:8px;
+            margin:0 0 14px;padding:7px 14px;border-radius:999px;
+            background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.22);
+            color:#c7d2fe;font-size:.81rem;font-weight:600;
+        }
+
+        /* greeting */
+        .greeting {
+            display:flex;align-items:center;justify-content:center;min-height:28px;
+            text-align:center;font-family:'Outfit',sans-serif;
+            font-size:1rem;font-weight:700;color:#94a3b8;margin-bottom:14px;
+        }
+        .greeting-text {
+            background:linear-gradient(90deg,#f8fafc,#c7d2fe,#67e8f9);
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+        }
+        .greeting-cursor {
+            display:inline-block;width:2px;height:1.05em;margin-left:4px;
+            border-radius:999px;background:#67e8f9;
+            box-shadow:0 0 12px rgba(103,232,249,.7);
+            animation:cursorBlink .85s steps(2,start) infinite;
+        }
+        @keyframes cursorBlink { 50% { opacity:0; } }
+
+        /* tabs */
+        .login-tabs {
+            display:flex;gap:6px;margin-bottom:18px;padding:4px;
+            border-radius:12px;background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.06);
+        }
+        .l-tab {
+            flex:1;padding:8px 10px !important;border-radius:9px !important;
+            background:transparent !important;border:none !important;
+            color:#64748b !important;font-size:.82rem !important;
+            font-weight:600 !important;cursor:pointer;transition:all .2s !important;
+            box-shadow:none !important;letter-spacing:0 !important;
+        }
+        .l-tab.active {
+            background:rgba(99,102,241,.2) !important;
+            border:1px solid rgba(99,102,241,.3) !important;color:#c7d2fe !important;
+        }
+
+        /* service status */
+        .service-status {
+            display:none;align-items:flex-start;gap:10px;
+            margin:0 0 16px;padding:11px 13px;border-radius:12px;
+            font-size:.81rem;line-height:1.45;
+        }
+        .service-status.is-visible { display:flex; }
+        .service-status i { margin-top:2px;font-size:1.05rem;flex-shrink:0; }
+        .service-status strong { display:block;color:#fff;font-size:.85rem;margin-bottom:2px; }
+        .service-status--checking { background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.24);color:#c7d2fe; }
+        .service-status--error    { background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.32);color:#fecaca; }
+        .service-status--success  { background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.24);color:#bbf7d0; }
+
+        /* caps lock */
+        .caps-warn {
+            display:none;align-items:center;gap:8px;
+            padding:7px 12px;border-radius:8px;margin-bottom:10px;
+            background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.26);
+            color:#fbbf24;font-size:.78rem;font-weight:600;
+        }
+        .caps-warn.on { display:flex; }
+
+        /* floating label inputs */
+        .f-group { position:relative;margin-bottom:18px; }
+        .f-group input {
+            width:100%;
+            background:rgba(255,255,255,.04) !important;
+            border:1px solid rgba(255,255,255,.08) !important;
+            border-radius:14px !important;
+            padding:22px 48px 8px 48px !important;
+            color:#f1f5f9 !important;font-size:.94rem !important;
+            font-family:'Inter',sans-serif !important;
+            transition:all .25s !important;outline:none !important;
+            box-shadow:none !important;
+        }
+        .f-group input:focus {
+            border-color:rgba(99,102,241,.5) !important;
+            background:rgba(99,102,241,.05) !important;
+            box-shadow:0 0 0 3px rgba(99,102,241,.12),inset 0 0 20px rgba(99,102,241,.03) !important;
+        }
+        .f-group label {
+            position:absolute;left:48px;top:50%;transform:translateY(-50%);
+            font-size:.94rem !important;color:#64748b !important;
+            pointer-events:none;transition:all .2s;
+            font-weight:500 !important;background:transparent !important;
+        }
+        .f-group input:focus ~ label,
+        .f-group input:not(:placeholder-shown) ~ label {
+            top:10px;transform:translateY(0);
+            font-size:.66rem !important;color:#818cf8 !important;
+            letter-spacing:.04em;font-weight:700 !important;
+        }
+        .f-icon {
+            position:absolute;left:15px;top:50%;transform:translateY(-50%);
+            color:#475569;font-size:1.2rem;pointer-events:none;
+            transition:color .2s;z-index:1;
+        }
+        .f-group.focused .f-icon { color:#818cf8; }
+        .f-group.valid .f-icon { color:#34d399; }
+        .f-valid {
+            position:absolute;right:14px;top:50%;transform:translateY(-50%);
+            color:#34d399;font-size:1.05rem;opacity:0;
+            transition:opacity .3s;pointer-events:none;
+        }
+        .f-group.valid .f-valid { opacity:1; }
+        /* focus spotlight glow */
+        .f-group::before {
+            content:'';position:absolute;inset:-8px;border-radius:20px;
+            background:radial-gradient(circle,rgba(99,102,241,.07) 0%,transparent 70%);
+            opacity:0;transition:opacity .3s;pointer-events:none;z-index:-1;
+        }
+        .f-group.focused::before { opacity:1; }
+
+        /* eye toggle */
+        .eye-btn {
+            position:absolute;right:36px;top:50%;transform:translateY(-50%);
+            width:28px;height:28px;background:none !important;border:none !important;
+            color:#64748b;cursor:pointer;display:grid;place-items:center;
+            border-radius:6px !important;box-shadow:none !important;
+            padding:0 !important;min-width:0 !important;transition:color .2s !important;
+        }
+        .eye-btn:hover { color:#c7d2fe !important; }
+
+        /* form options */
+        .form-opts {
+            display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;
+        }
+        .tog-label {
+            display:flex;align-items:center;gap:9px;cursor:pointer;
+            color:#94a3b8;font-size:.82rem;user-select:none;
+        }
+        .tog-label input[type="checkbox"] { display:none; }
+        .tog-sw {
+            width:34px;height:19px;border-radius:999px;
+            background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);
+            position:relative;transition:background .25s;flex-shrink:0;
+        }
+        .tog-sw::after {
+            content:'';position:absolute;width:13px;height:13px;
+            border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .25s;
+        }
+        .tog-label input:checked + .tog-sw { background:#6366f1;border-color:#6366f1; }
+        .tog-label input:checked + .tog-sw::after { transform:translateX(15px); }
+        .key-hint {
+            font-size:.75rem;color:#475569;padding:3px 9px;
+            border-radius:6px;border:1px solid rgba(255,255,255,.07);
+            background:rgba(255,255,255,.03);display:none;
+        }
+
+        /* attempts warning */
+        .att-warn {
+            display:none;padding:7px 12px;border-radius:8px;margin-bottom:12px;
+            background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.24);
+            color:#fca5a5;font-size:.79rem;font-weight:600;
+        }
+        .att-warn.on { display:block; }
+
+        /* LOGIN BUTTON — overrides common.css via !important + later cascade */
+        .btn-login {
+            width:100%;padding:17px !important;border-radius:14px !important;
+            font-weight:800 !important;font-size:.94rem !important;
+            letter-spacing:.06em !important;cursor:pointer;
+            position:relative;overflow:hidden;border:none !important;
+            background:linear-gradient(90deg,#6366f1,#a855f7,#06b6d4,#6366f1) !important;
+            background-size:300% !important;color:white !important;
+            box-shadow:0 12px 32px rgba(99,102,241,.38) !important;
+            animation:btnFlow 4s ease infinite !important;
+            transition:transform .3s,box-shadow .3s !important;
+        }
+        @keyframes btnFlow {
+            0%   { background-position:0% 50%; }
+            50%  { background-position:100% 50%; }
+            100% { background-position:0% 50%; }
+        }
+        .btn-login:hover:not(:disabled) {
+            transform:translateY(-3px) scale(1.01) !important;
+            box-shadow:0 20px 44px rgba(99,102,241,.52) !important;
+        }
+        .btn-login:active:not(:disabled) { transform:translateY(0) scale(1) !important; }
+        .btn-login:disabled {
+            opacity:.48 !important;cursor:not-allowed !important;
+            animation:none !important;transform:none !important;
+        }
+        /* suppress common.css shimmer sweep on this page */
+        .btn-login::after { display:none !important; }
+
+        /* ripple */
+        .ripple {
+            position:absolute;border-radius:50%;
+            background:rgba(255,255,255,.28);
+            width:10px;height:10px;transform:scale(0);
+            animation:rippleGo .65s ease-out forwards;pointer-events:none;
+        }
+        @keyframes rippleGo { to { transform:scale(32);opacity:0; } }
+
+        /* shake */
+        @keyframes shake {
+            0%,100% { transform:translateX(0); }
+            15% { transform:translateX(-8px); }
+            30% { transform:translateX(8px); }
+            45% { transform:translateX(-5px); }
+            60% { transform:translateX(5px); }
+            75% { transform:translateX(-3px); }
+            90% { transform:translateX(3px); }
+        }
+        .shake { animation:shake .5s cubic-bezier(.36,.07,.19,.97); }
+
+        /* QR panel */
+        .qr-panel {
+            flex-direction:column;align-items:center;padding:32px 16px;gap:18px;
+        }
+        .qr-box {
+            display:flex;flex-direction:column;align-items:center;gap:14px;
+            padding:36px;border-radius:18px;
+            border:2px dashed rgba(99,102,241,.28);background:rgba(99,102,241,.05);
+            color:#818cf8;text-align:center;
+        }
+        .qr-box i { font-size:4rem; }
+        .qr-box p { font-size:.86rem;color:#64748b;max-width:260px;line-height:1.55; }
+
+        /* security footer */
+        .sec-footer { margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px; }
+        .sec-line { display:flex;align-items:center;gap:7px;color:#475569;font-size:.73rem; }
+        .sec-line i { color:#6366f1;font-size:.95rem;animation:secPulse 2.5s ease-in-out infinite; }
+        @keyframes secPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.65;transform:scale(1.18)} }
+        .system-badge {
+            display:inline-flex;align-items:center;gap:6px;
+            padding:3px 8px;border-radius:999px;margin-left:2px;
+            background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+            color:#64748b;font-size:.68rem;font-weight:700;
+        }
+        .system-dot {
+            width:7px;height:7px;border-radius:50%;background:#f59e0b;
+            box-shadow:0 0 0 0 rgba(245,158,11,.55);
+            animation:statusPulse 1.5s ease-out infinite;
+        }
+        .system-badge.online { color:#86efac;border-color:rgba(34,197,94,.24);background:rgba(34,197,94,.08); }
+        .system-badge.online .system-dot { background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.55); }
+        .system-badge.checking { color:#fde68a;border-color:rgba(245,158,11,.24);background:rgba(245,158,11,.08); }
+        .system-badge.offline { color:#fecaca;border-color:rgba(239,68,68,.28);background:rgba(239,68,68,.09); }
+        .system-badge.offline .system-dot { background:#ef4444;box-shadow:0 0 0 0 rgba(239,68,68,.55); }
+        @keyframes statusPulse { 70% { box-shadow:0 0 0 7px transparent; } 100% { box-shadow:0 0 0 0 transparent; } }
+        .pw-line { font-size:.69rem;color:#374151;color:#475569; }
+        .pw-line strong { color:#818cf8; }
+
+        /* success overlay */
+        .success-overlay {
+            position:fixed;inset:0;z-index:999;
+            display:none;flex-direction:column;align-items:center;justify-content:center;
+            background:rgba(6,9,16,.88);backdrop-filter:blur(14px);
+        }
+        .success-overlay.on { display:flex; }
+        .s-check {
+            width:96px;height:96px;border-radius:50%;
+            background:linear-gradient(135deg,#10b981,#059669);
+            display:grid;place-items:center;font-size:2.5rem;color:#fff;
+            box-shadow:0 0 60px rgba(16,185,129,.5);
+            animation:sPop .5s cubic-bezier(.34,1.56,.64,1);
+        }
+        @keyframes sPop { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+        .s-text {
+            margin-top:22px;font-family:'Outfit',sans-serif;font-size:1.5rem;
+            font-weight:800;color:#34d399;
+            animation:sUp .4s .2s ease both;
+        }
+        .s-sub { color:#64748b;font-size:.88rem;margin-top:6px;animation:sUp .4s .35s ease both; }
+        @keyframes sUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+        /* burst particles */
+        .burst-dot {
+            position:fixed;width:8px;height:8px;border-radius:50%;
+            pointer-events:none;z-index:1000;
+            animation:burstFly .8s ease-out forwards;
+        }
+        @keyframes burstFly {
+            0%   { transform:translate(0,0) scale(1);opacity:1; }
+            100% { transform:var(--tx,100px) var(--ty,-100px) scale(0);opacity:0; }
+        }
+
+        /* ── RESPONSIVE ────────────────────────────── */
+        @media (max-width:960px) {
+            .login-wrapper { grid-template-columns:1fr; }
+            .school-panel { display:none; }
+            .school-pill { display:flex; }
+            .form-panel { padding:80px 32px 40px; overflow-y: auto; }
+            body { overflow: auto; }
+        }
+        @media (max-width:480px) {
+            .form-panel { padding:78px 18px 36px; }
+            .logo-box { font-size:2.2rem; }
+            .login-header-image { width:96px; }
+            .login-footer-image { height:62px; }
+        }
+    </style>
+    <link rel="stylesheet" href="mobile-ready.css">
+<link rel="stylesheet" href="login-contrast.css">
+</head>
+<body>
+
+    <!-- Background Layers -->
+    <canvas id="particleCanvas"></canvas>
+    <div class="aurora"></div>
+    <div class="aurora"></div>
+    <div class="aurora"></div>
+    <div class="dot-grid"></div>
+    <div class="geo-field" id="geoField"></div>
+    <div class="bokeh-field" id="bokehField"></div>
+
+    <!-- Animated SVG Wave -->
+    <svg class="bottom-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none" height="80">
+        <path fill="rgba(99,102,241,0.07)" d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z">
+            <animate attributeName="d" dur="9s" repeatCount="indefinite"
+                values="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z;
+                        M0,55 C300,10 1140,72 1440,28 L1440,80 L0,80 Z;
+                        M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/>
+        </path>
+        <path fill="rgba(168,85,247,0.04)" d="M0,62 C480,18 960,80 1440,48 L1440,80 L0,80 Z">
+            <animate attributeName="d" dur="13s" repeatCount="indefinite"
+                values="M0,62 C480,18 960,80 1440,48 L1440,80 L0,80 Z;
+                        M0,42 C600,80 840,18 1440,58 L1440,80 L0,80 Z;
+                        M0,62 C480,18 960,80 1440,48 L1440,80 L0,80 Z"/>
+        </path>
+    </svg>
+
+    <!-- ══════════════════════════════════════════════ -->
+    <div class="login-wrapper">
+
+        <!-- ▌LEFT — SCHOOL IDENTITY ▐ -->
+        <div class="school-panel is-loading" id="schoolPanel">
+            <div class="campus-bg" id="campusBg"></div>
+            <div class="school-panel-inner">
+
+                <div class="logo-ring">
+                    <div class="logo-inner" id="schoolLogoInner">
+                        <span id="schoolLogoText">IS</span>
+                    </div>
+                </div>
+
+                <div class="est-badge" id="estBadge">
+                    <i class="ph ph-star"></i>
+                    <span id="estYear">Est.</span>
+                </div>
+
+                <h1 class="school-name" id="schoolName">Indian Servers ERP</h1>
+                <p class="school-motto" id="schoolMotto">Excellence in School Management</p>
+
+                <div class="board-badge" id="boardBadge">
+                    <i class="ph ph-certificate"></i>
+                    <span id="boardName"></span>
+                </div>
+
+                <div class="panel-div"></div>
+
+                <div class="school-address" id="schoolAddress">
+                    <i class="ph ph-map-pin"></i>
+                    <span id="schoolAddressText"></span>
+                </div>
+
+                <div class="contact-strip" id="contactStrip"></div>
+
+                <div class="panel-div"></div>
+
+                <div class="ay-badge">
+                    <i class="ph ph-calendar-check"></i>
+                    <span id="academicYearText">Academic year not configured</span>
+                </div>
+
+                <div class="school-stats" id="schoolStats"></div>
+                <div class="school-skeleton" aria-hidden="true">
+                    <div class="skel skel-logo"></div>
+                    <div class="skel skel-pill"></div>
+                    <div class="skel skel-title"></div>
+                    <div class="skel skel-text"></div>
+                    <div class="skel skel-text short"></div>
+                    <div class="skel-line"></div>
+                    <div class="skel skel-contact"></div>
+                    <div class="skel skel-contact"></div>
+                    <div class="skel-line"></div>
+                    <div class="skel-stat-row">
+                        <div class="skel skel-stat"></div>
+                        <div class="skel skel-stat"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="announcement-ticker" aria-label="School announcements">
+                <div class="ticker-track">
+                    <span><i class="ph ph-megaphone"></i> Fee portal open</span>
+                    <span>Exam schedule released</span>
+                    <span>New term begins June 1</span>
+                    <span>Transport routes updated</span>
+                    <span><i class="ph ph-megaphone"></i> Fee portal open</span>
+                    <span>Exam schedule released</span>
+                    <span>New term begins June 1</span>
+                    <span>Transport routes updated</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ▌RIGHT — LOGIN FORM ▐ -->
+        <div class="form-panel">
+
+            <button class="a11y-btn" id="a11yBtn" title="Toggle high contrast">
+                <i class="ph ph-eye" id="a11yIcon"></i>
+            </button>
+
+            <div class="live-clock">
+                <span id="clockTime">--:--:--</span>
+                <span id="clockDate"></span>
+            </div>
+
+            <div class="login-header-image" id="loginHeaderImageWrap" aria-hidden="true">
+                <img id="loginHeaderImage" alt="">
+            </div>
+
+            <div class="erp-brand">
+                <div class="logo-box" id="erpLogoText">ERP 2.4.16</div>
+                <div class="ver-badge">
+                    <i class="ph ph-tag"></i>
+                    <span id="softwareVersionText">Software Version 2.4.16</span>
+                </div>
+            </div>
+
+            <div class="school-pill">
+                <i class="ph ph-buildings"></i>
+                <span>Institute: <strong id="schoolCodeText">Not set</strong></span>
+            </div>
+
+            <div class="greeting" id="greeting" aria-live="polite">
+                <span class="greeting-text" id="greetingText">Welcome Back!</span><span class="greeting-cursor" aria-hidden="true"></span>
+            </div>
+
+            <div class="login-tabs">
+                <button class="l-tab active" data-tab="password">
+                    <i class="ph ph-lock-key"></i> Password Login
+                </button>
+                <button class="l-tab" data-tab="qr">
+                    <i class="ph ph-qr-code"></i> QR Code
+                </button>
+            </div>
+            <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0 18px;font-size:12px">
+                <a href="UniversityAccess.html">All login types</a>
+                <a href="COELogin.html">COE login</a>
+                <a href="CollegeLogin.html">Affiliated college login</a>
+            </div>
+
+            <div id="serviceStatus" class="service-status service-status--checking" role="status" aria-live="polite">
+                <i class="ph ph-circle-notch"></i>
+                <div>
+                    <strong id="serviceStatusTitle">Checking ERP service</strong>
+                    <span id="serviceStatusMessage">Verifying backend connectivity...</span>
+                </div>
+            </div>
+
+            <div class="caps-warn" id="capsWarn">
+                <i class="ph ph-warning-circle"></i> Caps Lock is ON
+            </div>
+
+            <!-- ── PASSWORD FORM ── -->
+            <form id="loginForm">
+                <div class="f-group" id="fgUser">
+                    <input type="text" id="username" placeholder=" " autocomplete="username" required>
+                    <label for="username">User Name</label>
+                    <i class="ph ph-user-circle f-icon"></i>
+                    <i class="ph ph-check-circle f-valid"></i>
+                </div>
+
+                <div class="f-group" id="fgCode">
+                    <input type="text" id="school_code" placeholder=" " autocomplete="off" required>
+                    <label for="school_code">Institute Code</label>
+                    <i class="ph ph-buildings f-icon"></i>
+                    <i class="ph ph-check-circle f-valid"></i>
+                </div>
+
+                <div class="f-group" id="fgPass">
+                    <input type="password" id="password" placeholder=" " autocomplete="current-password" required>
+                    <label for="password">Secure Key</label>
+                    <i class="ph ph-lock-key f-icon"></i>
+                    <button type="button" class="eye-btn" id="eyeBtn" tabindex="-1">
+                        <i class="ph ph-eye" id="eyeIcon"></i>
+                    </button>
+                    <i class="ph ph-check-circle f-valid"></i>
+                </div>
+
+                <div class="form-opts">
+                    <label class="tog-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="tog-sw"></span>
+                        Remember me
+                    </label>
+                    <span class="key-hint" id="keyHint">↵ Enter to login</span>
+                </div>
+
+                <div class="att-warn" id="attWarn"></div>
+
+                <button type="submit" class="btn-login" id="btnLogin">
+                    <span id="btnText">AUTHENTICATE ACCESS</span>
+                </button>
+            </form>
+
+            <!-- ── QR PANEL ── -->
+            <div class="qr-panel" id="qrPanel" style="display:none">
+                <div class="qr-box">
+                    <i class="ph ph-qr-code"></i>
+                    <p>Open the ERP Mobile App and scan the QR code displayed there to sign in instantly.</p>
+                </div>
+            </div>
+
+            <div class="sec-footer">
+                <div class="sec-line">
+                    <i class="ph ph-shield-check"></i>
+                    <span>TLS 256-bit Encrypted Session — <span id="softwareVersionFooter">v2.4.16</span></span>
+                    <span class="system-badge checking" id="systemStatusBadge" title="Backend service status">
+                        <span class="system-dot" aria-hidden="true"></span>
+                        <span id="systemStatusText">Checking</span>
+                    </span>
+                </div>
+                <div class="pw-line">Powered by <strong>Indian Servers ERP</strong></div>
+            </div>
+            <div class="login-footer-image" id="loginFooterImageWrap" aria-hidden="true">
+                <img id="loginFooterImage" alt="">
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="s-check"><i class="ph ph-check"></i></div>
+        <div class="s-text">Login Successful</div>
+        <div class="s-sub">Redirecting to your dashboard...</div>
+    </div>
+
+    <script type="module" src="Login.js?v=20260612-api-origin-clean"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

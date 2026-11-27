@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Academics</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="./mastering-exams-theme.css">
+    <link rel="stylesheet" href="./CollegeAcademics.css">
+</head>
+<body class="college-academics">
+<main class="ca-shell">
+    <p id="academic-status" role="status" class="ca-status"></p>
+    <div id="workspace" class="ca-workspace" hidden>
+        <div class="ca-rail" role="complementary" aria-label="College navigation">
+            <div class="ca-brand">
+                <span class="ca-brand-icon"><i class="ph ph-graduation-cap" aria-hidden="true"></i></span>
+                <div><strong>College Academics</strong><span id="ca-school-name">Institute workspace</span></div>
+            </div>
+            <nav class="ca-nav">
+                <button type="button" data-view="dashboard"><i class="ph ph-squares-four" aria-hidden="true"></i> Overview</button>
+                <div class="ca-nav-label">Academics</div>
+                <button type="button" data-view="students"><i class="ph ph-student" aria-hidden="true"></i> Enrolments</button>
+                <button type="button" data-view="teaching"><i class="ph ph-calendar-dots" aria-hidden="true"></i> Teaching schedule</button>
+                <a href="./CollegeSubjectAttendance.html" data-attendance-link="marking"><i class="ph ph-clipboard-text" aria-hidden="true"></i> Subject attendance</a>
+                <div class="ca-nav-label">Examinations</div>
+                <button type="button" data-view="registration"><i class="ph ph-exam" aria-hidden="true"></i> Exam registration</button>
+                <a href="./CollegeMarksEntry.html" data-exam-link="marks"><i class="ph ph-pencil-line" aria-hidden="true"></i> Marks entry</a>
+                <button type="button" data-view="results"><i class="ph ph-seal-check" aria-hidden="true"></i> Student results</button>
+                <a href="./CollegeExamAnalysis.html" data-exam-link="analysis"><i class="ph ph-chart-bar" aria-hidden="true"></i> Exam analysis</a>
+                <a href="./ExamSeating.html"><i class="ph ph-armchair" aria-hidden="true"></i> Exam seating</a>
+                <div class="ca-nav-label">Settings</div>
+                <a href="./CollegeAcademicSetup.html" data-setup-link="setup"><i class="ph ph-sliders" aria-hidden="true"></i> Academic setup</a>
+                <a href="./CollegeTimetableAttendance.html"><i class="ph ph-calendar-plus" aria-hidden="true"></i> Timetable to attendance</a>
+                <a href="./CollegeDepartmentReports.html"><i class="ph ph-chart-bar" aria-hidden="true"></i> Department reports</a>
+                <a href="./CollegeExamApplications.html"><i class="ph ph-clipboard-text" aria-hidden="true"></i> Exam applications</a>
+                <a href="./CollegePromotion.html"><i class="ph ph-arrow-up-right" aria-hidden="true"></i> Term promotion</a>
+                <a href="./CollegeTermRegistration.html"><i class="ph ph-list-checks" aria-hidden="true"></i> Term registration</a>
+                <a href="./CollegeMasteringExams.html" data-setup-link="exams" hidden><i class="ph ph-exam" aria-hidden="true"></i> Mastering Exams</a>
+                <a href="./CollegeMasteringGrades.html" data-setup-link="grades" hidden><i class="ph ph-medal" aria-hidden="true"></i> Mastering Grades</a>
+                <a href="./SetUpSchoolDetails.html"><i class="ph ph-gear" aria-hidden="true"></i> Institute setup</a>
+            </nav>
+        </div>
+        <div class="ca-content">
+            <div class="ca-toolbar">
+                <form id="student-lookup" class="ca-student-lookup" role="search">
+                    <label for="college-student-id">Student lookup</label>
+                    <div class="ca-lookup-control">
+                        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                        <input id="college-student-id" name="student_id" maxlength="45" placeholder="Enter a student ID" required>
+                        <button>Find</button>
+                    </div>
+                </form>
+                <label class="ca-active-year">Academic year<select id="ca-active-year"></select></label>
+                <div id="ca-selected-student" class="ca-student-chip" hidden>
+                    <i class="ph ph-identification-card" aria-hidden="true"></i><span></span>
+                    <button type="button" id="ca-clear-student" aria-label="Clear student"><i class="ph ph-x" aria-hidden="true"></i></button>
+                </div>
+            </div>
+            <section class="ca-view" data-panel="dashboard">
+                <header class="ca-campus-hero">
+                    <div>
+                        <p class="ca-overline">Academic workspace</p>
+                        <h1 id="ca-dashboard-title">College overview</h1>
+                        <p>Plan teaching, track attendance and manage exam results for the academic year.</p>
+                        <div class="ca-hero-actions">
+                            <button type="button" data-go="exams" class="ca-hero-primary">Open examinations <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+                            <a href="./CollegeSubjectAttendanceReport.html" class="ca-link-btn" data-attendance-link="report">View attendance <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </header>
+                <div class="ca-kpis ca-overview-kpis" id="ca-overview-kpis"></div>
+                <div class="ca-dashboard-grid">
+                    <section class="ca-card">
+                        <div class="ca-card-heading"><div><h2>Examination calendar</h2><p id="ca-calendar-year"></p></div><button type="button" data-go="exams">View exams <i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
+                        <div id="ca-dashboard-calendar" class="ca-table-scroll"></div>
+                    </section>
+                    <section class="ca-card">
+                        <div class="ca-card-heading"><div><h2>Quick actions</h2><p>Open the workspace you need.</p></div></div>
+                        <div class="ca-dashboard-actions">
+                            <button type="button" data-go="students"><i class="ph ph-student" aria-hidden="true"></i><span><strong>Enrol a student</strong><small>Semester, electives and lab groups</small></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+                            <button type="button" data-go="teaching"><i class="ph ph-calendar-check" aria-hidden="true"></i><span><strong>Schedule a class</strong><small>Allocate faculty, slots and rooms</small></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+                            <a href="./CollegeMarksEntry.html" class="ca-link-btn" data-exam-link="marks"><i class="ph ph-pencil-line" aria-hidden="true"></i><span><strong>Enter marks</strong><small>Internal assessment and exam results</small></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        <section class="ca-view mastering-exams-page ca-subject-setup" data-panel="setup" hidden>
+            <header class="ca-view-heading"><div><h1><i class="ph ph-books" aria-hidden="true"></i> Mastering Subjects &amp; Regulations</h1><p>Configure curriculum regulations, semester subjects and credits.</p></div></header>
+            <div class="filter-bar flat-card me-toolbar ca-me-toolbar">
+                <div class="filter-group"><label for="ca-subject-curriculum">Select Curriculum</label><select id="ca-subject-curriculum"></select></div>
+                <div class="filter-group"><label for="ca-subject-term">Semester / year</label><select id="ca-subject-term"></select></div>
+                <div class="filter-group"><label>Academic Year</label><span class="me-year-label" id="ca-subject-year">—</span></div>
+            </div>
+            <div class="me-summary-strip">
+                <div class="me-summary-item"><i class="ph ph-graduation-cap me-summary-icon" aria-hidden="true"></i><span>Regulation</span><strong id="ca-subject-regulation">All</strong></div>
+                <div class="me-summary-item"><i class="ph ph-calendar me-summary-icon" aria-hidden="true"></i><span>Batch</span><strong id="ca-subject-batch">All</strong></div>
+                <div class="me-summary-item"><i class="ph ph-books me-summary-icon" aria-hidden="true"></i><span>Subjects</span><strong id="ca-subject-count">0</strong></div>
+                <div class="me-summary-item"><i class="ph ph-stack me-summary-icon" aria-hidden="true"></i><span>Total credits</span><strong id="ca-subject-credits">0</strong></div>
+            </div>
+            <div class="grid-2-col ca-me-grid ca-subject-grid">
+                <section class="settings-card">
+                    <div class="card-header"><h3><i class="ph ph-book-open" aria-hidden="true"></i> Curriculum Subjects</h3>
+                        <label class="ca-subject-search">Find subject <input id="ca-subject-search" type="search" placeholder="Code or title"></label>
+                    </div>
+                    <div class="card-body"><div id="subject-list" class="ca-table-scroll" aria-label="Curriculum subjects"></div></div>
+                </section>
+                <section class="settings-card">
+                    <div class="card-header"><h3><i class="ph ph-plus-circle" aria-hidden="true"></i> Subject Configuration</h3></div>
+                    <div class="card-body">
+                        <form data-resource="subjects"><fieldset><legend>Add curriculum subject</legend>
+            <label>Curriculum <select name="curriculum_id" required></select></label>
+            <label>Term number <input name="semester" type="number" min="1" max="20" required></label>
+            <label>University subject code <input name="code" maxlength="32" placeholder="e.g. CS2401" required></label>
+            <label>Subject title <input name="title" maxlength="120" required></label>
+            <label>Subject category <select name="subject_category">
+                <option value="core">Core</option><option value="major">Major</option>
+                <option value="minor">Minor</option><option value="multidisciplinary">Multidisciplinary</option>
+                <option value="skill">Skill</option><option value="elective">Elective</option>
+            </select></label>
+            <label hidden>Elective group (optional) <input name="elective_group" maxlength="45" placeholder="e.g. Open Elective I" disabled></label>
+            <label>Credit type <select id="subject-credit-type"><option value="credit">Credit-bearing</option><option value="none">Non-credit (0 credits)</option></select></label>
+            <label>Credits <input name="credits" type="number" min=".01" max="99.99" step=".01" required></label>
+            <label>Component <select name="component"><option value="theory">Theory</option><option value="practical">Practical</option><option value="project">Project</option><option value="viva">Viva</option></select></label>
+            <label>Prerequisite subject code <input name="prerequisite_code" maxlength="32"></label>
+            <button>Add subject</button>
+        </fieldset></form>
+                        <details class="ca-tool"><summary>Add curriculum or regulation</summary><form data-resource="curricula"><fieldset><legend>Add curriculum</legend>
+            <label>Department <input name="department" maxlength="80" required></label>
+            <label>Programme / branch <input name="programme" maxlength="100" required></label>
+            <label>Admission batch <input name="batch" maxlength="20" required></label>
+            <label>University regulation <input name="regulation" maxlength="45" placeholder="e.g. R22 or R24" required></label>
+            <label>Calendar <select name="term_type"><option value="semester">Semester</option><option value="annual">Annual</option></select></label>
+            <button>Add curriculum</button>
+        </fieldset></form></details>
+                        <details class="ca-tool"><summary>Add lab batch</summary><form data-resource="lab-batches"><fieldset><legend>Add lab batch</legend>
+            <label>Practical subject <select name="subject_id" required></select></label>
+            <label>Academic year <select name="academic_year" required></select></label>
+            <label>Batch name <input name="name" maxlength="60" required></label>
+            <button>Add lab batch</button>
+        </fieldset></form></details>
+                    </div>
+                </section>
+            </div>
+        </section>
+        <section class="ca-view" data-panel="teaching" hidden>
+        <header class="ca-view-heading"><div><p class="ca-overline">Academics</p><h1>Teaching schedule</h1><p>Schedule classes, assign faculty and manage teaching sessions.</p></div><a class="ca-link-btn" href="./CollegeSubjectAttendance.html" data-attendance-link="marking" id="teaching-attendance-link">Open subject attendance</a></header>
+        <details id="college-teaching" open>
+            <summary>Teaching sessions and attendance</summary>
+            <form id="teaching-session"><fieldset><legend>Schedule a teaching session</legend>
+                <label>Academic year <select name="academic_year" required></select></label>
+                <label>Subject <select name="subject_id" required></select></label>
+                <label>Lab batch <select name="lab_batch_id"></select></label>
+                <label>Faculty <select name="faculty_id" required></select></label>
+                <label>Date <input name="session_date" type="date" required></label>
+                <label>Period <input name="period" type="number" min="1" max="30" required></label>
+                <label>Repeat weekly through <input name="repeat_until" type="date"></label>
+                <label>Saved Timetable Builder slot <select name="timetable_slot_id"></select></label>
+                <button>Schedule</button>
+            </fieldset></form>
+            <label>Teaching session <select id="teaching-session-list"></select></label>
+            <form id="teaching-attendance" hidden><fieldset><legend>Session attendance</legend>
+                <p id="teaching-session-detail"></p>
+                <div class="ca-roster-actions"><label>Filter roster <input type="search" id="ca-roster-search" placeholder="Student ID"></label><button type="button" id="ca-mark-present">Mark everyone present</button></div>
+                <div id="teaching-roster" class="ca-table-scroll"></div>
+                <label id="correction-reason" hidden>Correction reason <input name="reason" maxlength="255"></label>
+                <button type="submit" value="correction" hidden>Save correction</button>
+                <button type="submit" value="held">Save attendance</button>
+                <button type="submit" value="cancelled" formnovalidate>Cancel session</button>
+            </fieldset></form>
+            <form id="teaching-change" hidden><fieldset><legend>Reschedule or substitute</legend>
+                <label>Faculty <select name="faculty_id" required></select></label>
+                <label>Date <input name="session_date" type="date" required></label>
+                <label>Period <input name="period" type="number" min="1" max="30" required></label>
+                <label>Reason <input name="reason" maxlength="255" required></label>
+                <button>Save session change</button>
+            </fieldset></form>
+            <form id="teaching-links" hidden><fieldset><legend>Linked teaching material</legend>
+                <label><a href="./LessonsPlan.html">Lesson plan ID</a> <input name="lesson_plan_id" type="number" min="1"></label>
+                <label><a href="./AssignmentTracker.html">Assignment ID</a> <input name="assignment_id" type="number" min="1"></label>
+                <label>Reason <input name="reason" maxlength="255" required></label>
+                <button>Save links</button>
+            </fieldset></form>
+            <ul id="teaching-audit" aria-label="Session audit history"></ul>
+        </details>
+        </section>
+        <section class="ca-view" data-panel="exams grades marks results registration" hidden>
+        <header class="ca-view-heading"><div><p class="ca-overline">Examinations</p><h1 id="ca-exam-view-title">Mastering Exams &amp; Subjects</h1><p id="ca-exam-view-description">Create examination offerings and register eligible students.</p></div><a href="./CollegeExamAnalysis.html" class="ca-link-btn" id="ca-exam-workspace-link" data-exam-link="analysis"><i class="ph ph-chart-bar" aria-hidden="true"></i> <span>Exam analysis</span></a></header>
+        <div id="college-exams" class="ca-exam-panel">
+            <select name="academic_year" form="exam-offering" aria-label="Exam academic year" hidden required></select>
+            <div id="ca-exam-student-prompt" class="ca-empty-card" hidden><i class="ph ph-student" aria-hidden="true"></i><h2>Find a student to continue</h2><p>Use the student lookup above to bring up marks, attempts and semester results.</p></div>
+            <section id="exam-student-results" hidden>
+                <div class="ca-table-head ca-student-head"><div><p>Student results</p><h3 id="exam-statement-name"></h3></div>
+                    <button id="exam-print-statement" type="button"><i class="ph ph-printer" aria-hidden="true"></i> Issue semester memo</button></div>
+                <div id="exam-statement"></div>
+                <details id="exam-document-register">
+                    <summary>Issued documents and programme completion</summary>
+                    <div class="ca-table-scroll" id="exam-issued-documents"></div>
+                    <form id="exam-completion-policy"><fieldset><legend>Completion rules for the selected curriculum</legend>
+                        <label>Final semester or year <input name="final_term" type="number" min="1" max="20" required></label>
+                        <label>Minimum earned credits <input name="minimum_credits" type="number" min="0.01" max="9999" step="0.01" required></label>
+                        <button>Save completion rules</button>
+                    </fieldset></form>
+                    <form id="exam-provisional-issue"><fieldset><legend>Provisional certificate</legend>
+                        <label>Completion approval or reference <input name="approval_reason" maxlength="255" required></label>
+                        <button>Issue provisional certificate</button>
+                    </fieldset></form>
+                </details>
+                <label>Examination attempt <select id="exam-attempt-choice"></select></label>
+                <div id="exam-attempt-workspace" hidden>
+                    <p id="exam-attempt-details"></p>
+                    <form id="exam-receipt"><fieldset><legend>Reconcile fee</legend>
+                        <p>Collect the fee using <a href="./FeePayment.html">Fee Payment</a>, then link its receipt.</p>
+                        <label>Receipt number <input name="receipt_no" type="number" min="1" required></label>
+                        <button>Link receipt</button>
+                    </fieldset></form>
+                    <form id="exam-seating"><fieldset><legend>Exam seating</legend>
+                        <label>Seat number <input name="seat_number" maxlength="30" required></label>
+                        <label>Invigilator faculty ID <input name="invigilator_id" maxlength="45" required></label>
+                        <button>Assign seating</button>
+                    </fieldset></form>
+                    <button id="exam-hall-ticket" type="button">Print hall ticket</button>
+                    <form id="exam-internals"><fieldset><legend>Internal and assignment marks</legend>
+                        <div id="exam-internal-fields"></div>
+                        <button>Save internals</button>
+                    </fieldset></form>
+                    <form id="exam-marks"><fieldset><legend>Final marks and revisions</legend>
+                        <label>Exam outcome <select name="result_status"><option value="graded">Enter marks</option><option value="absent">Absent (AB)</option></select></label>
+                        <div id="exam-mark-fields"></div>
+                        <label>Result source <select name="source"><option value="college">College</option><option value="university">University</option></select></label>
+                        <label>University result reference <input name="source_reference" maxlength="120"></label>
+                        <label>Revaluation or revision reason <input name="revision_reason" maxlength="255"></label>
+                        <button>Save draft</button>
+                    </fieldset></form>
+                    <button id="exam-print-sitting" type="button" hidden>Issue published attempt memo</button>
+                    <div id="exam-version-list" class="ca-table-scroll" aria-label="Result revision history"></div>
+                    <form id="exam-transition"><fieldset><legend>Result workflow</legend>
+                        <label>Action <select name="action" required></select></label>
+                        <label>Reason <input name="reason" maxlength="255" required></label>
+                        <button>Apply action</button>
+                    </fieldset></form>
+                </div>
+            </section>
+
+            <div id="ca-exam-registration-tools" class="mastering-exams-page">
+                <div class="filter-bar flat-card me-toolbar ca-me-toolbar">
+                    <div class="filter-group">
+                        <label for="ca-me-curriculum">Select Curriculum</label>
+                        <select id="ca-me-curriculum"></select>
+                    </div>
+                    <div class="filter-group ca-me-period">
+                        <label for="ca-me-term">Semester / year</label>
+                        <select id="ca-me-term"></select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Academic Year</label>
+                        <span class="me-year-label" id="ca-me-year">—</span>
+                    </div>
+                </div>
+                <div class="me-summary-strip">
+                    <div class="me-summary-item"><i class="ph ph-graduation-cap me-summary-icon" aria-hidden="true"></i><span>Curriculum</span><strong id="ca-me-summary-curriculum">All</strong></div>
+                    <div class="me-summary-item"><i class="ph ph-article me-summary-icon" aria-hidden="true"></i><span>Exams</span><strong id="ca-me-summary-count">0</strong></div>
+                    <div class="me-summary-item"><i class="ph ph-stack me-summary-icon" aria-hidden="true"></i><span>Subjects</span><strong id="ca-me-summary-subjects">0</strong></div>
+                    <div class="me-summary-item"><i class="ph ph-gear me-summary-icon" aria-hidden="true"></i><span>Configured</span><strong id="ca-me-summary-configured">0</strong></div>
+                </div>
+                <div class="grid-2-col ca-me-grid">
+                    <section class="settings-card ca-me-list-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-calendar-dots" aria-hidden="true"></i> Exams List <span class="me-count-badge" id="ca-me-count">0</span></h3>
+                            <div class="me-list-tools ca-me-list-tools">
+                                <input id="exam-search" type="search" placeholder="Search exams or subject codes" aria-label="Search exams">
+                                <button class="btn btn-secondary" id="ca-me-clear" type="button" aria-label="Clear exam search"><i class="ph ph-x" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <label class="ca-me-regulation">University regulation <select id="exam-regulation"><option value="">All regulations</option></select></label>
+                            <ul id="exam-offerings" class="selectable-list" aria-label="College exams"></ul>
+                            <details class="ca-tool ca-me-create"><summary><i class="ph ph-plus-circle" aria-hidden="true"></i> Add examination offering</summary>
+                                <form id="exam-offering"><fieldset><legend>Create examination offering</legend>
+                <label>Subject <select name="subject_id" required></select></label>
+                <label>Examination name <input name="name" maxlength="100" required></label>
+                <label>Attempt type <select name="attempt_type"><option value="regular">Regular</option><option value="supplementary">Supplementary</option><option value="improvement">Improvement</option></select></label>
+                <label>Registration opens <input name="registration_opens" type="date" required></label>
+                <label>Registration closes <input name="registration_closes" type="date" required></label>
+                <label><input name="attendance_required" type="checkbox" checked> Check attendance for repeat attempts</label>
+                <label>Exam date <input name="exam_date" type="date"></label>
+                <label>Venue <input name="venue" maxlength="120"></label>
+                <label>Existing fee head <input name="fee_type" maxlength="45"></label>
+                <label>Exam fee <input name="fee_amount" type="number" min="0" step=".01" value="0"></label>
+                <button class="btn btn-primary" type="submit"><i class="ph ph-plus" aria-hidden="true"></i> Add exam</button>
+            </fieldset></form>
+                            </details>
+                        </div>
+                    </section>
+                    <section class="settings-card ca-me-papers-card">
+                        <div class="card-header">
+                            <div class="me-papers-heading">
+                                <h3><i class="ph ph-stack" aria-hidden="true"></i><span id="ca-me-papers-title">Papers Configuration</span></h3>
+                                <p class="me-paper-description">Review the subject code, credits and passing criteria for the selected examination.</p>
+                            </div>
+                            <div class="me-card-actions">
+                                <span class="me-selected-pill" id="ca-me-selected">No exam selected</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="ca-me-exam-context" class="ca-me-exam-context" hidden></div>
+                            <p id="ca-me-exam-empty" class="ca-empty">Select an exam from the list to configure its papers and grades.</p>
+                            <div id="ca-me-assessment" hidden>
+                                <form id="exam-assessment"><fieldset>
+                <label>Offering <select name="offering_id" required></select></label>
+                <label>Rules JSON <textarea name="rules" rows="10" cols="60" required></textarea></label>
+                <button class="btn btn-primary" type="submit"><i class="ph ph-floppy-disk" aria-hidden="true"></i> Save configuration</button>
+                <button id="exam-internal-export" type="button">Export internal marks JSON</button>
+            </fieldset></form>
+                                <a id="ca-me-open-marks" class="btn btn-secondary ca-link-btn" href="./CollegeMarksEntry.html"><i class="ph ph-pencil-line" aria-hidden="true"></i> Open marks grid</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div id="ca-me-registration-only" hidden>
+            <p>Select a student in College Academics to register an attempt.</p>
+            <form id="exam-registration" hidden><fieldset><legend>Register selected student</legend>
+                <p id="exam-student"></p>
+                <label>Examination and subject registration <select name="registration" required></select></label>
+                <button>Register attempt</button>
+            </fieldset></form>
+            <ul id="exam-attempts" aria-label="Registered exam attempts"></ul>
+
+            <details class="ca-tool"><summary>University marks import</summary><form id="exam-import"><fieldset><legend>Import university marks</legend>
+                <p><a id="exam-subject-mapping-link" href="./CollegeUniversitySubjectMappings.html">Manage saved subject mappings</a></p>
+                <label>Exam year <input name="academic_year" maxlength="45" placeholder="2026-27"></label>
+                <label>ERP exam name <input name="exam_name" maxlength="100"></label>
+                <label>University marks Excel file <input name="workbook" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+                <p>Use one row per student and subject. Keep university numbers as text if they start with zero. Preview uses saved mappings and shows errors by worksheet row.</p>
+                <button type="button" id="exam-excel-template">Download Excel template</button>
+                <button type="submit" value="preview">Preview Excel</button>
+                <button type="submit" value="import" id="exam-excel-import" disabled>Import Excel</button>
+                <p id="exam-import-status" role="status" aria-live="polite"></p>
+                <ul id="exam-import-errors" aria-label="University import errors"></ul>
+                <details class="ca-tool"><summary>Import from JSON</summary>
+                    <p>Provide marks by component code and a source_reference. Identify each row by attempt_id or by university_number and university_subject_code.</p>
+                    <label>Subject mapping overrides for this import (JSON, optional) <textarea name="subject_mapping" rows="2" placeholder='{"UNI-CS101":"CSE101"}'></textarea></label>
+                    <p>Include official_grade with passed, grade, points and percent when the university supplies grades.</p>
+                    <label>Rows JSON <textarea name="rows" rows="4"></textarea></label>
+                    <label><input name="preview" type="checkbox" checked> Preview only</label>
+                    <button type="submit" value="json">Validate or import JSON</button>
+                </details>
+            </fieldset></form></details>
+            <details class="ca-tool"><summary>Progression policy</summary><form id="exam-progression"><fieldset><legend>Progression policy</legend>
+                <label>Curriculum <select name="curriculum_id" required></select></label>
+                <label>Minimum earned credits <input name="minimum_credits" type="number" min="0" max="9999" step=".01" required></label>
+                <label>Maximum permitted backlogs <input name="max_backlogs" type="number" min="0" max="200" required></label>
+                <button>Save progression policy</button>
+            </fieldset></form></details>
+            </div>
+        </div>
+        </section>
+        <section class="ca-view" data-panel="students" hidden>
+        <header class="ca-view-heading"><div><p class="ca-overline">Academics</p><h1>Student enrolments</h1><p>Manage semester registrations, electives and lab groups.</p></div></header>
+        <div class="ca-empty-card" id="ca-no-student"><i class="ph ph-student" aria-hidden="true"></i><h2>Find a student to start</h2><p>Use the student lookup above to open their current and previous enrolments.</p></div>
+        <details class="ca-tool"><summary>Bulk enrolments</summary>        <form id="enrolment-import"><fieldset><legend>Bulk enrolments</legend>
+            <p>Use a JSON array with student_id, curriculum_id, academic_year, semester and entry_type. university_number is optional.</p>
+            <label>Enrolments <textarea name="rows" required></textarea></label>
+            <label><input type="checkbox" name="preview" checked> Preview only</label>
+            <button>Validate or import</button>
+        </fieldset></form>
+        <ul id="import-errors"></ul>
+</details>
+        <details class="ca-tool"><summary>College portal access</summary>
+        <form data-resource="portal-access"><fieldset><legend>Assign College Portal access</legend>
+            <p>Create the account in <a href="./UserManagement.html">User Management</a> first.</p>
+            <label>Username <input name="username" maxlength="50" required></label>
+            <label>Student ID or HOD department <input name="scope" maxlength="80" required></label>
+            <button>Assign access</button>
+        </fieldset></form>
+        </details>
+        <section id="student-academics" hidden>
+            <h2 id="student-name"></h2>
+            <form data-resource="enrolments"><fieldset><legend>Add term enrolment</legend>
+                <label>Curriculum <select name="curriculum_id" required></select></label>
+                <label>Academic year <select name="academic_year" required></select></label>
+                <label>Term number <input name="semester" type="number" min="1" max="20" required></label>
+                <label>Entry type <select name="entry_type"><option value="regular">Regular</option><option value="lateral">Lateral entry</option><option value="transfer">Transfer</option><option value="readmission">Readmission</option><option value="continuing">Continuing</option></select></label>
+                <label>University registration number <input name="university_number" maxlength="60"></label>
+                <button>Enrol student</button>
+            </fieldset></form>
+            <form data-resource="registrations"><fieldset><legend>Register subject</legend>
+                <label>Term enrolment <select name="enrolment_id" required></select></label>
+                <label>Eligible subject <select name="subject_id" required></select></label>
+                <label>Lab batch <select name="lab_batch_id"></select></label>
+                <label id="prerequisite-confirmation" hidden><input name="prerequisite_verified" type="checkbox"> <span></span></label>
+                <button>Register subject</button>
+            </fieldset></form>
+            <div id="registration-list" class="ca-table-scroll" aria-label="Registered subjects"></div>
+        </section>
+        </section>
+        </div>
+    </div>
+</main>
+<script type="module" src="./CollegeAcademics.js"></script>
+</body>
+</html>

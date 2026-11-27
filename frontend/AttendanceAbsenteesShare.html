@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance Info Sharing</title>
+    <link rel="stylesheet" href="common/common.css" />
+    <link rel="stylesheet" href="mobile-ready.css" />
+    <link rel="stylesheet" href="AttendanceAbsenteesShare.css" />
+    <link rel="stylesheet" href="node_modules/lucide-static/font/lucide.css" />
+      <link rel="stylesheet" href="common/button-colors.css">
+</head>
+  <body data-default-theme="theme-light">
+    <header class="aas-topbar erp-page-topbar">
+      <div class="aas-brand">
+        <div>
+          <nav class="aas-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Dashboard</a>
+            <span>/</span>
+            <a href="StudentAttendance.html">Attendance</a>
+            <span>/</span>
+            <strong>Attendance Info Sharing</strong>
+          </nav>
+          <p id="aas-school-name">Institute ERP</p>
+          <h1>Attendance Info Sharing</h1>
+        </div>
+      </div>
+      <a href="index.html" class="aas-back"
+        ><i class="icon icon-arrow-left"></i><span>Dashboard</span></a
+      >
+    </header>
+
+    <main class="aas-shell">
+      <section class="workspace-heading">
+        <div class="heading-icon"><i class="icon icon-message-circle"></i></div>
+        <div>
+          <h2>Attendance Info Sharing</h2>
+          <p>
+            Share class attendance summaries and personalized absentee alerts
+            with parents, students, and school staff.
+          </p>
+        </div>
+        <button id="history-open">
+          <i class="icon icon-history"></i> Message history
+        </button>
+      </section>
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      <div
+        class="workflow-tabs"
+        role="tablist"
+        aria-label="Attendance sharing workflow"
+      >
+        <button
+          id="tab-summary"
+          role="tab"
+          aria-selected="true"
+          aria-controls="sharing-workspace"
+          data-workflow="summary"
+        >
+          <i class="icon icon-message-circle"></i> Send Classwise Stats &amp;
+          Info</button
+        ><button
+          id="tab-alerts"
+          role="tab"
+          aria-selected="false"
+          aria-controls="sharing-workspace"
+          data-workflow="alerts"
+        >
+          <i class="icon icon-bell"></i> Send Absentee Alerts (Personalized)
+        </button>
+      </div>
+      <div
+        id="sharing-workspace"
+        role="tabpanel"
+        aria-labelledby="tab-summary"
+        class="workspace-grid"
+      >
+        <section class="aas-panel settings">
+          <header class="panel-heading">
+            <span class="round-icon"><i class="icon icon-users"></i></span>
+            <div>
+              <h2 id="settings-title">Recipients &amp; Settings</h2>
+              <p id="settings-subtitle">
+                Select date, class and recipient to share attendance
+                information.
+              </p>
+            </div>
+            <button id="refresh" aria-label="Refresh attendance">
+              <i class="icon icon-refresh-cw"></i>
+            </button>
+          </header>
+          <label
+            >Attendance Date
+            <div class="date-row">
+              <button id="prev-date" aria-label="Previous day">‹</button
+              ><input id="date" type="date" required /><button
+                id="next-date"
+                aria-label="Next day"
+              >
+                ›
+              </button>
+            </div></label
+          >
+          <div class="date-presets">
+            <button data-date="today">Today</button
+            ><button data-date="yesterday">Yesterday</button
+            ><button data-date="working">Last Working Day</button>
+          </div>
+          <label
+            >Apply To
+            <div class="scope-options">
+              <label
+                ><input type="radio" name="scope" value="institute" checked />
+                Whole Institute</label
+              ><label
+                ><input type="radio" name="scope" value="class" /> Specific
+                Class</label
+              ><label
+                ><input type="radio" name="scope" value="multiple" /> Multiple
+                Classes</label
+              >
+            </div></label
+          >
+          <div class="field-pair" id="class-fields" hidden>
+            <label>Class / Course<select id="course"></select></label
+            ><label
+              >Section<select id="section">
+                <option value="">All Sections</option>
+              </select></label
+            >
+          </div>
+          <label id="multi-field" hidden
+            >Classes<input
+              id="class-search"
+              type="search"
+              placeholder="Find a class"
+            /><select
+              id="classes"
+              multiple
+              aria-label="Select multiple classes"
+            ></select
+            ><small>Use Ctrl / Command to select more than one.</small></label
+          >
+          <div id="summary-settings">
+            <label
+              >Authorized staff contact<select id="contact">
+                <option value="">Enter an authorized recipient manually</option>
+              </select></label
+            ><label
+              >Recipient Number
+              <div class="phone-row">
+                <select id="country" aria-label="Country code">
+                  <option value="91">India +91</option>
+                  <option value="1">US / CA +1</option>
+                  <option value="971">UAE +971</option>
+                  <option value="44">UK +44</option></select
+                ><input
+                  id="recipient"
+                  type="tel"
+                  placeholder="WhatsApp mobile number"
+                  autocomplete="tel"
+                /></div></label
+            ><label class="check"
+              ><input id="authorized" type="checkbox" /> I confirm this
+              recipient is authorized to receive class attendance.</label
+            >
+            <label
+              >Message Template<select id="summary-template">
+                <option value="daily">Daily Class Attendance Summary</option>
+                <option value="detailed">Detailed Classwise Attendance</option>
+                <option value="institute">Institute Attendance Summary</option>
+                <option value="absent">Absent Students List</option>
+                <option value="period">Period-wise Absentee Summary</option>
+              </select></label
+            >
+            <h3>Include in Message</h3>
+            <div id="includes" class="include-grid"></div>
+            <label
+              >Custom Remarks<input
+                id="remarks"
+                placeholder="Optional note for staff"
+            /></label>
+          </div>
+          <div id="alert-settings" hidden>
+            <h3>Send To</h3>
+            <div class="include-grid" id="contact-types">
+              <label class="check"
+                ><input type="checkbox" value="parent" checked /> Parents'
+                Mobile</label
+              ><label class="check"
+                ><input type="checkbox" value="student" /> Students'
+                Mobile</label
+              >
+              <label class="check"
+                ><input type="checkbox" value="father" />Father's Mobile</label
+              ><label class="check"
+                ><input type="checkbox" value="mother" />Mother's Mobile</label
+              ><label class="check"
+                ><input type="checkbox" value="guardian" />Guardian's
+                Mobile</label
+              >
+            </div>
+            <label
+              >Absence Filter<select id="absence-filter">
+                <option value="all">All Absentees</option>
+                <option value="absent">Full-Day Absent</option>
+                <option value="partial">Partial-Day Absent</option>
+                <option value="period">Specific Periods</option>
+              </select></label
+            ><label id="period-field" hidden
+              >Absent Periods<select id="periods" multiple></select
+            ></label>
+            <div id="stats" class="stats"></div>
+            <div class="table-tools">
+              <button id="select-all">Select All</button
+              ><button id="deselect-all">Deselect All</button
+              ><input
+                id="search"
+                type="search"
+                placeholder="Search student or admission number"
+              />
+            </div>
+            <label
+              >Recipient validation<select id="validation-filter">
+                <option value="all">All students</option>
+                <option value="missing">Missing / invalid mobile</option>
+                <option value="notified">Already notified</option>
+              </select></label
+            >
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Select</th>
+                    <th>Student Name</th>
+                    <th>Admission No.</th>
+                    <th>Class</th>
+                    <th>Status</th>
+                    <th>Absent Periods</th>
+                    <th>Recipient Mobile</th>
+                    <th>Validation</th>
+                  </tr>
+                </thead>
+                <tbody id="students"></tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <button id="page-prev">Previous</button
+              ><small id="page-label"></small
+              ><button id="page-next">Next</button>
+            </div>
+          </div>
+          <p id="load-status" role="status">Loading attendance…</p>
+        </section>
+        <div class="preview-column">
+          <section class="aas-panel composition">
+            <header class="panel-heading">
+              <span class="round-icon"
+                ><i class="icon icon-message-circle"></i
+              ></span>
+              <div>
+                <h2 id="preview-title">Message Composition &amp; Preview</h2>
+                <p>Review and customize the attendance message before sending.</p>
+              </div>
+            </header>
+            <div id="alert-template-tools" hidden>
+              <label
+                >Template Language<select id="template-language">
+                  <option value="en">English</option>
+                  <option value="te">Telugu</option>
+                  <option value="hi">Hindi</option>
+                </select></label
+              >
+              <label
+                >Personalized Message Template<select id="alert-template">
+                  <option value="default">Absentee Alert (Personalized)</option>
+                </select></label
+              >
+              <div class="token-row">
+                <select
+                  id="placeholder"
+                  aria-label="Insert placeholder"
+                ></select
+                ><button id="insert-token">Insert Placeholder</button>
+              </div>
+              <label
+                >Preview student / recipient<select
+                  id="preview-student"
+                ></select
+              ></label>
+              <div class="preview-nav">
+                <button id="student-prev">← Previous Student</button
+                ><button id="student-next">Next Student →</button>
+              </div>
+            </div>
+            <div class="preview-paper">
+              <span class="preview-label"
+                ><i class="icon icon-smartphone"></i> Message Preview</span
+              >
+              <div class="message-bubble">
+                <div id="message">Loading attendance…</div>
+                <footer>
+                  Draft preview <i class="icon icon-check-check"></i>
+                </footer>
+              </div>
+            </div>
+            <div class="template-actions">
+              <button id="edit-template">
+                <i class="icon icon-pencil"></i> Edit Template</button
+              ><button id="reset-template">Reset to Default</button
+              ><button id="save-template" class="erp-action-save">
+                <i class="icon icon-save"></i> Save Template
+              </button>
+            </div>
+            <label id="editor-field" hidden
+              >Message template<textarea id="editor" rows="9"></textarea>
+            </label>
+            <div class="actions">
+              <button class="primary" id="send">
+                <i class="icon icon-send"></i> Send Now</button
+              ><button id="preview">
+                <i class="icon icon-eye"></i> Preview</button
+              ><button id="schedule">
+                <i class="icon icon-calendar"></i> Schedule
+              </button>
+              <details>
+                <summary>Share Options</summary>
+                <div class="share-options">
+                  <button id="copy">Copy</button
+                  ><button id="native-share">Share</button
+                  ><button id="whatsapp-share">Open WhatsApp draft</button
+                  ><button id="download">Download</button
+                  ><button id="print">Print</button>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="aas-panel recent">
+            <header class="panel-heading">
+              <span class="round-icon"><i class="icon icon-history"></i></span>
+              <div>
+                <h2>Recent Recipients</h2>
+                <p>From actual attendance communication history.</p>
+              </div>
+            </header>
+            <div id="recent"></div>
+          </section>
+        </div>
+      </div>
+      <dialog id="review-dialog" aria-labelledby="review-title">
+        <header>
+          <h2 id="review-title">Review attendance messages</h2>
+          <button data-close aria-label="Close dialog">×</button>
+        </header>
+        <div id="review-content"></div>
+        <footer>
+          <button data-close>Back to edit</button
+          ><label for="attendance-send-channel">Delivery channel</label>
+          <select id="attendance-send-channel">
+            <option value="whatsapp">WhatsApp</option>
+            <option value="sms">SMS via connected Android phone</option>
+          </select>
+          <span id="attendance-live-phone" role="status">Checking SMS phone…</span>
+          <button id="confirm-send" class="primary">Confirm &amp; Send</button>
+        </footer>
+      </dialog>
+      <dialog id="history-dialog" aria-labelledby="history-title">
+        <header>
+          <h2 id="history-title">Message History</h2>
+          <button data-close aria-label="Close history">×</button>
+        </header>
+        <p>
+          “Accepted” is the sender's recorded acceptance. Delivery and read
+          receipts are unavailable.
+        </p>
+        <input
+          id="history-search"
+          aria-label="Search message history"
+          type="search"
+          placeholder="Search recipients, message or status"
+        /><button id="history-refresh">Recheck Status</button>
+        <div id="history-rows"></div>
+      </dialog>
+    </main>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="AttendanceAbsenteesShare.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+  </body>
+</html>

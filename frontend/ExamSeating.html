@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exam Seating Arrangement</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="exam-seating.css">
+    <script type="module" src="ExamSeating.js"></script>
+</head>
+<body class="seating-page">
+<main class="seating" data-workspace inert>
+    <header class="seating-header">
+        <a href="Administration.html">← Administration</a>
+        <h1>Exam Seating Arrangement</h1>
+        <p>Set up classrooms, apply seating rules, and publish a plan for each exam session.</p>
+    </header>
+    <nav class="seating-tabs" aria-label="Exam seating">
+        <button type="button" data-tab="rooms" aria-current="page">Classrooms &amp; benches</button>
+        <button type="button" data-tab="rules">Constraints</button>
+        <button type="button" data-tab="generate">Generate seating</button>
+    </nav>
+    <section id="rooms" data-panel>
+        <div class="seating-toolbar"><h2>Classrooms &amp; benches</h2><button type="button" data-action="new-room">Add classroom</button></div>
+        <p>Number bench rows from the front of the room. Seat numbers start at 1 on each bench.</p>
+        <form id="room-form">
+            <div id="room-list"></div>
+            <button class="primary" type="submit">Save classrooms</button>
+        </form>
+    </section>
+    <section id="rules" data-panel hidden>
+        <h2>Seating constraints</h2>
+        <form id="rule-form" class="seating-card">
+            <div class="seating-fields">
+                <label>Maximum students per bench<input name="bench_limit" type="number" min="1" max="10" required></label>
+                <label>Empty seats between students on a bench<input name="seat_gap" type="number" min="0" max="9" required></label>
+                <label>Empty benches between occupied benches in a row<input name="empty_benches" type="number" min="0" max="9" required></label>
+                <label>Spare seats<input name="spare" type="number" min="0" max="500" required></label>
+                <label>Spare seat policy<select name="spare_mode"><option value="off">Off</option><option value="preferred">Preferred</option><option value="required">Required</option></select></label>
+                <label>Classroom use<select name="room_use"><option value="order">Classroom order</option><option value="compact">Use fewer rooms</option><option value="balance">Balance occupancy</option></select></label>
+            </div>
+            <div id="separation"></div>
+            <div class="seating-checks">
+                <label><input name="keep_class" type="checkbox"> Keep sections together where practical</label>
+                <label><input name="spread_papers" type="checkbox"> Spread each paper across rows and classrooms</label>
+                <label><input name="nearby" type="checkbox"> Prefer classrooms in the same location</label>
+                <label><input name="preserve" type="checkbox"> Prefer existing assignments on regeneration</label>
+            </div>
+            <button class="primary" type="submit">Save constraints</button>
+        </form>
+    </section>
+    <section id="generate" data-panel hidden>
+        <div class="seating-toolbar"><h2>Exam session</h2><button type="button" data-action="new-session">New session</button></div>
+        <form id="session-form" class="seating-card">
+            <label>Saved session<select id="session-picker"></select></label>
+            <div class="seating-fields">
+                <label>Session name<input name="name" required maxlength="150" placeholder="Midterm · Morning"></label>
+                <label>Starts<input name="start" type="datetime-local" required></label>
+                <label>Ends, including extra time<input name="end" type="datetime-local" required></label>
+            </div>
+            <fieldset><legend>Available classrooms for this session</legend><div id="session-rooms" class="seating-checks"></div></fieldset>
+            <div class="seating-toolbar"><h3>Paper groups</h3><button data-action="add-group" type="button">Add paper group</button></div>
+            <p>Each group uses the active student register. Use student IDs shown in the roster to exclude individual students.</p>
+            <div id="group-list"></div>
+            <details>
+                <summary>Accommodations and student pairs</summary>
+                <p>Specify student IDs from the roster. Assign a designated classroom for paper-specific equipment or additional time.</p>
+                <div id="requirements-list"></div>
+                <button type="button" data-action="add-requirement">Add accommodation</button>
+                <label>Pairs that need separate classrooms <small>One pair per line, with two student IDs separated by a comma.</small><textarea name="pairs" rows="3"></textarea></label>
+            </details>
+            <div class="seating-actions">
+                <button type="submit" value="save">Save draft</button>
+                <button class="primary" type="submit" value="generate">Generate seating</button>
+                <button type="submit" value="publish" id="publish" disabled>Publish plan</button>
+            </div>
+        </form>
+        <div id="plan-tools" class="seating-toolbar" hidden>
+            <h2 id="plan-title">Draft seating</h2>
+            <div class="seating-actions">
+                <button type="button" data-action="published">View published</button>
+                <button type="button" data-action="print">Print plan</button>
+            </div>
+        </div>
+        <div id="plan"></div>
+        <details class="seating-card" id="roster-details">
+            <summary>Student roster</summary>
+            <label>Find student by name, class, or ID<input id="roster-search" type="search"></label>
+            <div id="roster"></div>
+        </details>
+    </section>
+</main>
+<div class="seating-status" id="status" role="status">Loading exam seating…</div>
+</body>
+</html>

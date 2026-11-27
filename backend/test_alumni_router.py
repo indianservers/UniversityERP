@@ -1,0 +1,25 @@
+import unittest
+
+from AlumniRouter import AlumniEvent, AlumniProfile, _can_manage, _school_id
+
+
+class AlumniRouterTests(unittest.TestCase):
+    def test_profile_references_existing_student_without_duplicate_identity_fields(self):
+        profile = AlumniProfile(student_id="STU-100", graduation_year=2024, programme="BSc", employer="Research Lab")
+        self.assertEqual(profile.student_id, "STU-100")
+        self.assertEqual(profile.employer, "Research Lab")
+        self.assertNotIn("first_name", AlumniProfile.model_fields)
+
+    def test_tenant_and_role_boundaries(self):
+        self.assertEqual(_school_id({"school_id": 42}), "42")
+        self.assertEqual(_school_id({"college_code": "COL-1"}), "COL-1")
+        self.assertTrue(_can_manage({"role": "college_admin"}))
+        self.assertFalse(_can_manage({"role": "alumni"}))
+
+    def test_event_payload_supports_tenant_engagement(self):
+        event = AlumniEvent(title="Alumni Reunion", event_date="2027-02-20", location="Main Campus")
+        self.assertEqual(event.title, "Alumni Reunion")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,72 @@
+/* Shared examination palette for the college-facing ERP pages. */
+body:is(.college-exam-analysis,.campus-portal,.coe-exam-applications) {
+    --exam-ink: #132a32;
+    --exam-line: #dbe6e7;
+    --exam-brand: #096458;
+    --exam-tint: #e7f4f1;
+    --exam-page: #f4f7f7;
+    --exam-hero: radial-gradient(ellipse at 100% 0%, #146e62, #11434a 55%, #0b2931);
+    background-color: var(--exam-page);
+}
+
+body.college-exam-analysis {
+    --ce-ink: var(--exam-ink);
+    --ce-stroke: var(--exam-line);
+    --ce-brand: var(--exam-brand);
+    --ce-accent: var(--exam-tint);
+    --ce-soft: var(--exam-page);
+}
+body.college-exam-analysis .ce-hero {
+    background: var(--exam-hero);
+    box-shadow: 0 12px 28px #0d3d3c22;
+}
+body.college-exam-analysis .ce-hero-icon { color: #bceddf; background: #ffffff19; }
+body.college-exam-analysis :is(.ce-context,.ce-card,.ce-metric) { box-shadow: 0 6px 20px #123b390b; }
+
+.campus-portal {
+    --campus-ink: var(--exam-ink);
+    --campus-line: var(--exam-line);
+    --campus-blue: var(--exam-brand);
+}
+.campus-portal .portal-hero {
+    background-image: linear-gradient(90deg,#0b2931 8%,#11434aee 54%,#11434a78),url('/assets/college/campus.webp');
+}
+.campus-portal .portal-hero-links a { background: #0b2931aa; }
+.campus-portal .portal-hero-links a:hover { background: #096458; }
+.campus-portal :is(.campus-panel,.portal-metric) { box-shadow: 0 6px 20px #123b3910; }
+.campus-portal #portal-results .campus-panel-icon,
+.campus-portal .portal-metric:first-child i { background: var(--exam-tint); color: var(--exam-brand); }
+
+.coe-exam-applications .college-attendance .ca-topbar {
+    gap: .9rem;
+    padding: clamp(1rem, 3vw, 1.7rem);
+    border-radius: 1.1rem;
+    background: var(--exam-hero);
+    color: white;
+    box-shadow: 0 12px 28px #0d3d3c22;
+}
+.coe-exam-applications .ca-topbar :is(h1,p) { color: inherit; }
+.coe-exam-applications .college-attendance .ca-panel { border-color: var(--exam-line); }
+.coe-exam-applications .college-attendance .ca-button.primary { background: var(--exam-brand); border-color: var(--exam-brand); color: #fff; }
+.coe-exam-applications .college-attendance :focus-visible { outline: 3px solid #258e7e; outline-offset: 2px; }
+.coe-exam-applications .college-attendance :is(input,select,textarea) { min-width: 0; max-width: 100%; }
+
+.coe-exam-applications .college-attendance {
+    align-self: start;
+    margin-block: 0 auto;
+    width: min(100%, 90rem);
+}
+.coe-exam-applications .ca-panel > h2 { margin: 0 0 .9rem; color: var(--exam-ink); }
+
+.coe-exam-applications #exam-filter {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+.coe-exam-applications #exam-filter label { flex: 0 1 20rem; }
+.coe-exam-applications #exam-filter button { min-height: 42px; }
+.coe-exam-applications #operation-table { border: 1px solid var(--exam-line); border-radius: .7rem; }
+@media (max-width: 540px) {
+    .coe-exam-applications #exam-filter label { flex: 1 1 100%; }
+}

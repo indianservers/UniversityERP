@@ -1,0 +1,59 @@
+body:has(.college-attendance) { margin:0; background:#eef4f9; color:#061a33; }
+.college-attendance { max-width:1500px; margin:auto; padding:22px; }
+.college-attendance [hidden] { display:none !important; }
+.college-attendance .ca-topbar, .college-attendance .ca-card-heading, .college-attendance .ca-toolbar, .college-attendance .ca-actions, .college-attendance .ca-tabs { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.college-attendance .ca-topbar { margin-bottom:16px; padding:10px 0; }
+.college-attendance .ca-topbar a, .college-attendance #export-report { margin-left:auto; }
+.college-attendance .ca-title-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:16px; background:linear-gradient(135deg,#2563eb,#16a34a); color:white; font-size:1.45rem; box-shadow:0 14px 30px #2563eb2e; }
+.college-attendance h1 { margin:0; font-size:1.8rem; }
+.college-attendance h2 { font-size:1.15rem; margin:0; }
+.college-attendance p, .college-attendance small { color:#496584; }
+.college-attendance .ca-topbar p { margin:6px 0 0; }
+.college-attendance .ca-panel { margin-bottom:16px; padding:18px; border:1px solid #cfe0f3; border-radius:16px; background:white; box-shadow:0 14px 34px #0f244012; }
+.college-attendance .ca-fields, .college-attendance .ca-summary, .college-attendance .ca-report-settings { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr)); }
+.college-attendance .ca-report-settings { grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr)); align-items:start; }
+.college-attendance .ca-fields > *, .college-attendance .ca-session-picker > * { min-width:0; }
+.college-attendance .ca-session-picker { display:grid; gap:8px; }
+.college-attendance .ca-tabs { margin-bottom:16px; }
+.college-attendance .ca-tabs a, .college-attendance .ca-button { display:inline-flex; justify-content:center; align-items:center; gap:8px; border:1px solid #c9d9ec; border-radius:12px; padding:10px 14px; min-height:42px; background:#fff; color:#214160; font-weight:800; text-decoration:none; cursor:pointer; }
+.college-attendance .ca-tabs a[aria-current] { color:#fff; background:#102a48; border-color:#102a48; box-shadow:0 10px 24px #102a482e; }
+.college-attendance .ca-button.secondary { background:#edf3f9; }
+.college-attendance .ca-button.primary { color:white; background:linear-gradient(135deg,#2563eb,#1d4ed8); border-color:#2563eb; }
+.college-attendance .ca-button.success { color:white; background:linear-gradient(135deg,#059669,#047857); border-color:#059669; }
+.college-attendance .ca-button:disabled { opacity:.5; cursor:default; }
+.college-attendance label { display:grid; gap:6px; align-content:start; font-size:.88rem; font-weight:700; color:#35506f; }
+.college-attendance input:not([type=checkbox]), .college-attendance select { min-width:0; width:100%; box-sizing:border-box; padding:9px 11px; border:1px solid #c7d8ea; border-radius:11px; background:#fff; color:#12263f; min-height:40px; font:inherit; }
+.college-attendance .ca-checkbox { display:flex; align-items:center; }
+.college-attendance .ca-toolbar { margin:14px 0; align-items:end; }
+.college-attendance .ca-toolbar label { min-width:min(235px,100%); }
+.college-attendance .ca-summary { margin-top:14px; }
+.college-attendance .ca-summary > div { padding:12px 14px; background:#f5f9fd; border:1px solid #d6e2ef; border-radius:14px; }
+.college-attendance .ca-summary div strong { display:block; font-size:1.5rem; }
+.college-attendance .ca-card-heading { justify-content:space-between; }
+.college-attendance .ca-table-scroll { overflow:auto; max-height:584px; }
+.college-attendance .ca-table-scroll table { width:100%; border-collapse:collapse; }
+.college-attendance :is(th,td) { padding:10px 13px; border-bottom:1px solid #e3edf8; text-align:left; }
+.college-attendance th { background:#edf4fb; color:#214160; position:sticky; top:0; z-index:1; white-space:nowrap; }
+.college-attendance td select { max-width:180px; }
+.college-attendance tr:nth-child(even) { background:#f8fbff; }
+.college-attendance .ca-pill { display:inline-flex; border-radius:999px; padding:5px 10px; background:#edf3f9; color:#214160; white-space:nowrap; text-transform:capitalize; }
+.college-attendance :is([data-state=present],[data-state=eligible],[data-state=held]) { background:#e9fbf2; color:#166534; }
+.college-attendance :is([data-state=absent],[data-state=detained]) { background:#fff1f3; color:#9f1239; }
+.college-attendance :is([data-state=duty_leave],[data-state=shortage],[data-state=condoned]) { background:#fff7ed; color:#9a3412; }
+.college-attendance #roster-form > :is(.ca-actions,label,details), .college-attendance .ca-settings-form { margin-top:14px; }
+.college-attendance .ca-settings-form { display:grid; gap:10px; }
+.college-attendance summary { font-weight:800; cursor:pointer; }
+.college-attendance #attendance-status, .college-attendance .ca-empty { padding:12px 14px; border:1px solid #cfe0f3; border-radius:12px; background:#f5f9fd; color:#214160; }
+.college-attendance #attendance-status { margin-bottom:12px; background:#e9fbf2; }
+.college-attendance #attendance-status[data-error=true] { color:#9f1239; background:#fff1f3; }
+@media (max-width:600px) { .college-attendance { padding:12px; } .college-attendance .ca-topbar a, .college-attendance #export-report { margin-left:0; } }
+.college-attendance .ca-save-actions { margin-left:auto; }
+.college-attendance #correction-field { margin-bottom:14px; }
+.college-attendance #student-roster select[data-state=present] { background:#e9fbf2; color:#166534; }
+.college-attendance #student-roster select[data-state=absent] { background:#fff1f3; color:#9f1239; }
+.college-attendance #student-roster select[data-state=duty_leave] { background:#fff7ed; color:#9a3412; }
+.college-attendance #student-session-dialog { width:min(750px, 92vw); max-height:88vh; margin:auto; }
+.college-attendance #student-session-dialog::backdrop { background:#061a3370; }
+.college-attendance .ca-trend-meter { width:min(200px, 30vw); margin-right:8px; vertical-align:middle; }
+.college-attendance #session-grid-pages { margin-bottom:12px; }
+@media (max-width:600px) { .college-attendance .ca-save-actions { margin-left:0; } }

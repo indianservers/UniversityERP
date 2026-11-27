@@ -1,0 +1,26 @@
+{
+  "generator": "Built-in imagegen",
+  "generated_on": "2026-11-09",
+  "assets": [
+    {
+      "key": "logo",
+      "transparent": true,
+      "prompt": "Use case: logo-brand. Original modern BestSchool education software logo: exact uppercase letters BS as one bold friendly rounded geometric monogram, electric royal blue with a small coral pencil-tip accent integrated into the S. Clean confident contemporary school-tech identity, simple flat vector-like raster art, exceptionally legible at 80px, centered square composition with generous margins. Transparent background. No book, no star, no gold, no green, no ornate motifs, no architecture, no extra text, no mockup, no watermark."
+    },
+    {
+      "key": "header",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Square 1:1 image for the header of a modern school ERP login page. A cheerful premium clay-render composition of a cobalt-blue school backpack with a coral zipper, one yellow pencil and a small blue ruler, on a soft pale powder-blue background. Clean rounded contemporary product illustration, large clear silhouettes readable at 132px, centered with generous padding, natural studio daylight, tasteful and friendly rather than childish. Blue, coral, white and a restrained yellow accent. No book, no stars, no gold, no green, no mystical glow, no religious motifs, no text, no letters, no UI, no watermark."
+    },
+    {
+      "key": "left",
+      "transparent": false,
+      "prompt": "Use case: illustration-story. Tall portrait 2:3 background for BestSchool modern school management software login. Stylish contemporary editorial 3D illustration of a bright modern classroom learning desk along the bottom third: cobalt-blue backpack, coral pencil cup, pencils, small globe, geometric learning blocks and a tablet with blank pale-blue screen; subtle rounded classroom window shapes at the lower side edges. A fresh unmistakably school-focused technology feel. Palette royal blue, sky blue, coral, ivory and small yellow accents. IMPORTANT white login text overlays the upper and middle center, so keep the upper 60 percent and central vertical area a smooth spacious deep cobalt-blue gradient with very low visual noise. Main colorful desk objects arranged across the lower edge. Attractive professional soft matte clay materials, daylight highlights. No people, no open books, no stars, no gold, no green, no monumental buildings, no religious or ceremonial motifs, no text, no labels, no watermark, no UI."
+    },
+    {
+      "key": "footer",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Wide 5:1 footer banner for a modern school software login page, shown at 360x72px. A crisp contemporary playful arrangement of a royal-blue pencil, coral ruler, small blue globe and rounded learning blocks, linked by a subtle sweeping sky-blue curve on an ivory/pale powder-blue background. Premium matte clay-render editorial illustration, restrained clean layout, distinctive blue/coral/white palette with tiny yellow accents. Keep all objects within the middle horizontal strip so a very wide center crop retains them. Large simple forms readable at small size. No books, no stars, no gold, no green, no architecture, no text, no UI, no watermark."
+    }
+  ]
+}

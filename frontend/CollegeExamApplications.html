@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Exam Applications</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+    <link rel="stylesheet" href="./college-examination-theme.css">
+</head>
+<body class="coe-exam-applications" data-defer-offline-warmup="true" data-college-operation="exams">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>College Exam Applications</h1><p>Apply for revaluation or supplementary exams and track decisions.</p></div>
+        <a id="operation-back" class="ca-button secondary" href="./CollegePortal.html">College portal</a>
+    </header>
+    <p id="attendance-status" role="status" aria-live="polite" hidden></p>
+    <section id="exam-submit" class="ca-panel" hidden>
+        <h2>New application</h2>
+        <form id="application-form" class="ca-fields">
+            <label>Published result or open offering<select name="option" required></select></label>
+            <label>Reason<input name="reason" maxlength="500" required></label>
+            <label id="student-receipt" hidden>Recorded receipt number (if already paid)<input name="receipt_no" type="number" min="1"></label>
+            <button class="ca-button primary">Submit application</button>
+        </form>
+    </section>
+    <section class="ca-panel" aria-labelledby="applications-heading">
+        <h2 id="applications-heading">Applications</h2>
+        <form id="exam-filter" class="ca-fields" hidden>
+            <label>Academic year<select name="year"></select></label>
+            <button class="ca-button primary">Load applications</button>
+        </form>
+        <div id="operation-table" class="ca-table-scroll"><p>Loading applications…</p></div>
+    </section>
+    <details id="revaluation-panel" class="ca-panel" hidden>
+        <summary>Configure revaluation windows and fees</summary>
+        <form id="revaluation-policy" class="ca-fields">
+            <label>Academic year<select name="year" required></select></label>
+            <label>Exam offering<select name="offering_id" required></select></label>
+            <label>Applications open<input name="opens_on" type="date" required></label>
+            <label>Applications close<input name="closes_on" type="date" required></label>
+            <label>Existing fee head<input name="fee_type" maxlength="60"></label>
+            <label>Fee amount<input name="fee_amount" type="number" min="0" step="0.01" value="0" required></label>
+            <button class="ca-button primary">Save policy</button>
+        </form>
+    </details>
+    <dialog id="operation-dialog" class="ca-panel">
+        <form method="dialog"><button class="ca-button secondary">Close</button></form>
+        <h2 id="case-heading">Review application</h2>
+        <form id="exam-review" class="ca-settings-form">
+            <label>Decision<select name="action" required></select></label>
+            <label id="receipt-field" hidden>Recorded fee receipt number<input name="receipt_no" type="number" min="1"></label>
+            <label>Review note<input name="note" maxlength="500" required></label>
+            <button class="ca-button primary">Save review</button>
+        </form>
+        <p id="case-status" role="status"></p>
+    </dialog>
+</main>
+<script type="module" src="./college-operations.js"></script>
+</body>
+</html>

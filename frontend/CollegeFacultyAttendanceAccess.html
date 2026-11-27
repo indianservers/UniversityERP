@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Faculty Attendance Permissions</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-defer-offline-warmup="true">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>Faculty Attendance Permissions</h1><p>Assign a faculty login to a department, academic year, section, and subject.</p></div>
+        <a class="ca-button secondary" href="./CollegeSubjectAttendance.html">Mark attendance</a>
+        <a class="ca-button secondary" href="./CollegeAttendanceMappings.html">Attendance role mappings</a>
+    </header>
+    <p id="attendance-status" role="status"></p>
+    <form id="attendance-grant" class="ca-panel" hidden>
+        <div class="ca-fields">
+            <label>Faculty account<select name="user_id" required></select></label>
+            <label>Department<select id="attendance-department" required></select></label>
+            <label>Academic year<select name="academic_year" required></select></label>
+            <label>Section<select name="section" required></select></label>
+            <label>Subject<select name="subject_id" required></select></label>
+        </div>
+        <p><button type="submit" class="ca-button primary">Grant attendance permission</button></p>
+    </form>
+    <section class="ca-panel">
+        <h2>Current permissions</h2>
+        <div id="attendance-assignments" class="ca-table-scroll"></div>
+    </section>
+</main>
+<script type="module" src="./CollegeFacultyAttendanceAccess.js"></script>
+</body>
+</html>

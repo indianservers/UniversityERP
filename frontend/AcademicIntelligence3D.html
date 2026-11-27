@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>3D Academic Intelligence</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="AcademicIntelligence3D.css">
+</head>
+<body class="ai3d-app" data-default-theme="theme-light">
+<a class="ai3d-skip" href="#ai3d-main">Skip to intelligence dashboard</a>
+<aside class="ai3d-rail" aria-label="School navigation">
+    <a class="rail-brand" href="index.html" aria-label="School dashboard"><i class="ph ph-graduation-cap"></i></a>
+    <nav>
+        <a href="index.html"><i class="ph ph-house"></i><span>Home</span></a>
+        <a href="SearchStudent.html"><i class="ph ph-users-three"></i><span>Students</span></a>
+        <a href="AttendanceIntelligence.html"><i class="ph ph-calendar-check"></i><span>Attendance</span></a>
+        <a href="MarksAnalysis.html"><i class="ph ph-book-open"></i><span>Academics</span></a>
+        <a href="MasteringMarks.html"><i class="ph ph-exam"></i><span>Exams</span></a>
+        <a class="active" aria-current="page" href="AcademicIntelligence3D.html"><i class="ph ph-cube"></i><span>3D Intelligence</span></a>
+        <a href="FeeIntelligence.html"><i class="ph ph-coins"></i><span>Fees</span></a>
+        <a href="Statistics.html"><i class="ph ph-chart-line-up"></i><span>Statistics</span></a>
+    </nav>
+</aside>
+<div class="ai3d-page">
+    <header class="cw-school-strip erp-page-topbar ai3d-header">
+        <a class="cw-school-brand" href="index.html"><div class="cw-school-logo" id="cw-school-logo">IS</div><div><p>Indian Servers Private Limited</p><h2 id="cw-school-name">Institute ERP</h2><span id="cw-school-meta">Academic intelligence command center</span></div></a>
+        <div class="cw-school-actions"><a class="ai3d-button" href="index.html"><i class="ph ph-arrow-left"></i> Dashboard</a><a class="ai3d-button" href="Statistics.html">Statistics</a><a class="ai3d-button" id="ai3d-2d-link" href="AIAcademicIntelligence.html">2D View</a><select id="globalThemeSelect" aria-label="Color theme"><option value="theme-light">Light Mode</option><option value="default">Neo Dark</option><option value="theme-ocean">Ocean Deep</option><option value="theme-neo-tactile">Neo Tactile</option><option value="theme-ember-graphite">Ember Graphite</option><option value="theme-harvest-pulse">Harvest Pulse</option><option value="theme-aurora-bloom">Aurora Bloom</option><option value="theme-arctic-breeze">Arctic Breeze</option></select></div>
+    </header>
+    <main class="ai3d-shell" id="ai3d-main">
+        <nav class="ai3d-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="AIAcademicIntelligence.html">Academic Intelligence</a><span>/</span><strong>3D Command Center</strong></nav>
+        <section class="ai3d-hero">
+            <div><div class="hero-title"><i class="ph ph-cube"></i><div><p class="eyebrow">CONNECTED ACADEMIC OPERATIONS</p><h1>3D Academic Intelligence</h1></div></div><p>A 360° academic command center with interactive 3D views, fee, attendance and performance intelligence.</p><div class="hero-features"><span><i class="ph ph-stack"></i><b>Visualize<small>Classes &amp; Strength</small></b></span><span><i class="ph ph-chart-bar"></i><b>Analyze<small>Attendance &amp; Exams</small></b></span><span><i class="ph ph-sparkle"></i><b>Explore risks<small>Rules-based · Predictions planned</small></b></span></div></div>
+            <div class="hero-campus" aria-hidden="true"><div class="campus-orbit"></div><div class="campus-roof"><i class="ph ph-graduation-cap"></i></div><div class="campus-body"><i class="ph ph-buildings"></i><span>ACADEMIC COMMAND CENTER</span></div><div class="campus-plinth"></div></div>
+        </section>
+        <details class="ai3d-filter-panel" open><summary>Scope &amp; filters <i class="ph ph-faders"></i></summary>
+        <form id="ai3d-filters" class="ai3d-filterbar">
+            <label>Academic year<select name="year" id="ai3d-year"><option value="">Loading…</option></select></label>
+            <label>Class<select name="course" id="ai3d-course"><option value="">All classes</option></select></label>
+            <label>Section<select name="section" id="ai3d-section"><option value="">All sections</option></select></label>
+            <label>Attendance basis<select name="mode" id="ai3d-attendance-mode"><option value="period_wise">Saved periods</option><option value="month_wise">Monthly day totals</option></select></label>
+            <label>From<input type="date" name="from" required></label><label>To<input type="date" name="to" required></label>
+            <button class="ai3d-button primary" type="submit"><i class="ph ph-faders"></i> Apply</button><button class="ai3d-button" id="ai3d-reset" type="button">Reset</button><button class="ai3d-button" id="ai3d-refresh" type="button" aria-label="Refresh intelligence"><i class="ph ph-arrows-clockwise"></i></button><button class="ai3d-button" id="ai3d-export" type="button"><i class="ph ph-download-simple"></i> Export</button>
+        </form>
+        </details>
+        <p class="ai3d-scope" id="ai3d-scope" role="status">Connecting to authorized ERP data…</p><div id="ai3d-errors" role="alert" hidden></div>
+        <section class="ai3d-kpis" id="ai3d-kpis" aria-label="Executive intelligence"></section>
+        <section class="ai3d-grid">
+            <article class="ai3d-card explorer-card"><header class="panel-header"><h2>Institution 3D View</h2><div class="segmented" id="ai3d-modes" role="group" aria-label="Explorer metric"><button type="button" data-mode="overall" aria-pressed="true">Overall</button><button type="button" data-mode="classes" aria-pressed="false">Classes</button><button type="button" data-mode="fees" aria-pressed="false">Fees</button><button type="button" data-mode="attendance" aria-pressed="false">Attendance</button><button type="button" data-mode="performance" aria-pressed="false">Performance</button></div></header>
+                <div class="explorer-toolbar"><span id="ai3d-explorer-scope">Select a class to explore its sections</span><button class="ai3d-button" id="ai3d-fallback" type="button" aria-pressed="false">2D list</button></div>
+                <div class="ai3d-viewport" id="ai3d-viewport" tabindex="0" aria-label="Interactive class explorer. Drag to rotate; Shift-drag to pan. Arrow keys rotate, plus and minus zoom. Use class buttons to inspect."><div class="ai3d-scene" id="ai3d-scene"></div><div class="scene-grid" aria-hidden="true"></div></div>
+                <div class="camera-controls" role="group" aria-label="3D camera controls"><button type="button" data-camera="left" aria-label="Rotate left"><i class="ph ph-arrow-counter-clockwise"></i></button><button type="button" data-camera="right" aria-label="Rotate right"><i class="ph ph-arrow-clockwise"></i></button><button type="button" data-camera="up" aria-label="Pan up">↑</button><button type="button" data-camera="down" aria-label="Pan down">↓</button><button type="button" data-camera="in" aria-label="Zoom in">+</button><button type="button" data-camera="out" aria-label="Zoom out">−</button><button type="button" data-camera="reset">Reset camera</button></div><p class="panel-note">Interactive CSS 3D · Drag to rotate, Shift-drag to pan · All controls work with a keyboard.</p><div id="ai3d-explorer-selection" class="explorer-selection"></div>
+            </article>
+            <article class="ai3d-card heatmap-card"><header class="panel-header"><h2>Class Performance Heatmap</h2><i class="ph ph-info" title="Unavailable cells are not scored. Select a cell for details."></i></header><div class="heatmap-tools"><select id="ai3d-heat-metric" aria-label="Heatmap metric"><option value="performance">Exam</option><option value="attendance">Attendance</option><option value="fees">Fees</option><option value="strength">Strength</option></select><select id="ai3d-sort" aria-label="Heatmap sort"><option value="name">Class order</option><option value="strength">Largest first</option></select></div><div id="ai3d-heatmap" class="heatmap-scroll"></div><p class="panel-note" id="ai3d-heat-legend"></p></article>
+            <article class="ai3d-card growth-card"><header class="panel-header"><h2>Academic Growth Journey</h2><i class="ph ph-info" title="Only complete approved or locked results. User-selected exam order; no inferred chronology or predictions."></i></header><div class="growth-controls"><label>Assessments · select in comparison order<select id="ai3d-exams" multiple size="3" aria-label="Assessments in comparison order"></select></label><label>Comparison baseline<select id="ai3d-baseline" aria-label="Comparison baseline"></select></label><label>Reference target %<input id="ai3d-target" type="number" min="0" max="100" value="80" step="1"></label><button class="ai3d-button" type="button" id="ai3d-load-exams">Compare exams</button></div><p class="panel-note" id="ai3d-exam-order"></p><div id="ai3d-growth"></div><div id="ai3d-performance-cards" class="performance-cards"></div></article>
+            <article class="ai3d-card attendance-card"><header class="panel-header"><h2>Attendance Stream</h2><select id="ai3d-range" aria-label="Attendance date preset"><option value="custom">Custom range</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option></select></header><div id="ai3d-attendance-stream"></div><div id="ai3d-attendance-summary" class="mini-metrics"></div><a class="text-link" href="AttendanceIntelligence.html" id="ai3d-attendance-link">Open attendance intelligence ↗</a></article>
+            <article class="ai3d-card section-card"><header class="panel-header"><h2>Section Constellation</h2><span class="panel-note">Strength distribution</span></header><div id="ai3d-section-orbit" class="constellation"></div><p class="panel-note">Actual class/section groups · Select a node to inspect students.</p></article>
+            <article class="ai3d-card insights-card"><header class="panel-header"><h2><i class="ph ph-sparkle"></i> Insights &amp; Recommendations</h2></header><p class="panel-note">Explainable operational rules · No model predictions</p><div id="ai3d-insights"></div></article>
+        </section>
+        <details class="ai3d-card operations"><summary>More operational signals &amp; calculation notes</summary><div id="ai3d-operations"></div><p class="panel-note">Enrollment is the current active roster; historical class placement is not recorded. Academic year scopes marks, attendance and fees, while the date range scopes attendance observations and receipt cash flow. Fee balances remain full-session. Approved/locked marks are staff-reviewed, not proof of public release. Compare assessments with equivalent syllabus and weighting; no composite score is invented.</p></details>
+    </main>
+</div>
+<dialog id="ai3d-drawer" class="ai3d-drawer" aria-labelledby="ai3d-drawer-title"><header><h2 id="ai3d-drawer-title">Class intelligence</h2><button class="ai3d-button" type="button" id="ai3d-drawer-close" aria-label="Close details">✕</button></header><div id="ai3d-drawer-content"></div></dialog>
+<script type="module" src="common/common.js"></script><script type="module" src="AcademicIntelligence3D.js"></script><script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+.ca-exam-student-toolbar { display:flex; flex-wrap:wrap; gap:9px; align-items:center; justify-content:flex-end; }
+.ca-exam-student-toolbar label { display:grid; gap:4px; }
+.ca-exam-student-toolbar select { max-width:220px; }
+.ca-exam-attempt-overview { display:grid; gap:11px; margin:12px 0; }
+.ca-exam-attempt-overview:empty { display:none; }
+.ca-exam-attempt-overview .ca-table-scroll { border:1px solid #d6dfef; border-radius:12px; }
+.ca-exam-summary-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+.ca-exam-summary-head h4 { font-size:16px; margin:0; }
+.ca-exam-summary-head p { font-size:12px; color:#506581; margin:3px 0 0; }
+.ca-exam-attempt-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; }
+.ca-exam-attempt-kpis .kpi-card { display:grid; gap:5px; border:1px solid #e0e8f6; border-radius:10px; padding:10px 12px; }
+.ca-exam-attempt-kpis .label { color:#506581; font-size:11px; }
+.ca-exam-attempt-kpis .value { font-size:20px; color:#12335a; }
+.ca-exam-direct-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.ca-exam-direct-actions:empty { display:none; }
+@media (max-width:650px) {
+    .ca-exam-student-toolbar { justify-content:flex-start; }
+}
+
+/* College papers and grades reuse the school table and form actions. */
+#exam-assessment .ca-assessment-editor { display:grid; flex:1 1 100%; min-width:0; gap:10px; }
+#exam-assessment .ca-assessment-instructions { margin:0; color:#596d86; font-size:13px; }
+#exam-assessment .ca-assessment-tabs { display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid #dbe5f2; padding-bottom:8px; }
+#exam-assessment .ca-assessment-tabs .btn[aria-pressed="true"] { background:#194f9c; border-color:#194f9c; color:white; }
+#exam-assessment .ca-assessment-panel { display:grid; gap:10px; min-width:0; }
+#exam-assessment .ca-assessment-tools { display:flex; flex-wrap:wrap; align-items:flex-end; gap:8px; }
+#exam-assessment .ca-assessment-tools label { display:grid; gap:4px; font-size:12px; }
+#exam-assessment .ca-assessment-tools input { width:110px; }
+#exam-assessment .ca-assessment-weight { margin-inline-start:auto; padding:6px 10px; border:1px solid #eedbb4; border-radius:7px; color:#7a510e; background:#fff8e7; font-size:12px; white-space:nowrap; }
+#exam-assessment .ca-assessment-weight[data-valid] { color:#175344; background:#e7f6ee; border-color:#cbe9d9; }
+#exam-assessment .ca-assessment-table-scroll { max-width:100%; overflow:auto; border:1px solid #dbe5f2; border-radius:10px; }
+#exam-assessment .ca-assessment-grid { width:100%; border-collapse:collapse; text-align:left; }
+#exam-assessment .ca-assessment-grid :is(th,td) { padding:7px 8px; border-bottom:1px solid #e1e8f1; white-space:nowrap; }
+#exam-assessment .ca-assessment-grid th { background:#edf3fb; color:#34516e; font-size:12px; }
+#exam-assessment .ca-assessment-grid td input { width:82px; min-width:70px; }
+#exam-assessment .ca-assessment-grid td input[data-field="label"] { width:160px; }
+#exam-assessment .ca-assessment-grid td select { width:111px; }
+#exam-assessment .ca-assessment-grid td input:disabled,
+#exam-assessment .ca-assessment-grid td select:disabled { background:#f4f7fc; color:#506581; }
+#exam-assessment .ca-assessment-feedback { color:#19584b; font-size:13px; margin:0; }
+#exam-assessment .ca-assessment-feedback[data-error] { color:#a22838; }
+#exam-assessment .ca-assessment-footer:has(.ca-assessment-feedback:empty) { display:none; }
+#exam-assessment table.ca-assessment-grades :is(th,td):first-child {
+    width:104px !important;
+    text-align:left;
+}
+#exam-assessment table.ca-assessment-grades td:first-child::before { content:none; }
+#exam-assessment table.ca-assessment-grades input[data-field="grade"] { width:82px !important; }
+#exam-assessment table.ca-assessment-grades { min-width:470px; }
+#exam-assessment table.ca-assessment-papers { min-width:640px; table-layout:fixed; }
+#exam-assessment table.ca-assessment-papers :is(th,td) { padding-inline:6px; }
+#exam-assessment table.ca-assessment-papers th { white-space:normal; line-height:1.15; }
+#exam-assessment table.ca-assessment-papers th::before { content:none; }
+#exam-assessment table.ca-assessment-papers th:first-child { width:30px; }
+#exam-assessment table.ca-assessment-papers th:nth-child(2) { width:75px; }
+#exam-assessment table.ca-assessment-papers th:nth-child(4) { width:124px; }
+#exam-assessment table.ca-assessment-papers th:nth-child(n+5) { width:74px; }
+#exam-assessment table.ca-assessment-papers th:last-child { width:76px; }
+#exam-assessment table.ca-assessment-papers td :is(input,select) {
+    box-sizing:border-box;
+    width:100% !important;
+    min-width:0;
+    padding-inline:7px;
+}

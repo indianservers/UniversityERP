@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.25, maximum-scale=5.0, user-scalable=yes">
+    <title>AI Institute ERP - Student Detailed View</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="common/themes.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="StudentDetailedView.css">
+    <link rel="stylesheet" href="report-view-mobile.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="./vendor/js/chart.umd.js"></script>
+    <script src="./vendor/js/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="common/button-colors.css">
+<link href="priority-workspaces.css" rel="stylesheet"/><link href="ui-batch-three.css" rel="stylesheet"/><link rel="stylesheet" href="student-workspace.css"><link rel="stylesheet" href="student-workspace-reference.css"></head>
+<body class="ui-batch-three ui-student-profile ui-workspace">
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Complete student profile workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+    <section class="erp-page-purpose">
+        <div>
+            <h1>Student Detailed View</h1>
+            <p>Comprehensive student profile with demographics, attendance, marks, finance, discipline, and qualification details.</p>
+        </div>
+    </section>
+    <div class="sv-shell">
+        <section id="search-results-panel" class="glass-panel search-results-panel">
+            <div class="search-results-head">
+                <div>
+                    <h3 class="section-title"><i class="ph ph-magnifying-glass"></i> Student Search</h3>
+                    <p id="search-results-meta" class="search-results-copy">Search by student ID, admission number, name, or mobile. Matching students open on this page.</p>
+                </div>
+                <button type="button" class="btn btn-secondary results-collapse-btn" id="search-results-toggle" aria-expanded="true">
+                    <i class="ph ph-caret-up"></i> Collapse
+                </button>
+            </div>
+            <div id="search-results-body" class="search-results-body">
+                <div id="student-global-search-host"></div>
+                <div class="table-responsive search-results-grid-wrap">
+                    <table class="neo-table search-results-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Admission</th>
+                                <th>Course</th>
+                                <th>Section</th>
+                                <th>Mobile</th>
+                                <th>Parent</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="search-results-tbody">
+                            <tr><td colspan="7" class="empty-cell">Enter a search above to show matching students here.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+<details class="b3-secondary-search"><summary>Browse by class and section</summary><section class="glass-panel top-selector-panel">
+            <div class="top-selector-head">
+                <div class="top-selector-icon"><i class="ph ph-student"></i></div>
+                <div>
+                    <h3>Student Profile Workspace</h3>
+                    <p>Select by class-section or search globally. Matching students stay on this page and load below automatically.</p>
+                </div>
+            </div>
+            <div class="top-selector-controls">
+                <div class="filter-group compact">
+<label for="sel-course">Course</label>
+                    <select id="sel-course">
+                        <option value="">Select Course...</option>
+                    </select>
+                </div>
+                <div class="filter-group compact">
+<label for="sel-section">Section</label>
+<select disabled="" id="sel-section">
+                        <option value="">Select Section...</option>
+                    </select>
+                </div>
+                <div class="filter-group compact student-picker">
+<label for="sel-student">Student Profile</label>
+<select disabled="" id="sel-student">
+                        <option value="">Select Student...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="academic-year-banner">
+                <span class="academic-year-label"><i class="ph ph-calendar-star"></i> Academic Year</span>
+                <strong id="page-academic-year">---</strong>
+            </div>
+</section></details>
+        <section id="profile-snapshot" class="profile-hero glass-panel hidden">
+            <div class="photo-container">
+                <img id="stud-photo" src="" alt="Student Photo" />
+                <div class="photo-overlay"><i class="ph ph-camera"></i></div>
+            </div>
+            <div class="hero-copy">
+                <h2 id="snap-name">Student Name</h2>
+                <span class="roll-badge" id="snap-roll">ID: ---</span>
+                <span class="year-badge-hero" id="snap-academic-year">Academic Year: ---</span>
+                <div class="profile-completeness-card" id="profile-completeness-card">
+                    <div class="profile-completeness-head">
+                        <span id="profile-completeness-label">Profile: 0% complete</span>
+                        <small id="profile-completeness-missing">Review required</small>
+                    </div>
+                    <div class="profile-completeness-track">
+                        <span id="profile-completeness-bar"></span>
+                    </div>
+                </div>
+                <div class="hero-metrics">
+                    <div class="snap-row"><i class="ph ph-books"></i> <span id="snap-course">---</span></div>
+                    <div class="snap-row"><i class="ph ph-phone"></i> <span id="snap-mobile">---</span></div>
+                    <div class="snap-row"><i class="ph ph-calendar-blank"></i> <span id="snap-doj">---</span></div>
+                </div>
+                <div class="mobile-profile-actions" aria-label="Student quick actions">
+                    <a id="mobile-action-message" class="mobile-profile-action" href="#" aria-label="Message guardian"><i class="ph ph-chat-text"></i></a>
+                    <a id="mobile-action-call" class="mobile-profile-action" href="#" aria-label="Call guardian"><i class="ph ph-phone"></i></a>
+                    <a id="mobile-action-email" class="mobile-profile-action" href="#" aria-label="Email guardian"><i class="ph ph-envelope-simple"></i></a>
+                </div>
+                <div class="mobile-profile-tags">
+                    <span><i class="ph ph-tag"></i> <span id="mobile-profile-id">ID ---</span></span>
+                    <span id="mobile-profile-admission">Adm ---</span>
+                    <span id="mobile-profile-category">Category ---</span>
+                </div>
+            </div>
+            <div class="profile-hero-actions">
+                <button type="button" class="btn btn-secondary profile-nav-btn" id="btn-prev-student"><i class="ph ph-arrow-left"></i> Prev</button>
+                <button type="button" class="btn btn-secondary profile-nav-btn" id="btn-next-student">Next <i class="ph ph-arrow-right"></i></button>
+            </div>
+        </section>
+        <main class="sv-main hidden" id="main-dashboard">
+            <section class="student-intelligence-shell">
+                <div class="student-intelligence-grid">
+                    <article class="student-intel-card accent">
+                        <span>Risk Score</span>
+                        <strong id="intel-risk-score">0</strong>
+                        <small id="intel-risk-note">Profile intelligence will update after loading a student.</small>
+                    </article>
+                    <article class="student-intel-card">
+                        <span>Attendance</span>
+                        <strong id="intel-attendance-score">0%</strong>
+                        <small id="intel-attendance-note">No active attendance alert.</small>
+                    </article>
+                    <article class="student-intel-card">
+                        <span>Exam average</span>
+                        <strong id="intel-marks-score">---</strong>
+                        <small id="intel-marks-note">Exam trend will appear after analysis.</small>
+                    </article>
+                    <article class="student-intel-card">
+                        <span>Outstanding fees</span>
+                        <strong id="intel-fee-score">Rs. 0.00</strong>
+                        <small id="intel-fee-note">Fee intelligence will appear here.</small>
+                    </article>
+                </div>
+                <div class="student-alerts-panel glass-panel padded">
+                    <div class="student-alerts-head">
+                        <div>
+                            <h3 class="section-title"><i class="ph ph-warning-diamond"></i> Smart Alerts</h3>
+                            <p class="intelligence-copy">Attendance drops, marks momentum, fee dues, and document gaps are tracked here.</p>
+                        </div>
+                    </div>
+                    <div id="student-smart-alerts" class="smart-alerts-list">
+                        <span class="cw-risk-badge muted">Load a student to see alerts</span>
+                    </div>
+                </div>
+                <div class="student-ai-grid">
+                    <section class="glass-panel padded ai-summary-panel">
+                        <div class="student-ai-head">
+                            <div class="student-ai-icon"><i class="ph ph-sparkle"></i></div>
+                            <div>
+                                <span>AI Student Summary</span>
+                                <p id="ai-student-summary">A profile summary with strengths, weak subjects, attendance risk, fee risk, and next actions will appear here.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div></section>
+            <!-- Neo Tabs -->
+            <div class="neo-tabs">
+                <button class="tab-link active" data-tab="tab-personal"><i class="ph ph-user-circle"></i>
+                    Profile</button>
+<button class="tab-link" data-tab="tab-attendance"><i class="ph ph-chart-donut"></i> Attendance &amp;
+                    Academics</button>
+<button class="tab-link" data-tab="tab-marks"><i class="ph ph-exam"></i> Exams &amp; Marks</button>
+                <button class="tab-link" data-tab="tab-health"><i class="ph ph-heartbeat"></i> Health Records</button>
+                <button class="tab-link" data-tab="tab-finance"><i class="ph ph-wallet"></i> Financial Ledger</button>
+                <button class="tab-link" data-tab="tab-discipline"><i class="ph ph-warning-circle"></i>
+                    Discipline</button>
+                <button class="tab-link" data-tab="tab-qualifications"><i class="ph ph-certificate"></i>
+                    Qualifications</button>
+            </div>
+            <!-- Tab Content: Personal -->
+            <div class="tab-content active" id="tab-personal">
+                <div class="glass-panel padded">
+                    <h3 class="section-title"><i class="ph ph-address-book"></i> Primary Demographics</h3>
+                    <div class="sub-tabs" id="demo-sub-tabs">
+                        <button class="sub-tab-link active" data-subtab="demo-basic">Basic Profile</button>
+<button class="sub-tab-link" data-subtab="demo-family">Family &amp; Contact</button>
+<button class="sub-tab-link" data-subtab="demo-address">Address &amp; Emergency</button>
+                        <button class="sub-tab-link" data-subtab="demo-academic-entry">Academic Entry</button>
+<button class="sub-tab-link" data-subtab="demo-misc">Identity &amp; Misc</button>
+                        <button class="sub-tab-link" data-subtab="demo-insurance">Insurance</button>
+                    </div>
+                    <div class="sub-tab-content" id="demo-insurance">
+                        <div class="grid-layout">
+                            <div class="info-box"><span class="lbl">Life Insurance</span><span class="val" id="info-insurance-life">---</span></div>
+                            <div class="info-box"><span class="lbl">Health Insurance</span><span class="val" id="info-insurance-health">---</span></div>
+                        </div>
+                    </div>
+                    <div class="sub-tab-content active" id="demo-basic">
+                        <div class="grid-layout">
+                            <div class="info-box"><span class="lbl">Student Name</span><span class="val" id="info-name-full">---</span></div>
+                            <div class="info-box"><span class="lbl">Admission Number</span><span class="val" id="info-admn">---</span></div>
+                            <div class="info-box"><span class="lbl">PEN</span><span class="val" id="info-pen">---</span></div>
+                            <div class="info-box"><span class="lbl">APAAR Number</span><span class="val" id="info-apaar">---</span></div>
+                            <div class="info-box w-full address-box"><span class="lbl">Student Aadhar Number</span><span class="val" id="info-student-aadhar">---</span></div>
+                            <div class="info-box"><span class="lbl">Gender</span><span class="val" id="info-gender">---</span></div>
+                            <div class="info-box"><span class="lbl">Date of Birth</span><span class="val" id="info-dob">---</span></div>
+                            <div class="info-box"><span class="lbl">Blood Group</span><span class="val" id="info-blood">---</span></div>
+                            <div class="info-box"><span class="lbl">Medium</span><span class="val" id="info-medium">---</span></div>
+                            <div class="info-box"><span class="lbl">Nationality / Religion</span><span class="val" id="info-nat-rel">---</span></div>
+                            <div class="info-box"><span class="lbl">Caste Category</span><span class="val" id="info-category">---</span></div>
+                            <div class="info-box"><span class="lbl">Mother Tongue</span><span class="val" id="info-mt">---</span></div>
+                            <div class="info-box"><span class="lbl">Seat Type</span><span class="val" id="info-seat">---</span></div>
+                            <div class="info-box"><span class="lbl">Hosteller</span><span class="val" id="info-hostler">---</span></div>
+                            <div class="info-box"><span class="lbl">Private Candidate</span><span class="val" id="info-private">---</span></div>
+                        </div>
+                    </div>
+                    <div class="sub-tab-content" id="demo-family">
+                        <div class="grid-layout">
+                            <div class="info-box highlight"><span class="lbl">Father's Name</span><span class="val" id="info-father-name">---</span></div>
+                            <div class="info-box highlight"><span class="lbl">Father Aadhar Number</span><span class="val" id="info-father-aadhar">---</span></div>
+                            <div class="info-box highlight"><span class="lbl">Father Qualification</span><span class="val" id="info-father-qualification">---</span></div>
+                            <div class="info-box highlight"><span class="lbl">Father Occupation</span><span class="val" id="info-father-occupation">---</span></div>
+                            <div class="info-box highlight"><span class="lbl">Mother's Name</span><span class="val" id="info-mother-name">---</span></div>
+                            <div class="info-box highlight"><span class="lbl">Mother Aadhar Number</span><span class="val" id="info-mother-aadhar">---</span></div>
+                            <div class="info-box highlight"><span class="lbl">Mother Qualification</span><span class="val" id="info-mother-qualification">---</span></div>
+                            <div class="info-box highlight"><span class="lbl">Mother Occupation</span><span class="val" id="info-mother-occupation">---</span></div>
+                            <div class="info-box"><span class="lbl">Annual Income</span><span class="val" id="info-annual-income">---</span></div>
+                            <div class="info-box"><span class="lbl">Mobile Number</span><span class="val" id="info-mobile">---</span></div>
+                            <div class="info-box"><span class="lbl">Residential Phone</span><span class="val" id="info-res-phone">---</span></div>
+                            <div class="info-box"><span class="lbl">Office Phone</span><span class="val" id="info-office-phone">---</span></div>
+                            <div class="info-box"><span class="lbl">Email</span><span class="val" id="info-email">---</span></div>
+                        </div>
+                    </div>
+                    <div class="sub-tab-content" id="demo-address">
+                        <div class="grid-layout">
+                            <div class="info-box w-full address-box"><span class="lbl">Residential Address</span><span class="val" id="info-address">---</span></div>
+                            <div class="info-box w-full address-box"><span class="lbl">Office Address</span><span class="val" id="info-office-address">---</span></div>
+                            <div class="info-box"><span class="lbl">Emergency Contact Name</span><span class="val" id="info-emergency-name">---</span></div>
+                            <div class="info-box"><span class="lbl">Emergency Contact Number</span><span class="val" id="info-emergency-number">---</span></div>
+                            <div class="info-box"><span class="lbl">Emergency Physician</span><span class="val" id="info-emergency-physician">---</span></div>
+                            <div class="info-box"><span class="lbl">Physician Number</span><span class="val" id="info-emergency-physician-number">---</span></div>
+                        </div>
+                    </div>
+                    <div class="sub-tab-content" id="demo-academic-entry">
+                        <div class="grid-layout">
+                            <div class="info-box"><span class="lbl">Date of Joining</span><span class="val" id="info-doj">---</span></div>
+                            <div class="info-box"><span class="lbl">Date of Leaving</span><span class="val" id="info-dol">---</span></div>
+                            <div class="info-box"><span class="lbl">Batch</span><span class="val" id="info-batch">---</span></div>
+                            <div class="info-box"><span class="lbl">Attended Exam</span><span class="val" id="info-attended-exam">---</span></div>
+                            <div class="info-box"><span class="lbl">Secured Rank</span><span class="val" id="info-rank">---</span></div>
+                            <div class="info-box"><span class="lbl">Previous Institute</span><span class="val" id="info-prev-institute">---</span></div>
+                            <div class="info-box"><span class="lbl">Last Class Studied</span><span class="val" id="info-prev-class">---</span></div>
+                            <div class="info-box"><span class="lbl">First Language</span><span class="val" id="info-first-language">---</span></div>
+                            <div class="info-box"><span class="lbl">Second Language</span><span class="val" id="info-second-language">---</span></div>
+                        </div>
+                    </div>
+                    <div class="sub-tab-content" id="demo-misc">
+                        <div class="grid-layout">
+                            <div class="info-box"><span class="lbl">Identification Mark 1</span><span class="val" id="info-idmark1">---</span></div>
+                            <div class="info-box"><span class="lbl">Identification Mark 2</span><span class="val" id="info-idmark2">---</span></div>
+                            <div class="info-box"><span class="lbl">PEN / APAAR</span><span class="val" id="info-pen-apaar">---</span></div>
+                            <div class="info-box"><span class="lbl">Rating</span><span class="val" id="info-rating">---</span></div>
+                            <div class="info-box w-full address-box"><span class="lbl">Remarks</span><span class="val" id="info-remarks">---</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tab Content: Attendance -->
+            <div class="tab-content" id="tab-attendance">
+                <div class="glass-panel padded attendance-hero-card">
+                    <div class="attendance-hero-head">
+                        <div>
+                            <h3 class="section-title"><i class="ph ph-calendar-check"></i> Attendance Intelligence</h3>
+                            <p class="attendance-intro">A monthwise academic attendance view with working days, present days, absent days, and the full absent-date register.</p>
+                        </div>
+                        <div class="attendance-pill-large" id="att-summary-pill">0% Building Consistency | AY ---</div>
+                    </div>
+                    <div class="attendance-kpi-grid">
+                        <div class="attendance-kpi-card working">
+                            <span>Working Days</span>
+                            <strong id="att-total">0</strong>
+                            <small>Total scheduled academic days</small>
+                        </div>
+                        <div class="attendance-kpi-card present">
+                            <span>Present Days</span>
+                            <strong id="att-present">0</strong>
+                            <small>Recorded attendance credits</small>
+                        </div>
+                        <div class="attendance-kpi-card absent">
+                            <span>Absent Days</span>
+                            <strong id="att-absent">0</strong>
+                            <small>Working days not attended</small>
+                        </div>
+                        <div class="attendance-kpi-card dates">
+                            <span>Absent Date Entries</span>
+                            <strong id="att-absent-dates">0</strong>
+                            <small>Dates captured in the absent register</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel padded mt-4">
+                    <div class="attendance-section-head">
+                        <h3 class="section-title"><i class="ph ph-calendar-dots"></i> Monthly Attendance Statistics</h3>
+                        <div class="attendance-year-badge" id="att-academic-year">Academic Year: ---</div>
+                    </div>
+                    <div class="attendance-chart-card">
+                        <div class="attendance-chart-head">
+                            <div>
+                                <h4><i class="ph ph-chart-bar"></i> Present vs Absent Trend</h4>
+                                <p>Red month labels indicate attendance below the 75% threshold.</p>
+                            </div>
+                            <span class="attendance-threshold-chip">75% threshold</span>
+                        </div>
+                        <div class="attendance-chart-wrap">
+                            <canvas id="attendance-visual-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="neo-table attendance-matrix-table" id="attendance-month-table">
+                            <thead>
+                                <tr>
+                                    <th>Attendance</th>
+                                    <th>Jan</th>
+                                    <th>Feb</th>
+                                    <th>Mar</th>
+                                    <th>Apr</th>
+                                    <th>May</th>
+                                    <th>Jun</th>
+                                    <th>Jul</th>
+                                    <th>Aug</th>
+                                    <th>Sep</th>
+                                    <th>Oct</th>
+                                    <th>Nov</th>
+                                    <th>Dec</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="grid-2-col attendance-detail-grid mt-4">
+                    <div class="glass-panel padded">
+                        <h3 class="section-title"><i class="ph ph-clipboard-text"></i> Attendance Summary Register</h3>
+                        <div class="table-responsive">
+                            <table class="neo-table" id="attendance-summary-table">
+                                <tbody>
+                                    <tr><th>Academic Year</th><td id="att-summary-year">---</td></tr>
+                                    <tr><th>Working Days</th><td id="att-summary-working">0</td></tr>
+                                    <tr><th>Present Days</th><td id="att-summary-present">0</td></tr>
+                                    <tr><th>Absent Days</th><td id="att-summary-absent">0</td></tr>
+                                    <tr><th>Absent Date Entries</th><td id="att-summary-entries">0</td></tr>
+                                    <tr><th>Periods Missed</th><td id="att-summary-periods">0</td></tr>
+                                    <tr><th>Attendance Percentage</th><td id="att-summary-percentage">0%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="glass-panel padded">
+                        <h3 class="section-title"><i class="ph ph-calendar-x"></i> Absent Dates Register</h3>
+                        <div class="table-responsive">
+                            <table class="neo-table" id="attendance-absent-dates-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Month</th>
+                                        <th>Absent Periods</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendance-absent-dates-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel padded mt-4">
+                    <h3 class="section-title"><i class="ph ph-calendar-dots"></i> Monthwise Absence Groups</h3>
+                    <div id="attendance-month-groups" class="attendance-groups"></div>
+                </div>
+            </div>
+            <!-- Tab Content: Marks -->
+            <div class="tab-content" id="tab-marks">
+                <div class="glass-panel padded">
+                    <div class="marks-workspace-head">
+                        <div>
+                            <h3 class="section-title"><i class="ph ph-exam"></i> Examination Performance History</h3>
+                            <p class="marks-intro">Select multiple exams to compare totals, subject strength, class average gaps, and progress trend.</p>
+                        </div>
+                        <div class="marks-actions">
+                            <button type="button" class="btn btn-secondary" id="sd-exams-all"><i class="ph ph-check-square"></i> Select All</button>
+                            <button type="button" class="btn btn-secondary" id="sd-exams-clear"><i class="ph ph-square"></i> Clear</button>
+                            <button type="button" class="btn btn-primary" id="sd-exams-analyze"><i class="ph ph-chart-line-up"></i> Analyze</button>
+                        </div>
+                    </div>
+                    <div id="sd-exam-checklist" class="sd-exam-checklist">
+                        <div class="empty-cell">Load a student profile to see exams.</div>
+                    </div>
+                    <div id="marks-dashboard" class="marks-dashboard hidden">
+                        <div class="marks-kpi-grid" id="sd-marks-kpis"></div>
+                        <div class="marks-chart-grid">
+                            <div class="marks-chart-card">
+                                <div class="marks-card-head">
+                                    <h4><i class="ph ph-chart-line-up"></i> Exam Trend</h4>
+                                    <span id="sd-marks-trend-note">---</span>
+                                </div>
+                                <div class="marks-chart-wrap">
+                                    <canvas id="sd-marks-line-chart"></canvas>
+                                </div>
+                            </div>
+                            <div class="marks-chart-card">
+                                <div class="marks-card-head">
+                                    <h4><i class="ph ph-chart-bar"></i> Selected Exam Comparison</h4>
+                                    <span>Student vs class average</span>
+                                </div>
+                                <div class="marks-chart-wrap">
+                                    <canvas id="sd-marks-comparison-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="marks-chart-card">
+                            <div class="marks-card-head">
+                                <h4><i class="ph ph-ranking"></i> Subject Strength Map</h4>
+                                <span>Average across selected exams</span>
+                            </div>
+                            <div class="marks-chart-wrap subject-chart">
+                                <canvas id="sd-marks-subject-chart"></canvas>
+                            </div>
+                        </div>
+                        <div id="sd-exam-report-list" class="sd-exam-report-list"></div>
+                        <div class="marks-chart-card">
+                            <div class="marks-card-head">
+                                <h4><i class="ph ph-table"></i> Exam Matrix</h4>
+                                <span>Subject-wise selected exam view</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="neo-table marks-matrix-table" id="sd-marks-matrix">
+                                    <thead></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="tab-health">
+                <div class="health-shell">
+                    <div id="student-health-notes-host"></div>
+                    <div class="health-summary-grid">
+                        <article class="health-summary-card accent">
+                            <span>Health Alerts</span>
+                            <strong id="health-alert-count">0</strong>
+                            <small id="health-alert-note">No active health alert recorded.</small>
+                        </article>
+                        <article class="health-summary-card">
+                            <span>Vaccinations</span>
+                            <strong id="health-vaccine-count">0</strong>
+                            <small id="health-vaccine-note">No vaccination records added yet.</small>
+                        </article>
+                        <article class="health-summary-card">
+                            <span>Sick Room Visits</span>
+                            <strong id="health-sickroom-count">0</strong>
+                            <small id="health-sickroom-note">No visits recorded.</small>
+                        </article>
+                        <article class="health-summary-card">
+                            <span>Last Checkup</span>
+                            <strong id="health-last-checkup">---</strong>
+                            <small id="health-blood-group">Blood Group: ---</small>
+                        </article>
+                    </div>
+                    <div class="glass-panel padded">
+                        <div class="student-alerts-head">
+                            <div>
+                                <h3 class="section-title"><i class="ph ph-heartbeat"></i> Student Health Profile</h3>
+                                <p class="intelligence-copy">Medical history, allergies, chronic conditions, medications, and doctor references for day scholars and hostellers.</p>
+                            </div>
+                        </div>
+                        <div class="health-form-grid">
+                            <div class="filter-group compact">
+<label for="health-blood-group-input">Blood Group</label>
+                                <input id="health-blood-group-input" type="text" placeholder="A+, O-, AB+">
+                            </div>
+                            <div class="filter-group compact">
+<label for="health-last-checkup-input">Last Checkup Date</label>
+                                <input id="health-last-checkup-input" type="date">
+                            </div>
+                            <div class="filter-group compact">
+<label for="health-doctor-name">Doctor / Clinic</label>
+                                <input id="health-doctor-name" type="text" placeholder="Family doctor or clinic">
+                            </div>
+                            <div class="filter-group compact">
+<label for="health-emergency-medications">Emergency Medications</label>
+                                <input id="health-emergency-medications" type="text" placeholder="Inhaler, epi-pen, insulin">
+                            </div>
+                            <div class="filter-group compact health-span-2">
+<label for="health-allergies">Allergies</label>
+                                <textarea id="health-allergies" rows="3" placeholder="Food, dust, medicine, insect bites..."></textarea>
+                            </div>
+                            <div class="filter-group compact health-span-2">
+<label for="health-chronic-conditions">Chronic Conditions</label>
+                                <textarea id="health-chronic-conditions" rows="3" placeholder="Asthma, diabetes, epilepsy, recurring issues..."></textarea>
+                            </div>
+                            <div class="filter-group compact health-span-2">
+<label for="health-medical-history">Medical History</label>
+                                <textarea id="health-medical-history" rows="4" placeholder="Past surgeries, major illness history, doctor instructions..."></textarea>
+                            </div>
+                            <div class="filter-group compact health-span-2">
+<label for="health-vaccination-notes">Vaccination Notes</label>
+                                <textarea id="health-vaccination-notes" rows="4" placeholder="Catch-up vaccines, certificates, due reminders..."></textarea>
+                            </div>
+                            <div class="filter-group compact health-span-4">
+<label for="health-general-notes">General Health Notes</label>
+                                <textarea id="health-general-notes" rows="4" placeholder="School-wide health precautions, dietary notes, recurring observations..."></textarea>
+                            </div>
+                        </div>
+                        <div class="marks-actions">
+                            <button type="button" class="btn btn-primary erp-action-save" id="btn-save-health-profile"><i class="ph ph-floppy-disk"></i> Save Health Profile</button>
+                        </div>
+                    </div>
+                    <div class="health-table-grid">
+                        <section class="glass-panel padded">
+                            <div class="student-alerts-head">
+                                <div>
+                                    <h3 class="section-title"><i class="ph ph-syringe"></i> Vaccination Records</h3>
+                                    <p class="intelligence-copy">Maintain immunization records and future-dose reminders.</p>
+                                </div>
+                            </div>
+                            <div class="health-entry-grid">
+                                <input id="health-vaccine-name" type="text" placeholder="Vaccine name">
+                                <input id="health-vaccine-dose" type="text" placeholder="Dose / booster">
+                                <input id="health-vaccine-date" type="date">
+                                <input id="health-vaccine-next-due" type="date">
+                                <select id="health-vaccine-status">
+                                    <option value="completed">Completed</option>
+                                    <option value="due">Due</option>
+                                    <option value="scheduled">Scheduled</option>
+                                </select>
+                                <input id="health-vaccine-notes-entry" type="text" placeholder="Notes">
+                                <button type="button" class="btn btn-secondary" id="btn-add-vaccination"><i class="ph ph-plus"></i> Add Vaccination</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="neo-table" id="health-vaccination-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Vaccine</th>
+                                            <th>Dose</th>
+                                            <th>Date</th>
+                                            <th>Next Due</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <section class="glass-panel padded">
+                            <div class="student-alerts-head">
+                                <div>
+                                    <h3 class="section-title"><i class="ph ph-first-aid-kit"></i> Sick Room Visits</h3>
+                                    <p class="intelligence-copy">Track hostel or campus sick-room visits, actions, and staff notes.</p>
+                                </div>
+                            </div>
+                            <div class="health-entry-grid">
+                                <input id="health-visit-date" type="date">
+                                <input id="health-visit-in-time" type="time">
+                                <input id="health-visit-out-time" type="time">
+                                <input id="health-visit-reason" type="text" placeholder="Reason">
+                                <input id="health-visit-temperature" type="text" placeholder="Temperature / vitals">
+                                <input id="health-visit-staff" type="text" placeholder="Staff name">
+                                <input id="health-visit-action" type="text" placeholder="Action taken">
+                                <input id="health-visit-notes" type="text" placeholder="Notes">
+                                <button type="button" class="btn btn-secondary" id="btn-add-sickroom-visit"><i class="ph ph-plus"></i> Add Visit</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="neo-table" id="health-sickroom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Visit</th>
+                                            <th>Reason</th>
+                                            <th>Action</th>
+                                            <th>Staff</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+            <!-- Tab Content: Finance -->
+            <div class="tab-content" id="tab-finance">
+                <div class="finance-cards grid-3-col">
+                    <div class="fin-card target">
+                        <div class="fin-icon"><i class="ph ph-receipt"></i></div>
+                        <div class="fin-details">
+                            <p>Total Expected Fee</p>
+                            <h3 id="fin-expected">₹ 0.00</h3>
+                        </div>
+                    </div>
+                    <div class="fin-card paid">
+                        <div class="fin-icon"><i class="ph ph-money"></i></div>
+                        <div class="fin-details">
+                            <p>Total Paid</p>
+                            <h3 id="fin-paid">₹ 0.00</h3>
+                        </div>
+                    </div>
+                    <div class="fin-card balance">
+                        <div class="fin-icon"><i class="ph ph-scales"></i></div>
+                        <div class="fin-details">
+                            <p>Outstanding Balance</p>
+                            <h3 id="fin-balance">₹ 0.00</h3>
+                            <small id="fin-concession" style="color:#64748b; font-size: 0.75rem"></small>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel padded mt-4">
+                    <h3 class="section-title"><i class="ph ph-hourglass-medium"></i> Pending Fee Details</h3>
+                    <div class="table-responsive">
+                        <table class="neo-table" id="pending-fee-table">
+                            <thead>
+                                <tr>
+                                    <th>Fee Type</th>
+                                    <th>Expected</th>
+                                    <th>Paid</th>
+                                    <th>Pending</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="glass-panel padded mt-4">
+                    <h3 class="section-title"><i class="ph ph-list-numbers"></i> Transaction History</h3>
+                    <div class="table-responsive">
+                        <table class="neo-table" id="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Receipt No</th>
+                                    <th>Fee Type</th>
+                                    <th>Paid By</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Tab Content: Discipline -->
+            <div class="tab-content" id="tab-discipline">
+                <div class="glass-panel padded">
+<h3 class="section-title"><i class="ph ph-warning-circle"></i> Discipline &amp; Complaints Record</h3>
+                    <div class="table-responsive">
+                        <table class="neo-table" id="complaints-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Nature of Complaint</th>
+                                    <th>Action Taken</th>
+                                    <th>Reporting Staff</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content" id="tab-qualifications">
+                <div class="glass-panel padded">
+                    <h3 class="section-title"><i class="ph ph-certificate"></i> Past Academic Qualifications</h3>
+                    <div class="table-responsive">
+                        <table class="neo-table" id="academic-table">
+                            <thead>
+                                <tr>
+                                    <th>Exam</th>
+                                    <th>Passing Yr</th>
+                                    <th>Board/Inst</th>
+                                    <th>Div/Class</th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <section class="student-bottom-panels">
+                    <section class="glass-panel padded parent-message-panel">
+                        <div class="student-alerts-head">
+                            <div>
+                                <h3 class="section-title"><i class="ph ph-chat-circle-text"></i> AI Parent Message</h3>
+                                <p class="intelligence-copy">WhatsApp-ready progress note in English, Telugu, and Hindi.</p>
+                            </div>
+                            <div class="message-language-tabs">
+                                <button type="button" class="message-language-tab active" data-message-lang="en">English</button>
+                                <button type="button" class="message-language-tab" data-message-lang="te">Telugu</button>
+                                <button type="button" class="message-language-tab" data-message-lang="hi">Hindi</button>
+                            </div>
+                        </div>
+                        <div class="message-output-wrap">
+<textarea class="message-output" id="ai-parent-message" rows="7"></textarea>
+                            <button type="button" class="btn btn-secondary" id="btn-parent-message-whatsapp"><i class="ph ph-whatsapp-logo"></i> Open WhatsApp Draft</button>
+                        </div>
+                    </section>
+                <div class="student-brief-grid">
+                    <section class="glass-panel padded">
+                        <h3 class="section-title"><i class="ph ph-users-three"></i> Parent Meeting Brief</h3>
+                        <div id="parent-meeting-brief" class="brief-body">One-page staff brief will appear after loading a student.</div>
+                    </section>
+                    <section class="glass-panel padded">
+                        <div class="student-alerts-head">
+                            <div>
+                                <h3 class="section-title"><i class="ph ph-file-pdf"></i> Export Profile</h3>
+                                <p class="intelligence-copy">Create a polished PDF profile with student intelligence and all current tabs.</p>
+                            </div>
+                        </div>
+                        <div class="export-card">
+                            <p id="export-profile-note">Generate a full student profile PDF including alerts, summaries, marks analysis, finance, and attendance.</p>
+                            <button type="button" class="btn btn-primary" id="btn-export-student-profile"><i class="ph ph-download-simple"></i> Export Detailed PDF</button>
+                        </div>
+                    </section>
+                </div>
+                <section class="glass-panel padded parent-connect-panel">
+                    <div class="student-alerts-head">
+                        <div>
+                            <h3 class="section-title"><i class="ph ph-handshake"></i> Parent Connect Timeline</h3>
+                            <p class="intelligence-copy">Parent contacts, portal notices, MegaCommunication messages, meeting notes, grievances, and sick-room observations in one student-specific view.</p>
+                        </div>
+                        <div id="parent-connect-summary" class="parent-connect-summary">Load a student to see parent context.</div>
+                    </div>
+                    <div class="parent-connect-grid">
+                        <article class="parent-connect-card">
+                            <h4><i class="ph ph-address-book-tabs"></i> Parent Contacts</h4>
+                            <div id="parent-contact-list" class="parent-contact-list">
+                                <div class="empty-cell">No parent contact loaded.</div>
+                            </div>
+                        </article>
+                        <article class="parent-connect-card wide">
+<h4><i class="ph ph-chat-centered-dots"></i> Messages &amp; Notices</h4>
+                            <div id="parent-message-history" class="parent-history-list">
+                                <div class="empty-cell">No communication history loaded.</div>
+                            </div>
+                        </article>
+                        <article class="parent-connect-card">
+                            <h4><i class="ph ph-notebook"></i> Meetings / Feedback / Follow-up</h4>
+                            <a id="student-support-link" href="StudentSupport.html">Add meeting notes / student feedback</a>
+                            <a id="college-academics-link" href="CollegeAcademics.html" hidden>Semester enrolment and subjects</a>
+                            <div id="parent-support-notes" class="parent-history-list compact">
+                                <div class="empty-cell">No parent notes loaded.</div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+    <!-- Generic Full screen Loading overlay -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loader-text" id="loader-text">Aggregating Data...</div>
+        <div class="loader-progress">
+            <div class="loader-progress-bar" id="loader-progress-bar"></div>
+        </div>
+        <div class="loader-progress-label" id="loader-progress-label">0%</div>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="StudentDetailedView.js?v=student360-availability-v4"></script>
+    <script type="module" src="common/table-tools.js"></script>
+<script src="ui-batch-three.mjs" type="module"></script></body>
+</html>

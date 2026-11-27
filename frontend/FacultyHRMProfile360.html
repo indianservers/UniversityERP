@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty HRM Snapshot</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="FacultyHRM.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="dark-theme faculty-hrm-body">
+    <main class="faculty-shell">
+        <div class="faculty-topbar">
+            <div class="faculty-brand">
+                <h1>Profile 360</h1>
+                <p>Dedicated read-only faculty snapshot across identity, teaching role, attendance, leave, payroll, documents, and performance.</p>
+            </div>
+            <div class="faculty-top-actions">
+                <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-arrow-left"></i> HRM Overview</a>
+                <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-pencil-simple"></i> Edit Master</a>
+                <a class="faculty-chip" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+            </div>
+        </div>
+
+        <div class="faculty-nav">
+            <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-squares-four"></i> Faculty HRM</a>
+            <a class="faculty-chip" href="FacultyHRMSetup.html"><i class="ph ph-sliders-horizontal"></i> HRM Setup</a>
+            <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-identification-card"></i> Faculty Management</a>
+            <a class="faculty-chip active" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+            <a class="faculty-chip" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+            <a class="faculty-chip" href="FacultyAttendance.html"><i class="ph ph-user-list"></i> Faculty Attendance</a>
+            <a class="faculty-chip" href="FacultyLeaves.html"><i class="ph ph-file-text"></i> Faculty Leaves</a>
+            <a class="faculty-chip" href="FacultyPayroll.html"><i class="ph ph-wallet"></i> Faculty Payroll</a>
+        </div>
+
+        <section class="faculty-card" style="margin-bottom:18px;">
+            <div class="faculty-toolbar">
+                <div class="faculty-field">
+                    <label for="p360-faculty">Faculty</label>
+                    <select id="p360-faculty" class="faculty-select"></select>
+                </div>
+                <div class="faculty-field" style="align-self:end;">
+                    <button class="faculty-button primary erp-action-load" id="p360-load-btn"><i class="ph ph-user-focus"></i> Load Profile 360</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty-grid kpis">
+            <div class="faculty-kpi"><p>Attendance %</p><h3 id="p360-attendance-percent">0</h3></div>
+            <div class="faculty-kpi"><p>Present Days</p><h3 id="p360-present-days">0</h3></div>
+            <div class="faculty-kpi"><p>Leave Balance</p><h3 id="p360-leave-balance">0</h3></div>
+            <div class="faculty-kpi"><p>Documents</p><h3 id="p360-documents-count">0</h3></div>
+        </section>
+
+        <section class="faculty-grid two" style="margin-top:18px;">
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Identity & Employment</h3><p>Core faculty details from master profile.</p></div></div>
+                <div id="p360-profile-list" class="faculty-list"></div>
+            </div>
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Subjects & Roles</h3><p>Subjects, class teacher roles, and timetable mapping.</p></div></div>
+                <div id="p360-role-list" class="faculty-list"></div>
+            </div>
+        </section>
+
+        <section class="faculty-grid two" style="margin-top:18px;">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Recent Attendance</h3><p>Current month attendance rows.</p></div></div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead><tr><th>Date</th><th>Status</th></tr></thead>
+                        <tbody id="p360-attendance-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Leave Applications</h3><p>Latest leave requests and status.</p></div></div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead><tr><th>Type</th><th>Dates</th><th>Days</th><th>Status</th></tr></thead>
+                        <tbody id="p360-leave-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty-grid two" style="margin-top:18px;">
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Payroll Snapshot</h3><p>Current additions, deductions, increments, and net adjustment.</p></div></div>
+                <div id="p360-payroll-list" class="faculty-list"></div>
+            </div>
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Document Snapshot</h3><p>Uploaded documents and items needing attention.</p></div></div>
+                <div id="p360-documents-list" class="faculty-list"></div>
+            </div>
+        </section>
+
+        <section class="faculty-table-card" style="margin-top:18px;">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Faculty 360 Timeline</h3>
+                    <p>Attendance, leave, document, payroll, and performance events in one chronological view.</p>
+                </div>
+            </div>
+            <div id="p360-timeline" class="faculty-timeline">
+                <div class="faculty-empty">Load a faculty profile to view timeline.</div>
+            </div>
+        </section>
+
+        <section class="faculty-table-card" style="margin-top:18px;">
+            <div class="faculty-section-head"><div><h3>Performance Records</h3><p>Recent performance entries by class, exam, and subject.</p></div></div>
+            <div class="faculty-table-wrap">
+                <table class="faculty-table">
+                    <thead><tr><th>Course</th><th>Section</th><th>Exam</th><th>Subject</th></tr></thead>
+                    <tbody id="p360-performance-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FacultyProfile360.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

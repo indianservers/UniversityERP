@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Home - Institute ERP</title>
+    <script src="vendor/icons/phosphor/index.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="priority-workspaces.css">
+    <link rel="stylesheet" href="advanced-home.css">
+</head>
+<body class="ui-workspace ui-advanced" data-home-page="true">
+<a class="ui-skip" href="#sec-core">Skip to school modules</a>
+<main class="shell">
+
+    <!-- ═══════════════ TOPBAR ═══════════════ -->
+    <header class="topbar panel">
+        <div class="brand">
+            <div class="brand-logo" id="homeBrandLogo">IS</div>
+            <div>
+                <p class="brand-eyebrow">Indian Servers Private Limited</p>
+                <p class="brand-name" id="homeBrandName">Institute ERP</p>
+                <p class="brand-meta" id="homeBrandMeta">Unified academic, attendance, finance &amp; communication platform.</p>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input class="search-input" id="globalSearch" aria-label="Search school modules" type="search" placeholder="Search modules…" autocomplete="off">
+                <button class="clear-search" id="clearSearch" type="button" aria-label="Clear search">×</button>
+            </div>
+            <div class="theme-picker">
+                <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Change theme" aria-expanded="false" aria-controls="themeMenu"><i class="ph ph-palette"></i></button>
+                <div class="theme-menu" id="themeMenu">
+                    <label for="globalThemeSelect">Theme</label>
+                    <select id="globalThemeSelect">
+                        <option value="default">Neo Dark</option>
+                        <option value="theme-light">Light Mode</option>
+                        <option value="theme-ocean">Ocean Deep</option>
+                        <option value="theme-neo-tactile">Neo Tactile</option>
+                        <option value="theme-ember-graphite">Ember Graphite</option>
+                        <option value="theme-harvest-pulse">Harvest Pulse</option>
+                        <option value="theme-aurora-bloom">Aurora Bloom</option>
+                        <option value="theme-arctic-breeze">Arctic Breeze</option>
+                    </select>
+                </div>
+            </div>
+            <a class="simple-home-chip" href="index.html"><i class="ph ph-house-line"></i> Simple Home</a>
+            <button type="button" class="logout-chip" id="btnLogout" data-logout><i class="ph ph-sign-out"></i> Logout</button>
+        </div>
+    </header>
+
+    <!-- ═══════════════ HERO STRIP ═══════════════ -->
+    <section class="hero-strip">
+        <article class="hero-card panel">
+            <span class="hero-kicker"><i class="ph ph-squares-four"></i> Command Center</span>
+            <h1 class="hero-title" id="homeHeroTitle">ERP 2.4.16 Dashboard</h1>
+            <p class="hero-desc" id="homeHeroDescription">Complete operational hub — admissions, academics, finance, faculty, attendance, communication, and system administration in one connected workspace.</p>
+            <div class="hero-focus" id="homeFocusLine">Every module is grouped by function below. Use the search bar to jump to any page instantly.</div>
+            <nav class="quick-actions" aria-label="Quick actions">
+                <a class="qa-link" href="addStudent.html"><i class="ph ph-user-plus"></i> Add Student</a>
+                <a class="qa-link" href="FeePayment.html"><i class="ph ph-wallet"></i> Fee Payment</a>
+                <a class="qa-link" href="StudentAttendance.html"><i class="ph ph-calendar-check"></i> Attendance</a>
+                <a class="qa-link" href="SmsBridgeConsole.html"><i class="ph ph-device-mobile-speaker"></i> SMS Bridge</a>
+                <a class="qa-link" href="ProgressReport.html"><i class="ph ph-printer"></i> Progress Report</a>
+                <a class="qa-link" href="SearchStudent.html"><i class="ph ph-magnifying-glass"></i> Search Student</a>
+                <a class="qa-link" href="FeeReports.html"><i class="ph ph-receipt"></i> Fee Reports</a>
+            </nav>
+        </article>
+        <div class="metrics">
+            <article class="metric panel"><label>Active Students</label><strong id="metric-active-students" class="metric-value is-loading" aria-busy="true">Loading...</strong><span>Current student base</span></article>
+            <article class="metric panel"><label>Fees Realized</label><strong id="metric-fee-realized" class="metric-value is-loading" aria-busy="true">Loading...</strong><span>Total collected this session</span></article>
+            <article class="metric panel"><label>Open Tickets</label><strong id="metric-open-tickets" class="metric-value is-loading" aria-busy="true">Loading...</strong><span>Operational workload signals</span></article>
+            <article class="metric panel"><label>Unread Notices</label><strong id="metric-unread-notices" class="metric-value is-loading" aria-busy="true">Loading...</strong><span>Pending communications</span></article>
+
+
+        </div>
+    </section>
+
+    <!-- ═══════════════ JUMP NAV ═══════════════ -->
+    <section class="core-modules panel" id="sec-core">
+        <div class="core-head">
+            <div>
+                <span class="core-kicker"><i class="ph ph-lightning"></i> Core Modules</span>
+                <h2 class="core-title">Daily institute operations first</h2>
+                <p class="core-copy">Profiles, attendance, exams, and fee desk stay on top because these are the fastest-moving ERP tasks.</p>
+            </div>
+            <span class="core-note"><i class="ph ph-push-pin"></i> Pin any link for quick access</span>
+        </div>
+        <div class="core-grid">
+            <a class="mod-card core-module-card is-profile" href="StudentDetailedView.html" data-pin-title="Student Profile">
+                <div class="mod-icon"><i class="ph ph-identification-card"></i></div>
+                <div><span class="mod-tag">Profile</span><h3 class="mod-title">Student Profile</h3><p class="mod-desc">Open the complete 360° student record with academics, attendance, fees, parent notes, and documents.</p></div>
+            </a>
+            <a class="mod-card core-module-card is-attendance" href="StudentAttendance.html" data-pin-title="Attendance">
+                <div class="mod-icon"><i class="ph ph-calendar-check"></i></div>
+                <div><span class="mod-tag">Daily</span><h3 class="mod-title">Attendance</h3><p class="mod-desc">Mark class attendance quickly and review daily present/absent records.</p></div>
+            </a>
+            <a class="mod-card core-module-card is-exams" href="MasteringExams.html" data-pin-title="Exams">
+                <div class="mod-icon"><i class="ph ph-exam"></i></div>
+                <div><span class="mod-tag">Academic</span><h3 class="mod-title">Exams</h3><p class="mod-desc">Manage exam setup, marks flow, grades, progress reports, and analysis modules.</p></div>
+            </a>
+            <a class="mod-card core-module-card is-fee" href="FeePayment.html" data-pin-title="Fee">
+                <div class="mod-icon"><i class="ph ph-wallet"></i></div>
+                <div><span class="mod-tag">Very Important</span><h3 class="mod-title">Fee</h3><p class="mod-desc">Collect fees, print receipts, view balances, queue reminders, and move to reports fast.</p></div>
+            </a>
+        </div>
+    </section>
+
+    <section class="operations-signals" aria-label="School priorities">
+<article class="metric panel data-quality-metric">
+                <div class="quality-head">
+                    <label>Student Data Alerts</label>
+                    <button class="quality-refresh" id="advancedQualityRefreshBtn" type="button" aria-label="Refresh data quality alerts"><i class="ph ph-arrows-clockwise"></i></button>
+                </div>
+                <div class="quality-progress" id="advancedQualityProgress" aria-hidden="true"></div>
+                <div class="quality-grid" id="advancedQualityList" aria-label="Missing student details">
+                    <div class="quality-pill"><b class="metric-value is-loading" aria-busy="true">...</b><span>checking records</span><small>Loading alerts</small></div>
+                </div>
+                <a class="quality-link" href="SearchStudent.html">Review student records <i class="ph ph-arrow-right"></i></a>
+            </article>
+<article class="metric panel action-queue-metric">
+                <label>Action Queue</label>
+                <div class="quality-progress" id="advancedActionQueueProgress" aria-hidden="true"></div>
+                <div class="advanced-action-list" id="advancedActionQueueList" aria-label="Operational action queue">
+                    <div class="advanced-action-item"><div><strong>Checking priorities</strong><span>Loading operational alerts</span></div><b>--</b></div>
+                </div>
+            </article>
+    </section>
+
+    <section class="pinned-panel panel" id="pinnedPanel" aria-live="polite">
+        <div class="pinned-head">
+            <div>
+                <h2><i class="ph ph-push-pin"></i> Pinned Links</h2>
+                <p>Your frequently opened ERP pages appear here on this computer.</p>
+            </div>
+            <button class="pin-clear" id="clearPinnedLinks" type="button">Clear Pins</button>
+        </div>
+        <div class="pinned-grid" id="pinnedLinks"></div>
+    </section>
+
+    <nav class="jump-nav panel" aria-label="Jump to module">
+        <span class="jump-nav-label">Modules</span>
+        <a class="jump-chip" href="#sec-core" data-scroll-target="#sec-core"><i class="ph ph-lightning"></i> Core</a>
+        <a class="jump-chip" href="#sec-students"  data-scroll-target="#sec-students"><i class="ph ph-student"></i> Students</a>
+        <a class="jump-chip" href="#sec-academics" data-scroll-target="#sec-academics"><i class="ph ph-graduation-cap"></i> Academics</a>
+        <a class="jump-chip" href="#sec-attendance" data-scroll-target="#sec-attendance"><i class="ph ph-calendar-check"></i> Attendance</a>
+        <a class="jump-chip" href="#sec-finance"   data-scroll-target="#sec-finance"><i class="ph ph-wallet"></i> Finance</a>
+        <a class="jump-chip" href="#sec-faculty"   data-scroll-target="#sec-faculty"><i class="ph ph-briefcase"></i> Faculty &amp; HR</a>
+        <a class="jump-chip" href="#sec-comms"     data-scroll-target="#sec-comms"><i class="ph ph-chat-circle-dots"></i> Communication</a>
+        <a class="jump-chip" href="#sec-analytics" data-scroll-target="#sec-analytics"><i class="ph ph-chart-bar"></i> Analytics</a>
+        <a class="jump-chip" href="#sec-parent"    data-scroll-target="#sec-parent"><i class="ph ph-users"></i> Parent Portal</a>
+        <a class="jump-chip" href="#sec-setup"     data-scroll-target="#sec-setup"><i class="ph ph-gear-six"></i> Setup &amp; Admin</a>
+    </nav>
+
+    <!-- ═══════════════ ALL SECTIONS ═══════════════ -->
+    <div class="sections" id="sectionsRoot">
+
+        <!-- 1 ── STUDENT MANAGEMENT ──────────────────────────────── -->
+        <details class="section panel" id="sec-students">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Student Management</h2>
+                    <p>Admissions, enquiry pipeline, hostel operations, profile editing, search, class directories, detailed records, and certificate generation.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-student"></i> 8 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="AdmissionsPipeline.html">
+                    <div class="mod-icon"><i class="ph ph-funnel-simple"></i></div>
+                    <div><span class="mod-tag">Lead Funnel</span><h3 class="mod-title">Admissions Pipeline</h3><p class="mod-desc">Track enquiries, parent counselling, and follow-up actions before admission.</p></div>
+                </a>
+                <a class="mod-card" href="addStudent.html">
+                    <div class="mod-icon"><i class="ph ph-user-plus"></i></div>
+                    <div><span class="mod-tag">Admissions</span><h3 class="mod-title">Add Student</h3><p class="mod-desc">Create new admissions and student biodata records.</p></div>
+                </a>
+                <a class="mod-card" href="editStudent.html">
+                    <div class="mod-icon"><i class="ph ph-note-pencil"></i></div>
+                    <div><span class="mod-tag">Admissions</span><h3 class="mod-title">Edit Student</h3><p class="mod-desc">Update, correct, and maintain existing student records.</p></div>
+                </a>
+                <a class="mod-card" href="SearchStudent.html">
+                    <div class="mod-icon"><i class="ph ph-magnifying-glass"></i></div>
+                    <div><span class="mod-tag">Lookup</span><h3 class="mod-title">Search Student</h3><p class="mod-desc">Locate any student instantly across the ERP database.</p></div>
+                </a>
+                <a class="mod-card" href="BrowserStudents.html">
+                    <div class="mod-icon"><i class="ph ph-chats-circle"></i></div>
+                    <div><span class="mod-tag">Browser</span><h3 class="mod-title">Students Browser</h3><p class="mod-desc">Browse students by class and section with quick preview and contact details.</p></div>
+                </a>
+                <a class="mod-card" href="ClasswiseView.html">
+                    <div class="mod-icon"><i class="ph ph-users-four"></i></div>
+                    <div><span class="mod-tag">Directory</span><h3 class="mod-title">Classwise View</h3><p class="mod-desc">Open the existing classwise student grid and intelligence workspace.</p></div>
+                </a>
+                <a class="mod-card" href="StudentDetailedView.html">
+                    <div class="mod-icon"><i class="ph ph-identification-card"></i></div>
+                    <div><span class="mod-tag">Profiles</span><h3 class="mod-title">Student Detail View</h3><p class="mod-desc">Open comprehensive 360° student profile and records.</p></div>
+                </a>
+                <a class="mod-card" href="HostelManagement.html">
+                    <div class="mod-icon"><i class="ph ph-bed"></i></div>
+                    <div><span class="mod-tag">Residence</span><h3 class="mod-title">Hostel Management</h3><p class="mod-desc">Manage hosteller room allocation, warden notes, guardian contacts, and hostel-specific records.</p></div>
+                </a>
+                <a class="mod-card" href="GrievanceManagement.html">
+                    <div class="mod-icon"><i class="ph ph-chat-teardrop-text"></i></div>
+                    <div><span class="mod-tag">Support</span><h3 class="mod-title">Grievance Management</h3><p class="mod-desc">Track student and parent complaints with assignment, priority, action notes, and resolution flow.</p></div>
+                </a>
+                <a class="mod-card" href="CertificateTemplates.html">
+                    <div class="mod-icon"><i class="ph ph-certificate"></i></div>
+                    <div><span class="mod-tag">Documents</span><h3 class="mod-title">Certificate Studio</h3><p class="mod-desc">Design, manage, and print certificate templates.</p></div>
+                </a>
+            </div>
+        </details>
+
+        <!-- 2 ── ACADEMICS ────────────────────────────────────────── -->
+        <details class="section panel" id="sec-academics">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Academic Control</h2>
+                    <p>Exam setup, marks entry, grades configuration, hall tickets, progress reports, and detailed marks analysis.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-graduation-cap"></i> 9 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="MasteringExams.html">
+                    <div class="mod-icon"><i class="ph ph-exam"></i></div>
+                    <div><span class="mod-tag">Setup</span><h3 class="mod-title">Master Exams</h3><p class="mod-desc">Define exam structures, papers, and timetables.</p></div>
+                </a>
+                <a class="mod-card" href="MasteringMarks.html">
+                    <div class="mod-icon"><i class="ph ph-pencil-line"></i></div>
+                    <div><span class="mod-tag">Entry</span><h3 class="mod-title">Mastering Marks</h3><p class="mod-desc">Manage the detailed mark-entry workflow per subject.</p></div>
+                </a>
+                <a class="mod-card" href="MasteringGrades.html">
+                    <div class="mod-icon"><i class="ph ph-medal"></i></div>
+                    <div><span class="mod-tag">Setup</span><h3 class="mod-title">Mastering Grades</h3><p class="mod-desc">Configure grading scales, bands, and pass criteria.</p></div>
+                </a>
+                <a class="mod-card" href="HallTickets.html">
+                    <div class="mod-icon"><i class="ph ph-ticket"></i></div>
+                    <div><span class="mod-tag">Exams</span><h3 class="mod-title">Hall Tickets</h3><p class="mod-desc">Generate and print examination admission cards.</p></div>
+                </a>
+                <a class="mod-card" href="MarksAnalysis.html">
+                    <div class="mod-icon"><i class="ph ph-chart-line-up"></i></div>
+                    <div><span class="mod-tag">Analysis</span><h3 class="mod-title">Marks Analysis</h3><p class="mod-desc">Deep-dive into subject-wise and class-wise marks data.</p></div>
+                </a>
+                <a class="mod-card" href="ClasswiseAnalysis.html">
+                    <div class="mod-icon"><i class="ph ph-chart-bar"></i></div>
+                    <div><span class="mod-tag">Analysis</span><h3 class="mod-title">Classwise Analysis</h3><p class="mod-desc">Compare performance metrics across classes and sections.</p></div>
+                </a>
+                <a class="mod-card" href="AssignmentTracker.html">
+                    <div class="mod-icon"><i class="ph ph-clipboard-text"></i></div>
+                    <div><span class="mod-tag">Assignments</span><h3 class="mod-title">Homework &amp; Learning Goals</h3><p class="mod-desc">Plan homework, review submissions and track learning goals.</p></div>
+                </a>
+                <a class="mod-card" href="ProgressReport.html">
+                    <div class="mod-icon"><i class="ph ph-printer"></i></div>
+                    <div><span class="mod-tag">Reports</span><h3 class="mod-title">Progress Report</h3><p class="mod-desc">Generate and print student academic progress reports.</p></div>
+                </a>
+                <a class="mod-card" href="StudentPerformance.html">
+                    <div class="mod-icon"><i class="ph ph-brain"></i></div>
+                    <div><span class="mod-tag">Performance</span><h3 class="mod-title">Student Performance</h3><p class="mod-desc">Review individual student growth and performance trends.</p></div>
+                </a>
+            </div>
+        </details>
+
+        <!-- 3 ── ATTENDANCE ───────────────────────────────────────── -->
+        <details class="section panel" id="sec-attendance">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Attendance</h2>
+                    <p>Daily student attendance marking, classwise absentee lists, pattern analysis, biometric facial sync, and timetable scheduling.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-calendar-check"></i> 8 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="ClassAttendance.html">
+                    <div class="mod-icon"><i class="ph ph-calendar-blank"></i></div>
+                    <div><span class="mod-tag">Institute</span><h3 class="mod-title">ClassAttendance</h3><p class="mod-desc">Mark working dates and holidays and view month-wise totals.</p></div>
+                </a>
+                <a class="mod-card" href="StudentAttendance.html">
+                    <div class="mod-icon"><i class="ph ph-calendar-dots"></i></div>
+                    <div><span class="mod-tag">Daily</span><h3 class="mod-title">Student Attendance</h3><p class="mod-desc">Mark and review daily class-wise student attendance.</p></div>
+                </a>
+                <a class="mod-card" href="AttendanceAnalysis.html">
+                    <div class="mod-icon"><i class="ph ph-trend-up"></i></div>
+                    <div><span class="mod-tag">Analysis</span><h3 class="mod-title">Attendance Analysis</h3><p class="mod-desc">Study attendance patterns, trends, and defaulters report.</p></div>
+                </a>
+                <a class="mod-card" href="AttendanceAbsenteesShare.html">
+                    <div class="mod-icon"><i class="ph ph-list-checks"></i></div>
+                    <div><span class="mod-tag">Sharing</span><h3 class="mod-title">Attendance Info Sharing</h3><p class="mod-desc">Prepare class-wise absentee lists and share-ready attendance summaries.</p></div>
+                </a>
+                <a class="mod-card" href="FaceAttendanceViewer.html">
+                    <div class="mod-icon"><i class="ph ph-fingerprint"></i></div>
+                    <div><span class="mod-tag">Biometric</span><h3 class="mod-title">Face Attendance Viewer</h3><p class="mod-desc">Inspect synced facial recognition attendance and devices.</p></div>
+                </a>
+                <a class="mod-card" href="FaceAttendanceSyncSettings.html">
+                    <div class="mod-icon"><i class="ph ph-key"></i></div>
+                    <div><span class="mod-tag">Android Sync</span><h3 class="mod-title">Face Sync Settings</h3><p class="mod-desc">Generate the branch token and copy Android sync URLs.</p></div>
+                </a>
+                <a class="mod-card" href="TimetableBuilder.html">
+                    <div class="mod-icon"><i class="ph ph-calendar-blank"></i></div>
+                    <div><span class="mod-tag">Scheduling</span><h3 class="mod-title">Timetable Builder</h3><p class="mod-desc">Build, edit, and publish institute period timetables.</p></div>
+                </a>
+                <a class="mod-card" href="TimetableBuilder2.html">
+                    <div class="mod-icon"><i class="ph ph-calendar-check"></i></div>
+                    <div><span class="mod-tag">Scheduling 2.0</span><h3 class="mod-title">Timetable Builder 2.0</h3><p class="mod-desc">Same timetable workflow, now DB-backed and connected to lesson planning.</p></div>
+                </a>
+            </div>
+        </details>
+
+        <!-- 4 ── FINANCE ──────────────────────────────────────────── -->
+        <details class="section panel" id="sec-finance">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Finance &amp; Fee Management</h2>
+                    <p>Fee collection desk, reports, fee structure mastering, intelligence analytics, audit logs, and payment gateway integration.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-wallet"></i> 7 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="FeePayment.html">
+                    <div class="mod-icon"><i class="ph ph-money"></i></div>
+                    <div><span class="mod-tag">Cashier Desk</span><h3 class="mod-title">Fee Payment</h3><p class="mod-desc">Process fee collections, generate receipts at the cashier.</p></div>
+                </a>
+                <a class="mod-card" href="FeeReports.html">
+                    <div class="mod-icon"><i class="ph ph-receipt"></i></div>
+                    <div><span class="mod-tag">Reports</span><h3 class="mod-title">Fee Reports</h3><p class="mod-desc">View collections, defaulters, and financial summaries.</p></div>
+                </a>
+                <a class="mod-card" href="FeeMastering.html">
+                    <div class="mod-icon"><i class="ph ph-sliders-horizontal"></i></div>
+                    <div><span class="mod-tag">Setup</span><h3 class="mod-title">Fee Mastering</h3><p class="mod-desc">Configure fee structures, categories, and concessions.</p></div>
+                </a>
+                <a class="mod-card" href="FeeIntelligence.html">
+                    <div class="mod-icon"><i class="ph ph-lightning"></i></div>
+                    <div><span class="mod-tag">Intelligence</span><h3 class="mod-title">Fee Intelligence</h3><p class="mod-desc">Track realization rates, outstanding balances, and trends.</p></div>
+                </a>
+                <a class="mod-card" href="FeeAuditLog.html">
+                    <div class="mod-icon"><i class="ph ph-file-search"></i></div>
+                    <div><span class="mod-tag">Audit</span><h3 class="mod-title">Fee Audit Log</h3><p class="mod-desc">Review every edit, deletion, and receipt transaction trail.</p></div>
+                </a>
+                <a class="mod-card" href="PaymentGatewaySetup.html">
+                    <div class="mod-icon"><i class="ph ph-credit-card"></i></div>
+                    <div><span class="mod-tag">Integration</span><h3 class="mod-title">Payment Gateway Setup</h3><p class="mod-desc">Configure online payment processor credentials and keys.</p></div>
+                </a>
+                <a class="mod-card" href="Statistics.html">
+                    <div class="mod-icon"><i class="ph ph-chart-pie-slice"></i></div>
+                    <div><span class="mod-tag">Analytics</span><h3 class="mod-title">Statistics</h3><p class="mod-desc">Institution-wide student count and financial KPIs.</p></div>
+                </a>
+            </div>
+        </details>
+
+        <!-- 5 ── FACULTY & HR ─────────────────────────────────────── -->
+        <details class="section panel" id="sec-faculty">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Faculty &amp; HR</h2>
+                    <p>Staff profiles, HR operations, attendance tracking, leave management, payroll processing, and document vault.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-briefcase"></i> 8 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="FacultyManagement.html">
+                    <div class="mod-icon"><i class="ph ph-identification-card"></i></div>
+                    <div><span class="mod-tag">Profiles</span><h3 class="mod-title">Faculty Management</h3><p class="mod-desc">Manage staff and faculty profiles, subjects, and classes.</p></div>
+                </a>
+                <a class="mod-card" href="FacultyHRM.html">
+                    <div class="mod-icon"><i class="ph ph-users-three"></i></div>
+                    <div><span class="mod-tag">HR Operations</span><h3 class="mod-title">Faculty HRM</h3><p class="mod-desc">Centralized HR — attendance, leaves, payroll, and actions.</p></div>
+                </a>
+                <a class="mod-card" href="FacultyAttendance.html">
+                    <div class="mod-icon"><i class="ph ph-calendar-check"></i></div>
+                    <div><span class="mod-tag">Attendance</span><h3 class="mod-title">Faculty Attendance</h3><p class="mod-desc">Record and monitor daily staff attendance.</p></div>
+                </a>
+                <a class="mod-card" href="FacultyLeaves.html">
+                    <div class="mod-icon"><i class="ph ph-beach"></i></div>
+                    <div><span class="mod-tag">Leaves</span><h3 class="mod-title">Faculty Leaves</h3><p class="mod-desc">Submit, review, and approve staff leave requests.</p></div>
+                </a>
+                <a class="mod-card" href="FacultyPayroll.html">
+                    <div class="mod-icon"><i class="ph ph-currency-circle-dollar"></i></div>
+                    <div><span class="mod-tag">Payroll</span><h3 class="mod-title">Faculty Payroll</h3><p class="mod-desc">Process monthly salary, deductions, and pay-slips.</p></div>
+                </a>
+                <a class="mod-card" href="LessonsPlan.html">
+                    <div class="mod-icon"><i class="ph ph-notebook"></i></div>
+                    <div><span class="mod-tag">Teaching</span><h3 class="mod-title">Lessons Plan</h3><p class="mod-desc">Create lesson plans, execute periods live, and keep faculty teaching traces.</p></div>
+                </a>
+                <a class="mod-card" href="FacultyProfile360.html">
+                    <div class="mod-icon"><i class="ph ph-person"></i></div>
+                    <div><span class="mod-tag">360° View</span><h3 class="mod-title">Faculty Profile 360</h3><p class="mod-desc">Comprehensive individual staff performance and history view.</p></div>
+                </a>
+                <a class="mod-card" href="FacultyDocumentVault.html">
+                    <div class="mod-icon"><i class="ph ph-vault"></i></div>
+                    <div><span class="mod-tag">Documents</span><h3 class="mod-title">Faculty Document Vault</h3><p class="mod-desc">Secure upload and access to staff certificates and documents.</p></div>
+                </a>
+            </div>
+        </details>
+
+        <!-- 6 ── COMMUNICATION ───────────────────────────────────── -->
+        <details class="section panel" id="sec-comms">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Communication</h2>
+                    <p>Parent notifications, bulk broadcast, live SMS bridge, reusable templates, and multi-channel API integrations.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-chat-circle-dots"></i> 8 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="MegaCommunication.html">
+                    <div class="mod-icon"><i class="ph ph-chat-dots"></i></div>
+                    <div><span class="mod-tag">Messaging</span><h3 class="mod-title">Mega Communication</h3><p class="mod-desc">Send targeted notices, circulars, and fee reminders.</p></div>
+                </a>
+                <a class="mod-card" href="WhatsAppWebCommunication.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-whatsapp-logo"></i></div>
+                    <div><span class="mod-tag">Chat UI</span><h3 class="mod-title">WhatsApp Web Communication</h3><p class="mod-desc">Chat-style sending with left-side contacts, report panels, and attachment-ready WhatsApp flows.</p></div>
+                </a>
+                <a class="mod-card" href="MegaCommunication.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-megaphone-simple"></i></div>
+                    <div><span class="mod-tag">Broadcast</span><h3 class="mod-title">Mega Communication</h3><p class="mod-desc">Manage large-scale bulk communication campaigns.</p></div>
+                </a>
+                <a class="mod-card" href="MessageQueue.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-stack"></i></div>
+                    <div><span class="mod-tag">Queue</span><h3 class="mod-title">Message Queue</h3><p class="mod-desc">Inspect queued messages, fix targets, and process pending communication jobs.</p></div>
+                </a>
+                <a class="mod-card" href="TelegramBotConnector.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-telegram-logo"></i></div>
+                    <div><span class="mod-tag">AI Agent</span><h3 class="mod-title">Telegram Bot Connector</h3><p class="mod-desc">Start or stop Telegram bot replies for fee, attendance, marks, receipts, notices, and support notes.</p></div>
+                </a>
+                <a class="mod-card" href="SmsBridgeConsole.html">
+                    <div class="mod-icon"><i class="ph ph-device-mobile-speaker"></i></div>
+                    <div><span class="mod-tag">SMS</span><h3 class="mod-title">SMS Bridge Console</h3><p class="mod-desc">Queue and send single or batch SMS via connected phones.</p></div>
+                </a>
+                <a class="mod-card" href="MessageTemplates.html">
+                    <div class="mod-icon"><i class="ph ph-chat-circle-text"></i></div>
+                    <div><span class="mod-tag">Templates</span><h3 class="mod-title">Message Templates</h3><p class="mod-desc">Create and maintain reusable communication templates.</p></div>
+                </a>
+                <a class="mod-card" href="SmsApiSetup.html">
+                    <div class="mod-icon"><i class="ph ph-device-mobile"></i></div>
+                    <div><span class="mod-tag">Integration</span><h3 class="mod-title">SMS API Setup</h3><p class="mod-desc">Configure SMS gateway provider keys and settings.</p></div>
+                </a>
+                <a class="mod-card" href="WhatsAppApiSetup.html">
+                    <div class="mod-icon"><i class="ph ph-whatsapp-logo"></i></div>
+                    <div><span class="mod-tag">Integration</span><h3 class="mod-title">WhatsApp API Setup</h3><p class="mod-desc">Manage WhatsApp Business API integration and webhooks.</p></div>
+                </a>
+            </div>
+        </details>
+
+        <!-- 7 ── ANALYTICS & REPORTS ─────────────────────────────── -->
+        <details class="section panel" id="sec-analytics">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Analytics &amp; Intelligence</h2>
+                    <p>Institution-wide statistics, AI-powered 3D academic intelligence, cross-module AI intelligence, classwise analytics, and institute performance insights.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-chart-bar"></i> 4 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="AcademicIntelligence3D.html">
+                    <div class="mod-icon"><i class="ph ph-cube"></i></div>
+                    <div><span class="mod-tag">AI Intelligence</span><h3 class="mod-title">Academic Intelligence 3D</h3><p class="mod-desc">3D visualizations of academic performance powered by AI analytics.</p></div>
+                </a>
+                <a class="mod-card" href="AIAcademicIntelligence.html">
+                    <div class="mod-icon"><i class="ph ph-brain"></i></div>
+                    <div><span class="mod-tag">AI Starter</span><h3 class="mod-title">AI Academic Intelligence</h3><p class="mod-desc">Operational AI board blending admissions, hostel, visitor, event, and ERP-wide signals.</p></div>
+                </a>
+                <a class="mod-card" href="Statistics.html">
+                    <div class="mod-icon"><i class="ph ph-chart-pie"></i></div>
+                    <div><span class="mod-tag">Overview</span><h3 class="mod-title">Statistics Dashboard</h3><p class="mod-desc">Key institutional metrics — enrolment, collections, and operations.</p></div>
+                </a>
+                <a class="mod-card" href="ClasswiseAnalysis.html">
+                    <div class="mod-icon"><i class="ph ph-graph"></i></div>
+                    <div><span class="mod-tag">Academic</span><h3 class="mod-title">Classwise Analysis</h3><p class="mod-desc">Cross-class academic performance comparison and trend reports.</p></div>
+                </a>
+            </div>
+        </details>
+
+        <!-- 8 ── PARENT PORTAL ───────────────────────────────────── -->
+        <details class="section panel" id="sec-parent">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Parent Portal</h2>
+                    <p>Parent login, parent-facing dashboard, and parent profile management from the admin side.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-users"></i> 3 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="ParentDashboard.html">
+                    <div class="mod-icon"><i class="ph ph-house-simple"></i></div>
+                    <div><span class="mod-tag">Portal</span><h3 class="mod-title">Parent Dashboard</h3><p class="mod-desc">Parent-facing home — attendance, results, fees, and messages.</p></div>
+                </a>
+                <a class="mod-card" href="ParentLogin.html">
+                    <div class="mod-icon"><i class="ph ph-sign-in"></i></div>
+                    <div><span class="mod-tag">Auth</span><h3 class="mod-title">Parent Login</h3><p class="mod-desc">Dedicated login portal for parent access to the ERP.</p></div>
+                </a>
+                <a class="mod-card" href="ParentManagement.html">
+                    <div class="mod-icon"><i class="ph ph-address-book"></i></div>
+                    <div><span class="mod-tag">Admin</span><h3 class="mod-title">Parent Management</h3><p class="mod-desc">Manage parent profiles, credentials, and linked students.</p></div>
+                </a>
+            </div>
+        </details>
+
+        <!-- 9 ── SETUP & ADMINISTRATION ─────────────────────────── -->
+        <details class="section panel" id="sec-setup">
+            <summary class="section-head">
+                <div class="section-meta">
+                    <h2>Setup &amp; Administration</h2>
+                    <p>Institute profile, visitor desk, event planning, user access control, transport, bulk imports, data backups, diagnostics, and system maintenance.</p>
+                </div>
+                <span class="section-badge"><i class="ph ph-gear-six"></i> 13 modules</span>
+            </summary>
+            <div class="card-grid">
+                <a class="mod-card" href="SetUpSchoolDetails.html">
+                    <div class="mod-icon"><i class="ph ph-buildings"></i></div>
+                    <div><span class="mod-tag">Institute Setup</span><h3 class="mod-title">Institute Details</h3><p class="mod-desc">Update institute name, logo, address, session, and signatures.</p></div>
+                </a>
+                <a class="mod-card" href="UserManagement.html">
+                    <div class="mod-icon"><i class="ph ph-shield-check"></i></div>
+                    <div><span class="mod-tag">Access Control</span><h3 class="mod-title">User Management</h3><p class="mod-desc">Manage ERP user accounts, roles, and permissions.</p></div>
+                </a>
+                <a class="mod-card" href="VisitorManagement.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-identification-badge"></i></div>
+                    <div><span class="mod-tag">Front Desk</span><h3 class="mod-title">Visitor Management</h3><p class="mod-desc">Register institute visitors, track gate entries, and manage guest movement.</p></div>
+                </a>
+                <a class="mod-card" href="SchoolEventPlanner.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-calendar-plus"></i></div>
+                    <div><span class="mod-tag">Planner</span><h3 class="mod-title">Event Calendar View</h3><p class="mod-desc">View institute events, readiness, task completion, venue, and coordinator details.</p></div>
+                </a>
+                <a class="mod-card" href="SchoolEventPlannerManage.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-pencil-simple-line"></i></div>
+                    <div><span class="mod-tag">Planner</span><h3 class="mod-title">Event Management</h3><p class="mod-desc">Add, edit, and operate real event workflows with tasks and institute scenarios.</p></div>
+                </a>
+                <a class="mod-card" href="TransportManagement.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-bus"></i></div>
+                    <div><span class="mod-tag">Transport</span><h3 class="mod-title">Transport Management</h3><p class="mod-desc">Routes, buses, stops, driver mapping, and GPS tracking.</p></div>
+                </a>
+                <a class="mod-card" href="ImportFromExcel.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-file-xls"></i></div>
+                    <div><span class="mod-tag">Import</span><h3 class="mod-title">Import from Excel</h3><p class="mod-desc">Bulk-import students, fees, or marks data via Excel files.</p></div>
+                </a>
+                <a class="mod-card" href="Administration.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-wrench-screwdriver"></i></div>
+                    <div><span class="mod-tag">System</span><h3 class="mod-title">Administration</h3><p class="mod-desc">System-level administrative settings and configurations.</p></div>
+                </a>
+                <a class="mod-card" href="DataTransfer.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-arrows-left-right"></i></div>
+                    <div><span class="mod-tag">Migration</span><h3 class="mod-title">Data Transfer Center</h3><p class="mod-desc">JSON backups, signed ZIP bundles, database restore, snapshots, and Google Drive.</p></div>
+                </a>
+                <a class="mod-card" href="ApplicationLogs.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-bug-beetle"></i></div>
+                    <div><span class="mod-tag">Diagnostics</span><h3 class="mod-title">Application Logs</h3><p class="mod-desc">View backend API logs and frontend diagnostics.</p></div>
+                </a>
+                <a class="mod-card" href="Reinstall.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-wrench"></i></div>
+                    <div><span class="mod-tag">Maintenance</span><h3 class="mod-title">Repair Database</h3><p class="mod-desc">Verify and repair the ERP database schema safely.</p></div>
+                </a>
+                <a class="mod-card" href="Install.html" data-admin-only="true">
+                    <div class="mod-icon"><i class="ph ph-package"></i></div>
+                    <div><span class="mod-tag">Install</span><h3 class="mod-title">Install Wizard</h3><p class="mod-desc">Initial system installation and database setup wizard.</p></div>
+                </a>
+                <a class="mod-card" href="ProjectGuide.html">
+                    <div class="mod-icon"><i class="ph ph-book-open"></i></div>
+                    <div><span class="mod-tag">Help</span><h3 class="mod-title">Project Guide</h3><p class="mod-desc">ERP documentation, feature guides, and usage references.</p></div>
+                </a>
+                <a class="mod-card" href="ProjectGuide.html#user-guide" target="_blank" rel="noopener">
+                    <div class="mod-icon"><i class="ph ph-book-bookmark"></i></div>
+                    <div><span class="mod-tag">Help</span><h3 class="mod-title">User Guidebook</h3><p class="mod-desc">Open the complete module-wise handbook for admins, faculty, accounts, and office staff.</p></div>
+                </a>
+            </div>
+        </details>
+
+    </div><!-- /sections -->
+
+    <!-- No-results message for search -->
+    <div id="no-results" role="status" aria-live="polite">
+        <i class="ph ph-magnifying-glass"></i>
+        No modules found. Try a different keyword.
+    </div>
+
+    <footer class="footer">
+        <strong>Indian Servers Private Limited</strong> &nbsp;•&nbsp; Institute ERP 2.4.16 &nbsp;•&nbsp; All modules in one place
+    </footer>
+
+</main>
+
+<script type="module" src="common/common.js"></script>
+<script type="module" src="index.js"></script>
+<script>
+/* ── Inline: live search (module dep not needed) ── */
+document.addEventListener('DOMContentLoaded', function () {
+
+    /* Live search */
+    var searchInput = document.getElementById('globalSearch');
+    var clearSearch  = document.getElementById('clearSearch');
+    var noResults   = document.getElementById('no-results');
+    var sections    = document.querySelectorAll('.sections .section');
+    var sectionOpenState = new Map();
+    var previousQuery = '';
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function () {
+            var q = searchInput.value.trim().toLowerCase();
+            var anyVisible = false;
+            if (clearSearch) clearSearch.classList.toggle('is-visible', !!q);
+
+            if (q && !previousQuery) sections.forEach(function (sec) { sectionOpenState.set(sec, sec.open); });
+            sections.forEach(function (sec) {
+                var cards = sec.querySelectorAll('.mod-card');
+                var secVisible = false;
+
+                cards.forEach(function (card) {
+                    if (!q) {
+                        card.classList.remove('search-hidden');
+                        secVisible = true;
+                        return;
+                    }
+                    var text = card.textContent.toLowerCase();
+                    var match = text.includes(q);
+                    card.classList.toggle('search-hidden', !match);
+                    if (match) secVisible = true;
+                });
+
+                sec.classList.toggle('search-empty', !secVisible);
+                if (sec.tagName === 'DETAILS') sec.open = q ? secVisible : Boolean(sectionOpenState.get(sec));
+                if (secVisible) anyVisible = true;
+            });
+
+            noResults.classList.toggle('visible', !!q && !anyVisible);
+            previousQuery = q;
+        });
+    }
+    if (clearSearch && searchInput) {
+        clearSearch.addEventListener('click', function () {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            searchInput.focus();
+        });
+    }
+});
+</script>
+    <script type="module" src="common/table-tools.js"></script>
+    <script>
+      (() => {
+        const replacements = new Map([
+          ['school modules', 'university modules'],
+          ['Search school modules', 'Search university modules'],
+          ['Student Data Alerts', 'Student Data Quality'],
+          ['Institute Setup', 'University Setup'],
+          ['Institute ERP', 'University ERP'],
+          ['Parent login', 'Student services login'],
+          ['parent-facing dashboard', 'student services dashboard'],
+        ]);
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach((node) => {
+          let value = node.nodeValue;
+          replacements.forEach((next, previous) => { value = value.replaceAll(previous, next); });
+          node.nodeValue = value;
+        });
+      })();
+    </script>
+</body>
+</html>
+

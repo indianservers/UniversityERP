@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Set Up Institute Details</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        :root {
+            --bg: #f4f8ff;
+            --panel: #ffffff;
+            --border: rgba(148, 163, 184, 0.22);
+            --text-dim: #64748b;
+            --primary: #2563eb;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 24%),
+                linear-gradient(180deg, #f7fbff 0%, #eef4ff 100%);
+            font-family: 'Inter', sans-serif;
+            color: #0f172a;
+        }
+
+        .shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px 20px 56px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(37,99,235,.16), rgba(14,165,233,.14));
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+        }
+
+        .brand p {
+            margin: 4px 0 0;
+            color: var(--text-dim);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #0f172a;
+            background: rgba(255,255,255,.78);
+            border: 1px solid var(--border);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .hero-card,
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+        }
+
+        .hero-card {
+            padding: 28px;
+        }
+
+        .hero-card h2 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.1rem;
+            color: #0f172a;
+        }
+
+        .hero-card p {
+            margin: 12px 0 0;
+            color: #475569;
+            line-height: 1.65;
+        }
+
+        .tip-list {
+            padding: 24px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .tip {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: #f8fbff;
+            border: 1px solid rgba(37,99,235,.08);
+        }
+
+        .tip strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #1d4ed8;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 20px;
+        }
+
+        .panel {
+            padding: 24px;
+        }
+
+        .panel h3 {
+            margin: 0 0 18px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 6px;
+        }
+
+        [data-college-profile][hidden] {
+            display: none;
+        }
+
+        .form-group label {
+            font-size: .82rem;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: var(--text-dim);
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font: inherit;
+            background: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 98px;
+        }
+
+        .form-group select {
+            color: #0f172a !important;
+            background-color: #ffffff !important;
+            appearance: auto;
+        }
+
+        .form-group select option {
+            color: #0f172a;
+            background-color: #ffffff;
+        }
+
+        .login-news-block {
+            padding: 16px;
+            border: 1px solid rgba(37, 99, 235, 0.18);
+            border-radius: 18px;
+            background: #f8fbff;
+        }
+
+        .login-news-block label {
+            color: #1d4ed8;
+        }
+
+        .field-hint {
+            color: #64748b;
+            font-size: .88rem;
+            line-height: 1.45;
+        }
+
+        .login-news-block textarea {
+            min-height: 132px;
+        }
+
+        .login-news-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .login-news-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-news-row > i {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: #1d4ed8;
+            background: #dbeafe;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: #fff;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .icon-btn:hover {
+            border-color: rgba(37, 99, 235, 0.35);
+            color: #1d4ed8;
+        }
+
+        .add-news-btn {
+            width: fit-content;
+            margin-top: 2px;
+        }
+
+        .login-news-targets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .login-news-targets label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 34px;
+            padding: 0 10px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 999px;
+            background: #fff;
+            color: #334155;
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .login-news-targets input {
+            width: auto;
+            accent-color: #2563eb;
+        }
+
+        .wide {
+            grid-column: 1 / -1;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .logo-preview,
+        .login-image-preview {
+            width: 112px;
+            height: 112px;
+            object-fit: contain;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 8px;
+            background: #fff;
+        }
+
+        .login-image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .login-image-card {
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+            background: #f8fbff;
+            display: grid;
+            gap: 10px;
+        }
+
+        .login-image-card strong {
+            color: #1d4ed8;
+            font-size: .9rem;
+        }
+
+        .login-image-card small {
+            color: #64748b;
+            line-height: 1.45;
+        }
+
+        .login-image-preview {
+            width: 100%;
+            height: 118px;
+            object-fit: cover;
+            padding: 0;
+        }
+
+        .checkbox-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #475569;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .status {
+            margin-top: 12px;
+            color: #475569;
+        }
+
+        .preview-card {
+            border-radius: 22px;
+            border: 1px solid rgba(37,99,235,.12);
+            background:
+                radial-gradient(circle at top right, rgba(37,99,235,.1), transparent 28%),
+                #fff;
+            padding: 22px;
+        }
+
+        .preview-header {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 16px;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px dashed rgba(148, 163, 184, 0.3);
+        }
+
+        .preview-logo-wrap {
+            width: 90px;
+            height: 90px;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .preview-logo-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .preview-copy h4 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.55rem;
+        }
+
+        .preview-copy p {
+            margin: 4px 0 0;
+            color: #475569;
+        }
+
+        .preview-signatures {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .sig {
+            text-align: center;
+            padding-top: 42px;
+            border-top: 2px solid #94a3b8;
+            font-weight: 700;
+        }
+
+        @media (max-width: 980px) {
+            .hero,
+            .content,
+            .profile-grid,
+            .preview-signatures,
+            .preview-header,
+            .login-image-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-badge"><i class="ph ph-buildings"></i></div>
+                <div>
+                    <h1>Set Up Institute Details</h1>
+                    <p>Save institute name, logo, address, contact line, subtitle, and print signatures in one place.</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <a class="nav-chip" href="index.html"><i class="ph ph-house"></i> Home</a>
+                <a class="nav-chip" href="Administration.html?tab=misc-tab"><i class="ph ph-gear"></i> Full Administration</a>
+            </div>
+        </div>
+
+        <section class="hero">
+            <div class="hero-card">
+                <h2>One save updates fee receipts and progress reports</h2>
+                <p>This page is for the institute header only. Once you save here, the same institute details are used automatically while printing fee receipts and student progress reports. No more repeated user input during printing.</p>
+            </div>
+            <div class="hero-card tip-list">
+                <div class="tip">
+                    <strong>Used in receipts</strong>
+                    Fee receipt header, address, logo, note, and signature labels.
+                </div>
+                <div class="tip">
+                    <strong>Used in progress reports</strong>
+                    Top institute header plus report signatures.
+                </div>
+                <div class="tip">
+                    <strong>Easy fallback</strong>
+                    Full administration is still available if you want all settings together.
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="panel">
+                <h3>Institute Profile Form</h3>
+                <form id="school-profile-form">
+                    <div class="profile-grid">
+                        <div class="form-group wide login-news-block">
+                            <label>Login News Scroll</label>
+                            <span class="field-hint">These lines appear in the Login page scrolling news area. Enter one line per row.</span>
+                            <div class="login-news-targets" aria-label="Login news visibility">
+                                <label><input type="checkbox" id="show-login-news" name="show_login_news" checked> Show in Login Page</label>
+                                <label><input type="checkbox" id="show-parent-login-news" name="show_parent_login_news" checked> Show in Parents Login Page</label>
+                                <label><input type="checkbox" id="show-parent-dashboard-news" name="show_parent_dashboard_news"> Show in Parents Dashboard</label>
+                            </div>
+                            <input type="hidden" id="login-ticker-text" name="login_ticker_text">
+                            <div class="login-news-list" id="login-news-list"></div>
+                            <button type="button" class="btn btn-secondary add-news-btn" id="add-login-news-line">
+                                <i class="ph ph-plus-circle"></i> Add News
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label for="school-name">Institute Name</label>
+                            <input type="text" id="school-name" name="school_name" placeholder="Institute name">
+                        </div>
+                        <div class="form-group">
+                            <label for="school-sub-line">School tagline</label>
+                            <input type="text" id="school-sub-line" name="sub_line" placeholder="Optional tagline under school name">
+                        </div>
+                        <div class="form-group">
+                            <label for="school-address-1">Address Line 1</label>
+                            <input type="text" id="school-address-1" name="address_line1" placeholder="Building / Street">
+                        </div>
+                        <div class="form-group">
+                            <label for="school-address-2">Address Line 2</label>
+                            <input type="text" id="school-address-2" name="address_line2" placeholder="Area / Landmark">
+                        </div>
+                        <div class="form-group wide">
+                            <label for="school-address-3">Address Line 3</label>
+                            <input type="text" id="school-address-3" name="address_line3" placeholder="City / District / PIN">
+                        </div>
+                        <div class="form-group wide">
+                            <label for="school-contact">Contact Line</label>
+                            <input type="text" id="school-contact" name="contact_info" placeholder="Phone / Email / Website">
+                        </div>
+                        <div class="form-group wide">
+                            <label for="school-receipt-note">Receipt Note</label>
+                            <input type="text" id="school-receipt-note" name="receipt_note" placeholder="Thank you note or print footer note">
+                        </div>
+                        <div class="form-group wide">
+                            <label for="institution-profile">Institution Profile</label>
+                            <select id="institution-profile" name="institution_profile" disabled>
+                                <option value="school">School</option>
+                                <option value="affiliated_degree">Affiliated Degree College</option>
+                                <option value="affiliated_engineering">Affiliated Engineering College</option>
+                                <option value="autonomous_degree">Autonomous Degree College</option>
+                                <option value="autonomous_engineering">Autonomous Engineering College</option>
+                            </select>
+                            <span class="field-hint">Autonomous colleges use COE for final results. Affiliated colleges can enter or import marks in the ERP. The setting applies to new exam offerings.
+                                <a id="college-academics-link" href="./CollegeAcademics.html" hidden>Open College Academics</a></span>
+                        </div>
+                        <div class="form-group" data-college-profile hidden>
+                            <label for="affiliated-university">University</label>
+                            <input id="affiliated-university" name="affiliated_university" type="text" maxlength="160" disabled>
+                        </div>
+                        <div class="form-group" data-college-profile hidden>
+                            <label for="institution-code">Institution Code</label>
+                            <input id="institution-code" name="institution_code" type="text" maxlength="60" disabled>
+                        </div>
+                        <div class="form-group wide" data-college-profile hidden>
+                            <label for="academic-calendar-type">Academic Calendar Structure</label>
+                            <select id="academic-calendar-type" name="academic_calendar_type" disabled>
+                                <option value="">Select structure</option>
+                                <option value="annual">Annual</option>
+                                <option value="semester">Semester</option>
+                            </select>
+                        </div>
+                        <div class="form-group wide">
+                            <label for="attendance-mode">Attendance Entry Type</label>
+                            <select id="attendance-mode" name="attendance_mode">
+                                <option value="period_wise">Attendance Periods wise</option>
+                                <option value="month_wise">Monthly attendance</option>
+                            </select>
+                            <span class="field-hint">Student Attendance opens this selected tab first. Monthly attendance saves present-day summaries used by progress reports and student profiles.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="school-sign-left">Left Signature</label>
+                            <input type="text" id="school-sign-left" name="signature_left" placeholder="Class Teacher">
+                        </div>
+                        <div class="form-group">
+                            <label for="school-sign-center">Center Signature</label>
+                            <input type="text" id="school-sign-center" name="signature_center" placeholder="Principal">
+                        </div>
+                        <div class="form-group wide">
+                            <label for="school-sign-right">Right Signature</label>
+                            <input type="text" id="school-sign-right" name="signature_right" placeholder="Parent / Guardian">
+                        </div>
+                        <div class="form-group wide">
+                            <label for="school-logo">Logo</label>
+                            <input type="file" id="school-logo" name="logo" accept="image/*">
+                        </div>
+                        <p id="platform-login-images-note" class="field-hint" hidden>Login page images are managed by the platform. Your school logo can still be changed for pages and documents inside your school workspace.</p>
+                        <div class="form-group wide" id="login-screen-images-settings">
+                            <label>Login Screen Images</label>
+                            <div class="login-image-grid">
+                                <div class="login-image-card">
+                                    <strong>Header Image</strong>
+                                    <small>Prefer square. Recommended 512 x 512 px. Display crops to a square.</small>
+                                    <input type="file" id="login-header-image" name="login_header_image" accept="image/*">
+                                    <img id="login-header-image-preview" class="login-image-preview hidden" alt="Login header image preview">
+                                    <label class="checkbox-row">
+                                        <input type="checkbox" id="login-header-image-clear" name="clear_login_header_image">
+                                        Remove header image
+                                    </label>
+                                </div>
+                                <div class="login-image-card">
+                                    <strong>Left Side Image</strong>
+                                    <small>Recommended 900 x 1200 px. Display crops as a full-height cover image.</small>
+                                    <input type="file" id="login-left-image" name="login_left_image" accept="image/*">
+                                    <img id="login-left-image-preview" class="login-image-preview hidden" alt="Login left image preview">
+                                    <label class="checkbox-row">
+                                        <input type="checkbox" id="login-left-image-clear" name="clear_login_left_image">
+                                        Remove left image
+                                    </label>
+                                </div>
+                                <div class="login-image-card">
+                                    <strong>Footer Image</strong>
+                                    <small>Recommended 1200 x 240 px. Display crops as a wide banner.</small>
+                                    <input type="file" id="login-footer-image" name="login_footer_image" accept="image/*">
+                                    <img id="login-footer-image-preview" class="login-image-preview hidden" alt="Login footer image preview">
+                                    <label class="checkbox-row">
+                                        <input type="checkbox" id="login-footer-image-clear" name="clear_login_footer_image">
+                                        Remove footer image
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="logo-row">
+                        <img id="school-logo-preview" class="logo-preview hidden" alt="Institute logo preview">
+                        <label class="checkbox-row">
+                            <input type="checkbox" id="school-logo-clear" name="clear_logo">
+                            Remove current logo
+                        </label>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary erp-action-save"><i class="ph ph-floppy-disk"></i> Save Institute Details</button>
+                    </div>
+                    <div id="school-profile-status" class="status"></div>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Live Preview</h3>
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <div class="preview-logo-wrap">
+                            <img id="preview-logo" class="hidden" alt="Preview logo">
+                        </div>
+                        <div class="preview-copy">
+                            <h4 id="preview-name">Institute Name</h4>
+                            <p id="preview-subline"></p>
+                            <p id="preview-address-1"></p>
+                            <p id="preview-address-2"></p>
+                            <p id="preview-address-3"></p>
+                            <p id="preview-contact"></p>
+                        </div>
+                    </div>
+                    <div style="margin-top:18px;color:#475569;line-height:1.7;">
+                        <strong style="display:block;color:#1d4ed8;margin-bottom:6px;">Receipt Note</strong>
+                        <span id="preview-note">Thank you note will appear here.</span>
+                    </div>
+                    <div class="preview-signatures">
+                        <div class="sig" id="preview-sign-left">Class Teacher</div>
+                        <div class="sig" id="preview-sign-center">Principal</div>
+                        <div class="sig" id="preview-sign-right">Parent / Guardian</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="SetUpSchoolDetails.js"></script>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

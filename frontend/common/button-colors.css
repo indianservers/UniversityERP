@@ -1,0 +1,33 @@
+/* Important action colors take priority over legacy page-specific rules. */
+@layer erp-action-colors {
+/* Shared action colors across page-specific button designs. */
+button.erp-action-save {
+    background: #047857 !important;
+    border-color: #047857 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+button.erp-action-save:hover:not(:disabled) {
+    background: #065f46 !important;
+    border-color: #065f46 !important;
+}
+button.erp-action-load {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+button.erp-action-load:hover:not(:disabled) {
+    background: #1e40af !important;
+    border-color: #1e40af !important;
+}
+button:is(.erp-action-save, .erp-action-load):focus-visible {
+    outline: 3px solid #0f172a;
+    outline-offset: 3px;
+}
+button:is(.erp-action-save, .erp-action-load):disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+}

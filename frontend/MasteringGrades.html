@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Mastering Grades</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="MasteringGrades.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="assessment-ui.css">
+    <link rel="stylesheet" href="mastering-grades-reference.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="theme-light assessment-ui grades-reference" data-default-theme="theme-light" data-force-default-theme="true">
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Grade band workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="erp-page-purpose">
+        <div class="assessment-purpose-copy"><span class="assessment-purpose-icon" aria-hidden="true"><i class="ph ph-graduation-cap"></i></span><div>
+            <h1>Mastering <span>Grades</span></h1>
+            <p>Define grade bands by class, exam, and academic year.</p>
+        </div></div>
+        <div class="erp-page-purpose__actions">
+            <a href="MasteringExams.html" class="erp-nav-chip"><i class="ph ph-exam"></i> Exams</a>
+            <a href="MasteringMarks.html" class="erp-nav-chip"><i class="ph ph-pencil-simple-line"></i> Marks</a>
+            <a href="ProgressReport.html" class="erp-nav-chip"><i class="ph ph-file-text"></i> Progress Report</a>
+        </div>
+    </section>
+
+    <main class="grades-shell">
+        <section class="grades-workspace">
+            <aside class="grades-panel glass-panel">
+                <h3><i class="ph ph-gear"></i> Grade Setup</h3>
+                <div class="form-group">
+                    <label for="mg-academic-year">Academic Year</label>
+                    <select id="mg-academic-year"></select>
+                </div>
+                <div class="form-group">
+                    <label>Classes / Courses</label>
+                    <div class="course-picker">
+                        <div class="course-tools">
+                            <button type="button" id="mg-select-all-courses" class="btn btn-chip">Select All</button>
+                            <button type="button" id="mg-clear-courses" class="btn btn-chip">Clear</button>
+                        </div>
+                        <div id="mg-course-list" class="course-checklist">
+                            <p class="empty-cell">Loading classes...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Exams</label>
+                    <div class="course-picker">
+                        <div class="course-tools">
+                            <button type="button" id="mg-select-all-exams" class="btn btn-chip">Select All Exams</button>
+                            <button type="button" id="mg-clear-exams" class="btn btn-chip">Clear Exams</button>
+                        </div>
+                        <div id="mg-exam-list" class="course-checklist">
+                            <p class="empty-cell">Select classes to load exams.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="mg-grade">Grade Label</label>
+                    <input id="mg-grade" type="text" placeholder="A1">
+                </div>
+                <div class="grade-range-grid">
+                    <div class="form-group">
+                        <label for="mg-min">Min %</label>
+                        <input id="mg-min" type="number" min="0" max="100" step="0.1" placeholder="90">
+                    </div>
+                    <div class="form-group">
+                        <label for="mg-max">Max %</label>
+                        <input id="mg-max" type="number" min="0" max="100" step="0.1" placeholder="100">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="mg-remark">Remark</label>
+                    <input id="mg-remark" type="text" placeholder="Outstanding performance">
+                </div>
+                <div class="panel-actions">
+                    <button id="mg-save" class="btn btn-primary erp-action-save"><i class="ph ph-floppy-disk"></i> Save Grade Rule</button>
+                    <button id="mg-save-all" class="btn btn-secondary"><i class="ph ph-stack-plus"></i> Apply to All Classes</button>
+                    <button id="mg-reset" class="btn btn-secondary"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+                </div>
+            </aside>
+
+            <section class="grades-content">
+                <div class="summary-strip">
+                    <div class="summary-card">
+                        <i class="ph ph-users summary-icon" aria-hidden="true"></i><span>Selected Classes</span>
+                        <strong id="mg-summary-course">Not selected</strong>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-file-text summary-icon" aria-hidden="true"></i><span>Selected Exams</span>
+                        <strong id="mg-summary-exam">Not selected</strong>
+                    </div>
+                    <div class="summary-card">
+                        <i class="ph ph-stack summary-icon" aria-hidden="true"></i><span>Defined Rules</span>
+                        <strong id="mg-summary-count">0</strong>
+                    </div>
+                    <span class="hero-chip" id="mg-current-year">AY ---</span>
+                </div>
+
+                <div class="grade-detail-grid"><div class="rules-card glass-panel">
+                    <div class="card-head">
+                        <div>
+                            <h3><i class="ph ph-table"></i> Current Grade Rules</h3>
+                            <p>These grade bands will be used for Progress Report and Marks Analysis output.</p>
+                        </div>
+                    </div>
+                    <div class="rules-table-wrap">
+                        <table class="data-table styled-table w-100">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Course</th>
+                                    <th>Exam</th>
+                                    <th>Grade</th>
+                                    <th>Min %</th>
+                                    <th>Max %</th>
+                                    <th>Remark</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mg-rules-body">
+                                <tr><td colspan="8" class="empty-cell">Choose academic year, course, and exam to load grade rules.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <aside class="grade-insights">
+                    <section class="grade-preview glass-panel"><h3><i class="ph ph-clipboard-text"></i> Grade Distribution <small>(Preview)</small></h3><div class="distribution-layout"><div id="mg-donut" class="grade-donut"><div><strong id="mg-band-count">0</strong><span>Bands</span></div></div><div id="mg-legend" class="grade-legend">Select exams to preview bands.</div></div></section>
+                    <section class="grade-quick glass-panel"><h3><i class="ph ph-lightbulb"></i> Quick Actions</h3><p>Manage grade rules faster with bulk actions.</p><button id="mg-quick-all" class="btn"><i class="ph ph-stack"></i> Apply to All Classes</button><button id="mg-duplicate" class="btn"><i class="ph ph-copy"></i> Duplicate Rules</button></section>
+                </aside></div>
+            </section>
+        </section>
+    </main>
+    <dialog id="mg-duplicate-dialog" aria-labelledby="mg-duplicate-title"><h2 id="mg-duplicate-title">Duplicate Rules</h2><p>Copy the displayed rules to another exam in the selected academic year.</p><label for="mg-copy-exam">Target Exam</label><select id="mg-copy-exam"></select><button id="mg-copy-confirm" class="btn btn-primary">Copy Rules</button><button id="mg-copy-close" class="btn">Cancel</button></dialog>
+
+    <div class="theme-fab-wrap">
+        <button class="theme-fab-btn" id="themeFabToggle" type="button" aria-label="Theme settings">
+            <span>🎨</span>
+        </button>
+        <div class="theme-fab-panel hidden" id="themeFabPanel">
+            <label for="globalThemeSelect">Theme</label>
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+
+    <script type="module" src="MasteringGrades.js"></script>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

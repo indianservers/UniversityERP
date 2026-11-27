@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>University Subject Mapping</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="./CollegeExamAnalysis.css">
+</head>
+<body class="college-exam-analysis" data-defer-offline-warmup="true">
+<main class="ce-shell">
+    <section class="erp-page-purpose ce-hero">
+        <div class="ce-hero-copy">
+            <div class="ce-hero-icon"><i class="ph ph-books" aria-hidden="true"></i></div>
+            <div>
+                <h1>University Subject Mapping</h1>
+                <p class="ce-description">Match university subject codes to ERP subjects for future affiliated exam imports.</p>
+            </div>
+        </div>
+        <a id="mapping-import-link" class="ce-button ce-quiet" href="./CollegeAcademics.html?view=registration#exam-import">University marks import</a>
+    </section>
+    <p id="mapping-status" class="ce-message" role="status" aria-live="polite">Loading subject mappings…</p>
+    <section class="ce-context" aria-label="Save a subject mapping">
+        <form id="mapping-form" class="ce-mapping-fields" hidden>
+            <label>University subject code<input name="university_subject_code" maxlength="45" required></label>
+            <label><span id="mapping-erp-label">ERP subject</span><select name="erp_subject_code" aria-labelledby="mapping-erp-label" required></select></label>
+            <button id="mapping-save" type="submit" class="ce-button ce-primary">Save mapping</button>
+            <button id="mapping-cancel" type="button" class="ce-button ce-quiet" hidden>Cancel edit</button>
+        </form>
+    </section>
+    <section id="mapping-list" class="ce-card ce-roster" hidden>
+        <div class="ce-section-head"><h2>Saved mappings</h2></div>
+        <p id="mapping-empty" class="ce-empty" hidden>No subject mappings saved.</p>
+        <div class="ce-scroll">
+            <table id="mapping-table" class="ce-table">
+                <thead><tr><th scope="col">University subject code</th><th scope="col">ERP subject</th><th scope="col">Actions</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script type="module" src="./college-university-subject-mappings.js"></script>
+</body>
+</html>

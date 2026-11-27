@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty HRM</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="FacultyHRM.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="dark-theme faculty-hrm-body">
+    <main class="faculty-shell">
+        <div class="faculty-topbar">
+            <div class="faculty-brand">
+                <h1>Faculty HRM</h1>
+                <p>Command dashboard for faculty strength, attendance pulse, leave risk, document attention, payroll shortcuts, and HR follow-up.</p>
+            </div>
+            <div class="faculty-top-actions">
+                <a class="faculty-chip" href="index.html"><i class="ph ph-house"></i> Home</a>
+                <a class="faculty-chip" href="FacultyManagement.html?mode=new"><i class="ph ph-plus-circle"></i> Add Faculty</a>
+                <a class="faculty-chip" href="FacultyAttendance.html"><i class="ph ph-calendar-check"></i> Take Attendance</a>
+            </div>
+        </div>
+
+        <div class="faculty-nav">
+            <a class="faculty-chip active" href="FacultyHRM.html"><i class="ph ph-squares-four"></i> Faculty HRM</a>
+            <a class="faculty-chip" href="FacultyHRMSetup.html"><i class="ph ph-sliders-horizontal"></i> HRM Setup</a>
+            <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-identification-card"></i> Faculty Management</a>
+            <a class="faculty-chip" href="FacultyHRMProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+            <a class="faculty-chip" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+            <a class="faculty-chip" href="FacultyAttendance.html"><i class="ph ph-user-list"></i> Faculty Attendance</a>
+            <a class="faculty-chip" href="FacultyLeaves.html"><i class="ph ph-file-text"></i> Faculty Leaves</a>
+            <a class="faculty-chip" href="FacultyPayroll.html"><i class="ph ph-wallet"></i> Faculty Payroll</a>
+        </div>
+
+        <section class="faculty-hero faculty-hrm-command-hero">
+            <div>
+                <div class="faculty-hero-eyebrow" id="faculty-hrm-date">Today</div>
+                <h2 id="faculty-hrm-headline">Faculty HR command center</h2>
+                <p id="faculty-hrm-today-note">Loading faculty HR pulse...</p>
+                <div class="faculty-hero-actions">
+                    <a class="faculty-button primary" href="FacultyAttendance.html"><i class="ph ph-check-circle"></i> Attendance Desk</a>
+                    <a class="faculty-button secondary" href="FacultyLeaves.html"><i class="ph ph-airplane-tilt"></i> Leave Desk</a>
+                    <a class="faculty-button secondary" href="FacultyPayroll.html"><i class="ph ph-currency-inr"></i> Payroll Desk</a>
+                </div>
+            </div>
+            <div class="faculty-hero-side">
+                <div class="faculty-card">
+                    <strong id="faculty-hrm-role">Loading role...</strong>
+                    <p id="faculty-hrm-year">Academic Year: --</p>
+                </div>
+                <div class="faculty-card faculty-hrm-risk-card">
+                    <strong>HR Risk Signal</strong>
+                    <div class="faculty-risk-meter"><span id="faculty-risk-meter"></span></div>
+                    <p id="faculty-risk-note">Calculating...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty-card faculty-hrm-control-strip">
+            <div class="faculty-field">
+                <label for="hrm-search">Quick Faculty Search</label>
+                <input id="hrm-search" class="faculty-input" type="text" placeholder="Search ID, name, department, designation">
+            </div>
+            <div class="faculty-field">
+                <label for="hrm-department-filter">Department</label>
+                <select id="hrm-department-filter" class="faculty-select"><option value="">All Departments</option></select>
+            </div>
+            <div class="faculty-field">
+                <label for="hrm-status-filter">Attendance Status</label>
+                <select id="hrm-status-filter" class="faculty-select">
+                    <option value="">All Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Unmarked">Unmarked</option>
+                    <option value="On Leave">On Leave</option>
+                    <option value="Absent">Absent</option>
+                </select>
+            </div>
+            <div class="faculty-field" style="align-self:end;">
+                <button class="faculty-button secondary" id="hrm-clear-btn" type="button"><i class="ph ph-funnel-x"></i> Clear</button>
+            </div>
+        </section>
+
+        <nav class="faculty-hrm-tabs" aria-label="Faculty HRM workspace">
+            <button class="faculty-hrm-tab active" type="button" data-hrm-tab="overview"><i class="ph ph-chart-pie-slice"></i><span>Overview</span><small>Pulse & modules</small></button>
+            <button class="faculty-hrm-tab" type="button" data-hrm-tab="setup"><i class="ph ph-sliders-horizontal"></i><span>HR Setup</span><small>Salary & rules</small></button>
+            <button class="faculty-hrm-tab" type="button" data-hrm-tab="monthly"><i class="ph ph-calendar-check"></i><span>Monthly Review</span><small>LOP & payroll checks</small></button>
+            <button class="faculty-hrm-tab" type="button" data-hrm-tab="operations"><i class="ph ph-kanban"></i><span>Operations</span><small>Tasks & queues</small></button>
+            <button class="faculty-hrm-tab" type="button" data-hrm-tab="today"><i class="ph ph-pulse"></i><span>Today</span><small>Attendance & leaves</small></button>
+            <button class="faculty-hrm-tab" type="button" data-hrm-tab="finder"><i class="ph ph-magnifying-glass"></i><span>Finder</span><small>Search & alerts</small></button>
+            <button class="faculty-hrm-tab" type="button" data-hrm-tab="planning"><i class="ph ph-calendar-dots"></i><span>Planning</span><small>Holidays & actions</small></button>
+        </nav>
+
+        <div class="faculty-hrm-tab-panels">
+        <div class="faculty-hrm-panel" data-hrm-panel="setup" hidden>
+        <section class="faculty-card faculty-hr-setup-card" id="hr-setup">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Faculty HR Setup</h3>
+                    <p>Set salary, leave, late coming, LOP, extra hours, and replacement work rules for each faculty.</p>
+                </div>
+                <div class="faculty-inline-actions">
+                    <span class="faculty-pill active" id="hr-setup-mode-pill">Using Default</span>
+                    <button class="faculty-button secondary" id="hr-setup-reset-btn" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+                    <button class="faculty-button primary erp-action-save" id="hr-setup-save-btn" type="button"><i class="ph ph-floppy-disk"></i> Save HR Setup</button>
+                </div>
+            </div>
+            <div class="faculty-hr-setup-top">
+                <div class="faculty-field">
+                    <label for="hr-setup-faculty">Faculty</label>
+                    <select id="hr-setup-faculty" class="faculty-select"></select>
+                </div>
+                <div class="faculty-field">
+                    <label for="hr-setup-mode">Policy Mode</label>
+                    <select id="hr-setup-mode" class="faculty-select">
+                        <option value="default">Use Institute Default</option>
+                        <option value="custom">Customize for this Faculty</option>
+                    </select>
+                </div>
+                <div class="faculty-field">
+                    <label for="hr-effective-from">Effective From</label>
+                    <input id="hr-effective-from" class="faculty-input" type="date">
+                </div>
+            </div>
+            <div class="faculty-hr-policy-summary" id="hr-setup-summary"></div>
+            <div class="faculty-hr-setup-tabs" aria-label="HR setup sections">
+                <button class="faculty-button secondary hr-setup-tab active" type="button" data-section="salary"><i class="ph ph-currency-inr"></i> Salary</button>
+                <button class="faculty-button secondary hr-setup-tab" type="button" data-section="leave"><i class="ph ph-calendar-dots"></i> Leaves</button>
+                <button class="faculty-button secondary hr-setup-tab" type="button" data-section="attendance"><i class="ph ph-clock"></i> Attendance</button>
+                <button class="faculty-button secondary hr-setup-tab" type="button" data-section="preview"><i class="ph ph-chart-bar"></i> Preview</button>
+            </div>
+            <div class="faculty-hr-setup-section active" data-hr-section="salary">
+                <div class="faculty-form-grid four">
+                    <div class="faculty-field"><label for="hr-basic-pay">Basic Pay</label><input id="hr-basic-pay" class="faculty-input hr-policy-input" type="number" min="0" step="0.01"></div>
+                    <div class="faculty-field"><label for="hr-hra">HRA</label><input id="hr-hra" class="faculty-input hr-policy-input" type="number" min="0" step="0.01"></div>
+                    <div class="faculty-field"><label for="hr-ta">TA</label><input id="hr-ta" class="faculty-input hr-policy-input" type="number" min="0" step="0.01"></div>
+                    <div class="faculty-field"><label for="hr-da">DA</label><input id="hr-da" class="faculty-input hr-policy-input" type="number" min="0" step="0.01"></div>
+                    <div class="faculty-field"><label for="hr-other-allowance">Other Allowance</label><input id="hr-other-allowance" class="faculty-input hr-policy-input" type="number" min="0" step="0.01"></div>
+                    <div class="faculty-field"><label for="hr-lop-per-day">LOP Per Day</label><input id="hr-lop-per-day" class="faculty-input hr-policy-input" type="number" min="0" step="0.01"></div>
+                    <div class="faculty-field"><label for="hr-extra-hour-rate">Extra Hour Rate</label><input id="hr-extra-hour-rate" class="faculty-input hr-policy-input" type="number" min="0" step="0.01"></div>
+                    <div class="faculty-field"><label for="hr-replacement-class-rate">Replacement Class Rate</label><input id="hr-replacement-class-rate" class="faculty-input hr-policy-input" type="number" min="0" step="0.01"></div>
+                </div>
+            </div>
+            <div class="faculty-hr-setup-section" data-hr-section="leave">
+                <div class="faculty-form-grid four">
+                    <div class="faculty-field"><label for="hr-cl-total">Total CL</label><input id="hr-cl-total" class="faculty-input hr-policy-input" type="number" min="0" step="0.5"></div>
+                    <div class="faculty-field"><label for="hr-sl-total">Total SL</label><input id="hr-sl-total" class="faculty-input hr-policy-input" type="number" min="0" step="0.5"></div>
+                    <div class="faculty-field"><label for="hr-el-total">Total EL</label><input id="hr-el-total" class="faculty-input hr-policy-input" type="number" min="0" step="0.5"></div>
+                    <div class="faculty-field"><label for="hr-special-leave-total">Special Leave</label><input id="hr-special-leave-total" class="faculty-input hr-policy-input" type="number" min="0" step="0.5"></div>
+                    <div class="faculty-field"><label for="hr-opening-leave-balance">Opening Balance</label><input id="hr-opening-leave-balance" class="faculty-input hr-policy-input" type="number" min="0" step="0.5"></div>
+                    <div class="faculty-field"><label for="hr-leave-carry-forward">Carry Forward</label><select id="hr-leave-carry-forward" class="faculty-select hr-policy-input"><option value="false">No</option><option value="true">Yes</option></select></div>
+                </div>
+            </div>
+            <div class="faculty-hr-setup-section" data-hr-section="attendance">
+                <div class="faculty-form-grid four">
+                    <div class="faculty-field"><label for="hr-shift-start">Start Time</label><input id="hr-shift-start" class="faculty-input hr-policy-input" type="time"></div>
+                    <div class="faculty-field"><label for="hr-shift-end">End Time</label><input id="hr-shift-end" class="faculty-input hr-policy-input" type="time"></div>
+                    <div class="faculty-field"><label for="hr-grace-minutes">Grace Minutes</label><input id="hr-grace-minutes" class="faculty-input hr-policy-input" type="number" min="0" max="240" step="1"></div>
+                    <div class="faculty-field"><label for="hr-late-allowed">Late Allowed / Month</label><input id="hr-late-allowed" class="faculty-input hr-policy-input" type="number" min="0" max="31" step="1"></div>
+                    <div class="faculty-field"><label for="hr-full-day-hours">Full Day Hours</label><input id="hr-full-day-hours" class="faculty-input hr-policy-input" type="number" min="0" max="24" step="0.25"></div>
+                    <div class="faculty-field"><label for="hr-half-day-hours">Half Day Hours</label><input id="hr-half-day-hours" class="faculty-input hr-policy-input" type="number" min="0" max="24" step="0.25"></div>
+                    <div class="faculty-field"><label for="hr-missing-punch-rule">Missing Punch Rule</label><select id="hr-missing-punch-rule" class="faculty-select hr-policy-input"><option>Needs Review</option><option>Mark Half Day</option><option>Mark LOP</option><option>Allow Manual Approval</option></select></div>
+                    <div class="faculty-field"><label for="hr-late-deduction-rule">Late Deduction Rule</label><select id="hr-late-deduction-rule" class="faculty-select hr-policy-input"><option>Warn after limit</option><option>Half Day after limit</option><option>LOP after limit</option><option>Per minute deduction</option><option>No deduction</option></select></div>
+                </div>
+                <div class="faculty-field" style="margin-top:12px;">
+                    <label for="hr-policy-remarks">Admin Remarks</label>
+                    <textarea id="hr-policy-remarks" class="faculty-textarea hr-policy-input" placeholder="Reason for custom rule, management approval note, or payroll instruction"></textarea>
+                </div>
+            </div>
+            <div class="faculty-hr-setup-section" data-hr-section="preview">
+                <div class="faculty-grid four faculty-hr-preview-grid" id="hr-preview-grid"></div>
+                <div class="faculty-list" id="hr-preview-notes"></div>
+            </div>
+        </section>
+        </div>
+
+        <div class="faculty-hrm-panel" data-hrm-panel="monthly" hidden>
+        <section class="faculty-card faculty-monthly-hr-card" id="monthly-hr-summary">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Monthly HR Summary</h3>
+                    <p>Review attendance, leave, late coming, missing punches, and LOP impact before payroll.</p>
+                </div>
+                <div class="faculty-inline-actions">
+                    <button class="faculty-button secondary erp-action-load" id="hr-summary-refresh-btn" type="button"><i class="ph ph-arrows-clockwise"></i> Load Summary</button>
+                </div>
+            </div>
+            <div class="faculty-hr-setup-top">
+                <div class="faculty-field">
+                    <label for="hr-summary-month">Month</label>
+                    <input id="hr-summary-month" class="faculty-input" type="month">
+                </div>
+                <div class="faculty-field">
+                    <label for="hr-summary-faculty">Faculty</label>
+                    <select id="hr-summary-faculty" class="faculty-select"><option value="">All Faculty</option></select>
+                </div>
+                <div class="faculty-field">
+                    <label for="hr-summary-view">Show</label>
+                    <select id="hr-summary-view" class="faculty-select">
+                        <option value="all">All Records</option>
+                        <option value="issues">Only Issues</option>
+                    </select>
+                </div>
+            </div>
+            <div class="faculty-grid four faculty-hr-preview-grid" id="hr-summary-kpis"></div>
+            <div class="faculty-grid two" style="margin-top:14px;">
+                <div class="faculty-list" id="hr-summary-issues"></div>
+                <div class="faculty-list" id="hr-summary-guidance"></div>
+            </div>
+            <div class="faculty-table-wrap" style="margin-top:14px;">
+                <table class="faculty-table">
+                    <thead>
+                        <tr>
+                            <th>Faculty</th>
+                            <th>Policy</th>
+                            <th>Present / Work</th>
+                            <th>Leaves</th>
+                            <th>Late</th>
+                            <th>Missing</th>
+                            <th>LOP</th>
+                            <th>Deduction</th>
+                            <th>Issues</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hr-summary-body"></tbody>
+                </table>
+            </div>
+        </section>
+        </div>
+
+        <div class="faculty-hrm-panel active" data-hrm-panel="overview">
+        <section class="faculty-grid kpis faculty-hrm-kpis">
+            <div class="faculty-kpi"><p>Active Faculty</p><h3 id="kpi-active-faculty">0</h3><small id="kpi-active-note">Master strength</small></div>
+            <div class="faculty-kpi"><p>Present Today</p><h3 id="kpi-present-today">0</h3><small id="kpi-present-note">Attendance marked</small></div>
+            <div class="faculty-kpi"><p>Leave Today</p><h3 id="kpi-leave-today">0</h3><small id="kpi-leave-note">Approved/holiday</small></div>
+            <div class="faculty-kpi"><p>Pending Leave</p><h3 id="kpi-pending-leave">0</h3><small id="kpi-pending-note">Needs decision</small></div>
+        </section>
+
+        <section class="faculty-grid three faculty-hrm-module-grid" id="module-grid"></section>
+
+        <section class="faculty-grid three compact-grid" style="margin-top:18px;">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Data Quality Audit</h3><p>Missing master data and duplicate-risk checks.</p></div></div>
+                <div id="data-quality-list" class="faculty-list"></div>
+            </div>
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Department Analytics</h3><p>Faculty strength by department and teaching type.</p></div></div>
+                <div id="department-analytics" class="faculty-hrm-bars"></div>
+            </div>
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Face Sync Health</h3><p>Android facial attendance records, templates, and devices.</p></div></div>
+                <div id="face-sync-health" class="faculty-list"></div>
+            </div>
+        </section>
+        </div>
+
+        <div class="faculty-hrm-panel" data-hrm-panel="operations" hidden>
+        <section class="faculty-grid two" style="margin-top:18px;">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>HR Workflow Board</h3>
+                        <p>Manual and system-driven tasks for onboarding, documents, payroll, attendance, and compliance.</p>
+                    </div>
+                    <span class="faculty-pill pending" id="workflow-open-count">0 open</span>
+                </div>
+                <form id="workflow-task-form" class="faculty-form-grid three">
+                    <div class="faculty-field">
+                        <label for="workflow-task-title">Task</label>
+                        <input id="workflow-task-title" class="faculty-input" type="text" placeholder="Example: Verify degree certificate" required>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="workflow-task-faculty">Faculty</label>
+                        <select id="workflow-task-faculty" class="faculty-select"><option value="">General Task</option></select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="workflow-task-type">Type</label>
+                        <select id="workflow-task-type" class="faculty-select"></select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="workflow-task-priority">Priority</label>
+                        <select id="workflow-task-priority" class="faculty-select"></select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="workflow-task-due">Due Date</label>
+                        <input id="workflow-task-due" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="workflow-task-owner">Owner</label>
+                        <input id="workflow-task-owner" class="faculty-input" type="text" placeholder="HR/Admin">
+                    </div>
+                    <div class="faculty-field" style="grid-column:1 / -1;">
+                        <label for="workflow-task-notes">Notes</label>
+                        <textarea id="workflow-task-notes" class="faculty-textarea" placeholder="Internal follow-up notes"></textarea>
+                    </div>
+                    <div class="faculty-inline-actions" style="grid-column:1 / -1;">
+                        <button class="faculty-button primary" type="submit"><i class="ph ph-plus-circle"></i> Add Task</button>
+                        <button class="faculty-button secondary" id="workflow-refresh-btn" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh Board</button>
+                    </div>
+                </form>
+                <div id="workflow-task-list" class="faculty-list" style="margin-top:16px;"></div>
+            </div>
+
+            <div class="faculty-table-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>System Work Queues</h3>
+                        <p>Approval, document, payroll, and HR service lanes.</p>
+                    </div>
+                </div>
+                <div id="workflow-queue-list" class="faculty-list"></div>
+                <div id="workflow-export-actions" class="faculty-hrm-quick-actions"></div>
+            </div>
+        </section>
+
+        <section class="faculty-grid three" style="margin-top:18px;">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Leave Approval Desk</h3><p>Quick decisions for pending leave requests.</p></div></div>
+                <div id="workflow-leave-approvals" class="faculty-list"></div>
+            </div>
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Payroll Cycle Readiness</h3><p>Salary slips generated vs active faculty for the current month.</p></div></div>
+                <div id="workflow-payroll-readiness" class="faculty-list"></div>
+            </div>
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Self-Service & Review</h3><p>Documents, faculty requests, and follow-ups needing HR review.</p></div></div>
+                <div id="workflow-self-service" class="faculty-list"></div>
+            </div>
+        </section>
+        </div>
+
+        <div class="faculty-hrm-panel" data-hrm-panel="finder" hidden>
+        <section class="faculty-grid two" style="margin-top:18px;">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Document Expiry & Certificate Alerts</h3><p>Vault documents needing attention across all faculty.</p></div><a class="faculty-button secondary" href="FacultyDocumentVault.html">Open Vault</a></div>
+                <div id="document-alert-list" class="faculty-list"></div>
+            </div>
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Duplicate Risk Audit</h3><p>Mobile, email, Aadhaar, PAN, bank, and biometric ID collisions.</p></div></div>
+                <div id="duplicate-audit-list" class="faculty-list"></div>
+            </div>
+        </section>
+        </div>
+
+        <div class="faculty-hrm-panel" data-hrm-panel="today" hidden>
+        <section class="faculty-grid two">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Attendance Pulse</h3>
+                        <p>Today status distribution and immediate links to daily/face attendance.</p>
+                    </div>
+                    <a class="faculty-button secondary" href="FacultyAttendance.html"><i class="ph ph-arrow-square-out"></i> Open</a>
+                </div>
+                <div id="attendance-bars" class="faculty-hrm-bars"></div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead><tr><th>Faculty</th><th>Status</th><th>First</th><th>Last</th></tr></thead>
+                        <tbody id="today-attendance-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="faculty-table-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Leave Queue</h3>
+                        <p>Latest faculty leave applications and pending approvals.</p>
+                    </div>
+                    <a class="faculty-button secondary" href="FacultyLeaves.html"><i class="ph ph-arrow-square-out"></i> Open</a>
+                </div>
+                <div id="leave-summary-strip" class="faculty-hrm-summary-strip"></div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead><tr><th>Faculty</th><th>Type</th><th>Dates</th><th>Status</th></tr></thead>
+                        <tbody id="leave-apps-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        </div>
+
+        <div class="faculty-hrm-panel" data-hrm-panel="finder" hidden>
+        <section class="faculty-grid two" style="margin-top:18px;">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Faculty Finder</h3>
+                        <p>Filtered faculty list with quick route to 360 profile and master record.</p>
+                    </div>
+                    <span class="faculty-pill active" id="faculty-finder-count">0 shown</span>
+                </div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Action</th></tr></thead>
+                        <tbody id="faculty-finder-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="faculty-table-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>HR Attention Queue</h3>
+                        <p>High-level follow-up items from the faculty HR system.</p>
+                    </div>
+                </div>
+                <div id="hr-attention-list" class="faculty-list"></div>
+            </div>
+        </section>
+        </div>
+
+        <div class="faculty-hrm-panel" data-hrm-panel="planning" hidden>
+        <section class="faculty-grid three" style="margin-top:18px;">
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Upcoming Faculty Holidays</h3><p>Planning preview from leave and holiday setup.</p></div></div>
+                <div id="holiday-list" class="faculty-list"></div>
+            </div>
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Quick Actions</h3><p>Common HRM tasks in one touch.</p></div></div>
+                <div id="quick-actions" class="faculty-hrm-quick-actions"></div>
+            </div>
+        </section>
+        </div>
+        </div>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FacultyHRM.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

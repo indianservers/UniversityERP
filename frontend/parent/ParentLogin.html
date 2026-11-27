@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="same-origin" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="../parent-app.webmanifest" />
+    <link rel="icon" href="../public/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../public/favicon.svg" />
+    <title>Parent Login - AI Institute ERP</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../common/common.css" />
+
+  <link rel="stylesheet" href="../mobile-ready.css">
+    <link rel="stylesheet" href="ParentLogin.css">
+</head>
+<body class="parent-signin">
+<main class="parent-shell">
+    <section class="parent-intro" aria-labelledby="parent-welcome">
+        <a class="parent-brand" href="../client-pages/index.html"><span class="parent-brand-mark" aria-hidden="true">B</span> BestSchool <small>Parent portal</small></a>
+        <p class="parent-eyebrow">A closer connection to school</p>
+        <h2 id="parent-welcome">Their school day.<br>Your peace of mind.</h2>
+        <p>Stay connected to your child’s attendance, learning, fees, and school updates in one place.</p>
+        <ul class="parent-benefits"><li>See attendance and learning updates</li><li>Review fees and school notices</li><li>Keep your family’s school information together</li></ul>
+        <p class="parent-privacy">Your school provides access. Your account stays private.</p>
+    </section>
+    <section class="login-box" aria-labelledby="parent-login-title">
+        <div class="login-head">
+            <div><p class="parent-eyebrow">Welcome back</p><h1 id="parent-login-title">Parent sign in</h1></div>
+            <button type="button" class="parent-install-btn" id="parentInstallBtn" aria-label="Install parent app">
+                <span>Install</span><i class="ph ph-download-simple"></i>
+            </button>
+        </div>
+        <p class="login-description">Use the mobile number and password registered with your school.</p>
+        <div class="parent-install-help" id="parentInstallHelp"></div>
+        <div class="school-context">
+            <label for="p_school_code">School code</label>
+            <input id="p_school_code" form="parentLoginForm" disabled required autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="p_school_name_text">
+            <small id="p_school_name_text" aria-live="polite">Use the code provided by your school.</small>
+        </div>
+        <details class="announcement-ticker" hidden>
+            <summary>School announcements</summary>
+            <div class="ticker-track" id="parentLoginTicker"></div>
+        </details>
+        <form id="parentLoginForm">
+            <p id="parent-login-error" role="alert" hidden></p>
+            <div class="form-row"><label for="p_username">Mobile number</label><input type="tel" id="p_username" required autocomplete="username" inputmode="numeric" placeholder="Registered mobile number"></div>
+            <div class="form-row"><label for="p_password">Password</label><div class="password-field"><input type="password" id="p_password" required autocomplete="current-password" placeholder="Enter your password"><button type="button" id="passwordVisibility" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+            <div class="form-options">
+                <label class="remember-device"><input type="checkbox" id="p_remember_device"> Remember this device</label>
+                <button type="button" class="link-btn" id="forgotPasswordLink" disabled aria-controls="forgotPasswordPanel" aria-expanded="false">Forgot password?</button>
+            </div>
+            <button type="submit" class="btn-primary" id="p_login_btn" disabled>Sign in to parent portal</button>
+        </form>
+        <form class="forgot-panel" id="forgotPasswordPanel">
+            <p>Enter the mobile number or email registered with the school. A secure reset link will be sent if the account exists.</p>
+            <div class="forgot-actions">
+                <label class="recovery-label" for="forgotIdentifier">Registered mobile or email</label><input type="text" id="forgotIdentifier" autocomplete="username" placeholder="Mobile or email" required>
+                <button type="submit" id="forgotSubmit">Send reset link</button>
+            </div>
+            <div class="forgot-status" id="forgotStatus" role="status" aria-live="polite"></div>
+        </form>
+        <form class="reset-panel" id="resetPasswordPanel">
+            <p>Set a new parent portal password for this account.</p>
+            <div class="forgot-actions">
+                <label class="recovery-label" for="resetNewPassword">New password</label><input type="password" id="resetNewPassword" autocomplete="new-password" placeholder="New password" required minlength="6">
+                <button type="submit" id="resetSubmit">Set new password</button>
+            </div>
+            <div class="forgot-status" id="resetStatus" role="status" aria-live="polite"></div>
+        </form>
+        <p class="device-note">Remember this device only on a phone or computer you trust.</p>
+        <div class="helper">School staff? <a href="../Login.html">Go to staff sign in</a></div>
+    </section>
+</main>
+    <script type="module" src="./ParentLogin.js"></script>
+    <script type="module" src="../common/table-tools.js"></script>
+</body>
+</html>
+
+

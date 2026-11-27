@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Certificate Studio</title>
+    <link
+      rel="stylesheet"
+      href="/node_modules/@phosphor-icons/web/src/regular/style.css"
+    />
+    <link rel="stylesheet" href="CertificateStudio.css" />
+      <link rel="stylesheet" href="common/button-colors.css">
+</head>
+  <body>
+    <header class="appbar erp-page-topbar">
+      <a
+        class="app-logo"
+        href="Administration.html"
+        title="Back to administration"
+        ><i class="ph ph-certificate"></i
+      ></a>
+      <div class="wordmark">
+        Certificate Studio<small>Design once. Issue in seconds.</small>
+      </div>
+      <span class="brand-divider"></span>
+      <div class="erp-brand">
+        Local School ERP<small>by Indian Servers</small>
+      </div>
+      <div class="app-spacer"></div>
+      <span id="save-state" role="status">Ready to create</span
+      ><button data-action="undo" title="Undo (Ctrl+Z)">
+        <i class="ph ph-arrow-counter-clockwise"></i></button
+      ><button data-action="redo" title="Redo (Ctrl+Shift+Z)">
+        <i class="ph ph-arrow-clockwise"></i></button
+      ><button data-action="save" class="glass erp-action-save">
+        <i class="ph ph-floppy-disk"></i> Save template</button><button data-action="new" class="glass">
+        <i class="ph ph-plus"></i> Create template
+      </button>
+    </header>
+    <a href="HallTickets.html" class="brand-link" style="margin:8px 24px;display:inline-block">Hall Tickets ↗</a><nav class="workspace-nav" aria-label="Certificate workspace">
+      <button data-tab="templates" class="active">
+        <i class="ph ph-squares-four"></i> Templates</button
+      ><button data-tab="editor">
+        <i class="ph ph-pencil-simple-line"></i> Design Editor</button
+      ><button data-tab="data">
+        <i class="ph ph-database"></i> Data & Placeholders</button
+      ><button data-tab="preview">
+        <i class="ph ph-play"></i> Preview & Issue</button
+      ><span class="app-spacer"></span
+      ><span class="school-name" id="school-label">School workspace</span>
+    </nav>
+    <main id="templates-view" class="library-layout">
+      <aside class="library-nav">
+        <span class="eyebrow">YOUR WORKSPACE</span
+        ><button data-collection="all" class="active">
+          <i class="ph ph-stack"></i> All templates</button
+        ><button data-collection="mine">
+          <i class="ph ph-folder-simple"></i> My templates</button
+        ><button data-collection="library">
+          <i class="ph ph-bank"></i> School library</button
+        ><button data-collection="recent">
+          <i class="ph ph-clock-counter-clockwise"></i> Recently used</button
+        ><button data-collection="favorites">
+          <i class="ph ph-heart"></i> Favorites
+        </button>
+        <div class="side-divider"></div>
+        <button data-collection="archived">
+          <i class="ph ph-archive"></i> Archived</button
+        ><button data-collection="trash">
+          <i class="ph ph-trash"></i> Trash
+        </button>
+        <div class="sidebar-note">
+          <i class="ph ph-sparkle"></i
+          ><strong>A little recognition.<br />A lasting impression.</strong>
+          <p>Make every milestone feel special.</p>
+        </div>
+        <a href="TransferCertificate.html" class="legacy-link"
+          >Transfer certificate records ↗</a
+        >
+      </aside>
+      <section class="library-content">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">DESIGNED FOR EVERY MILESTONE</span>
+            <h1>Your next certificate starts here.</h1>
+            <p>
+              Thoughtful templates. Your school’s identity. Ready in minutes.
+            </p>
+          </div>
+          <button class="outline" data-action="import">
+            <i class="ph ph-upload-simple"></i> Import design
+          </button>
+        </div>
+        <a
+          id="branding-notice"
+          class="branding-notice"
+          href="SetUpSchoolDetails.html"
+          hidden
+        ></a>
+        <div id="categories" class="category-row"></div>
+        <div class="library-filters">
+          <label class="search-box"
+            ><i class="ph ph-magnifying-glass"></i
+            ><input
+              id="template-search"
+              placeholder="Search templates by name or type…"
+              aria-label="Search templates" /></label
+          ><select id="style-filter" aria-label="Filter template style">
+            <option value="">All styles</option></select
+          ><select id="orientation-filter" aria-label="Filter orientation">
+            <option value="">All orientations</option>
+            <option value="landscape">Horizontal · landscape</option>
+            <option value="portrait">Vertical · portrait</option></select
+          ><span id="template-count"></span>
+        </div>
+        <div id="template-grid" class="template-grid"></div>
+        <p id="library-status" role="status"></p>
+      </section>
+      <aside class="library-details">
+        <section class="info-card getting-started">
+          <div class="card-title">
+            <i class="ph ph-rocket-launch"></i>
+            <h2>Beautiful certificates,<br />in three simple steps.</h2>
+          </div>
+          <ol>
+            <li>
+              <strong>Choose your starting point</strong>
+              <p>
+                Pick a design from the library, or start with a blank canvas.
+              </p>
+            </li>
+            <li>
+              <strong>Make it your own</strong>
+              <p>
+                Add your school identity, fine-tune the wording, and place your
+                fields.
+              </p>
+            </li>
+            <li>
+              <strong>Preview. Check. Issue.</strong>
+              <p>
+                Connect student records and review every detail before issuing.
+              </p>
+            </li>
+          </ol>
+          <span class="tip"
+            ><i class="ph ph-lightbulb"></i> Your changes stay with you across
+            tabs.</span
+          >
+        </section>
+        <section class="info-card">
+          <div class="card-title">
+            <i class="ph ph-stack"></i>
+            <h2>School brand kit</h2>
+          </div>
+          <p class="muted">A consistent identity on every certificate.</p>
+          <div id="brand-identity" class="brand-identity"></div>
+          <h3>Signature palette</h3>
+          <div class="swatches">
+            <span style="--swatch: #14254d"></span
+            ><span style="--swatch: #c69c42"></span
+            ><span style="--swatch: #157057"></span
+            ><span style="--swatch: #7946e8"></span>
+          </div>
+          <p class="muted">
+            Add your logo, signature, and seal through Uploads in the editor.
+          </p>
+          <a href="SetUpSchoolDetails.html" class="brand-link"
+            >Manage school identity <i class="ph ph-arrow-up-right"></i
+          ></a>
+        </section>
+        <div class="library-footnote">
+          <i class="ph ph-shield-check"></i> Designed for your school. Built for
+          print.
+        </div>
+      </aside>
+    </main>
+    <main id="editor-view" class="editor-layout" hidden>
+      <div class="formatbar">
+        <input
+          id="document-name"
+          aria-label="Template name"
+          value="Untitled certificate"
+        /><select id="font-family" aria-label="Font family">
+          <option>Georgia</option>
+          <option>Inter</option>
+          <option>Arial</option>
+          <option>Times New Roman</option>
+          <option>Verdana</option></select
+        ><input
+          id="font-size"
+          aria-label="Font size"
+          type="number"
+          value="24"
+          min="8"
+          max="180"
+        /><button data-action="bold" title="Bold"><b>B</b></button
+        ><button data-action="italic" title="Italic"><i>I</i></button
+        ><button data-action="underline" title="Underline"><u>U</u></button
+        ><input
+          id="fill-color"
+          type="color"
+          value="#14254d"
+          aria-label="Text or shape color"
+        /><span class="divider"></span
+        ><button data-action="align-left" title="Align left">
+          <i class="ph ph-text-align-left"></i></button
+        ><button data-action="align-center" title="Align text center">
+          <i class="ph ph-text-align-center"></i></button
+        ><button data-action="align-right" title="Align right">
+          <i class="ph ph-text-align-right"></i></button
+        ><span class="divider"></span
+        ><button data-action="duplicate" title="Duplicate selection">
+          <i class="ph ph-copy"></i></button
+        ><button data-action="delete" title="Delete selection">
+          <i class="ph ph-trash"></i></button
+        ><span class="app-spacer"></span
+        ><button data-action="properties" title="Toggle properties panel">
+          <i class="ph ph-sidebar-simple"></i></button
+        ><button data-action="focus" title="Toggle focus mode">
+          <i class="ph ph-corners-out"></i>
+        </button>
+      </div>
+      <aside class="tool-rail" id="tool-rail"></aside>
+      <aside id="tool-panel" class="tool-panel"></aside>
+      <section class="canvas-workspace">
+        <div class="ruler">
+          0　 1　 2　 3　 4　 5　 6　 7　 8　 9　
+          10　11　12　13　14　15　16　17　18　19　20　21　22　23　24　25　26　27　28　29
+        </div>
+        <div id="canvas-scroll">
+          <div id="canvas-frame"><canvas id="design-canvas"></canvas></div>
+        </div>
+        <footer class="canvas-footer">
+          <select id="page-select" aria-label="Current page"></select
+          ><button data-action="add-page">
+            <i class="ph ph-plus"></i> Add page</button
+          ><button data-action="duplicate-page" title="Duplicate page">
+            <i class="ph ph-copy"></i></button
+          ><button data-action="delete-page" title="Delete page">
+            <i class="ph ph-trash"></i></button
+          ><span class="app-spacer"></span
+          ><button data-action="fit">Fit page</button
+          ><button data-action="zoom-out" aria-label="Zoom out">−</button
+          ><span id="zoom-label">75%</span
+          ><button data-action="zoom-in" aria-label="Zoom in">+</button>
+        </footer>
+      </section>
+      <aside class="properties">
+        <div class="property-tabs">
+          <button data-panel="style" class="active">Style</button
+          ><button data-panel="layers">Layers</button
+          ><button data-panel="page">Page</button>
+        </div>
+        <div id="properties-content"></div>
+        <section class="assistant">
+          <h3>
+            <i class="ph ph-sparkle"></i> Certificate wording
+            <span>PRESETS</span>
+          </h3>
+          <p>
+            Reusable certificate wording. Review it before adding it to your
+            design.
+          </p>
+          <select id="wording-type">
+            <option>Study</option>
+            <option>Conduct</option>
+            <option>Bonafide</option>
+            <option>Achievement</option></select
+          ><button data-action="wording" class="outline">
+            Review suggested wording
+          </button>
+          <div id="wording-proposal"></div>
+        </section>
+      </aside>
+    </main>
+    <main id="data-view" class="data-layout" hidden>
+      <section class="info-card">
+        <span class="eyebrow">CONNECTED TO YOUR DESIGN</span>
+        <h1>Data & placeholders</h1>
+        <p class="muted">
+          Insert a field into any text box. Student values are merged as plain
+          text at preview time.
+        </p>
+        <input
+          id="field-search"
+          placeholder="Search fields…"
+          aria-label="Search fields"
+        />
+        <div id="field-library"></div>
+      </section>
+      <section class="info-card">
+        <h2>Document validation</h2>
+        <div id="field-validation"></div>
+        <h3>Existing student records</h3>
+        <p>
+          Student information comes from your existing school database. Correct
+          missing information in the student workspace.
+        </p>
+        <a class="outline" href="BrowserStudents.html"
+          >Open student records ↗</a
+        >
+        <h3>Compatibility</h3>
+        <p>
+          Existing placeholder names and legacy certificate HTML are retained.
+          New canvas designs use a versioned document stored with the existing
+          template.
+        </p>
+      </section>
+    </main>
+    <main id="preview-view" class="preview-layout" hidden>
+      <section class="recipients info-card">
+        <h2><i class="ph ph-users"></i> Select recipients</h2>
+        <div class="recipient-filters">
+          <input
+            id="student-search"
+            placeholder="Name or admission number"
+            aria-label="Search students"
+          /><select id="student-class" aria-label="Class" disabled>
+            <option value="">Loading classes…</option></select
+          ><select id="student-section" aria-label="Section" disabled>
+            <option value="">Loading sections…</option></select
+          ><button data-action="load-students" class="primary erp-action-load">
+            Load class & preview
+          </button>
+        </div>
+        <div class="batch-selection-actions">
+          <button data-bulk="select-ready">Select ready</button
+          ><button data-bulk="select-all">Select all</button
+          ><button data-bulk="clear">Clear</button>
+        </div>
+        <label class="check-row"
+          ><input type="checkbox" id="select-all" /> Select all loaded
+          students</label
+        >
+        <div id="recipient-list">
+          <p class="muted">Search your school’s student records to begin.</p>
+        </div>
+        <div id="validation-summary"></div>
+        <p id="batch-load-status" class="muted" role="status"></p>
+        <button
+          data-action="load-more-students"
+          id="load-more-students"
+          class="outline erp-action-load"
+          hidden
+        >
+          Load more students
+        </button>
+      </section>
+      <section class="preview-center">
+        <div class="preview-toolbar">
+          <div class="batch-view-toggle" role="group" aria-label="Preview view">
+            <button data-bulk="overview" class="active" aria-pressed="true">
+              <i class="ph ph-squares-four"></i>Batch overview</button
+            ><button data-bulk="focus" aria-pressed="false">
+              <i class="ph ph-scan"></i>Focus view
+            </button>
+          </div>
+          <span class="app-spacer"></span
+          ><button
+            data-action="previous-student"
+            aria-label="Previous recipient"
+          >
+            ←</button
+          ><span id="recipient-position">No recipient</span
+          ><button data-action="next-student" aria-label="Next recipient">
+            →
+          </button>
+        </div>
+        <div id="batch-preview-controls"></div>
+        <div
+          id="batch-preview-grid"
+          class="batch-preview-grid"
+          aria-label="Batch certificate previews"
+        ></div>
+        <div id="batch-preview-pagination"></div>
+        <div class="preview-paper" id="focus-preview">
+          <div id="focus-preview-caption"></div>
+          <p id="preview-render-status" role="status"></p>
+          <div id="focus-image-stage"><img id="certificate-preview" alt="Certificate preview" /></div>
+        </div>
+        <div id="batch-preview-actions">
+          <button data-action="export-selected" class="outline">
+            <i class="ph ph-file-pdf"></i>Download selected previews</button
+          ><button data-action="print-selected" class="outline">
+            <i class="ph ph-printer"></i>Print selected previews</button
+          ><small>Previews do not issue certificates.</small>
+        </div>
+        <span class="paper-label">A4 · Actual design preview</span>
+      </section>
+      <aside class="issue-settings info-card">
+        <h2><i class="ph ph-gear"></i> Issue settings</h2>
+        <label>Certificate type<select id="issue-type" disabled title="Certificate type follows the active template"></select></label
+        ><label>Issue date<input id="issue-date" type="date" /></label
+        ><label
+          >Academic year<input
+            id="academic-year"
+            placeholder="2026–27" /></label
+        ><label id="conduct-label" hidden
+          >Recorded / authorized conduct<select id="conduct">
+            <option value="">Select or use recorded conduct</option>
+            <option>Good</option>
+            <option>Very good</option>
+            <option>Satisfactory</option>
+            <option>Excellent</option>
+          </select></label
+        ><label id="reason-label" hidden
+          >Reason for leaving<input
+            id="reason-for-leaving"
+            placeholder="Enter authorized reason" /></label
+        ><label
+          >Purpose (optional)<input
+            id="purpose"
+            placeholder="Purpose, if applicable" /></label
+        ><label>Place of issue (optional)<input id="place-of-issue" /></label
+        ><label
+          >Authorized signatory<input id="signatory" value="Principal"
+        /></label>
+        <hr />
+        <h2><i class="ph ph-printer"></i> Export & print</h2>
+        <label
+          >Preview export format<select id="export-format">
+            <option value="pdf">PDF · Print ready</option>
+            <option value="png">PNG · Image</option>
+          </select></label
+        ><label
+          >Print / PDF layout<select id="output-layout">
+            <option value="full">Full A4 · one per sheet</option>
+            <option value="half">Half A4 · top / left half</option>
+            <option value="two-up">Two certificates on one A4</option>
+            <option value="duplicate">Original + duplicate on A4</option>
+          </select></label
+        >
+        <label
+          >Paper orientation<select id="output-orientation">
+            <option value="auto">Automatic</option>
+            <option value="portrait">A4 portrait</option>
+            <option value="landscape">A4 landscape</option>
+          </select></label
+        >
+        <label
+          >Color mode<select id="output-color">
+            <option value="color">Color · original design</option>
+            <option value="bw">Black & white</option>
+          </select></label
+        >
+        <label
+          >Safe margins<select id="output-margin">
+            <option value="5">5 mm</option>
+            <option value="3">3 mm · Fee Receipt style</option>
+            <option value="10">10 mm</option>
+          </select></label
+        >
+        <p id="output-layout-note" class="muted">
+          A4 output fits the complete design inside safe margins without
+          stretching. Color is preserved in PDF and print.
+        </p>
+        <label class="check-row"
+          ><input id="skip-incomplete" type="checkbox" checked /> Skip
+          incomplete records</label
+        >
+        <p class="muted">
+          Numbers are assigned by the existing issuance service. Transfer
+          certificates use their dedicated workflow.
+        </p>
+        <button data-action="export" class="outline">Download preview</button
+        ><button data-action="print" class="outline">Print preview</button
+        ><button
+          data-action="issue"
+          class="primary"
+          id="issue-button"
+          aria-describedby="issue-readiness"
+        >
+          Generate certificates
+        </button>
+        <div
+          id="issue-readiness"
+          class="issue-readiness"
+          role="status"
+          aria-live="polite"
+        ></div>
+        <a href="TransferCertificate.html" class="brand-link"
+          >Transfer issuance & history ↗</a
+        ><button data-action="history" class="outline">
+          Issue history & reprint
+        </button>
+        <button
+          data-action="export-batch"
+          class="outline"
+          id="export-batch"
+          disabled
+        >
+          Download generated PDF</button
+        ><button
+          data-action="print-batch"
+          class="outline"
+          id="print-batch"
+          disabled
+        >
+          Print generated batch
+        </button>
+
+        <div id="issue-progress" role="status" aria-live="polite"></div>
+      </aside>
+    </main>
+    <dialog id="history-dialog">
+      <div class="section-heading">
+        <h2>Issued certificates</h2>
+        <button data-action="close-history" aria-label="Close history">
+          ×
+        </button>
+      </div>
+      <div id="history-list"></div>
+    </dialog>
+    <input
+      type="file"
+      id="asset-upload"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+    /><input type="file" id="design-import" accept="application/json" hidden />
+    <div id="toast" role="status"></div>
+    <script type="module" src="CertificateTemplates.js"></script>
+  </body>
+</html>

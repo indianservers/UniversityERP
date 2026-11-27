@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="CampusOperations.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="logo-area">
+            <i class="ph ph-identification-badge" style="font-size:1.8rem;color:#b45309;"></i>
+            <div>
+                <h2>Visitor Management</h2>
+                <p class="ops-subtle">Manage expected visitors, gate check-in, and who they came to meet.</p>
+            </div>
+        </div>
+        <div class="actions">
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+            <a href="index.html" class="nav-link"><i class="ph ph-house"></i> Home</a>
+        </div>
+    </header>
+
+    <main class="ops-shell">
+        <section class="ops-hero">
+            <div>
+                <p class="ops-eyebrow">Front Desk Control</p>
+                <h1>Register walk-ins, parents, vendors, and meeting visitors</h1>
+                <p class="ops-copy">Track who arrived, who they came to meet, their identity details, and whether they are expected, inside, or exited.</p>
+            </div>
+            <div class="ops-hero-grid">
+                <article class="ops-metric"><span>Total Visitors</span><strong id="visitor-total">0</strong></article>
+                <article class="ops-metric"><span>Today</span><strong id="visitor-today">0</strong></article>
+                <article class="ops-metric"><span>Inside Campus</span><strong id="visitor-inside">0</strong></article>
+                <article class="ops-metric"><span>Expected</span><strong id="visitor-expected">0</strong></article>
+            </div>
+        </section>
+
+        <section class="ops-grid">
+            <article class="ops-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-notebook"></i> Visitor Entry</h3>
+                        <p>Create or edit a visitor log record.</p>
+                    </div>
+                    <span class="ops-pill" id="visitor-form-status">New entry</span>
+                </div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="visitor-name">Visitor Name</label><input id="visitor-name" class="ops-input" type="text" placeholder="Visitor name"></div>
+                    <div class="ops-field"><label for="visitor-mobile">Mobile Number</label><input id="visitor-mobile" class="ops-input" type="text" placeholder="Phone number"></div>
+                    <div class="ops-field"><label for="visitor-date">Visit Date</label><input id="visitor-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="visitor-status">Status</label><select id="visitor-status" class="ops-select"><option value="expected">Expected</option><option value="inside">Inside</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+                    <div class="ops-field"><label for="visitor-in-time">In Time</label><input id="visitor-in-time" class="ops-input" type="time"></div>
+                    <div class="ops-field"><label for="visitor-out-time">Out Time</label><input id="visitor-out-time" class="ops-input" type="time"></div>
+                    <div class="ops-field"><label for="visitor-purpose">Purpose</label><input id="visitor-purpose" class="ops-input" type="text" placeholder="Admission enquiry / vendor / parent"></div>
+                    <div class="ops-field"><label for="visitor-meet">Person To Meet</label><input id="visitor-meet" class="ops-input" type="text" placeholder="Principal / class teacher"></div>
+                    <div class="ops-field"><label for="visitor-department">Department</label><input id="visitor-department" class="ops-input" type="text" placeholder="Admin / Accounts / Hostel"></div>
+                    <div class="ops-field"><label for="visitor-id-type">ID Type</label><input id="visitor-id-type" class="ops-input" type="text" placeholder="Aadhaar / PAN / Office ID"></div>
+                    <div class="ops-field"><label for="visitor-id-number">ID Number</label><input id="visitor-id-number" class="ops-input" type="text" placeholder="Document number"></div>
+                    <div class="ops-field"><label for="visitor-vehicle">Vehicle Number</label><input id="visitor-vehicle" class="ops-input" type="text" placeholder="Vehicle number"></div>
+                    <div class="ops-field"><label for="visitor-badge">Badge Number</label><input id="visitor-badge" class="ops-input" type="text" placeholder="Gate pass / badge"></div>
+                    <div class="ops-field span-4"><label for="visitor-notes">Notes</label><textarea id="visitor-notes" class="ops-textarea" placeholder="Remarks, security notes, escort details"></textarea></div>
+                </div>
+                <div class="ops-actions">
+                    <button class="btn btn-primary erp-action-save" id="visitor-save-btn"><i class="ph ph-floppy-disk"></i> Save Visitor</button>
+                    <button class="btn btn-secondary" id="visitor-reset-btn" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+                    <button class="btn btn-secondary" id="visitor-gate-pass-btn" type="button"><i class="ph ph-identification-card"></i> Print Gate Pass</button>
+                </div>
+            </article>
+
+            <article class="ops-sidebar-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-shield-checkered"></i> Desk Notes</h3>
+                        <p>Suggested operating flow for reception and gate staff.</p>
+                    </div>
+                </div>
+                <div class="ops-list">
+                    <div class="ops-list-item"><h4>Expected</h4><p>Pre-register parents, vendors, or guests before they arrive.</p></div>
+                    <div class="ops-list-item"><h4>Inside</h4><p>Mark entry time and issue a badge once identity is confirmed.</p></div>
+                    <div class="ops-list-item"><h4>Completed</h4><p>Close the visit when the guest exits and capture out time.</p></div>
+                    <div class="ops-list-item"><h4>Cancelled</h4><p>Keep a trace when a scheduled visitor does not arrive.</p></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="ops-card">
+            <div class="ops-card-head">
+                <div>
+                    <h3><i class="ph ph-identification-card"></i> Visitor Gate Pass</h3>
+                    <p>Generate and print a clean gate pass for the selected or newly saved visitor record.</p>
+                </div>
+                <span class="ops-pill" id="visitor-gate-pass-status">No visitor selected</span>
+            </div>
+            <div class="visitor-gatepass-toolbar">
+                <button class="btn btn-secondary" id="visitor-gate-pass-fill-current" type="button"><i class="ph ph-arrow-circle-down"></i> Use Current Form</button>
+                <button class="btn btn-primary" id="visitor-gate-pass-print" type="button"><i class="ph ph-printer"></i> Print Gate Pass</button>
+            </div>
+            <div class="visitor-gatepass-sheet" id="visitor-gate-pass-sheet">
+                <div class="visitor-gatepass-head">
+                    <div>
+                        <p class="visitor-gatepass-kicker">Institute Visitor Pass</p>
+                        <h2 id="gatepass-visitor-name">Visitor Name</h2>
+                        <div class="visitor-gatepass-meta">
+                            <span id="gatepass-badge">Badge: --</span>
+                            <span id="gatepass-status">Status: --</span>
+                        </div>
+                    </div>
+                    <div class="visitor-gatepass-mark">
+                        <strong>GATE PASS</strong>
+                        <small id="gatepass-date">Date: --</small>
+                    </div>
+                </div>
+
+                <div class="visitor-gatepass-grid">
+                    <div class="visitor-gatepass-cell"><label>Mobile</label><strong id="gatepass-mobile">--</strong></div>
+                    <div class="visitor-gatepass-cell"><label>Purpose</label><strong id="gatepass-purpose">--</strong></div>
+                    <div class="visitor-gatepass-cell"><label>Person To Meet</label><strong id="gatepass-host">--</strong></div>
+                    <div class="visitor-gatepass-cell"><label>Department</label><strong id="gatepass-department">--</strong></div>
+                    <div class="visitor-gatepass-cell"><label>In Time</label><strong id="gatepass-in-time">--</strong></div>
+                    <div class="visitor-gatepass-cell"><label>Out Time</label><strong id="gatepass-out-time">--</strong></div>
+                    <div class="visitor-gatepass-cell"><label>ID Proof</label><strong id="gatepass-id-proof">--</strong></div>
+                    <div class="visitor-gatepass-cell"><label>Vehicle</label><strong id="gatepass-vehicle">--</strong></div>
+                </div>
+
+                <div class="visitor-gatepass-notes">
+                    <label>Security Notes</label>
+                    <p id="gatepass-notes">Carry this pass while inside campus and return it at the gate during exit.</p>
+                </div>
+
+                <div class="visitor-gatepass-signatures">
+                    <div><span>Reception / Security</span></div>
+                    <div><span>Visitor Signature</span></div>
+                    <div><span>Host Approval</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ops-card">
+            <div class="ops-card-head">
+                <div>
+                    <h3><i class="ph ph-gate"></i> Visitor Register</h3>
+                    <p>Filter entries by name, status, or date.</p>
+                </div>
+                <div class="ops-filter-row">
+                    <input id="visitor-search" class="ops-input" type="text" placeholder="Search visitor / purpose / host">
+                    <select id="visitor-filter-status" class="ops-select"><option value="">All Status</option><option value="expected">Expected</option><option value="inside">Inside</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+                    <input id="visitor-filter-date" class="ops-input" type="date">
+                    <button class="btn btn-secondary" id="visitor-refresh-btn"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="ops-table-wrap">
+                <table class="ops-table">
+                    <thead><tr><th>Visitor</th><th>Visit</th><th>Purpose</th><th>Host</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="visitors-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="VisitorManagement.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

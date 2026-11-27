@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance Alerts and Mentor Follow-up</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-defer-offline-warmup="true" data-college-operation="alerts">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>Attendance Alerts and Mentor Follow-up</h1><p>Review attendance warnings and record follow-up for assigned students.</p></div>
+        <a class="ca-button secondary" href="./CollegeSubjectAttendanceReport.html">Attendance report</a>
+    </header>
+    <p id="attendance-status" role="status" aria-live="polite" hidden></p>
+    <section class="ca-panel">
+        <form id="operation-filter" class="ca-fields">
+            <label>Academic year<select name="year" required></select></label>
+            <label>Curriculum<select name="curriculum" required></select></label>
+            <label>Warning margin (percentage points)<input name="margin" type="number" min="0" max="25" value="5" required></label>
+            <button class="ca-button primary">Load alerts</button>
+        </form>
+        <div id="operation-table" class="ca-table-scroll"></div>
+    </section>
+    <dialog id="operation-dialog" class="ca-panel">
+        <form method="dialog"><button class="ca-button secondary">Close</button></form>
+        <h2 id="case-heading">Mentor follow-up</h2>
+        <a id="case-summary" class="ca-button secondary" hidden>Prepare weekly parent summary</a>
+        <details>
+            <summary>Weekly attendance summary</summary>
+            <pre id="case-preview" style="white-space: pre-wrap"></pre>
+        </details>
+        <form id="mentor-form" class="ca-settings-form">
+            <label>Case status<select name="state"><option value="open">Open</option><option value="resolved">Resolved</option></select></label>
+            <label>Follow-up date<input name="follow_up" type="date"></label>
+            <label>Note<input name="note" minlength="1" maxlength="255" required></label>
+            <button class="ca-button primary">Save note</button>
+        </form>
+        <div id="mentor-history" class="ca-table-scroll"></div>
+        <p id="case-status" role="status"></p>
+    </dialog>
+</main>
+<script type="module" src="./college-operations.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+"""Tenant-scoped alumni profiles and engagement records.
+
+Alumni rows reference the existing student identifier; they do not duplicate the
+student register or create a second identity system.
+"""
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
+
+import database
+import json
+from AuthRouter import get_current_user
+
+router = APIRouter(prefix="/api/alumni", tags=["Alumni"])
+
+
+class AlumniProfile(BaseModel):
+    student_id: str = Field(min_length=1, max_length=80)
+    username: Optional[str] = Field(default=None, max_length=120)
+    graduation_year: Optional[int] = Field(default=None, ge=1900, le=2200)
+    programme: Optional[str] = Field(default=None, max_length=160)
+    employer: Optional[str] = Field(default=None, max_length=180)
+    job_title: Optional[str] = Field(default=None, max_length=160)
+    city: Optional[str] = Field(default=None, max_length=100)
+    email: Optional[str] = Field(default=None, max_length=180)
+    phone: Optional[str] = Field(default=None, max_length=40)
+    linkedin_url: Optional[str] = Field(default=None, max_length=500)
+    consent_to_contact: bool = True
+    notes: Optional[str] = Field(default=None, max_length=2000)
+
+
+class AlumniEvent(BaseModel):
+    title: str = Field(min_length=2, max_length=200)
+    event_date: str = Field(min_length=8, max_length=20)
+    location: Optional[str] = Field(default=None, max_length=200)
+    description: Optional[str] = Field(default=None, max_length=2000)
+
+
+class EventRegistration(BaseModel):
+    profile_id: int = Field(gt=0)
+    response: str = Field(default="registered", pattern="^(registered|attended|cancelled)$")
+
+
+def ensure_tables(conn):
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""CREATE TABLE IF NOT EXISTS university_alumni_profiles (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY,
+            school_id VARCHAR(80) NOT NULL,
+            student_id VARCHAR(80) NOT NULL,
+            username VARCHAR(120) DEFAULT NULL,
+            graduation_year SMALLINT DEFAULT NULL,
+            programme VARCHAR(160) DEFAULT NULL,
+            employer VARCHAR(180) DEFAULT NULL,
+            job_title VARCHAR(160) DEFAULT NULL,
+            city VARCHAR(100) DEFAULT NULL,
+            email VARCHAR(180) DEFAULT NULL,
+            phone VARCHAR(40) DEFAULT NULL,
+            linkedin_url VARCHAR(500) DEFAULT NULL,
+            consent_to_contact BOOLEAN NOT NULL DEFAULT TRUE,
+            notes VARCHAR(2000) DEFAULT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            UNIQUE KEY uq_alumni_school_student(school_id, student_id),
+            KEY idx_alumni_school_search(school_id, graduation_year, programme)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""")
+        cursor.execute("""CREATE TABLE IF NOT EXISTS university_alumni_events (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY, school_id VARCHAR(80) NOT NULL,
+            title VARCHAR(200) NOT NULL, event_date VARCHAR(20) NOT NULL,
+            location VARCHAR(200) DEFAULT NULL, description VARCHAR(2000) DEFAULT NULL,
+            created_by VARCHAR(120) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            KEY idx_alumni_events_school_date(school_id,event_date)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""")
+        cursor.execute("""CREATE TABLE IF NOT EXISTS university_alumni_event_registrations (
+            event_id BIGINT NOT NULL, profile_id BIGINT NOT NULL, response VARCHAR(20) NOT NULL DEFAULT 'registered',
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY(event_id,profile_id),
+            CONSTRAINT fk_alumni_event_registration_event FOREIGN KEY(event_id) REFERENCES university_alumni_events(id) ON DELETE CASCADE,
+            CONSTRAINT fk_alumni_event_registration_profile FOREIGN KEY(profile_id) REFERENCES university_alumni_profiles(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""")
+        cursor.execute("""CREATE TABLE IF NOT EXISTS university_alumni_audit (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY, school_id VARCHAR(80) NOT NULL,
+            actor_username VARCHAR(120) NOT NULL, action VARCHAR(40) NOT NULL,
+            record_type VARCHAR(40) NOT NULL, record_id BIGINT DEFAULT NULL, detail JSON DEFAULT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            KEY idx_alumni_audit_school_time(school_id,created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4""")
+        conn.commit()
+    finally:
+        cursor.close()
+
+
+def _school_id(user):
+    return str(user.get("school_id") or user.get("college_code") or user.get("school_code") or "university")
+
+
+def _can_manage(user):
+    return str(user.get("role") or "").lower() in {"admin", "university_admin", "college_admin", "university_member"}
+
+
+def _connection():
+    conn = database.get_db_connection()
+    if not conn:
+        raise HTTPException(503, "University database unavailable")
+    ensure_tables(conn)
+    return conn
+
+
+def _audit(cursor, user, action, record_type, record_id=None, detail=None):
+    cursor.execute("""INSERT INTO university_alumni_audit
+        (school_id,actor_username,action,record_type,record_id,detail) VALUES(%s,%s,%s,%s,%s,%s)""",
+        (_school_id(user), user.get("username") or "unknown", action, record_type, record_id,
+         json.dumps(detail or {}, ensure_ascii=False)))
+
+
+@router.get("/profiles")
+def list_alumni(search: str = Query(default="", max_length=120), limit: int = Query(default=100, ge=1, le=500), user: dict = Depends(get_current_user)):
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            term = f"%{search.strip()}%"
+            cursor.execute("""SELECT * FROM university_alumni_profiles
+                WHERE school_id=%s AND (%s='' OR student_id LIKE %s OR username LIKE %s OR programme LIKE %s OR employer LIKE %s)
+                ORDER BY updated_at DESC, id DESC LIMIT %s""", (_school_id(user), search.strip(), term, term, term, term, limit))
+            return {"profiles": cursor.fetchall(), "count": cursor.rowcount}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.post("/profiles", status_code=201)
+def create_alumni(payload: AlumniProfile, user: dict = Depends(get_current_user)):
+    if not _can_manage(user) and str(user.get("role") or "").lower() != "alumni":
+        raise HTTPException(403, "Alumni management access required")
+    if not _can_manage(user) and payload.username and payload.username != user.get("username"):
+        raise HTTPException(403, "You may only create your own alumni profile")
+    conn = _connection()
+    try:
+        cursor = conn.cursor()
+        try:
+            cursor.execute("""INSERT INTO university_alumni_profiles
+                (school_id,student_id,username,graduation_year,programme,employer,job_title,city,email,phone,linkedin_url,consent_to_contact,notes)
+                VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
+                (_school_id(user), payload.student_id, payload.username or user.get("username"), payload.graduation_year,
+                 payload.programme, payload.employer, payload.job_title, payload.city, payload.email, payload.phone,
+                 payload.linkedin_url, payload.consent_to_contact, payload.notes))
+            _audit(cursor, user, "created", "profile", cursor.lastrowid, {"student_id": payload.student_id})
+            conn.commit()
+            return {"status": "created", "id": cursor.lastrowid}
+        except Exception as exc:
+            conn.rollback()
+            if "Duplicate" in str(exc):
+                raise HTTPException(409, "An alumni profile already exists for this student") from exc
+            raise
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.put("/profiles/{profile_id}")
+def update_alumni(profile_id: int, payload: AlumniProfile, user: dict = Depends(get_current_user)):
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT * FROM university_alumni_profiles WHERE id=%s AND school_id=%s", (profile_id, _school_id(user)))
+            row = cursor.fetchone()
+            if not row:
+                raise HTTPException(404, "Alumni profile not found")
+            if not _can_manage(user) and row.get("username") != user.get("username"):
+                raise HTTPException(403, "You may only update your own alumni profile")
+            cursor.execute("""UPDATE university_alumni_profiles SET student_id=%s,username=%s,graduation_year=%s,programme=%s,
+                employer=%s,job_title=%s,city=%s,email=%s,phone=%s,linkedin_url=%s,consent_to_contact=%s,notes=%s WHERE id=%s AND school_id=%s""",
+                (payload.student_id, payload.username or row.get("username"), payload.graduation_year, payload.programme,
+                 payload.employer, payload.job_title, payload.city, payload.email, payload.phone, payload.linkedin_url,
+                 payload.consent_to_contact, payload.notes, profile_id, _school_id(user)))
+            _audit(cursor, user, "updated", "profile", profile_id, {"student_id": payload.student_id})
+            conn.commit()
+            return {"status": "updated", "id": profile_id}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.get("/events")
+def list_events(user: dict = Depends(get_current_user)):
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT * FROM university_alumni_events WHERE school_id=%s ORDER BY event_date DESC,id DESC", (_school_id(user),))
+            return {"events": cursor.fetchall()}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.post("/events", status_code=201)
+def create_event(payload: AlumniEvent, user: dict = Depends(get_current_user)):
+    if not _can_manage(user):
+        raise HTTPException(403, "Alumni event management access required")
+    conn = _connection()
+    try:
+        cursor = conn.cursor()
+        try:
+            cursor.execute("INSERT INTO university_alumni_events(school_id,title,event_date,location,description,created_by) VALUES(%s,%s,%s,%s,%s,%s)",
+                           (_school_id(user), payload.title, payload.event_date, payload.location, payload.description, user.get("username") or "unknown"))
+            _audit(cursor, user, "created", "event", cursor.lastrowid, {"title": payload.title})
+            conn.commit()
+            return {"status": "created", "id": cursor.lastrowid}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()
+
+
+@router.post("/events/{event_id}/registrations")
+def register_event(event_id: int, payload: EventRegistration, user: dict = Depends(get_current_user)):
+    conn = _connection()
+    try:
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT id FROM university_alumni_events WHERE id=%s AND school_id=%s", (event_id, _school_id(user)))
+            if not cursor.fetchone():
+                raise HTTPException(404, "Alumni event not found")
+            cursor.execute("SELECT id,username FROM university_alumni_profiles WHERE id=%s AND school_id=%s", (payload.profile_id, _school_id(user)))
+            profile = cursor.fetchone()
+            if not profile or (not _can_manage(user) and profile.get("username") != user.get("username")):
+                raise HTTPException(403, "You may only register your own alumni profile")
+            cursor.execute("""INSERT INTO university_alumni_event_registrations(event_id,profile_id,response) VALUES(%s,%s,%s)
+                ON DUPLICATE KEY UPDATE response=VALUES(response)""", (event_id, payload.profile_id, payload.response))
+            _audit(cursor, user, "registered", "event_registration", event_id, {"profile_id": payload.profile_id, "response": payload.response})
+            conn.commit()
+            return {"status": "registered", "event_id": event_id, "profile_id": payload.profile_id, "response": payload.response}
+        finally:
+            cursor.close()
+    finally:
+        conn.close()

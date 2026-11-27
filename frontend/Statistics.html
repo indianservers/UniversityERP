@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Institutional Statistics</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="common/themes.css">
+    <link rel="stylesheet" href="Statistics.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Charts -->
+    <script src="./vendor/js/chart.umd.js"></script>
+    <!-- AG Grid -->
+    <script src="./vendor/js/ag-grid-community.min.js"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+  <link rel="stylesheet" href="report-view-mobile.css">
+  <link rel="stylesheet" href="statistics-intelligence.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+
+<body>
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Institutional statistics workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a href="Usage.html" class="erp-nav-chip">Usage & Statistics</a>
+            <a href="index.html" class="erp-nav-chip"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="erp-page-purpose">
+        <div>
+            <h1>Institutional Intelligence</h1>
+            <p>Operational statistics and segment-wise intelligence for your school</p>
+        </div>
+        <div class="erp-page-purpose__actions">
+            <button type="button" id="stats-refresh-btn" class="erp-nav-chip"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+            <button type="button" id="stats-export-pdf" class="erp-nav-chip"><i class="ph ph-file-pdf"></i> PDF</button>
+            <button type="button" id="stats-export-excel" class="erp-nav-chip"><i class="ph ph-file-xls"></i> Excel</button>
+            <a href="SearchStudent.html" class="erp-nav-chip"><i class="ph ph-magnifying-glass"></i> Search</a>
+            <a href="FeeReports.html" class="erp-nav-chip"><i class="ph ph-file-text"></i> Reports</a>
+        </div>
+    </section>
+
+    <div class="app-container">
+        <section class="stats-filter-bar glass-panel">
+            <div class="control-group">
+                <label>Academic Year</label>
+                <select id="stats-academic-year"><option value="">All Years</option></select>
+            </div>
+            <div class="control-group">
+                <label>Class</label>
+                <select id="stats-course-filter"><option value="">All Classes</option></select>
+            </div>
+            <div class="control-group">
+                <label>Section</label>
+                <select id="stats-section-filter"><option value="">All Sections</option></select>
+            </div>
+            <div class="control-group">
+                <label>Date Range</label>
+                <select id="stats-range-filter" disabled title="Historical date filtering is not provided by the statistics API"><option value="all">Current records</option></select>
+            </div>
+            <label class="stats-compact-toggle">
+                <input type="checkbox" id="stats-compact-mode">
+                <span>Compact</span>
+            </label>
+            <button type="button" id="stats-save-layout" class="btn btn-secondary erp-action-save"><i class="ph ph-floppy-disk"></i> Save Layout</button>
+        </section>
+
+        <nav class="stats-tabs glass-panel">
+            <button class="tab-btn active" data-tab="tab-dashboard"><i class="ph ph-dashboard"></i> Overview</button>
+            <button class="tab-btn" data-tab="tab-operations"><i class="ph ph-pulse"></i> Operations</button>
+            <button class="tab-btn" data-tab="tab-academics"><i class="ph ph-graduation-cap"></i> Academics</button>
+            <button class="tab-btn" data-tab="tab-admissions"><i class="ph ph-funnel"></i> Admissions</button>
+            <button class="tab-btn" data-tab="tab-campus-system"><i class="ph ph-buildings"></i> Campus & System</button>
+            <button class="tab-btn" data-tab="tab-actions"><i class="ph ph-list-checks"></i> Action Center</button>
+            <button class="tab-btn" data-tab="tab-distributions"><i class="ph ph-table"></i> Text Statistics</button>
+            <button class="tab-btn" data-tab="tab-matrix"><i class="ph ph-grid-nine"></i> Age-wise Matrix</button>
+            <button class="tab-btn" data-tab="tab-birthdays"><i class="ph ph-cake"></i> Birthday Finder</button>
+        </nav>
+
+        <main id="tab-dashboard" class="tab-content active">
+            <div class="subtabs glass-panel">
+                <button class="subtab-btn active" data-parent-tab="tab-dashboard" data-subtab="dashboard-summary"><i class="ph ph-squares-four"></i> Summary</button>
+                <button class="subtab-btn" data-parent-tab="tab-dashboard" data-subtab="dashboard-segment"><i class="ph ph-funnel"></i> Segment Explorer</button>
+            </div>
+
+            <section id="dashboard-summary" class="subtab-content active">
+            <div class="overview-heading"><div><h2><i class="ph ph-chart-bar"></i> Key Performance Overview</h2><p>Live institutional statistics, distributions and health indicators</p></div><span id="overview-updated" role="status">Loading live records…</span></div><div id="overview-error" role="alert"></div><div class="stats-grid">
+                <div class="card glass-panel accent-blue">
+                    <div class="card-icon"><i class="ph ph-users-three"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-total-students">---</h4>
+                        <span>Total Students</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-purple">
+                    <div class="card-icon"><i class="ph ph-gender-male"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-males">---</h4>
+                        <span>Males</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-pink">
+                    <div class="card-icon"><i class="ph ph-gender-female"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-females">---</h4>
+                        <span>Females</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-orange">
+                    <div class="card-icon"><i class="ph ph-house-line"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-hostlers">---</h4>
+                        <span>Hostlers</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-emerald">
+                    <div class="card-icon"><i class="ph ph-identification-card"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-last-id">---</h4>
+                        <span>Last Student ID</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-gold">
+                    <div class="card-icon"><i class="ph ph-number-square-five"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-last-adm">---</h4>
+                        <span>Last Admission ID</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-cyan">
+                    <div class="card-icon"><i class="ph ph-sun"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-day-scholars">---</h4>
+                        <span>Day Scholars</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-teal">
+                    <div class="card-icon"><i class="ph ph-currency-inr"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-fee-realized">---</h4>
+                        <span>Fee Realized</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-rose">
+                    <div class="card-icon"><i class="ph ph-warning-circle"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-open-tickets">---</h4>
+                        <span>Open Tickets</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-indigo">
+                    <div class="card-icon"><i class="ph ph-bell"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-unread-notices">---</h4>
+                        <span>Unread Notices</span>
+                    </div>
+                </div>
+                <div class="card glass-panel accent-slate">
+                    <div class="card-icon"><i class="ph ph-buildings"></i></div>
+                    <div class="card-details">
+                        <h4 id="stat-total-courses">---</h4>
+                        <span>Courses</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="overview-kpis" class="overview-kpis"></div><div id="overview-snapshots" class="overview-snapshots"></div>
+<div class="dashboard-row dashboard-row--charts mt-4">
+                <div class="glass-panel p-4">
+                    <h3><i class="ph ph-chart-pie-slice"></i> Gender Split</h3>
+                    <canvas id="genderChart" style="max-height: 200px;"></canvas>
+                </div>
+                <div class="glass-panel p-4">
+                    <h3><i class="ph ph-chart-bar-horizontal"></i> Category Distribution</h3>
+                    <canvas id="categoryChart" style="max-height: 200px;"></canvas>
+                </div>
+            </div>
+
+            <div class="overview-analysis"><section class="glass-panel"><h3><i class="ph ph-chart-bar"></i> Student Strength by Class</h3><div class="overview-chart"><canvas id="overviewStrengthChart"></canvas></div></section><section class="glass-panel"><h3><i class="ph ph-shield-check"></i> Data Quality & Completeness</h3><div id="overview-quality"></div></section></div><div class="distribution-grid mt-4">
+                <section class="glass-panel distribution-card">
+                    <div class="distribution-card__head">
+                        <h3><i class="ph ph-tag"></i> Category</h3>
+                        <span id="category-total" class="mini-badge">0 groups</span>
+                    </div>
+                    <div id="categoryTextGrid" class="stats-data-grid ag-theme-quartz"></div>
+                </section>
+                <section class="glass-panel distribution-card">
+                    <div class="distribution-card__head">
+                        <h3><i class="ph ph-stack"></i> Sub Category</h3>
+                        <span id="subcategory-total" class="mini-badge">0 groups</span>
+                    </div>
+                    <div id="subCategoryTextGrid" class="stats-data-grid ag-theme-quartz"></div>
+                </section>
+                <section class="glass-panel distribution-card">
+                    <div class="distribution-card__head">
+                        <h3><i class="ph ph-armchair"></i> Seat Type</h3>
+                        <span id="seat-type-total" class="mini-badge">0 groups</span>
+                    </div>
+                    <div id="seatTypeTextGrid" class="stats-data-grid ag-theme-quartz"></div>
+                </section>
+                <section class="glass-panel distribution-card">
+                    <div class="distribution-card__head">
+                        <h3><i class="ph ph-buildings"></i> Course</h3>
+                        <span id="course-total" class="mini-badge">0 groups</span>
+                    </div>
+                    <div id="courseTextGrid" class="stats-data-grid ag-theme-quartz"></div>
+                </section>
+                <section class="glass-panel distribution-card">
+                    <div class="distribution-card__head">
+                        <h3><i class="ph ph-squares-four"></i> Section</h3>
+                        <span id="section-total" class="mini-badge">0 groups</span>
+                    </div>
+                    <div id="sectionTextGrid" class="stats-data-grid ag-theme-quartz"></div>
+                </section>
+                <section class="glass-panel distribution-card distribution-card--wide">
+                    <div class="distribution-card__head">
+                        <h3><i class="ph ph-grid-nine"></i> Class + Section</h3>
+                        <span id="course-section-total" class="mini-badge">0 groups</span>
+                    </div>
+                    <div id="courseSectionTextGrid" class="stats-data-grid ag-theme-quartz"></div>
+                </section>
+            </div>
+<section class="glass-panel overview-insights"><h3><i class="ph ph-sparkle"></i> Segment Explorer & Key Insights</h3><p>Automatically calculated from your current records</p><div id="overview-insights"></div></section><div id="overview-bottom" class="overview-bottom"></div>
+            </section>
+
+            <section id="dashboard-segment" class="subtab-content">
+            <div class="glass-panel mt-4 p-4">
+                <div class="flex-row justify-between align-center">
+                    <h3><i class="ph ph-funnel"></i> Segment Statistics</h3>
+                    <div class="flex-row gap-2">
+                        <select id="sel-course"><option value="">Select Course...</option></select>
+                        <select id="sel-section"><option value="">Select Section...</option></select>
+                    </div>
+                </div>
+                <div id="segment-stats-summary" class="segment-summary mt-4 hidden">
+                    <div class="segment-col">
+                        <label class="section-title">Core Metrics</label>
+                        <div class="s-card"><strong>Total Students:</strong> <span id="seg-total">0</span></div>
+                        <div class="s-card"><strong>Males:</strong> <span id="seg-male">0</span></div>
+                        <div class="s-card"><strong>Females:</strong> <span id="seg-female">0</span></div>
+                        <div class="s-card"><strong>Hostlers:</strong> <span id="seg-hostler">0</span></div>
+                    </div>
+                    <div class="segment-col border-l pl-4">
+                        <label class="section-title">Category Breakdown</label>
+                        <div id="seg-categories" class="segment-text-grid"></div>
+                    </div>
+                    <div class="segment-col border-l pl-4">
+                        <label class="section-title">Sub-Category</label>
+                        <div id="seg-sub-categories" class="segment-text-grid"></div>
+                    </div>
+                    <div class="segment-col border-l pl-4">
+                        <label class="section-title">Religion</label>
+                        <div id="seg-religions" class="segment-text-grid"></div>
+                    </div>
+                    <div class="segment-col border-l pl-4">
+                        <label class="section-title">Seat Type & Gender</label>
+                        <div id="seg-seat-types" class="segment-text-grid"></div>
+                        <hr class="my-2 border-slate-100">
+                        <div id="seg-genders" class="segment-text-grid"></div>
+                    </div>
+                </div>
+            </div>
+            </section>
+        </main>
+
+        <main id="tab-operations" class="tab-content">
+            <section class="stats-section-head glass-panel">
+                <div>
+                    <h2>Operations Command Center</h2>
+                    <p>Student strength, fee, attendance, activity, and data-quality signals in one workspace.</p>
+                </div>
+                <span id="stats-updated-at" class="mini-badge">Not loaded</span>
+            </section>
+            <div id="operations-metric-grid" class="feature-metric-grid"></div>
+            <div class="dashboard-row dashboard-row--charts mt-4">
+                <section class="glass-panel p-4 chart-card">
+                    <h3><i class="ph ph-users-three"></i> Class Strength</h3>
+                    <canvas id="classStrengthChart"></canvas>
+                </section>
+                <section class="glass-panel p-4 chart-card">
+                    <h3><i class="ph ph-credit-card"></i> Payment Mode Split</h3>
+                    <canvas id="paymentModeChart"></canvas>
+                </section>
+            </div>
+            <div class="ops-panels mt-4">
+                <section class="glass-panel p-4">
+                    <h3><i class="ph ph-clock-counter-clockwise"></i> Recent Activity</h3>
+                    <div id="recentActivityList" class="stats-list"></div>
+                </section>
+                <section class="glass-panel p-4">
+                    <h3><i class="ph ph-warning-circle"></i> Data Quality</h3>
+                    <div id="dataQualityPanel"></div>
+                </section>
+            </div>
+        </main>
+
+        <main id="tab-academics" class="tab-content">
+            <div id="academic-metric-grid" class="feature-metric-grid"></div>
+            <div class="dashboard-row dashboard-row--charts mt-4">
+                <section class="glass-panel p-4 chart-card">
+                    <h3><i class="ph ph-chart-line"></i> Attendance Health</h3>
+                    <canvas id="attendanceHealthChart"></canvas>
+                </section>
+                <section class="glass-panel p-4 chart-card">
+                    <h3><i class="ph ph-medal"></i> Exam Overview</h3>
+                    <canvas id="examOverviewChart"></canvas>
+                </section>
+            </div>
+            <div id="academic-insight-grid" class="feature-card-grid mt-4"></div>
+        </main>
+
+        <main id="tab-admissions" class="tab-content">
+            <div id="admission-metric-grid" class="feature-metric-grid"></div>
+            <div class="dashboard-row dashboard-row--charts mt-4">
+                <section class="glass-panel p-4 chart-card">
+                    <h3><i class="ph ph-funnel"></i> Lead Stage Pipeline</h3>
+                    <canvas id="leadStageChart"></canvas>
+                </section>
+                <section class="glass-panel p-4 chart-card">
+                    <h3><i class="ph ph-megaphone"></i> Lead Sources</h3>
+                    <canvas id="leadSourceChart"></canvas>
+                </section>
+            </div>
+            <div class="ops-panels mt-4">
+                <section class="glass-panel p-4">
+                    <h3><i class="ph ph-x-circle"></i> Lost Reasons</h3>
+                    <div id="lostReasonList" class="stats-list"></div>
+                </section>
+                <section class="glass-panel p-4">
+                    <h3><i class="ph ph-bell-ringing"></i> Parent & Communication</h3>
+                    <div id="parentCommunicationList" class="stats-list"></div>
+                </section>
+            </div>
+        </main>
+
+        <main id="tab-campus-system" class="tab-content">
+            <div id="campus-system-grid" class="feature-metric-grid"></div>
+            <div class="dashboard-row dashboard-row--charts mt-4">
+                <section class="glass-panel p-4 chart-card">
+                    <h3><i class="ph ph-hard-drives"></i> System Health</h3>
+                    <canvas id="systemHealthChart"></canvas>
+                </section>
+                <section class="glass-panel p-4 chart-card">
+                    <h3><i class="ph ph-house-line"></i> Campus Mix</h3>
+                    <canvas id="campusMixChart"></canvas>
+                </section>
+            </div>
+            <div id="systemDetailGrid" class="feature-card-grid mt-4"></div>
+        </main>
+
+        <main id="tab-actions" class="tab-content">
+            <section class="stats-section-head glass-panel">
+                <div>
+                    <h2>Action Center</h2>
+                    <p>Shortcut panels for common follow-up work discovered from the statistics dashboard.</p>
+                </div>
+                <button type="button" id="stats-preview-admin" class="btn btn-primary"><i class="ph ph-eye"></i> Preview as Admin</button>
+            </section>
+            <div id="actionFeatureGrid" class="feature-card-grid"></div>
+        </main>
+
+        <main id="tab-distributions" class="tab-content">
+            <div class="subtabs glass-panel">
+                <button class="subtab-btn active" data-parent-tab="tab-distributions" data-subtab="dist-demographics"><i class="ph ph-users"></i> Demographics</button>
+                <button class="subtab-btn" data-parent-tab="tab-distributions" data-subtab="dist-academic"><i class="ph ph-books"></i> Academic</button>
+            </div>
+
+            <section id="dist-demographics" class="subtab-content active">
+                <div class="distribution-grid mt-4">
+                    <section class="glass-panel distribution-card">
+                        <div class="distribution-card__head">
+                            <h3><i class="ph ph-tag"></i> Categories</h3>
+                        </div>
+                        <div id="categoryExtendedGrid" class="stats-data-grid ag-theme-quartz"></div>
+                    </section>
+                    <section class="glass-panel distribution-card">
+                        <div class="distribution-card__head">
+                            <h3><i class="ph ph-stack"></i> Sub Categories</h3>
+                        </div>
+                        <div id="subCategoryExtendedGrid" class="stats-data-grid ag-theme-quartz"></div>
+                    </section>
+                    <section class="glass-panel distribution-card">
+                        <div class="distribution-card__head">
+                            <h3><i class="ph ph-armchair"></i> Seat Types</h3>
+                        </div>
+                        <div id="seatTypeExtendedGrid" class="stats-data-grid ag-theme-quartz"></div>
+                    </section>
+                    <section class="glass-panel distribution-card">
+                        <div class="distribution-card__head">
+                            <h3><i class="ph ph-star-four"></i> Religions</h3>
+                        </div>
+                        <div id="religionGrid" class="stats-data-grid ag-theme-quartz"></div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="dist-academic" class="subtab-content">
+                <div class="distribution-grid mt-4">
+                    <section class="glass-panel distribution-card distribution-card--wide">
+                        <div class="distribution-card__head">
+                            <h3><i class="ph ph-buildings"></i> Course-wise Strength</h3>
+                        </div>
+                        <div id="courseExtendedGrid" class="stats-data-grid ag-theme-quartz"></div>
+                    </section>
+                    <section class="glass-panel distribution-card distribution-card--wide">
+                        <div class="distribution-card__head">
+                            <h3><i class="ph ph-grid-nine"></i> Class + Section Strength</h3>
+                        </div>
+                        <div id="courseSectionExtendedGrid" class="stats-data-grid ag-theme-quartz"></div>
+                    </section>
+                    <section class="glass-panel distribution-card">
+                        <div class="distribution-card__head">
+                            <h3><i class="ph ph-user-list"></i> Gender Split</h3>
+                        </div>
+                        <div id="genderTextGrid" class="stats-data-grid ag-theme-quartz"></div>
+                    </section>
+                    <section class="glass-panel distribution-card">
+                        <div class="distribution-card__head">
+                            <h3><i class="ph ph-house-line"></i> Boarding Split</h3>
+                        </div>
+                        <div id="hostlerTextGrid" class="stats-data-grid ag-theme-quartz"></div>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <main id="tab-matrix" class="tab-content">
+            <div class="matrix-controls glass-panel p-4 flex-row gap-4 align-end">
+                <div class="control-group">
+                    <label>Start Age</label>
+                    <input type="number" id="mat-start-age" value="5" min="0">
+                </div>
+                <div class="control-group">
+                    <label>End Age</label>
+                    <input type="number" id="mat-end-age" value="25" min="0">
+                </div>
+                <div class="control-group">
+                    <label>As of Date</label>
+                    <input type="date" id="mat-date">
+                </div>
+                <div class="control-group">
+                    <label>Category (Optional)</label>
+                    <select id="mat-category"><option value="">All Categories</option></select>
+                </div>
+                <button id="btn-calc-matrix" class="btn btn-primary"><i class="ph ph-play"></i> Generate Matrix</button>
+                <button id="btn-export-matrix" class="btn btn-secondary"><i class="ph ph-file-xls"></i> Export Xls</button>
+            </div>
+            <div class="glass-panel mt-4 flex-grow flex-col relative grid-container">
+                <div id="matrixGrid" class="matrix-grid ag-theme-kendo flex-grow"></div>
+                <div id="matrix-loader" class="inner-loader hidden"><div class="spinner"></div><span>Calculating...</span></div>
+            </div>
+        </main>
+
+        <main id="tab-birthdays" class="tab-content">
+            <div class="birthday-container flex-row gap-4">
+                <div class="sidebar-picker glass-panel p-4" style="width: 300px;">
+                    <h3><i class="ph ph-calendar"></i> Pick Date</h3>
+                    <p class="text-neutral small">Shows birthdays on this month & day.</p>
+                    <div class="filter-group mt-4">
+                        <input type="date" id="bd-date" class="full-width">
+                    </div>
+                </div>
+                <div class="glass-panel flex-grow p-4 flex-col">
+                    <div class="flex-row justify-between align-center border-b pb-2">
+                        <h3><i class="ph ph-confetti"></i> Student Birthdays</h3>
+                        <span id="bd-count" class="badge">0 Results</span>
+                    </div>
+                    <div id="bdGrid" class="ag-theme-kendo flex-grow mt-2"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Inner Loader Component -->
+    <div id="global-loader" class="loader-overlay hidden">
+        <div class="loader-dots"><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <script type="module" src="Statistics.js"></script>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+
+

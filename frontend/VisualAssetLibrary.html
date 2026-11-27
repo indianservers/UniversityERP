@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Icon Library</title>
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        .asset-library-page {
+            width: min(1080px, calc(100% - 32px));
+            margin: 28px auto 48px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .asset-library-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-glass);
+        }
+
+        .asset-library-header h1 {
+            margin: 0 0 4px;
+            font-size: 1.35rem;
+            letter-spacing: 0;
+        }
+
+        .asset-library-header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .asset-library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 12px;
+        }
+
+        .asset-tile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 72px;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-glass);
+        }
+
+        .asset-tile h2 {
+            margin: 0 0 4px;
+            font-size: 0.94rem;
+            letter-spacing: 0;
+        }
+
+        .asset-token {
+            display: block;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.74rem;
+            overflow-wrap: anywhere;
+        }
+
+        .asset-usage {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .asset-usage .glass-panel {
+            border-radius: 8px;
+        }
+
+        .asset-code {
+            display: block;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            color: #dbeafe;
+            background: rgba(15, 23, 42, 0.72);
+            font-size: 0.78rem;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <main class="asset-library-page">
+        <section class="asset-library-header">
+            <div class="erp-module-title">
+                <span class="erp-icon-badge">
+                    <img class="erp-icon" src="assets/visual-library/icons/admin.svg" alt="">
+                </span>
+                <div class="erp-module-title__text">
+                    <h1>ERP Icon Library</h1>
+                    <p>Small reusable icons for page headers, actions, cards, and empty states.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="asset-library-grid" aria-label="Icon assets">
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/fee-payment.svg" alt=""></span>
+                <div><h2>Fee Payment</h2><span class="asset-token">fee-payment.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/fee-report.svg" alt=""></span>
+                <div><h2>Fee Report</h2><span class="asset-token">fee-report.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/student.svg" alt=""></span>
+                <div><h2>Student</h2><span class="asset-token">student.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/attendance.svg" alt=""></span>
+                <div><h2>Attendance</h2><span class="asset-token">attendance.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/academics.svg" alt=""></span>
+                <div><h2>Academics</h2><span class="asset-token">academics.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/communication.svg" alt=""></span>
+                <div><h2>Communication</h2><span class="asset-token">communication.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/transport.svg" alt=""></span>
+                <div><h2>Transport</h2><span class="asset-token">transport.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/hostel.svg" alt=""></span>
+                <div><h2>Hostel</h2><span class="asset-token">hostel.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/admin.svg" alt=""></span>
+                <div><h2>Admin</h2><span class="asset-token">admin.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/security.svg" alt=""></span>
+                <div><h2>Security</h2><span class="asset-token">security.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/analytics.svg" alt=""></span>
+                <div><h2>Analytics</h2><span class="asset-token">analytics.svg</span></div>
+            </article>
+            <article class="asset-tile">
+                <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/settings.svg" alt=""></span>
+                <div><h2>Settings</h2><span class="asset-token">settings.svg</span></div>
+            </article>
+        </section>
+
+        <section class="asset-usage" aria-label="Usage examples">
+            <div class="glass-panel">
+                <div class="erp-module-title">
+                    <span class="erp-icon-badge"><img class="erp-icon" src="assets/visual-library/icons/fee-payment.svg" alt=""></span>
+                    <div class="erp-module-title__text">
+                        <h2>Fee Payment</h2>
+                        <p>Header icon pattern.</p>
+                    </div>
+                </div>
+                <code class="asset-code">&lt;img class="erp-icon" src="assets/visual-library/icons/fee-payment.svg" alt=""&gt;</code>
+            </div>
+            <div class="glass-panel">
+                <p class="erp-icon-row">
+                    <img class="erp-icon erp-icon--xs" src="assets/visual-library/icons/analytics.svg" alt="">
+                    Compact inline label
+                </p>
+                <code class="asset-code">.erp-icon.erp-icon--xs</code>
+            </div>
+            <div class="glass-panel">
+                <div class="erp-empty-icon">
+                    <img class="erp-icon" src="assets/visual-library/icons/fee-report.svg" alt="">
+                </div>
+                <p>Small empty-state mark.</p>
+                <code class="asset-code">.erp-empty-icon</code>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

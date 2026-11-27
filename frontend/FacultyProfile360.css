@@ -1,0 +1,129 @@
+.fp360-shell {
+    max-width: 1500px;
+}
+
+.fp360-hero,
+.fp360-filter-card {
+    margin-bottom: 18px;
+}
+
+.fp360-toolbar {
+    grid-template-columns: 1.3fr 1fr 0.8fr 0.8fr;
+}
+
+.fp360-load-wrap {
+    align-self: end;
+}
+
+.fp360-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.fp360-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fp360-stat {
+    border: 1px solid rgba(203, 213, 225, 0.82);
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 255, 0.78));
+    padding: 14px 16px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.fp360-stat label {
+    display: block;
+    color: var(--faculty-dim);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.fp360-stat strong {
+    display: block;
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+.fp360-chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fp360-role-grid {
+    margin-top: 14px;
+}
+
+.fp360-chip {
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: rgba(37, 99, 235, 0.1);
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.fp360-chip.role {
+    background: rgba(8, 145, 178, 0.1);
+    border-color: rgba(8, 145, 178, 0.22);
+    color: #0e7490;
+}
+
+.fp360-balance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.fp360-balance {
+    border-radius: 14px;
+    padding: 14px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 253, 250, 0.8));
+    border: 1px solid rgba(125, 211, 252, 0.34);
+}
+
+.fp360-balance p,
+.fp360-balance small {
+    margin: 0;
+}
+
+.fp360-balance p {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.fp360-list .faculty-list-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.86));
+    border: 1px solid rgba(203, 213, 225, 0.78);
+    margin-bottom: 10px;
+}
+
+.fp360-doc-alert {
+    color: #d97706;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1100px) {
+    .fp360-toolbar,
+    .fp360-grid,
+    .fp360-balance-grid,
+    .fp360-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,61 @@
+LOCAL THREE-SCHOOL REGRESSION REPORT
+Date: 6 November 2026
+
+Scope: local source code and three pre-existing, explicitly synthetic MySQL QA tenants.
+Transport: actual FastAPI app through ASGI TestClient with signed school logins and real MySQL persistence.
+This is API/database verification. It is not browser verification and is not a one-to-one execution of all 180 originally suggested manual scenarios.
+
+FINAL VERIFICATION
+School order: QA01 passes 1, 2, 3; then QA02 passes 1, 2, 3; then QA03 passes 1, 2, 3.
+Every pass: 186 authenticated workflow assertions passed, zero failed.
+Every pass: backend suite discovered 188 tests; 169 passed and 19 were skipped.
+Total final passes: 1,674 API assertions and 1,521 executed backend tests passed.
+The 19 skipped tests per pass require the separately opted-in Drive/MySQL integration setup; they are not counted as passing.
+Frontend: npm run build passed with legacy-script bundling and chunk-size warnings.
+Frontend exam paper import/validation tests: 10 passed.
+
+FIXES VERIFIED
+1. Legacy Latin-1 student-facing text columns rejected Telugu names. Added an explicit repair migration preserving existing values/defaults and leaving identifier collations intact. Applied only to the three QA databases.
+2. Missing students in fee summary produced HTTP 500. Preserve the intended HTTP 404.
+3. Duplicate exams produced HTTP 500. Preserve client errors and reject empty/whitespace exam names.
+4. Attendance accepted impossible dates. Validate and normalize supported input dates before database access.
+5. Deleted exams left marks state and absent rows behind, causing duplicate marks-entry IDs on a later cycle. Clean related state, history, workspace and absence records during deletion; add explicit maintenance for existing orphan state.
+6. Exam rename lost the old marks workspace/history scope and absent-record association. Move these with the exam, preserving review state.
+7. Student deletion did not archive/remove marks metadata keyed by marks_id. Include that metadata so deletion and restoration preserve marks values.
+8. Refunds accepted invalid amounts and lacked a remaining-refundable-balance check. Reject nonpositive/nonfinite/excess refunds and serialize same-student refund checks.
+9. Payment HTTP tests read the default database through the school-setup dependency. Isolate that unrelated dependency in the validation tests.
+10. Legacy manual probe modules performed database operations merely on import. Move operations behind explicit entry points; require a named local qa_ database for the insert probe. Optional requests imports no longer break unittest discovery.
+
+WORKFLOWS EXERCISED
+Admin and restricted-role login; anonymous and cross-school rejection; class/section setup; student create/read/update/search, duplicates and transfer; Unicode data; fee assignment, concessions, payments, receipts, overpayment checks, year separation, refunds and cancellation; attendance save/read/correction/repeat/holiday/monthly view; exams, paper validation, configuration copy/history/restore, grades, marks boundaries/absence/exemption/missing values, stale writes, review/locking/reopening, rename, deletion; student dependency cleanup and marks restoration.
+
+LIMITS / REMAINING ORIGINAL SCENARIOS
+Browser layout, browser Back/session UI, cancel buttons, upload/download/print rendering and browser-only actions were not tested in this local automated run.
+External WhatsApp delivery is stubbed. Real payment gateways, outbound messages, physical face-attendance devices, production deployment and backup/restore drills were not exercised.
+The older ten-school stress report is not counted as fresh concurrency verification for these changes.
+All 180 original manual scenarios have not been certified complete; the 186 API assertions include supporting reads and validations.
+
+DATA PRESERVATION
+Independent reads confirmed each original QA dataset retained 66 original students, 75 receipts, total collections of 80000, and 66 original marks rows with total 254.
+Pre-fix failures and synthetic reproduction fixtures are retained in the local evidence directory. Final clean-pass results are explicitly listed in summary.json.
+The initial discovery run invoked a pre-existing import-time manual insert probe against the default LOCAL database. Its exact two CourseX rows (ID 3) were identified and removed; subsequent discovery is inert. No production deployment was performed.
+
+REPRODUCE
+.venv/Scripts/python.exe scripts/run-three-school-regression.py
+This requires the existing ignored artifacts/ten-school-qa/manifest.json and its local test databases.
+Explicit Unicode and orphan-state repair migrations were applied to QA01-03 before the final passes. Existing installations receive them through the database repair flow.
+
+EVIDENCE
+C:\Users\Sai Satish\Documents\GitHub\AI-SchoolSoftware-Web\artifacts\ten-school-qa\three-school-regression\summary.json
+C:\Users\Sai Satish\Documents\GitHub\AI-SchoolSoftware-Web\artifacts\ten-school-qa\three-school-regression\baseline-preservation-audit.json
+
+Final pass evidence:
+QA01 pass 1: school01-pass1-R11180201300.json; backend school01-pass1-backend.log
+QA01 pass 2: school01-pass2-R12460600700.json; backend school01-pass2-backend.log
+QA01 pass 3: school01-pass3-R1313901500.json; backend school01-pass3-backend.log
+QA02 pass 1: school02-pass1-R21818440800.json; backend school02-pass1-backend.log
+QA02 pass 2: school02-pass2-R22280076900.json; backend school02-pass2-backend.log
+QA02 pass 3: school02-pass3-R23435471200.json; backend school02-pass3-backend.log
+QA03 pass 1: school03-pass1-R31772689800.json; backend school03-pass1-backend.log
+QA03 pass 2: school03-pass2-R32306651400.json; backend school03-pass2-backend.log
+QA03 pass 3: school03-pass3-R33856981000.json; backend school03-pass3-backend.log

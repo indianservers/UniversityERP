@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alumni Engagement</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header"><div><p class="eyebrow">University platform</p><h1>Alumni engagement</h1><p>Maintain alumni profiles and connect graduates through institution events.</p></div></header>
+    <section class="card"><div class="toolbar-row"><label>Search alumni <input id="alumni-search" type="search" maxlength="120" placeholder="Student ID, programme or employer"></label><button id="alumni-refresh" class="btn btn-primary" type="button">Refresh</button></div><p id="alumni-status" role="status"></p><div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Programme</th><th>Graduation</th><th>Employer</th><th>City</th><th>Contact consent</th></tr></thead><tbody id="alumni-rows"></tbody></table></div></section>
+    <section class="card"><h2>Edit alumni profile</h2><form id="alumni-form" class="fields"><input name="profile_id" type="hidden"><label>Student ID<input name="student_id" required maxlength="80"></label><label>Username<input name="username" maxlength="120"></label><label>Graduation year<input name="graduation_year" type="number" min="1900" max="2200"></label><label>Programme<input name="programme" maxlength="160"></label><label>Employer<input name="employer" maxlength="180"></label><label>Job title<input name="job_title" maxlength="160"></label><label>City<input name="city" maxlength="100"></label><label>Email<input name="email" type="email" maxlength="180"></label><label>Phone<input name="phone" maxlength="40"></label><label>LinkedIn URL<input name="linkedin_url" type="url" maxlength="500"></label><label><input name="consent_to_contact" type="checkbox" checked> Consent to contact</label><label>Notes<textarea name="notes" maxlength="2000"></textarea></label><div class="toolbar-row"><button class="btn btn-primary" type="submit">Save profile</button><button id="alumni-new" class="btn btn-secondary" type="button">New</button></div></form></section>
+    <section class="card"><h2>Upcoming events</h2><div id="alumni-events"></div></section>
+  </main>
+  <script type="module" src="common/common.js"></script>
+  <script type="module" src="AlumniManagement.js"></script>
+</body>
+</html>

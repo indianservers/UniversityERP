@@ -1,0 +1,18 @@
+.erp-table-tools { display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:6px 2px; font:500 11px/1.4 system-ui,sans-serif; color:#526580; }
+.erp-table-expand,.erp-table-dialog-bar button { cursor:pointer; border:1px solid #b9cff4; background:#edf4ff; color:#1651a8; border-radius:7px; padding:6px 11px; font:600 12px/1.4 system-ui,sans-serif; }
+.erp-table-expand:hover,.erp-table-dialog-bar button:hover { background:#dceaff; }
+.erp-resizable-heading { position:relative !important; padding-inline-end:15px !important; }
+.erp-column-resizer { position:absolute; inset-block:0; inset-inline-end:0; width:9px; cursor:col-resize; touch-action:none; user-select:none; z-index:3; }
+.erp-column-resizer::after { content:''; position:absolute; inset-block:20%; inset-inline-end:2px; width:2px; background:#8ea9cd; opacity:.6; }
+.erp-column-resizer:hover::after,.erp-column-resizer:focus-visible::after { opacity:1; background:#176dff; width:3px; }
+.erp-column-resizer:focus-visible { outline:2px solid #176dff; outline-offset:-2px; }
+.erp-column-dragging,.erp-column-dragging * { cursor:col-resize !important; user-select:none !important; }
+.erp-table-dialog { position:fixed; inset:16px; margin:auto; width:calc(100vw - 32px); max-width:none; height:calc(100dvh - 32px); max-height:none; padding:0; border:1px solid #c7d8ed; border-radius:14px; background:#fff; color:#152642; box-shadow:0 24px 90px #06152d66; }
+.erp-table-dialog[open] { display:flex; flex-direction:column; }
+.erp-table-dialog::backdrop { background:#0c193a99; backdrop-filter:blur(3px); }
+.erp-table-dialog-bar { display:flex; flex:none; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid #dce6f5; font:600 15px/1.4 system-ui,sans-serif; }
+.erp-table-dialog-body { flex:1; min-height:0; overflow:auto; padding:16px; }
+.erp-table-dialog-body > .erp-table-expanded:not(table) { height:100% !important; min-height:300px !important; max-height:none !important; width:100% !important; }
+.erp-table-dialog-body > table { margin:0; }
+@media(max-width:600px) { .erp-table-tools > span { display:none; } .erp-table-dialog { inset:4px; width:calc(100vw - 8px); height:calc(100dvh - 8px); } }
+@media print { .erp-table-tools,.erp-column-resizer { display:none !important; } .erp-table-dialog { position:static; width:auto; height:auto; border:0; } }

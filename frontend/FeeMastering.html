@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Mastering</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="./vendor/js/ag-grid-community.min.js"></script>
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        :root {
+            --page-bg:#eef4fb;
+            --ink:#132238;
+            --muted:#53657f;
+            --line:#cbd8ea;
+            --panel:#ffffff;
+            --panel-soft:#f6f9fd;
+            --blue:#2563eb;
+            --blue-dark:#1d4ed8;
+            --teal:#0f9f8f;
+            --teal-dark:#0f766e;
+            --violet:#7c3aed;
+            --violet-dark:#6d28d9;
+            --amber:#d97706;
+            --amber-dark:#b45309;
+            --green:#16a34a;
+            --green-dark:#15803d;
+            --rose:#e11d48;
+            --rose-dark:#be123c;
+        }
+        body { background:linear-gradient(180deg,#eaf3ff 0%, var(--page-bg) 46%, #f8fbff 100%); color:var(--ink); font-family:Inter, sans-serif; margin:0; }
+        .page { padding:24px; max-width:1500px; margin:0 auto; }
+        .topbar { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:18px; background:linear-gradient(135deg,#ffffff 0%,#edf6ff 62%,#e7fff9 100%); border:1px solid #d7e4f4; border-left:6px solid var(--teal); border-radius:8px; padding:18px 22px; box-shadow:0 18px 38px rgba(42,62,92,.12); }
+        .topbar h1 { margin:0; font-size:2rem; color:#071a34; letter-spacing:0; }
+        .topbar p { margin:6px 0 0; color:#51627a; font-size:1rem; }
+        .panel { background:rgba(255,255,255,.94); border:1px solid #d6e2f1; border-radius:8px; padding:22px; box-shadow:0 18px 42px rgba(36,54,84,.12); }
+        .nav-actions { display:flex; gap:10px; flex-wrap:wrap; }
+        .topbar .nav-link { background:#ffffff; border:1px solid #cbd8ea; color:#132238 !important; box-shadow:0 8px 18px rgba(42,62,92,.08); }
+        .topbar .nav-link:hover { border-color:var(--blue); color:var(--blue-dark) !important; transform:translateY(-1px); }
+        .tabs { display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 22px; }
+        .tab-btn { border:1px solid transparent; border-radius:8px; padding:11px 17px; cursor:pointer; background:#eef3fb; color:#24415f; font-weight:800; box-shadow:inset 0 -2px 0 rgba(19,34,56,.06); transition:transform .18s ease, box-shadow .18s ease, background .18s ease; }
+        .tab-btn:hover { transform:translateY(-1px); box-shadow:0 8px 18px rgba(42,62,92,.1); }
+        .tab-btn:nth-child(1).active { background:var(--teal); border-color:var(--teal-dark); color:#fff; }
+        .tab-btn:nth-child(2).active { background:var(--violet); border-color:var(--violet-dark); color:#fff; }
+        .tab-btn:nth-child(3).active { background:var(--amber); border-color:var(--amber-dark); color:#fff; }
+        .tab-btn:nth-child(4).active { background:var(--green); border-color:var(--green-dark); color:#fff; }
+        .tab-panel { display:none; }
+        .tab-panel.active { display:block; }
+        .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); }
+        .field { display:grid; gap:6px; }
+        .field label { font-size:.82rem; color:#31506f; text-transform:uppercase; letter-spacing:.05em; font-weight:800; }
+        .field input, .field select { width:100%; box-sizing:border-box; padding:11px 12px; border-radius:8px; border:1px solid #b9c8db; background:#ffffff; color:#102033; box-shadow:0 1px 0 rgba(19,34,56,.04); }
+        .field input::placeholder { color:#738399; opacity:1; }
+        .field input:focus, .field select:focus, td input:focus, td select:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.16); }
+        .field input:disabled, .field select:disabled { background:#dfe6ef; color:#566579; border-color:#c1ccda; cursor:not-allowed; }
+        .field-wide { grid-column: span 2; }
+        .field.checkbox { display:grid; grid-template-columns:20px max-content; align-items:center; column-gap:10px; padding-top:28px; }
+        .field.checkbox input { width:18px; height:18px; padding:0; margin:0; accent-color:var(--teal); }
+        .field.checkbox label { margin:0; text-transform:none; letter-spacing:0; line-height:1.2; white-space:nowrap; }
+        .toolbar { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
+        .btn-primary, .btn-secondary, .btn-danger {
+            position:relative;
+            border:none;
+            border-radius:8px;
+            padding:13px 20px;
+            cursor:pointer;
+            font-weight:800;
+            font-size:.95rem;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            min-height:46px;
+            overflow:hidden;
+            transition:transform .18s ease, box-shadow .18s ease, filter .18s ease, background .18s ease;
+        }
+        .btn-primary {
+            background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%);
+            color:#fff;
+            box-shadow:0 10px 22px rgba(37,99,235,.24);
+        }
+        .btn-primary:hover {
+            transform:translateY(-2px);
+            box-shadow:0 14px 28px rgba(37,99,235,.32);
+            filter:saturate(1.08);
+        }
+        .btn-primary:active { transform:scale(.96); }
+        .btn-secondary {
+            background:#eef4fb;
+            color:#213850;
+            border:1px solid #b9c8db;
+            box-shadow:0 8px 18px rgba(42,62,92,.1);
+        }
+        .btn-secondary:hover { transform:translateY(-2px); background:#dfeeff; border-color:#9db8dc; }
+        .btn-danger {
+            background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+            color:#fff;
+            box-shadow:0 10px 22px rgba(225,29,72,.24);
+        }
+        .btn-danger:hover { transform:translateY(-2px); box-shadow:0 14px 28px rgba(225,29,72,.34); }
+        .btn-teal { background:linear-gradient(135deg,var(--teal),var(--teal-dark)) !important; box-shadow:0 10px 22px rgba(15,159,143,.24); }
+        .btn-violet { background:linear-gradient(135deg,var(--violet),var(--violet-dark)) !important; box-shadow:0 10px 22px rgba(124,58,237,.24); }
+        .btn-amber { background:linear-gradient(135deg,var(--amber),var(--amber-dark)) !important; box-shadow:0 10px 22px rgba(217,119,6,.24); }
+        .btn-green { background:linear-gradient(135deg,var(--green),var(--green-dark)) !important; box-shadow:0 10px 22px rgba(22,163,74,.24); }
+        .btn-load-class { background:#fff7ed; color:#8a4b05 !important; border-color:#f5c87a; }
+        .btn-load-class:hover { background:#ffedd5; border-color:#d97706; }
+        .btn-load-all { background:#ecfdf5; color:#087443 !important; border-color:#9ee6bf; }
+        .btn-load-all:hover { background:#d1fae5; border-color:#16a34a; }
+        .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-danger:focus-visible {
+            outline:none;
+            box-shadow:0 0 0 4px rgba(37,99,235,.2), 0 14px 28px rgba(37,99,235,.25);
+        }
+        .hint { margin-top:10px; color:#53657f; font-size:.9rem; }
+        .table-wrap { overflow:auto; margin-top:16px; border:1px solid #cbd8ea; border-radius:8px; background:#ffffff; box-shadow:0 12px 24px rgba(42,62,92,.08); }
+        table { width:100%; border-collapse:collapse; min-width:1100px; }
+        th, td { border-bottom:1px solid #e0e8f3; padding:12px 10px; text-align:left; vertical-align:top; color:#1d2d44; }
+        th { background:#eaf2ff; color:#174374; position:sticky; top:0; font-size:.84rem; text-transform:uppercase; letter-spacing:.03em; }
+        tbody tr:nth-child(even) td { background:#f8fbff; }
+        tbody tr:hover td { background:#eef8ff; }
+        td small { color:#607088; }
+        td input, td select { width:100%; box-sizing:border-box; padding:8px 10px; border-radius:8px; border:1px solid #b9c8db; background:#ffffff; color:#102033; }
+        #transactions-tab th:nth-child(6), #transactions-tab td:nth-child(6) { min-width: 190px; width: 190px; }
+        #student-fees-tab th:nth-child(4), #student-fees-tab td:nth-child(4) { min-width: 190px; width: 190px; }
+        #concession-tab th:nth-child(5), #concession-tab td:nth-child(5) { min-width: 180px; width: 180px; }
+        #transactions-tab td:nth-child(6) select, #student-fees-tab td:nth-child(4) select, #concession-tab td:nth-child(5) select { min-width: 170px; }
+        .status-chip { display:inline-block; padding:6px 11px; border-radius:999px; background:#e0f2fe; color:#075985; border:1px solid #bae6fd; font-size:.78rem; font-weight:800; }
+        .split-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+        .inline-actions { display:flex; gap:8px; flex-wrap:wrap; }
+        .student-picker-grid {
+            width:100%;
+            height:210px;
+            margin-top:8px;
+            border:1px solid #b9c8db;
+            border-radius:8px;
+            overflow:hidden;
+            background:#ffffff;
+        }
+        .student-picker-grid.hidden { display:none; }
+        .student-picker-grid .ag-root-wrapper,
+        .student-picker-grid .ag-header,
+        .student-picker-grid .ag-row,
+        .student-picker-grid .ag-center-cols-viewport,
+        .student-picker-grid .ag-body-viewport { background:#ffffff !important; color:#172033 !important; }
+        .student-picker-grid .ag-header-cell,
+        .student-picker-grid .ag-cell { color:#172033 !important; border-color:#e0e8f3 !important; }
+        .student-picker-grid .ag-header { background:#eef6ff !important; }
+        .student-picker-grid .ag-header-cell-text { color:#174374 !important; font-weight:800; }
+        .student-picker-grid .ag-row-hover,
+        .student-picker-grid .ag-row-selected { background:#dff6ef !important; }
+        .student-picker-grid .ag-cell[col-id="Stud_ID"] { color:#0f766e !important; font-weight:800; font-family:monospace; }
+        #concession-tab h2,
+        #concession-tab h3 {
+            color:#102033;
+        }
+        #concession-tab .status-chip {
+            background:#dcfce7;
+            color:#166534;
+            border:1px solid #86efac;
+        }
+        #concession-tab .field label {
+            color:#1c5e45;
+        }
+        #concession-tab .field input,
+        #concession-tab .field select {
+            background:#ffffff;
+            color:#102033;
+            border-color:#aacdbb;
+        }
+        #concession-tab .field input::placeholder { color:#6f7f95; opacity:1; }
+        .concession-entry-grid {
+            align-items:end;
+            grid-template-columns:repeat(4, minmax(0, 1fr));
+        }
+        .concession-student-panel {
+            display:grid;
+            grid-template-columns:minmax(220px, 1fr) minmax(240px, 1.3fr);
+            gap:14px;
+            align-items:end;
+            margin-top:14px;
+        }
+        .selected-student-card {
+            min-height:48px;
+            border:1px solid #9ee6bf;
+            border-radius:8px;
+            background:#ecfdf5;
+            color:#185b39;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            padding:10px 12px;
+        }
+        .selected-student-card strong { display:block; color:#123223; font-size:.95rem; }
+        .selected-student-card span { display:block; color:#286349; font-size:.84rem; margin-top:2px; }
+        .selected-student-card.is-empty {
+            background:#f3f6fa;
+            border-color:#cbd8ea;
+            color:#53657f;
+        }
+        .student-list-section {
+            margin-top:16px;
+            border:1px solid #cbd8ea;
+            border-radius:8px;
+            padding:14px;
+            background:#f8fbff;
+        }
+        .student-list-section .split-head { margin-bottom:10px; }
+        .student-list-section h3 { margin:0; font-size:1.05rem; }
+        .student-list-section .hint { margin:0; color:#37536f; }
+        .student-grid-actions {
+            display:flex;
+            justify-content:flex-start;
+            margin-top:12px;
+        }
+        .student-grid-actions .btn-primary {
+            min-width:220px;
+        }
+        .concession-toolbar {
+            align-items:stretch;
+            background:transparent;
+            border-radius:8px;
+            padding:0;
+            overflow:visible;
+            gap:10px;
+        }
+        .concession-toolbar .btn-secondary {
+            border-radius:8px;
+            min-width:230px;
+        }
+        #cc-load-btn,
+        #cc-load-all-btn {
+            opacity:1;
+        }
+        #concession-tab .table-wrap { border-color:#bdddc9; }
+        @media (max-width: 900px) {
+            .page { padding:14px; }
+            table { min-width:900px; }
+            .field-wide { grid-column: span 1; }
+            .concession-entry-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+            .concession-student-panel { grid-template-columns:1fr; }
+            .concession-toolbar .btn-secondary { width:100%; min-width:0; }
+        }
+        @media (max-width: 560px) {
+            .concession-entry-grid { grid-template-columns:1fr; }
+            .student-grid-actions .btn-primary { width:100%; min-width:0; }
+        }
+    </style>
+    <link rel="stylesheet" href="mobile-ready.css">
+<link rel="stylesheet" href="fee-mastering-theme.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="fee-workspace">
+    <div class="page">
+        <header class="fee-topbar erp-page-topbar">
+            <div class="fee-topbar-title"><span class="fee-topbar-icon"><i class="ph ph-wallet"></i></span><div><strong>Fee Management</strong><small>Your institute’s fee workspace</small></div></div>
+            <div class="fee-topbar-actions"><a href="FeePayment.html"><i class="ph ph-credit-card"></i> Fee Payment</a><a href="index.html" aria-label="Back to Dashboard"><i class="ph ph-arrow-left"></i> Back to Dashboard</a></div>
+        </header>
+        <aside class="fee-sidebar" aria-label="Fee management navigation">
+            <a class="fee-brand" href="index.html"><span><i class="ph ph-graduation-cap"></i></span><div>School ERP<small>Excellence in school management</small></div></a>
+            <nav class="fee-main-nav"><a href="index.html"><i class="ph ph-house"></i> Dashboard</a><a href="SearchStudent.html"><i class="ph ph-student"></i> Students</a><div class="fee-nav-heading"><i class="ph ph-coins"></i> Fee Management</div></nav>
+            <div class="tabs" role="tablist" aria-label="Fee management tabs" aria-orientation="vertical">
+                <button id="tab-master-tab" class="tab-btn active" data-tab="master-tab" role="tab" aria-controls="master-tab" aria-selected="true"><i class="ph ph-stack"></i> Fee Type Master</button>
+                <button id="tab-transactions-tab" class="tab-btn" data-tab="transactions-tab" role="tab" aria-controls="transactions-tab" aria-selected="false" tabindex="-1"><i class="ph ph-arrows-left-right"></i> Modify Transactions</button>
+                <button id="tab-student-fees-tab" class="tab-btn" data-tab="student-fees-tab" role="tab" aria-controls="student-fees-tab" aria-selected="false" tabindex="-1"><i class="ph ph-student"></i> Modify Student Fee</button>
+                <button id="tab-concession-tab" class="tab-btn" data-tab="concession-tab" role="tab" aria-controls="concession-tab" aria-selected="false" tabindex="-1"><i class="ph ph-percent"></i> Concession</button>
+            </div>
+            <nav class="fee-extra-nav"><a href="MasteringExams.html"><i class="ph ph-exam"></i> Exams</a><a href="StudentAttendance.html"><i class="ph ph-calendar-check"></i> Attendance</a><a href="FacultyHRM.html"><i class="ph ph-identification-card"></i> Faculty</a><a href="MegaCommunication.html"><i class="ph ph-chats-circle"></i> Communication</a><a href="Administration.html"><i class="ph ph-gear-six"></i> Setup</a></nav>
+            <div class="fee-sidebar-note"><i class="ph ph-shield-check"></i><span>One place for fee structures,<br>student fees and concessions.</span></div>
+        </aside>
+        <nav class="fee-breadcrumb" aria-label="Fee navigation"><a href="index.html"><i class="ph ph-house"></i></a><span>Fees</span><i class="ph ph-caret-right"></i><span>Fee Mastering</span><i class="ph ph-caret-right"></i><strong id="fee-current-tab">Fee Type Master</strong></nav>
+        <div class="fee-hero"><div class="fee-hero-copy"><span class="fee-eyebrow">FINANCE / CONFIGURATION</span><h1 id="fee-page-title">Fee Type Master</h1><p id="fee-page-description">Create and manage fee types for your classes and courses.</p></div><img src="assets/fee-management.svg" alt="" aria-hidden="true" class="fee-hero-art"></div>
+        <main class="panel fee-work-panel">
+            <section role="tabpanel" aria-labelledby="tab-master-tab" id="master-tab" class="tab-panel active">
+                <div class="split-head">
+                    <h2>Class fee structure</h2>
+                    <span class="status-chip">Applies to the selected class or all classes and updates matching student fee rows</span>
+                </div>
+                <div class="grid">
+                    <div class="field">
+                        <label for="fm-academic-year">Academic Year</label>
+                        <select id="fm-academic-year"></select>
+                    </div>
+                    <div class="field">
+                        <label for="fm-apply-mode">Apply Mode</label>
+                        <select id="fm-apply-mode">
+                            <option value="selected">Selected Class Only</option>
+                            <option value="all">All Classes</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fm-course">Class / Course</label>
+                        <select id="fm-course"></select>
+                    </div>
+                    <div class="field">
+                        <label for="fm-seat-type">Seat Type</label>
+                        <select id="fm-seat-type"></select>
+                    </div>
+                    <div class="field">
+                        <label for="fm-fee-type">Fee Type</label>
+                        <input id="fm-fee-type" type="text" placeholder="Tuition Fee">
+                    </div>
+                    <div class="field">
+                        <label for="fm-amount">Amount</label>
+                        <input id="fm-amount" type="number" min="0" step="0.01" placeholder="0">
+                    </div>
+                    <div class="field checkbox">
+                        <input id="fm-add-to-due" type="checkbox" checked>
+                        <label for="fm-add-to-due">Add To Due</label>
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <button class="btn-primary btn-teal" id="fm-add-btn"><i class="ph ph-plus" aria-hidden="true"></i> Add Fee Type</button>
+                    <button class="btn-secondary" id="fm-refresh-btn"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Refresh Structure</button>
+                </div>
+                <div class="hint">When you add a new fee type, it updates the class fee structure and pushes matching rows into student fees for the selected course or all classes.</div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Fee Type</th>
+                                <th>Seat Type</th>
+                                <th>Amount</th>
+                                <th>Add To Due</th>
+                                <th>Academic Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fm-structure-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section role="tabpanel" aria-labelledby="tab-transactions-tab" id="transactions-tab" class="tab-panel">
+                <div class="split-head">
+                    <h2>Modify Fee Transactions</h2>
+                    <span class="status-chip">Edit or delete fee payment transaction rows</span>
+                </div>
+                <div class="grid">
+                    <div class="field">
+                        <label for="ft-academic-year">Academic Year</label>
+                        <select id="ft-academic-year"></select>
+                    </div>
+                    <div class="field">
+                        <label for="ft-course">Course</label>
+                        <select id="ft-course"></select>
+                    </div>
+                    <div class="field">
+                        <label for="ft-stud-id">Student ID</label>
+                        <input id="ft-stud-id" type="text" placeholder="Optional">
+                    </div>
+                    <div class="field">
+                        <label for="ft-from-date">From Date</label>
+                        <input id="ft-from-date" type="date">
+                    </div>
+                    <div class="field">
+                        <label for="ft-to-date">To Date</label>
+                        <input id="ft-to-date" type="date">
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <button class="btn-primary btn-violet erp-action-load" id="ft-load-btn"><i class="ph ph-magnifying-glass" aria-hidden="true"></i> Load Transactions</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Details</th>
+                                <th>Time</th>
+                                <th>Paid By</th>
+                                <th>Receipt</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ft-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section role="tabpanel" aria-labelledby="tab-student-fees-tab" id="student-fees-tab" class="tab-panel">
+                <div class="split-head">
+                    <h2>Modify Individual Student Fee</h2>
+                    <span class="status-chip">Update individual fee amounts for the selected students</span>
+                </div>
+                <div class="grid">
+                    <div class="field">
+                        <label for="sf-academic-year">Academic Year</label>
+                        <select id="sf-academic-year"></select>
+                    </div>
+                    <div class="field">
+                        <label for="sf-course">Course</label>
+                        <select id="sf-course"></select>
+                    </div>
+                    <div class="field">
+                        <label for="sf-section">Section</label>
+                        <select id="sf-section"></select>
+                    </div>
+                    <div class="field">
+                        <label for="sf-stud-id">Student ID</label>
+                        <input id="sf-stud-id" type="text" placeholder="Optional">
+                    </div>
+                    <div class="field">
+                        <label for="sf-fee-type">Fee Type</label>
+                        <select id="sf-fee-type"></select>
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <button class="btn-primary btn-amber erp-action-load" id="sf-load-btn"><i class="ph ph-magnifying-glass" aria-hidden="true"></i> Load Student Fees</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Section</th>
+                                <th>Fee Type</th>
+                                <th>Amount</th>
+                                <th>Academic Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sf-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section role="tabpanel" aria-labelledby="tab-concession-tab" id="concession-tab" class="tab-panel">
+                <div class="split-head">
+                    <h2>Student Fee Concession</h2>
+                    <span class="status-chip">Applied per student and fee header</span>
+                </div>
+                <div class="grid concession-entry-grid">
+                    <div class="field">
+                        <label for="cc-academic-year">Academic Year</label>
+                        <select id="cc-academic-year"></select>
+                    </div>
+                    <div class="field">
+                        <label for="cc-course">Course</label>
+                        <select id="cc-course"></select>
+                    </div>
+                    <div class="field">
+                        <label for="cc-section">Section</label>
+                        <select id="cc-section"></select>
+                    </div>
+                    <div class="field">
+                        <label for="cc-fee-type">Fee Header</label>
+                        <select id="cc-fee-type"></select>
+                    </div>
+                    <div class="field">
+                        <label for="cc-amount">Concession Amount</label>
+                        <input id="cc-amount" type="number" min="0" step="0.01" placeholder="0">
+                    </div>
+                    <div class="field">
+                        <label for="cc-remarks1">Remarks</label>
+                        <input id="cc-remarks1" type="text" placeholder="Optional">
+                    </div>
+                    <div class="field">
+                        <label for="cc-remarks2">Reference</label>
+                        <input id="cc-remarks2" type="text" placeholder="Optional">
+                    </div>
+                </div>
+                <div class="concession-student-panel">
+                    <div class="field">
+                        <label for="cc-student-search">Student Search</label>
+                        <input id="cc-student-search" type="text" placeholder="Select section, then search by ID, name, father, or admission no" disabled>
+                        <input id="cc-stud-id" type="hidden">
+                    </div>
+                    <div id="cc-selected-student" class="selected-student-card is-empty">
+                        <div>
+                            <strong>No student selected</strong>
+                            <span>Select a student from the list below before adding concession.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="student-list-section">
+                    <div class="split-head">
+                        <h3>Students List</h3>
+                        <p class="hint">Pick one student here; the selected student is used for the concession entry above.</p>
+                    </div>
+                    <div id="cc-student-grid" class="student-picker-grid ag-theme-alpine hidden"></div>
+                    <div class="student-grid-actions">
+                        <button class="btn-primary btn-green" id="cc-add-btn"><i class="ph ph-plus" aria-hidden="true"></i> Add Concession</button>
+                    </div>
+                </div>
+
+                <div class="toolbar concession-toolbar">
+                    <button class="btn-secondary btn-load-class erp-action-load" id="cc-load-btn">Load Concessions-Class</button>
+                    <button class="btn-secondary btn-load-all erp-action-load" id="cc-load-all-btn">Load Concessions All-Class</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Course</th>
+                                <th>Section</th>
+                                <th>Fee Header</th>
+                                <th>Expected</th>
+                                <th>Paid</th>
+                                <th>Total Concession</th>
+                                <th>Balance</th>
+                                <th>This Concession</th>
+                                <th>Remarks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cc-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="FeeMastering.js"></script>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

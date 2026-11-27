@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseCSV,toCSV,validateImport,calendarICS,mixedValue,comparableDay} from './class-attendance-tools.mjs';
+const config={academicYear:'2027-28',startMonth:6,classes:['Class 1','Class 2'],sections:{'Class 1':['A'],'Class 2':['A']},targets:[{course:'Class 1',section:''}]};
+test('CSV handles quoted commas, newlines and escaped quotes',()=>{const rows=parseCSV('type,date,status,note\r\ndate,2028-02-29,holiday,"Festival, ""special""\nLine"');assert.equal(rows[0].date,'2028-02-29');assert.equal(rows[0].note,'Festival, "special"\nLine');});
+test('CSV rejects unclosed quotes and duplicate headings',()=>{assert.throws(()=>parseCSV('type,type\ndate,date'));assert.throws(()=>parseCSV('type,note\ndate,"bad'));});
+test('CSV export prevents spreadsheet formula execution',()=>{assert.match(toCSV([{note:'=HYPERLINK("bad")'}]),/'=HYPERLINK/);});
+test('Import validates leap dates, scopes and selected scope expansion',()=>{const result=validateImport([{type:'date',date:'2028-02-29',status:'working',hours:'4',periods:'6'}],{...config,targets:[{course:'Class 1',section:''},{course:'Class 2',section:''}]});assert.equal(result.errors.length,0);assert.equal(result.entries.length,2);});
+test('Import collects row errors without applying records',()=>{const result=validateImport([{type:'date',date:'2028-02-30',status:'working'},{type:'month',month:'2028-02',working:30,holidays:0},{type:'date',date:'2028-02-01',status:'working',course:'Other Institute'}],config);assert.equal(result.errors.length,3);});
+test('Import duplicate scope dates are rejected',()=>{const row={type:'date',date:'2028-02-01',status:'holiday'};assert.equal(validateImport([row,row],config).errors.length,1);});
+test('Monthly import does not invent date records or working hours',()=>{const result=validateImport([{type:'month',month:'2028-02',working:22,holidays:4,hours:''}],config);assert.equal(result.errors.length,0);assert.equal(result.entries[0].value.hours,null);assert.equal(result.entries[0].type,'month');});
+test('ICS exports dated events, escapes names, and folds UTF-8 lines',()=>{const content=calendarICS([{date:'2028-02-29',status:'holiday',course:'Class 1',section:'A',note:'Holiday, '+ 'శుభాకాంక్షలు'.repeat(15)}]);assert.match(content,/DTEND;VALUE=DATE:20280301/);for(const line of content.split('\r\n'))assert.ok(new TextEncoder().encode(line).length<=75);assert.ok(content.includes('\\,'));});
+test('Unmarked dates are not exported as calendar events',()=>{assert.equal((calendarICS([{date:'2028-02-01',status:'unmarked'}]).match(/BEGIN:VEVENT/g)||[]).length,0);});
+test('Mixed detection preserves zero versus unknown hours',()=>{assert.equal(mixedValue([{hours:0},{hours:null}],'hours'),true);assert.equal(comparableDay({status:'working',hours:4,course:'Class 1'}),comparableDay({status:'working',hours:4,course:'Class 2'}));});

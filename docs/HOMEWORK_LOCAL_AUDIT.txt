@@ -1,0 +1,67 @@
+HOMEWORK MODULE - LOCAL AUDIT - 6 NOVEMBER 2026
+
+CURRENT RESULT
+Automatic reminders implemented. Full application build passes. Remaining homework browser upload, download, correction and resubmission checks completed in the in-app browser. Chrome extension file upload remains unavailable because its Allow access to file URLs permission is disabled; no permission was changed.
+
+MENU AND FEATURES
+Faculty > Homework & Learning Goals. Parents > Homework & Goals.
+Homework, Planner, Submissions and Year Goals tabs.
+Multi-class publishing is atomic. Daily/weekly/monthly finite repeats preserve the original monthly anchor day. Future tasks are hidden from parents until assigned. Subject year goals support linked milestones and teacher-maintained per-child progress.
+Teacher permissions are restricted to explicit academic-year/class/section/subject scopes, configured by an admin. Assigning scope also grants the existing ERP homework page permission.
+Parent notes and teacher feedback are separate. Internal teacher notes are excluded from parent responses. Parents can submit files and resubmit corrections, with file-version history for teachers. Reviewed work is locked until reopened by a teacher.
+Submissions render up to 100 matching rows at a time, with a count and assignment/student search across the loaded records to keep large QA cohorts responsive.
+
+AUTOMATIC REMINDERS
+The backend starts a worker automatically, checking active schools every 60 seconds.
+Default send-after time is 08:00 Asia/Kolkata, configurable or disableable by an admin under Automatic homework reminders.
+Reminders go to the parent notification inbox, with a Homework category. No SMS, email, WhatsApp or Telegram delivery was added.
+Windows: work due tomorrow, due today, and overdue. One reminder per task per parent per local calendar day. Submitted, reviewed, completed and on-hold work is excluded. Only current academic-year, assigned, active-student work mapped to active parent accounts is eligible.
+Parent homework-alert opt-outs and quiet hours are respected. Both 21:00-07:00 and 9 PM - 7 AM formats are recognized. Unrecognized quiet hours suppress delivery until corrected. Quiet-hour delivery is retried on subsequent checks after the configured send time.
+Persistent delivery records prevent duplicate reminders after restarts. A MySQL named lock excludes concurrent workers. Each school uses a short-lived connection; the worker does not create an HTTP connection pool for every school. One failing school is logged and does not stop other schools.
+The backend must be running for automatic checks. ERP_HOMEWORK_REMINDERS_DISABLED=true disables the worker process-wide.
+The tzdata dependency provides IANA timezone data on Windows.
+
+AUTHENTICATED FILE DOWNLOADS
+Materials, current submissions and staff submission-history files use authenticated HTTP endpoints rather than inline data links.
+Parent child mapping, assignment date and academic year are checked at download time. Staff class/subject scope is checked at download time. History IDs must belong to the requested tracker. Responses set Content-Disposition, nosniff and no-store. Attachment URLs respect the configured backend origin for split hosting.
+
+STORAGE
+Existing homework master/student tables are retained. All migration steps are additive through ensure_assignment_tracker_tables(), already used by startup and school repair.
+New tables: homework_teacher_scopes, homework_submission_history, homework_reminder_settings, homework_reminder_deliveries.
+Legacy remarks are copied according to their last recorded author; old mixed conversations cannot be reconstructed.
+
+BUILD AND TEST RESULTS
+Full npm run build: PASSED, including Cashbook.js. Cashbook.js was already valid UTF-8 when this follow-up began; the earlier encoding failure is no longer present. Its existing business-logic changes were preserved.
+A UTF-8 source check now runs before every frontend build and is available as npm run check:encoding. 301 source files passed.
+22 authenticated homework workflow checks passed (scripts/qa-homework.py), including download bytes and anonymous rejection.
+11 reminder database/workflow checks passed (scripts/qa-homework-reminders.py), including opt-out, quiet hours, timing, restart deduplication, concurrent-worker exclusion and school isolation.
+13 homework/reminder policy unit tests passed.
+2 existing parent/staff audience tests passed.
+Vite reports existing classic-script and chunk-size warnings; the build exits successfully.
+
+ACTUAL LOCAL BROWSER CHECKS
+Admin reminder configuration save passed.
+A homework task was created in Chrome; its due-today reminder appeared in the parent inbox without a manual reminder trigger, proving the background worker ran.
+Reminder notices display under Homework rather than Fees.
+In-app browser: parent file upload passed and showed submitted status.
+Authenticated browser download passed; downloaded PNG matched the original 68 bytes exactly.
+Teacher inspected the uploaded file and returned it with correction feedback.
+Parent saw the feedback and resubmitted two files through the browser.
+Teacher saw both current files plus two history versions, then marked the work reviewed.
+Parent saw final feedback with submit and upload controls disabled.
+Teacher reminder administration controls were hidden.
+At 390px viewport width, document width was 380px and homework panel width 342px; no horizontal overflow. Temporary viewport override reset.
+Final in-app parent console error list was empty.
+
+EVIDENCE AND LOCAL SERVICES
+artifacts/homework-qa/results.json: homework workflow checks.
+artifacts/homework-qa/reminders.json: reminder workflow checks.
+artifacts/homework-qa/full-build.log: full app build.
+Screenshots: teacher-file-review-final.png, parent-files-reviewed-final.png, parent-files-mobile-final.png, automatic-reminder-inbox.png.
+Separate QA backend: 127.0.0.1:8011. Frontend: school01.localhost:5181.
+Existing disposable QA school databases and synthetic accounts/children only. Original services were left running. No external messages or production records were changed.
+
+LIMITS
+No external-message or native-phone delivery was tested or added.
+Goal percentages are entered by teachers rather than automatically calculated from milestones.
+The scope of this browser audit is the homework module and its parent notifications, not every unrelated ERP module.

@@ -1,0 +1,1496 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facial Attendance Center</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        :root {
+            --page-bg:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.18), transparent 30%),
+                radial-gradient(circle at top right, rgba(37, 99, 235, 0.16), transparent 28%),
+                linear-gradient(180deg, #eef7fb 0%, #f7fbff 45%, #eef3f8 100%);
+            --panel: #ffffff;
+            --panel-strong: #f8fbff;
+            --line: #c9d7e8;
+            --text-strong: #102033;
+            --text-soft: #41546c;
+            --accent: #047857;
+            --accent-2: #2563eb;
+            --warn: #b45309;
+            --danger: #b42318;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-strong);
+            background: var(--page-bg);
+        }
+
+        .page {
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #ffffff;
+            color: #30465f;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 12px 0 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.6rem);
+            line-height: 1;
+        }
+
+        .lead {
+            margin: 0;
+            max-width: 900px;
+            color: var(--text-soft);
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        .top-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .loading-progress {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: grid;
+            gap: 10px;
+            margin: -10px 0 20px;
+            padding: 14px 16px;
+            border: 1px solid #8bbce8;
+            border-left: 6px solid #047857;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(239, 248, 255, 0.98));
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+        }
+
+        .loading-progress[hidden] {
+            display: none !important;
+        }
+
+        .loading-progress.is-complete {
+            border-left-color: #16a34a;
+        }
+
+        .loading-progress.is-error {
+            border-color: #fecaca;
+            border-left-color: #dc2626;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(254, 242, 242, 0.98));
+        }
+
+        .progress-header,
+        .progress-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .progress-title-wrap {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            gap: 12px;
+            color: #1f3b57;
+        }
+
+        .progress-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            border-radius: 999px;
+            color: #047857;
+            background: #dff8ef;
+            box-shadow: inset 0 0 0 1px rgba(4, 120, 87, 0.14);
+            animation: progressSpin 1.25s linear infinite;
+        }
+
+        .loading-progress.is-complete .progress-icon,
+        .loading-progress.is-error .progress-icon {
+            animation: none;
+        }
+
+        .progress-copy {
+            display: grid;
+            min-width: 0;
+            gap: 2px;
+        }
+
+        .progress-copy strong {
+            overflow: hidden;
+            color: #0f2f4c;
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .progress-copy small,
+        .progress-footer {
+            color: #4b6478;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .progress-percent-pill {
+            min-width: 58px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            color: #ffffff;
+            background: #102033;
+            font-size: 0.86rem;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 13px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #d4e3f2;
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.18);
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.22) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.22) 75%, transparent 75%, transparent),
+                linear-gradient(90deg, #047857, #0ea5e9, #2563eb);
+            background-size: 24px 24px, 100% 100%;
+            box-shadow: 0 0 18px rgba(14, 165, 233, 0.42);
+            transition: width 220ms ease;
+            animation: progressStripe 0.8s linear infinite;
+        }
+
+        .loading-progress.is-complete .progress-fill,
+        .loading-progress.is-error .progress-fill {
+            animation: none;
+        }
+
+        @keyframes progressStripe {
+            from { background-position: 0 0, 0 0; }
+            to { background-position: 24px 0, 0 0; }
+        }
+
+        @keyframes progressSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #102033;
+            border: 1px solid var(--line);
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-weight: 700;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .chip:hover {
+            transform: translateY(-1px);
+            border-color: rgba(29, 211, 176, 0.45);
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .metric {
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 18px;
+            background: var(--panel);
+            box-shadow: 0 12px 28px rgba(16, 32, 51, 0.08);
+        }
+
+        .metric label {
+            display: block;
+            color: var(--text-soft);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.74rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .metric strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+            color: #0b1f35;
+        }
+
+        .metric span {
+            color: var(--text-soft);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            box-shadow: 0 18px 48px rgba(16, 32, 51, 0.10);
+        }
+
+        .filters {
+            padding: 20px;
+        }
+
+        .filter-grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .filter-grid.expanded {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: #20354f;
+        }
+
+        .field label.filter-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .field label.filter-toggle span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .field label.filter-toggle input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #ffffff;
+            color: #102033;
+            padding: 12px 14px;
+            font: inherit;
+            outline: none;
+        }
+
+        .quick-checks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .quick-checks label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #f8fbff;
+            color: #20354f;
+            padding: 8px 12px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .quick-checks input {
+            accent-color: var(--accent);
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: rgba(29, 211, 176, 0.55);
+            box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .tab-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .tab-btn {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #ffffff;
+            color: #243a55;
+            padding: 10px 14px;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: #102033;
+            border-color: #102033;
+            color: #ffffff;
+            box-shadow: 0 12px 24px rgba(16, 32, 51, 0.18);
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(135deg, #047857, #2563eb);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.18);
+        }
+
+        .btn.secondary {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            color: #102033;
+            box-shadow: none;
+        }
+
+        .btn.danger {
+            background: #ffffff;
+            border: 1px solid #f1a7a1;
+            color: var(--danger);
+            box-shadow: none;
+        }
+
+        .btn.compact {
+            padding: 8px 11px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .btn:disabled {
+            cursor: wait;
+            opacity: 0.6;
+        }
+
+        .status-row {
+            display: grid;
+            grid-template-columns: 1.4fr 0.6fr;
+            gap: 18px;
+        }
+
+        .table-panel,
+        .side-panel {
+            padding: 18px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--text-soft);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .table-wrap {
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1150px;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            background: #e7f0fb;
+            color: #17304f;
+            text-align: left;
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #d8e3f1;
+            vertical-align: top;
+            color: #14263b;
+            font-size: 0.9rem;
+        }
+
+        tbody tr:hover {
+            background: #f3f8fd;
+        }
+
+        .subtle {
+            color: var(--text-soft);
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .id-cell {
+            font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+            font-weight: 800;
+            color: #0f2d4d;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: #eef4fb;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge.ok { border-color: #86efac; background: #dcfce7; color: #14532d; }
+        .badge.warn { border-color: #fed7aa; background: #fff7ed; color: #9a3412; }
+        .badge.muted { color: #1f3b57; background: #e8eef6; border-color: #c8d5e5; }
+        .wrap-anywhere { overflow-wrap: anywhere; word-break: break-word; }
+
+        .record-preview {
+            display: grid;
+            gap: 12px;
+        }
+
+        .record-card {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--panel-strong);
+            padding: 14px;
+        }
+
+        .record-card h3 {
+            margin: 0 0 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            color: #102033;
+        }
+
+        .record-card p {
+            margin: 0;
+            color: var(--text-soft);
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .mini-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .mini-item {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--panel-strong);
+            padding: 12px 14px;
+        }
+
+        .mini-item strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #102033;
+        }
+
+        .empty {
+            padding: 28px;
+            text-align: center;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .report-card {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--panel-strong);
+            padding: 14px;
+        }
+
+        .report-card span {
+            display: block;
+            color: var(--text-soft);
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .report-card strong {
+            display: block;
+            color: #102033;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.45rem;
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .phase-card {
+            padding: 16px;
+        }
+
+        .phase-card h2 {
+            margin: 0 0 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.08rem;
+        }
+
+        .phase-card p {
+            margin: 0 0 12px;
+            color: var(--text-soft);
+            line-height: 1.55;
+            font-weight: 600;
+        }
+
+        .phase-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .phase-list span,
+        .summary-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #f8fbff;
+            color: #20354f;
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
+        .summary-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0 14px;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            max-width: 260px;
+        }
+
+        .timeline span {
+            border-radius: 999px;
+            background: #e8eef6;
+            color: #1f3b57;
+            padding: 4px 7px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .badge.danger { border-color: #fecaca; background: #fee2e2; color: #991b1b; }
+        .badge.blue { border-color: #bfdbfe; background: #dbeafe; color: #1e3a8a; }
+
+        .export-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .batch-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .batch-actions .btn {
+            min-height: 34px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+        }
+
+        [hidden] { display: none !important; }
+
+        @media (max-width: 1100px) {
+            .metrics,
+            .filter-grid,
+            .filter-grid.expanded,
+            .status-row,
+            .report-grid,
+            .phase-grid,
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .loading-progress {
+                top: 0;
+                margin-top: -6px;
+                padding: 12px;
+            }
+
+            .progress-header,
+            .progress-footer {
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .progress-title-wrap {
+                gap: 10px;
+            }
+
+            .progress-copy strong {
+                white-space: normal;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <main class="page">
+        <div class="loading-progress" id="loading-progress" role="status" aria-live="polite" hidden>
+            <div class="progress-header">
+                <div class="progress-title-wrap">
+                    <span class="progress-icon" aria-hidden="true"><i class="ph ph-arrows-clockwise"></i></span>
+                    <span class="progress-copy">
+                        <strong id="loading-progress-label">Loading Face Attendance</strong>
+                        <small id="loading-progress-detail">Preparing attendance workspace...</small>
+                    </span>
+                </div>
+                <span class="progress-percent-pill" id="loading-progress-percent">0%</span>
+            </div>
+            <div class="progress-track" id="loading-progress-track" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="loading-progress-fill"></div>
+            </div>
+            <div class="progress-footer">
+                <span id="loading-progress-step">Starting</span>
+                <span id="loading-progress-state">Please wait</span>
+            </div>
+        </div>
+
+        <div class="topbar">
+            <div>
+                <div class="eyebrow"><i class="ph ph-fingerprint"></i> Universal Facial Attendance</div>
+                <h1>Facial Attendance Center</h1>
+                <p class="lead">Browse attendance for students, teachers, and staff using one ID-based sync flow. The ERP resolves each ID, separates unmatched scans, and keeps device and face registry details in one place.</p>
+            </div>
+            <div class="top-actions">
+                <a class="chip" href="FaceAttendanceSyncSettings.html"><i class="ph ph-key"></i> Sync Settings</a>
+                <a class="chip" href="index.html"><i class="ph ph-house"></i> Home</a>
+                <a class="chip" href="AttendanceAnalysis.html"><i class="ph ph-chart-line-up"></i> Attendance Analysis</a>
+                <a class="chip" href="StudentAttendance.html"><i class="ph ph-calendar-check"></i> Manual Attendance</a>
+            </div>
+        </div>
+
+        <section class="metrics" id="metrics">
+            <article class="metric panel">
+                <label>Total Records</label>
+                <strong id="metric-records">--</strong>
+                <span id="metric-records-note">Records loaded from the backend</span>
+            </article>
+            <article class="metric panel">
+                <label>Unique People</label>
+                <strong id="metric-people">--</strong>
+                <span>Distinct ERP IDs in the current result set</span>
+            </article>
+            <article class="metric panel">
+                <label>Students</label>
+                <strong id="metric-students">--</strong>
+                <span>Resolved from student master</span>
+            </article>
+            <article class="metric panel">
+                <label>Teachers</label>
+                <strong id="metric-teachers">--</strong>
+                <span>Resolved from faculty master</span>
+            </article>
+            <article class="metric panel">
+                <label>Staff</label>
+                <strong id="metric-staff">--</strong>
+                <span>Non-teaching/admin/support staff</span>
+            </article>
+            <article class="metric panel">
+                <label>Unmatched IDs</label>
+                <strong id="metric-unmatched">--</strong>
+                <span>Scans not found in ERP master data</span>
+            </article>
+            <article class="metric panel">
+                <label>Active Devices</label>
+                <strong id="metric-devices">--</strong>
+                <span>Unique device IDs seen in the current result set</span>
+            </article>
+            <article class="metric panel">
+                <label>Latest Sync</label>
+                <strong id="metric-latest">--</strong>
+                <span id="metric-latest-note">Most recent attendance_time in the table</span>
+            </article>
+            <article class="metric panel">
+                <label>Registered Faces</label>
+                <strong id="metric-users">--</strong>
+                <span id="metric-users-note">Student embeddings stored in ERP database</span>
+            </article>
+            <article class="metric panel">
+                <label>Sync Devices</label>
+                <strong id="metric-devices-total">--</strong>
+                <span id="metric-devices-total-note">Devices known to the sync registry</span>
+            </article>
+        </section>
+
+        <section class="phase-grid">
+            <article class="panel phase-card">
+                <h2>Phase 1: Live Attendance Operations</h2>
+                <p>Convert raw face logs into daily In/Out attendance with first scan, last scan, duration, and campus-inside counts.</p>
+                <div class="phase-list">
+                    <span><i class="ph ph-check-circle"></i> First scan becomes In Time</span>
+                    <span><i class="ph ph-check-circle"></i> Last scan becomes Out Time</span>
+                    <span><i class="ph ph-check-circle"></i> Multiple scans stay visible as timeline</span>
+                </div>
+            </article>
+            <article class="panel phase-card">
+                <h2>Phase 2: Review & Exceptions</h2>
+                <p>Surface low confidence, missing out-time, rapid repeats, unmatched IDs, stale devices, and missing GPS review queues.</p>
+                <div class="phase-list">
+                    <span><i class="ph ph-warning-circle"></i> Review before payroll posting</span>
+                    <span><i class="ph ph-warning-circle"></i> Device health and suspicious scan queues</span>
+                    <span><i class="ph ph-warning-circle"></i> Manual override workflow placeholder</span>
+                </div>
+            </article>
+            <article class="panel phase-card">
+                <h2>Phase 3: Payroll Integration</h2>
+                <p>Prepare payable hours, overtime, shortfall, late minutes, early exit minutes, and payroll export reports.</p>
+                <div class="phase-list">
+                    <span><i class="ph ph-currency-inr"></i> Payroll-ready daily ledger</span>
+                    <span><i class="ph ph-lock-key"></i> Draft / ready / review status</span>
+                    <span><i class="ph ph-file-csv"></i> Payroll CSV export options</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="tab-strip" aria-label="Attendance center tabs">
+            <button class="tab-btn active" type="button" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" type="button" data-tab="live">Live Ops</button>
+            <button class="tab-btn" type="button" data-tab="inout">In/Out Register</button>
+            <button class="tab-btn" type="button" data-tab="all">All</button>
+            <button class="tab-btn" type="button" data-tab="student">Students</button>
+            <button class="tab-btn" type="button" data-tab="teacher">Teachers</button>
+            <button class="tab-btn" type="button" data-tab="staff">Staff</button>
+            <button class="tab-btn" type="button" data-tab="unknown">Unmatched IDs</button>
+            <button class="tab-btn" type="button" data-tab="low">Low Confidence</button>
+            <button class="tab-btn" type="button" data-tab="duplicates">Duplicate Scans</button>
+            <button class="tab-btn" type="button" data-tab="exceptions">Exceptions</button>
+            <button class="tab-btn" type="button" data-tab="conflicts">Conflict Resolver</button>
+            <button class="tab-btn" type="button" data-tab="payroll">Payroll</button>
+            <button class="tab-btn" type="button" data-tab="workflow">Approval Workflow</button>
+            <button class="tab-btn" type="button" data-tab="posting">Posting</button>
+            <button class="tab-btn" type="button" data-tab="devices">Devices</button>
+            <button class="tab-btn" type="button" data-tab="registry">Face Registry</button>
+            <button class="tab-btn" type="button" data-tab="audit">Audit Trail</button>
+            <button class="tab-btn" type="button" data-tab="reports">Reports</button>
+            <button class="tab-btn" type="button" data-tab="rules">Rules</button>
+        </section>
+
+        <section class="panel filters" style="margin-top:18px;">
+            <div class="section-head">
+                <div>
+                    <h2>Filters</h2>
+                    <p>Select dates, in/out time windows, person type, group, device, or any ERP ID. Android sends scan time; ERP filters and decides rules.</p>
+                </div>
+            </div>
+            <div class="filter-grid expanded">
+                <div class="field">
+                    <label class="filter-toggle" for="filter-date-from"><span><input type="checkbox" id="enable-date-filter" checked> Date Range</span></label>
+                    <input type="date" id="filter-date-from">
+                </div>
+                <div class="field">
+                    <label for="filter-date-to">To Date</label>
+                    <input type="date" id="filter-date-to">
+                </div>
+                <div class="field">
+                    <label class="filter-toggle" for="filter-time-from"><span><input type="checkbox" id="enable-time-filter"> Time Range</span></label>
+                    <input type="time" id="filter-time-from">
+                </div>
+                <div class="field">
+                    <label for="filter-time-to">Out / Scan Time To</label>
+                    <input type="time" id="filter-time-to">
+                </div>
+                <div class="field">
+                    <label class="filter-toggle" for="filter-person"><span><input type="checkbox" id="enable-person-filter"> Person ID</span></label>
+                    <input type="text" id="filter-person" placeholder="Student / Teacher / Staff ID">
+                </div>
+                <div class="field">
+                    <label class="filter-toggle" for="filter-person-type"><span><input type="checkbox" id="enable-type-filter"> Person Type</span></label>
+                    <select id="filter-person-type">
+                        <option value="">All Types</option>
+                        <option value="student">Students</option>
+                        <option value="teacher">Teachers</option>
+                        <option value="staff">Staff</option>
+                        <option value="unknown">Unmatched IDs</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="filter-toggle" for="filter-group"><span><input type="checkbox" id="enable-group-filter"> Class / Department / Group</span></label>
+                    <input type="text" id="filter-group" placeholder="Class, section, dept, role">
+                </div>
+                <div class="field">
+                    <label class="filter-toggle" for="filter-device"><span><input type="checkbox" id="enable-device-filter"> Device ID</span></label>
+                    <input type="text" id="filter-device" placeholder="FACE-ENT-01">
+                </div>
+                <div class="field">
+                    <label for="filter-limit">Limit</label>
+                    <select id="filter-limit">
+                        <option value="25">25 rows</option>
+                        <option value="50">50 rows</option>
+                        <option value="100" selected>100 rows</option>
+                        <option value="250">250 rows</option>
+                        <option value="500">500 rows</option>
+                    </select>
+                </div>
+            </div>
+            <div class="quick-checks" aria-label="Date range quick selection">
+                <label><input type="checkbox" class="quick-range" value="today" checked> Today</label>
+                <label><input type="checkbox" class="quick-range" value="yesterday"> Yesterday</label>
+                <label><input type="checkbox" class="quick-range" value="7days"> Last 7 Days</label>
+                <label><input type="checkbox" class="quick-range" value="month"> This Month</label>
+                <label><input type="checkbox" id="filter-include-low-confidence"> Include only low confidence</label>
+                <label><input type="checkbox" id="filter-only-duplicates"> Only duplicate scans</label>
+            </div>
+            <div class="toolbar">
+                <button class="btn erp-action-load" id="btn-load"><i class="ph ph-magnifying-glass"></i> Load Records</button>
+                <button class="btn secondary" id="btn-refresh"><i class="ph ph-arrows-clockwise"></i> Refresh Status</button>
+                <button class="btn secondary" id="btn-clear"><i class="ph ph-eraser"></i> Clear Filters</button>
+                <button class="btn secondary" id="btn-copy"><i class="ph ph-copy"></i> Copy Visible</button>
+                <button class="btn secondary" id="btn-export"><i class="ph ph-file-csv"></i> Export CSV</button>
+            </div>
+            <div class="rules-grid">
+                <div class="field">
+                    <label for="rule-shift-start">Shift Start</label>
+                    <input type="time" id="rule-shift-start" value="09:00">
+                </div>
+                <div class="field">
+                    <label for="rule-shift-end">Shift End</label>
+                    <input type="time" id="rule-shift-end" value="16:30">
+                </div>
+                <div class="field">
+                    <label for="rule-grace">Grace Minutes</label>
+                    <input type="number" id="rule-grace" value="10" min="0" step="1">
+                </div>
+                <div class="field">
+                    <label for="rule-full-day">Full Day Hours</label>
+                    <input type="number" id="rule-full-day" value="7" min="1" step="0.25">
+                </div>
+                <div class="field">
+                    <label for="rule-half-day">Half Day Hours</label>
+                    <input type="number" id="rule-half-day" value="3.5" min="1" step="0.25">
+                </div>
+                <div class="field">
+                    <label for="rule-hourly-rate">Hourly Rate</label>
+                    <input type="number" id="rule-hourly-rate" value="0" min="0" step="1">
+                </div>
+            </div>
+            <div class="export-menu">
+                <button class="btn secondary" id="btn-export-daily"><i class="ph ph-calendar-check"></i> Export Daily In/Out</button>
+                <button class="btn secondary" id="btn-export-payroll"><i class="ph ph-currency-inr"></i> Export Payroll CSV</button>
+                <button class="btn secondary" id="btn-export-exceptions"><i class="ph ph-warning-circle"></i> Export Exceptions</button>
+                <button class="btn secondary" id="btn-print-report"><i class="ph ph-printer"></i> Print Report</button>
+            </div>
+        </section>
+
+        <section class="status-row" id="live-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Live Operations</h2>
+                        <p>Realtime view of who is inside, who has not checked out, and how fresh the sync is.</p>
+                    </div>
+                    <div class="subtle" id="live-count">0 active</div>
+                </div>
+                <div class="summary-strip" id="live-summary-strip"></div>
+                <div class="record-preview mini-list" id="live-list"></div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Sync Health</h2>
+                        <p>Device and scan freshness for attendance operations.</p>
+                    </div>
+                </div>
+                <div class="record-preview" id="sync-health-panel"></div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="inout-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Daily In/Out Register</h2>
+                        <p>One person per day. First scan is In Time, last scan is Out Time, all intermediate scans remain visible.</p>
+                    </div>
+                    <div class="subtle" id="inout-count">0 rows</div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>ERP ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Group</th>
+                                <th>In Time</th>
+                                <th>Out Time</th>
+                                <th>Duration</th>
+                                <th>Scans</th>
+                                <th>ERP Decision</th>
+                                <th>Scan Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inout-body"></tbody>
+                    </table>
+                </div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>In/Out Digest</h2>
+                        <p>Daily operational summary from face logs.</p>
+                    </div>
+                </div>
+                <div class="record-preview" id="inout-digest"></div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="attendance-section" style="margin-top:18px;">
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2 id="records-title">All Attendance</h2>
+                        <p id="records-description">Facial attendance events synced from Android devices and resolved by ERP ID.</p>
+                    </div>
+                    <div class="subtle" id="result-count">0 rows</div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>ERP ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Group</th>
+                                <th>Device</th>
+                                <th>Location</th>
+                                <th>GPS</th>
+                                <th>Confidence</th>
+                                <th>Sync Status</th>
+                                <th>Event Key</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-body">
+                            <tr><td colspan="13" class="empty">Load records to see the latest sync data.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <aside class="panel side-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Current View</h2>
+                        <p>Quick digest of the table you are looking at now.</p>
+                    </div>
+                </div>
+                <div class="record-preview" id="preview-panel">
+                    <div class="record-card">
+                        <h3>No data yet</h3>
+                        <p>Choose filters and load records. The first row will be summarized here so you can inspect the sync payload at a glance.</p>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="exceptions-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Exception Review Queue</h2>
+                        <p>Missing out-time, low confidence, rapid repeat scans, unmatched IDs, missing GPS, and stale device signals.</p>
+                    </div>
+                    <div class="subtle" id="exception-count">0 issues</div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Severity</th>
+                                <th>Issue</th>
+                                <th>Date</th>
+                                <th>ERP ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Details</th>
+                                <th>Suggested Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="exceptions-body"></tbody>
+                    </table>
+                </div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Review Workflow</h2>
+                        <p>Keep exceptions open until HR/admin approves the final attendance used for payroll.</p>
+                    </div>
+                </div>
+                <div class="record-preview" id="exception-digest"></div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="conflicts-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Conflict Resolver</h2>
+                        <p>One queue for face/biometric conflicts, duplicate scans, missing out-time, ID mismatches, and low-confidence scans.</p>
+                    </div>
+                    <button class="btn secondary" id="btn-refresh-conflicts" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh Conflicts</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Severity</th>
+                                <th>Conflict</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>ERP ID</th>
+                                <th>Name</th>
+                                <th>Device / Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="conflicts-body"></tbody>
+                    </table>
+                </div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head"><div><h2>Correction Required</h2><p>Manual corrections must include a reason and are written to audit trail.</p></div></div>
+                <div class="record-preview" id="conflict-digest"></div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="workflow-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Approval Workflow</h2>
+                        <p>Move attendance from Raw Logs to Reviewed, Approved, Payroll Locked, and Posted.</p>
+                    </div>
+                    <button class="btn secondary" id="btn-refresh-workflow" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh Workflow</button>
+                </div>
+                <div class="filter-grid">
+                    <div class="field">
+                        <label for="workflow-stage">Stage</label>
+                        <select id="workflow-stage">
+                            <option value="raw_logs">Raw Logs</option>
+                            <option value="reviewed">Reviewed</option>
+                            <option value="approved">Approved</option>
+                            <option value="payroll_locked">Payroll Locked</option>
+                            <option value="posted">Posted</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="workflow-person-type">Person Type</label>
+                        <select id="workflow-person-type">
+                            <option value="">All</option>
+                            <option value="student">Students</option>
+                            <option value="teacher">Teachers</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="workflow-person-id">Person ID Optional</label>
+                        <input id="workflow-person-id" type="text" placeholder="Leave blank for full day">
+                    </div>
+                    <div class="field">
+                        <label for="workflow-notes">Notes</label>
+                        <input id="workflow-notes" type="text" placeholder="Approval note">
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <button class="btn erp-action-save" id="btn-save-workflow" type="button"><i class="ph ph-check-circle"></i> Save Stage</button>
+                    <button class="btn secondary workflow-quick" data-stage="reviewed" type="button"><i class="ph ph-eye"></i> Review Day</button>
+                    <button class="btn secondary workflow-quick" data-stage="approved" type="button"><i class="ph ph-check"></i> Approve Day</button>
+                    <button class="btn secondary workflow-quick" data-stage="payroll_locked" type="button"><i class="ph ph-lock-key"></i> Payroll Lock</button>
+                    <button class="btn secondary workflow-quick" data-stage="posted" type="button"><i class="ph ph-paper-plane-tilt"></i> Mark Posted</button>
+                </div>
+                <div class="record-preview mini-list" id="workflow-list"></div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head"><div><h2>Stage Rules</h2><p>Payroll should use only Approved or Payroll Locked attendance rows.</p></div></div>
+                <div class="record-preview" id="workflow-digest"></div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="payroll-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Payroll-Ready Attendance</h2>
+                        <p>Payable hours, overtime, shortfall, late minutes, early exit, and draft payroll status from face logs.</p>
+                    </div>
+                    <div class="subtle" id="payroll-count">0 rows</div>
+                </div>
+                <div class="summary-strip" id="payroll-summary-strip"></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>ERP ID</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>In</th>
+                                <th>Out</th>
+                                <th>Worked</th>
+                                <th>Payable</th>
+                                <th>OT</th>
+                                <th>Shortfall</th>
+                                <th>Late</th>
+                                <th>Early Exit</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payroll-body"></tbody>
+                    </table>
+                </div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Payroll Integration Notes</h2>
+                        <p>Use this as the review layer before posting to Faculty Payroll.</p>
+                    </div>
+                </div>
+                <div class="record-preview" id="payroll-digest"></div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="posting-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>ERP Posting Center</h2>
+                        <p>Approve derived face attendance, post faculty attendance directly, and prepare student/payroll posting packets.</p>
+                    </div>
+                    <div class="subtle" id="posting-count">0 ready</div>
+                </div>
+                <div class="summary-strip" id="posting-summary-strip"></div>
+                <div class="export-menu">
+                    <button class="btn secondary erp-action-save" id="btn-save-faculty-batch" type="button"><i class="ph ph-floppy-disk"></i> Save Faculty Batch</button>
+                    <button class="btn" id="btn-apply-faculty" type="button"><i class="ph ph-check-circle"></i> Apply Faculty Attendance</button>
+                    <button class="btn secondary erp-action-save" id="btn-save-student-batch" type="button"><i class="ph ph-floppy-disk"></i> Save Student Batch</button>
+                    <button class="btn secondary" id="btn-copy-student-packet" type="button"><i class="ph ph-copy"></i> Copy Student Packet</button>
+                    <button class="btn secondary" id="btn-export-student-packet" type="button"><i class="ph ph-student"></i> Export Student Packet</button>
+                    <button class="btn secondary erp-action-save" id="btn-save-payroll-batch" type="button"><i class="ph ph-lock-key"></i> Save Payroll Batch</button>
+                    <button class="btn secondary" id="btn-copy-payroll-summary" type="button"><i class="ph ph-currency-inr"></i> Copy Payroll Summary</button>
+                </div>
+                <div class="table-wrap" style="margin-top:14px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Post Type</th>
+                                <th>Date</th>
+                                <th>Rows</th>
+                                <th>Ready</th>
+                                <th>Review</th>
+                                <th>Target</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="posting-body"></tbody>
+                    </table>
+                </div>
+                <div class="section-head" style="margin-top:18px;">
+                    <div>
+                        <h2>Posting History</h2>
+                        <p>Recently saved face attendance approval batches.</p>
+                    </div>
+                    <button class="btn secondary" id="btn-refresh-posting-history" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh History</button>
+                </div>
+                <div class="record-preview mini-list" id="posting-history-list"></div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Posting Notes</h2>
+                        <p>Faculty attendance can be written now. Student and payroll packets remain review exports until final posting rules are approved.</p>
+                    </div>
+                </div>
+                <div class="record-preview" id="posting-digest"></div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="devices-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Device Health Dashboard</h2>
+                        <p>Last sync, pending/failed logs, app version, Android version, network placeholders, and duplicate device names.</p>
+                    </div>
+                    <div class="subtle" id="device-count">0 devices</div>
+                </div>
+                <div class="record-preview mini-list" id="device-list">
+                    <div class="empty">No synced devices yet.</div>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="status-row" id="audit-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Audit Trail</h2>
+                        <p>Tracks who changed attendance, documents, payroll posting batches, sync settings, and face registry syncs.</p>
+                    </div>
+                    <button class="btn secondary" id="btn-refresh-audit" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh Audit</button>
+                </div>
+                <div class="record-preview mini-list" id="audit-list"></div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head"><div><h2>Manual Correction</h2><p>Select an attendance event from All Attendance, enter reason, and save.</p></div></div>
+                <div class="record-preview">
+                    <div class="record-card">
+                        <h3 id="correction-event-title">No event selected</h3>
+                        <div class="field"><label for="correction-in-time">Corrected In Time</label><input id="correction-in-time" type="time"></div>
+                        <div class="field"><label for="correction-out-time">Corrected Out Time</label><input id="correction-out-time" type="time"></div>
+                        <div class="field"><label for="correction-status">Corrected Status</label><input id="correction-status" type="text" placeholder="Present / Absent / Half Day"></div>
+                        <div class="field"><label for="correction-late">Corrected Late Minutes</label><input id="correction-late" type="number" min="0" step="1"></div>
+                        <div class="field"><label for="correction-reason">Reason Required</label><textarea id="correction-reason" rows="3" placeholder="Why this correction is needed"></textarea></div>
+                        <button class="btn erp-action-save" id="btn-save-correction" type="button"><i class="ph ph-floppy-disk"></i> Save Correction</button>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="status-row" id="registry-section" style="margin-top:18px;" hidden>
+            <article class="panel table-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Face Registry</h2>
+                        <p>Face templates are stored in the database and shared to Android devices through sync bootstrap. Removing a template keeps all attendance history.</p>
+                    </div>
+                    <div class="subtle" id="user-count">0 users</div>
+                </div>
+                <div class="record-preview mini-list" id="user-list">
+                    <div class="empty">No face embeddings synced yet.</div>
+                </div>
+            </article>
+            <aside class="panel side-panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Registry Notes</h2>
+                        <p>Use this view to confirm whether each ERP ID has a face template and which device last synced it.</p>
+                    </div>
+                </div>
+                <div class="record-card">
+                    <h3>Duplicate Prevention</h3>
+                    <p>The Android app now rejects a face if it is already registered against another ID. The ERP registry helps you audit who registered each template.</p>
+                </div>
+                <div class="record-card">
+                    <h3>Safe Removal</h3>
+                    <p>Use Remove Face beside a person to delete only their registered template from the server. Their attendance records remain available, and the removal is written to the audit trail.</p>
+                </div>
+                <div class="section-head" style="margin-top:14px;">
+                    <div>
+                        <h2>Duplicate Faces</h2>
+                        <p>Same face hash registered against multiple ERP IDs.</p>
+                    </div>
+                    <button class="btn secondary" id="btn-refresh-face-duplicates" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                </div>
+                <div class="record-preview mini-list" id="face-duplicates-list"></div>
+            </aside>
+        </section>
+
+        <section class="panel table-panel" id="reports-section" style="margin-top:18px;" hidden>
+            <div class="section-head">
+                <div>
+                    <h2>Reports</h2>
+                    <p>Summary for the current date/filter/tab. Use Copy Visible or Export CSV for the detailed report.</p>
+                </div>
+            </div>
+            <div class="report-grid" id="reports-grid"></div>
+        </section>
+
+        <section class="panel table-panel" id="rules-section" style="margin-top:18px;" hidden>
+            <div class="section-head">
+                <div>
+                    <h2>Attendance Rules</h2>
+                    <p>Android only sends ID, scan time, date, device, location, and confidence. The ERP decides late/on-time rules.</p>
+                </div>
+                <button class="btn erp-action-save" id="btn-save-payroll-rule" type="button"><i class="ph ph-floppy-disk"></i> Save Shift / Payroll Rule</button>
+            </div>
+            <div class="filter-grid">
+                <div class="field"><label for="rule-name">Rule Name</label><input id="rule-name" type="text" value="Default"></div>
+                <div class="field"><label for="rule-person-type">Person Type</label><select id="rule-person-type"><option value="">All</option><option value="teacher">Teachers</option><option value="staff">Staff</option><option value="student">Students</option></select></div>
+                <div class="field"><label for="rule-group-label">Group / Department</label><input id="rule-group-label" type="text" placeholder="Optional"></div>
+                <div class="field"><label for="rule-late-deduction">Late Deduction / Minute</label><input id="rule-late-deduction" type="number" value="0" min="0" step="0.01"></div>
+                <div class="field"><label for="rule-missing-out-policy">Missing Out Policy</label><select id="rule-missing-out-policy"><option value="review">Review</option><option value="half_day">Half Day</option><option value="absent">Absent</option><option value="use_shift_end">Use Shift End</option></select></div>
+                <label class="field"><span>Overtime Enabled</span><input id="rule-overtime-enabled" type="checkbox" checked></label>
+            </div>
+            <div class="record-preview mini-list" id="payroll-rules-list"></div>
+            <div class="record-preview">
+                <div class="record-card">
+                    <h3>Web Authority</h3>
+                    <p>Late, on-time, and absence decisions should be calculated in ERP from the scan timestamp and person type. Android does not decide late status.</p>
+                </div>
+                <div class="record-card">
+                    <h3>Person Resolution</h3>
+                    <p>IDs are checked first against students, then faculty. Faculty IDs are classified as Teacher or Staff using designation and department keywords.</p>
+                </div>
+                <div class="record-card">
+                    <h3>Review Queues</h3>
+                    <p>Use Unmatched IDs for missing master records and the reports summary for low-confidence scans.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="theme-fab-wrap">
+        <button class="theme-fab-btn" id="themeFabToggle" type="button" aria-label="Theme settings">
+            <span>ðŸŽ¨</span>
+        </button>
+        <div class="theme-fab-panel hidden" id="themeFabPanel">
+            <label for="globalThemeSelect">Theme</label>
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FaceAttendanceViewer.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

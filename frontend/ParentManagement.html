@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Institute ERP - Parent Management</title>
+    <link rel="stylesheet" href="common/common.css" />
+    <link rel="stylesheet" href="Administration.css" />
+    <style>
+        body.parent-management-page {
+            background:
+                radial-gradient(circle at top left, rgba(37, 99, 235, .13), transparent 34rem),
+                linear-gradient(180deg, #f7faff 0%, #edf4ff 42%, #f8fafc 100%);
+            color:#0f172a;
+        }
+        .parent-management-page .top-nav {
+            margin:0;
+            border-radius:0;
+            border:0;
+            border-bottom:1px solid rgba(148,163,184,.22);
+            background:rgba(255,255,255,.9);
+            box-shadow:0 14px 35px rgba(15,23,42,.08);
+            backdrop-filter:blur(18px);
+        }
+        .parent-management-page .logo-area h2 {
+            color:#1d4ed8;
+            font-size:1.45rem;
+            letter-spacing:0;
+        }
+        .parent-management-page .nav-link {
+            border-radius:13px;
+            border-color:#dbeafe;
+            background:#fff;
+            color:#1e3a8a;
+            box-shadow:0 8px 18px rgba(37,99,235,.08);
+        }
+        .parent-management-page .nav-link:hover {
+            background:#eff6ff;
+            color:#1d4ed8;
+        }
+        .page-hero {
+            display:grid;
+            grid-template-columns:minmax(0,1fr) auto;
+            gap:1rem;
+            align-items:center;
+            margin:0 0 1.2rem;
+            padding:1.35rem;
+            border:1px solid rgba(191,219,254,.75);
+            border-radius:22px;
+            background:linear-gradient(135deg, rgba(255,255,255,.94), rgba(219,234,254,.68));
+            box-shadow:0 18px 50px rgba(37,99,235,.12);
+        }
+        .page-hero h1 {
+            margin:0;
+            color:#0f172a;
+            font-size:clamp(1.45rem, 2.2vw, 2.2rem);
+            line-height:1.1;
+        }
+        .page-hero p {
+            margin:.45rem 0 0;
+            color:#64748b;
+            max-width:720px;
+        }
+        .hero-chip {
+            display:inline-flex;
+            align-items:center;
+            gap:.45rem;
+            padding:.55rem .8rem;
+            border-radius:999px;
+            color:#0f766e;
+            background:#ccfbf1;
+            font-weight:800;
+            white-space:nowrap;
+        }
+        .stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin:0 0 .45rem;}
+        .stat-card{padding:1rem;border:1px solid rgba(191,219,254,.8);border-radius:18px;background:rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(15,23,42,.06);}
+        .stat-card.clickable{cursor:pointer;}
+        .stat-card span{display:block;color:#64748b;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;}
+        .stat-card strong{display:block;margin-top:.35rem;color:#0f172a;font-size:1.75rem;line-height:1;}
+        .parent-ops-shell{position:sticky;top:0;z-index:20;margin:0 0 1rem;padding:.75rem;border:1px solid rgba(191,219,254,.75);border-radius:22px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);box-shadow:0 16px 38px rgba(15,23,42,.08);}
+        .parent-ops-title{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .65rem;padding:0 .15rem;}
+        .parent-ops-title strong{display:flex;align-items:center;gap:.45rem;color:#0f172a;font-size:1rem;}
+        .parent-ops-title span{color:#64748b;font-weight:800;font-size:.82rem;}
+        .parent-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem;}
+        .parent-tab-group{min-width:0;padding:.58rem;border:1px solid #dbeafe;border-radius:18px;background:linear-gradient(135deg,#f8fbff,#ffffff);box-shadow:0 10px 24px rgba(15,23,42,.04);}
+        .parent-tab-group.active{border-color:#60a5fa;background:linear-gradient(135deg,#eff6ff,#ecfeff);box-shadow:0 14px 30px rgba(37,99,235,.12);}
+        .parent-tab-group__label{display:flex;align-items:center;gap:.38rem;margin:0 0 .45rem;color:#64748b;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+        .parent-tab-group__buttons{display:grid;gap:.42rem;}
+        .parent-tab{width:100%;display:inline-flex;align-items:center;justify-content:flex-start;gap:.45rem;min-height:40px;border:0;border-radius:13px;background:transparent;color:#475569;font-weight:900;cursor:pointer;text-align:left;padding:.55rem .65rem;}
+        .parent-tab:hover{background:#eff6ff;color:#1d4ed8;}
+        .parent-tab.active{background:linear-gradient(135deg,#2563eb,#14b8a6);color:#fff;box-shadow:0 12px 24px rgba(37,99,235,.22);}
+        .parent-tab.exception-tab{color:#92400e;}
+        .parent-tab.exception-tab.active{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;box-shadow:0 12px 24px rgba(245,158,11,.22);}
+        .tab-panel{display:none;}
+        .tab-panel.active{display:block;}
+        .card-kendo {
+            border:1px solid rgba(203,213,225,.9);
+            border-radius:20px;
+            background:rgba(255,255,255,.95);
+            box-shadow:0 18px 45px rgba(15,23,42,.08);
+            padding:22px;
+            margin-bottom:1.1rem;
+        }
+        .card-kendo .card-head {
+            display:flex;
+            align-items:center;
+            gap:.55rem;
+            font-weight:800;
+            margin-bottom:.55rem;
+            color:#0f172a;
+            font-size:1.08rem;
+        }
+        .card-kendo .card-head::before {
+            content:"";
+            width:10px;
+            height:28px;
+            border-radius:999px;
+            background:linear-gradient(180deg,#2563eb,#14b8a6);
+            box-shadow:0 8px 18px rgba(20,184,166,.25);
+        }
+        .card-kendo p {
+            color:#64748b !important;
+            line-height:1.5;
+        }
+        .k-grid { border:0; width:100%; border-collapse:separate; border-spacing:0; background:white; }
+        .k-grid th, .k-grid td { border:0; border-bottom:1px solid #e5e7eb; padding: 12px 14px; font-size: 0.92rem; vertical-align:top; }
+        .k-grid th { background:#eff6ff; color:#1e3a8a; text-align:left; font-weight:800; }
+        .k-grid tbody tr{cursor:pointer;}
+        .k-grid tbody tr:hover { background:#f8fafc; }
+        .btn-kendo {
+            border:0;
+            color:white;
+            background:linear-gradient(135deg,#2563eb,#14b8a6);
+            border-radius:13px;
+            padding:11px 16px;
+            cursor:pointer;
+            font-weight:800;
+            box-shadow:0 14px 28px rgba(37,99,235,.22);
+        }
+        .btn-kendo:hover { transform:translateY(-1px); box-shadow:0 16px 32px rgba(20,184,166,.22); }
+        .btn-outline-kendo { background:#fff; border:1px solid #bfdbfe; color:#1d4ed8; border-radius:12px; padding:9px 13px; cursor:pointer; font-weight:800; }
+        .btn-outline-kendo:hover { background:#eff6ff; border-color:#60a5fa; }
+        .btn-danger-kendo { background:#fff; border:1px solid #fecaca; color:#dc2626; border-radius:12px; padding:9px 13px; cursor:pointer; font-weight:800; }
+        .btn-danger-kendo:hover { background:#fef2f2; }
+        .badge-kendo { display:inline-block; background:#e7f1ff; color:#0f4d96; padding:4px 9px; border-radius:999px; font-size:0.75rem; font-weight:800; margin:2px; }
+        .form-row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+        .form-row .form-group { flex:1 1 220px; min-width:220px; }
+        .assignment-workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1rem;align-items:start;}
+        .assign-main,.selected-panel{min-width:0;}
+        .parent-search-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;margin:.35rem 0 1rem;}
+        .parent-preview{display:none;padding:.85rem;border:1px solid #dbeafe;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f8fafc);}
+        .parent-preview.active{display:block;}
+        .parent-preview strong{display:block;color:#0f172a;font-size:1rem;}
+        .parent-preview span{display:block;color:#64748b;font-size:.84rem;margin-top:.18rem;}
+        .parent-management-page .form-group label {
+            display:block;
+            margin-bottom:.45rem;
+            color:#1e293b;
+            font-size:.88rem;
+            font-weight:800;
+        }
+        .parent-management-page .add-input,
+        .parent-management-page input.add-input,
+        .parent-management-page select.add-input {
+            width:100% !important;
+            height:46px !important;
+            min-height:46px !important;
+            max-height:46px !important;
+            padding:.65rem .85rem !important;
+            border:1px solid #cbd5e1 !important;
+            border-radius:14px !important;
+            background:#fff !important;
+            color:#0f172a !important;
+            font-size:.95rem !important;
+            line-height:1.2 !important;
+            box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+        }
+        .parent-management-page select.add-input {
+            padding-right:2.4rem !important;
+        }
+        .parent-management-page .add-input::placeholder {
+            color:#94a3b8 !important;
+            opacity:1 !important;
+        }
+        .parent-management-page .add-input:focus {
+            border-color:#2563eb !important;
+            box-shadow:0 0 0 4px rgba(37,99,235,.12) !important;
+        }
+        .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.55); display:flex; align-items:center; justify-content:center; z-index:1000; padding:1rem; }
+        .modal-card { background:#fff; border-radius:20px; padding:20px; width:520px; max-height:86vh; overflow:auto; box-shadow:0 24px 70px rgba(15,23,42,0.32); }
+        .modal-card h4 { margin:0 0 12px 0; color:#1f2937; }
+        .modal-list { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:12px; }
+        .table-wrap{width:100%;overflow:auto;border:1px solid #dbeafe;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);}
+        .student-picker-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;}
+        .student-picker-toolbar strong{display:block;color:#111827;font-size:.95rem;}
+        .student-picker-toolbar span{display:block;color:#64748b;font-size:.82rem;margin-top:2px;}
+        .student-picker-actions{display:flex;gap:8px;flex-wrap:wrap;}
+        .student-picker-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;max-height:360px;overflow:auto;padding:12px;border:1px solid #dbeafe;border-radius:16px;background:#f8fafc;margin-bottom:12px;}
+        .student-picker-item{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:flex-start;padding:12px;border:1px solid #e5e7eb;border-radius:15px;background:#fff;cursor:pointer;transition:border-color .15s, background .15s, box-shadow .15s;}
+        .student-picker-item:hover{border-color:#93c5fd;background:#eff6ff;box-shadow:0 6px 18px rgba(59,130,246,.12);}
+        .student-picker-item input{width:18px;height:18px;margin-top:3px;accent-color:#2563eb;}
+        .student-picker-item strong{display:block;color:#111827;font-size:.92rem;line-height:1.25;}
+        .student-picker-item span{display:block;color:#475569;font-size:.8rem;margin-top:2px;line-height:1.25;}
+        .student-picker-item small{display:inline-flex;margin-top:7px;padding:3px 8px;border-radius:999px;background:#e7f1ff;color:#0f4d96;font-weight:700;font-size:.72rem;}
+        .student-picker-empty{grid-column:1/-1;text-align:center;color:#64748b;padding:18px;border:1px dashed #cbd5e1;border-radius:12px;background:#fff;}
+        .modal-card--wide{width:min(920px,94vw);}
+        .modal-card--wide .student-picker-list{max-height:52vh;}
+        .create-toolbar{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:.8rem 0 1rem;}
+        .import-summary{display:none;margin:.8rem 0;padding:.85rem;border:1px solid #bfdbfe;border-radius:16px;background:#eff6ff;color:#1e3a8a;font-weight:800;}
+        .import-summary.active{display:block;}
+        .sync-rule-banner{display:flex;align-items:flex-start;gap:.8rem;margin:.8rem 0 1rem;padding:1rem;border:1px solid rgba(20,184,166,.35);border-radius:18px;background:linear-gradient(135deg,#ecfeff,#eff6ff);color:#0f172a;}
+        .sync-rule-banner i{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#14b8a6);color:#fff;font-size:1.25rem;box-shadow:0 12px 26px rgba(20,184,166,.2);}
+        .sync-rule-banner strong{display:block;margin-bottom:.15rem;font-size:1rem;}
+        .sync-rule-banner span{display:block;color:#475569;font-size:.88rem;line-height:1.45;}
+        .realworld-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.85rem 0 1rem;}
+        .flow-card{padding:.9rem;border:1px solid #dbeafe;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(15,23,42,.05);}
+        .flow-card b{display:flex;align-items:center;gap:.45rem;color:#0f172a;font-size:.9rem;}
+        .flow-card b span{display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:.78rem;}
+        .flow-card small{display:block;margin-top:.35rem;color:#64748b;font-weight:700;line-height:1.35;}
+        .mobile-match-card{display:none;margin:.85rem 0 1rem;padding:1rem;border:1px solid #bfdbfe;border-radius:18px;background:#f8fafc;}
+        .mobile-match-card.active{display:block;}
+        .mobile-match-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem;}
+        .mobile-match-head strong{color:#0f172a;font-size:.98rem;}
+        .mobile-match-head span{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.32rem .62rem;background:#dcfce7;color:#166534;font-size:.78rem;font-weight:900;}
+        .mobile-match-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.65rem;}
+        .mobile-match-student{display:grid;grid-template-columns:auto 1fr;gap:.65rem;align-items:center;padding:.75rem;border:1px solid #e2e8f0;border-radius:15px;background:#fff;}
+        .mobile-match-student .student-avatar{width:36px;height:36px;font-size:.82rem;}
+        .mobile-match-student strong{display:block;color:#0f172a;font-size:.9rem;line-height:1.25;}
+        .mobile-match-student span{display:block;color:#64748b;font-size:.78rem;margin-top:.15rem;}
+        .exception-warning{display:flex;align-items:flex-start;gap:.7rem;margin:.8rem 0 1rem;padding:.85rem;border:1px solid #fde68a;border-radius:16px;background:#fffbeb;color:#92400e;font-weight:800;}
+        .exception-warning i{font-size:1.2rem;margin-top:.05rem;}
+        .stats-ratio{margin:0 0 1.1rem;color:#475569;font-weight:900;font-size:.9rem;}
+        .parents-table-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin:.7rem 0 1rem;}
+        .parents-table-toolbar .toolbar-left,.parents-table-toolbar .toolbar-right{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;}
+        .parents-table-toolbar input,.parents-table-toolbar select{height:42px;border:1px solid #cbd5e1;border-radius:12px;padding:.55rem .75rem;background:#fff;color:#0f172a;font:inherit;}
+        .sort-th{cursor:pointer;user-select:none;}
+        .sort-th::after{content:" ?";font-size:.72rem;color:#64748b;}
+        .sort-th.active.asc::after{content:" ?";color:#1d4ed8;}
+        .sort-th.active.desc::after{content:" ?";color:#1d4ed8;}
+        .login-pill,.status-pill,.student-count-chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.28rem .55rem;font-size:.75rem;font-weight:900;border:1px solid transparent;}
+        .login-pill.green{background:#dcfce7;color:#166534;border-color:#bbf7d0;}
+        .login-pill.amber{background:#fef3c7;color:#92400e;border-color:#fde68a;}
+        .login-pill.red{background:#fee2e2;color:#b91c1c;border-color:#fecaca;}
+        .status-pill.active{background:#dcfce7;color:#166534;border-color:#bbf7d0;}
+        .status-pill.inactive{background:#f1f5f9;color:#475569;border-color:#cbd5e1;}
+        .student-count-chip{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;cursor:pointer;}
+        .assigned-expanded{display:grid;gap:.45rem;margin-top:.55rem;}
+        .assigned-expanded-row{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.45rem .55rem;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;}
+        .assigned-expanded-row span{font-size:.8rem;color:#334155;font-weight:800;}
+        .password-strength{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:.45rem;}
+        .password-strength span{height:6px;border-radius:999px;background:#e2e8f0;}
+        .password-strength.score-1 span:nth-child(-n+1){background:#ef4444;}
+        .password-strength.score-2 span:nth-child(-n+2){background:#f97316;}
+        .password-strength.score-3 span:nth-child(-n+3){background:#eab308;}
+        .password-strength.score-4 span:nth-child(-n+4){background:#16a34a;}
+        .communication-log{margin:1rem 0;padding:1rem;border:1px solid #dbeafe;border-radius:18px;background:#f8fafc;}
+        .communication-log h5{margin:0 0 .7rem;color:#0f172a;font-size:.95rem;}
+        .communication-log-list{display:grid;gap:.55rem;max-height:220px;overflow:auto;}
+        .communication-log-item{padding:.7rem;border:1px solid #e2e8f0;border-radius:13px;background:#fff;}
+        .communication-log-item strong{display:flex;justify-content:space-between;gap:.7rem;color:#0f172a;font-size:.86rem;}
+        .communication-log-item p{margin:.35rem 0 0!important;color:#475569!important;font-size:.82rem;}
+        .communication-log-item small{display:block;margin-top:.35rem;color:#64748b;font-weight:800;}
+        .quick-view-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.18);z-index:900;}
+        .quick-view-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);z-index:901;background:#fff;box-shadow:-24px 0 70px rgba(15,23,42,.25);transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;}
+        .quick-view-drawer.open{transform:translateX(0);}
+        .quick-view-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.15rem;border-bottom:1px solid #e2e8f0;background:linear-gradient(135deg,#eff6ff,#ffffff);}
+        .quick-view-head span{display:block;color:#2563eb;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;}
+        .quick-view-head h3{margin:.25rem 0 0;color:#0f172a;font-size:1.18rem;}
+        .quick-view-head p{margin:.2rem 0 0!important;color:#64748b!important;}
+        .icon-close{border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;width:38px;height:38px;font-size:1.35rem;cursor:pointer;}
+        .quick-view-body{padding:1rem;overflow:auto;display:grid;gap:1rem;}
+        .quick-view-body h4{margin:0 0 .6rem;color:#0f172a;font-size:.95rem;}
+        .quick-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+        .quick-detail-grid div,.quick-address,.quick-student-item{border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;padding:.75rem;}
+        .quick-detail-grid span,.quick-address span{display:block;color:#64748b;font-size:.75rem;font-weight:900;text-transform:uppercase;}
+        .quick-detail-grid b,.quick-address b{display:block;margin-top:.22rem;color:#0f172a;font-size:.88rem;word-break:break-word;}
+        .quick-student-list{display:grid;gap:.55rem;}
+        .quick-student-item strong{display:block;color:#0f172a;font-size:.9rem;}
+        .quick-student-item span{display:block;color:#64748b;font-size:.8rem;margin-top:.18rem;}
+        .quick-action-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+        .inline-edit-input{width:100%;box-sizing:border-box;border:1px solid #60a5fa;border-radius:10px;padding:.45rem .55rem;font:inherit;box-shadow:0 0 0 3px rgba(96,165,250,.18);}
+        .confirm-summary{display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;margin:.9rem 0;padding:.8rem;border:1px solid #fee2e2;border-radius:14px;background:#fef2f2;}
+        .confirm-summary span{color:#991b1b;font-size:.78rem;font-weight:900;text-transform:uppercase;}
+        .confirm-summary b{color:#0f172a;}
+        .confirm-typed-label{display:block;margin:.7rem 0 .4rem;color:#0f172a;font-weight:800;}
+        .confirm-modal-card .btn-danger-kendo:disabled{opacity:.45;cursor:not-allowed;}
+        .class-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem;margin:.7rem 0 1rem;}
+        .class-card{border:1px solid #dbeafe;border-radius:16px;background:#fff;color:#0f172a;padding:.8rem;text-align:left;cursor:pointer;box-shadow:0 10px 22px rgba(15,23,42,.05);}
+        .class-card:hover{border-color:#60a5fa;background:#eff6ff;}
+        .class-card.active{border-color:#14b8a6;background:linear-gradient(135deg,#ecfeff,#eff6ff);box-shadow:0 14px 30px rgba(20,184,166,.16);}
+        .class-card strong{display:block;font-size:.95rem;}
+        .class-card span{display:block;color:#64748b;font-size:.78rem;margin-top:.25rem;}
+        .section-chip-row,.filter-chip-row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.65rem 0;}
+        .section-chip,.filter-chip{border:1px solid #dbeafe;background:#fff;color:#1e3a8a;border-radius:999px;padding:.45rem .7rem;font-weight:900;cursor:pointer;}
+        .section-chip.active,.filter-chip{background:#dbeafe;border-color:#60a5fa;}
+        .section-chip:disabled{opacity:.55;cursor:not-allowed;}
+        .filter-chip button{border:0;background:transparent;color:#1e3a8a;font-weight:900;cursor:pointer;margin-left:.25rem;}
+        .card-mode-toggle{display:inline-flex;padding:.25rem;border-radius:999px;background:#e2e8f0;}
+        .card-mode-toggle button{border:0;border-radius:999px;background:transparent;color:#475569;padding:.45rem .8rem;font-weight:900;cursor:pointer;}
+        .card-mode-toggle button.active{background:#fff;color:#1d4ed8;box-shadow:0 6px 16px rgba(15,23,42,.12);}
+        .student-picker-item.already-assigned{border-color:#bae6fd;background:#f0f9ff;}
+        .student-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2563eb,#14b8a6);color:#fff;font-weight:900;box-shadow:0 8px 18px rgba(37,99,235,.18);}
+        .student-picker-item .student-row{display:grid;grid-template-columns:auto 1fr;gap:.65rem;align-items:start;}
+        .student-meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.45rem;}
+        .student-meta em{font-style:normal;background:#f1f5f9;color:#334155;border-radius:999px;padding:.2rem .48rem;font-size:.72rem;font-weight:800;}
+        .already-badge{display:inline-flex;background:#dcfce7!important;color:#166534!important;}
+        .selected-panel{position:sticky;top:92px;padding:1rem;border:1px solid #dbeafe;border-radius:18px;background:#fff;box-shadow:0 14px 32px rgba(15,23,42,.07);}
+        .selected-panel h3{margin:0;color:#0f172a;font-size:1rem;}
+        .selected-list{display:grid;gap:.55rem;max-height:330px;overflow:auto;margin:.8rem 0;}
+        .selected-item{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;}
+        .selected-item strong{display:block;font-size:.83rem;color:#0f172a;}
+        .selected-item span{display:block;font-size:.72rem;color:#64748b;}
+        .selected-item button{border:0;background:#fee2e2;color:#b91c1c;border-radius:999px;width:26px;height:26px;cursor:pointer;font-weight:900;}
+        .selected-warning{display:none;padding:.65rem;border:1px solid #fde68a;border-radius:12px;background:#fffbeb;color:#92400e;font-size:.82rem;font-weight:800;margin:.7rem 0;}
+        .selected-warning.active{display:block;}
+        .mobile-selected-drawer{display:none;}
+        .mobile-action-bar{display:none;}
+        .parents-mobile-list{display:none;}
+        .row-action-wrap{position:relative;}
+        .row-action-menu{display:flex;gap:6px;flex-wrap:wrap;}
+        .row-menu-toggle{display:none;}
+        .skeleton-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;grid-column:1/-1;}
+        .skeleton-card{height:96px;border-radius:15px;background:linear-gradient(90deg,#e2e8f0,#f8fafc,#e2e8f0);background-size:200% 100%;animation:skeletonPulse 1.1s infinite;}
+        @keyframes skeletonPulse{0%{background-position:0 0;}100%{background-position:-200% 0;}}
+        .student-picker-list.compact .student-picker-item{padding:.75rem;}
+        .student-picker-list.compact .student-avatar,.student-picker-list.compact .student-meta{display:none;}
+
+        @media (max-width: 960px){
+            .actions{flex-wrap:wrap;gap:8px;}
+            .actions .nav-link{flex:1 1 48%;text-align:center;}
+            main.admin-content{padding:0 10px;}
+            .card-kendo{padding:14px;}
+            .page-hero{grid-template-columns:1fr;}
+            .stats-grid{grid-template-columns:1fr;}
+            .parent-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}
+            .assignment-workspace{grid-template-columns:1fr;}
+            .selected-panel{display:none;}
+        }
+        @media (max-width: 768px){
+            .logo-area h2{font-size:1rem;}
+            .actions .nav-link{flex:1 1 100%;}
+            .modal-card{width:92vw;}
+            .form-row .form-group{min-width:100%;}
+            .student-picker-list{grid-template-columns:1fr;max-height:420px;}
+            .student-picker-toolbar{align-items:stretch;}
+            .student-picker-actions{width:100%;}
+            .student-picker-actions button{flex:1 1 140px;}
+            .parent-ops-shell{position:relative;top:auto;padding:.65rem;border-radius:18px;}
+            .parent-ops-title{align-items:flex-start;flex-direction:column;gap:.25rem;}
+            .parent-tabs{grid-template-columns:1fr;max-height:none;overflow:visible;}
+            .parent-tab-group{padding:.5rem;}
+            .parent-tab-group__buttons{grid-template-columns:1fr 1fr;}
+            .parent-tab{min-height:42px;font-size:.86rem;}
+            .realworld-flow{grid-template-columns:1fr;}
+            .mobile-match-list{grid-template-columns:1fr;}
+            .sync-rule-banner{align-items:flex-start;}
+            .class-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+            body.parent-management-page{padding-bottom:154px;}
+            .mobile-action-bar{position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom,0px));z-index:80;display:flex;gap:.6rem;padding:.6rem;border:1px solid rgba(191,219,254,.8);border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 18px 48px rgba(15,23,42,.22);backdrop-filter:blur(16px);}
+            .mobile-action-bar button{flex:1;}
+            .mobile-selected-drawer{position:fixed;left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:90;display:block;transform:translateY(calc(100% - 54px));transition:transform .2s ease;border-radius:22px 22px 0 0;background:#fff;border:1px solid #dbeafe;box-shadow:0 -18px 48px rgba(15,23,42,.22);max-height:75vh;overflow:auto;}
+            .mobile-selected-drawer.open{transform:translateY(0);}
+            .mobile-selected-drawer__handle{width:100%;min-height:54px;border:0;background:#eff6ff;color:#1e3a8a;font-weight:900;border-radius:22px 22px 0 0;}
+            .mobile-selected-drawer__body{padding:0 1rem 1rem;}
+            .table-wrap{display:none;}
+            .parents-mobile-list{display:grid;gap:.8rem;}
+            .parent-mobile-card{padding:1rem;border:1px solid #dbeafe;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(15,23,42,.06);}
+            .parent-mobile-card h3{margin:0;color:#0f172a;font-size:1rem;}
+            .parent-mobile-card p{margin:.25rem 0;color:#64748b;font-size:.82rem;}
+            .row-action-menu{display:none;position:absolute;right:0;top:36px;z-index:5;min-width:180px;padding:.5rem;border:1px solid #dbeafe;border-radius:14px;background:#fff;box-shadow:0 18px 35px rgba(15,23,42,.16);}
+            .row-action-wrap.open .row-action-menu{display:grid;}
+            .row-menu-toggle{display:inline-flex;}
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+</head>
+<body class="parent-management-page">
+    <header class="top-nav">
+        <div class="logo-area">
+            <i class="ph ph-users" style="font-size:1.75rem;color:#3b82f6"></i>
+            <h2>Parent Management</h2>
+        </div>
+        <div class="actions">
+            <a href="index.html" class="nav-link"><i class="ph ph-gear"></i> Admin</a>
+            <a href="MegaCommunication.html" class="nav-link"><i class="ph ph-chat-dots"></i> Communications</a>
+            <a href="FeeReports.html" class="nav-link"><i class="ph ph-bank"></i> Fees</a>
+            <a href="index.html" class="nav-link"><i class="ph ph-house"></i> Home</a>
+        </div>
+    </header>
+
+    <main class="admin-content" style="margin-top:20px;">
+        <section class="page-hero">
+            <div>
+                <h1>Parent Management</h1>
+                <p>Create parent accounts, connect children, and manage portal access from one calm workspace.</p>
+            </div>
+            <div class="hero-chip"><i class="ph ph-link-simple"></i> Parent Portal Ready</div>
+        </section>
+
+        <section class="stats-grid" aria-label="Parent management statistics">
+            <div class="stat-card"><span>Total Parents</span><strong id="stat-total-parents">0</strong></div>
+            <div class="stat-card"><span>Linked Students</span><strong id="stat-linked-students">0</strong></div>
+            <div class="stat-card"><span>Unlinked Parents</span><strong id="stat-unlinked-parents">0</strong></div>
+            <div class="stat-card"><span>Active This Month</span><strong id="stat-active-parents">0</strong></div>
+            <div class="stat-card clickable" id="stat-no-mobile-card"><span>No Mobile</span><strong id="stat-no-mobile">0</strong></div>
+        </section>
+        <div id="stats-ratio" class="stats-ratio">Avg 0 students per parent account</div>
+
+        <section class="parent-ops-shell" aria-label="Parent management operations">
+            <div class="parent-ops-title">
+                <strong><i class="ph ph-squares-four"></i> Operations</strong>
+                <span>Grouped by daily parent portal work</span>
+            </div>
+            <nav class="parent-tabs" aria-label="Parent management sections">
+                <div class="parent-tab-group" data-parent-group="dashboard">
+                    <div class="parent-tab-group__label"><i class="ph ph-gauge"></i> Dashboard</div>
+                    <div class="parent-tab-group__buttons">
+                        <button type="button" class="parent-tab" data-parent-tab="overview"><i class="ph ph-chart-line-up"></i> Overview</button>
+                        <button type="button" class="parent-tab" data-parent-tab="parents"><i class="ph ph-list-bullets"></i> Parents List</button>
+                    </div>
+                </div>
+                <div class="parent-tab-group active" data-parent-group="setup">
+                    <div class="parent-tab-group__label"><i class="ph ph-device-mobile"></i> Account Setup</div>
+                    <div class="parent-tab-group__buttons">
+                        <button type="button" class="parent-tab active" data-parent-tab="create"><i class="ph ph-arrows-clockwise"></i> Mobile Login Sync</button>
+                        <button type="button" class="parent-tab exception-tab" data-parent-tab="assign"><i class="ph ph-warning-circle"></i> Manual Link</button>
+                    </div>
+                </div>
+                <div class="parent-tab-group" data-parent-group="access">
+                    <div class="parent-tab-group__label"><i class="ph ph-shield-check"></i> Access Control</div>
+                    <div class="parent-tab-group__buttons">
+                        <button type="button" class="parent-tab" data-parent-tab="unassign"><i class="ph ph-user-minus"></i> Unassign</button>
+                        <button type="button" class="parent-tab" data-parent-tab="sessions"><i class="ph ph-monitor"></i> Sessions</button>
+                    </div>
+                </div>
+                <div class="parent-tab-group" data-parent-group="engagement">
+                    <div class="parent-tab-group__label"><i class="ph ph-chat-circle-dots"></i> Engagement</div>
+                    <div class="parent-tab-group__buttons">
+                        <button type="button" class="parent-tab" data-parent-tab="messages"><i class="ph ph-chat-centered-text"></i> Sent Messages</button>
+                        <button type="button" class="parent-tab" data-parent-tab="requests"><i class="ph ph-handshake"></i> Requests</button>
+                    </div>
+                </div>
+                <div class="parent-tab-group" data-parent-group="approvals">
+                    <div class="parent-tab-group__label"><i class="ph ph-stamp"></i> Approvals</div>
+                    <div class="parent-tab-group__buttons">
+                        <button type="button" class="parent-tab" data-parent-tab="documents"><i class="ph ph-files"></i> Documents</button>
+                        <button type="button" class="parent-tab" data-parent-tab="consents"><i class="ph ph-signature"></i> Consents</button>
+                        <button type="button" class="parent-tab" data-parent-tab="profileChanges"><i class="ph ph-identification-card"></i> Profile Changes</button>
+                    </div>
+                </div>
+                <div class="parent-tab-group" data-parent-group="monitoring">
+                    <div class="parent-tab-group__label"><i class="ph ph-clipboard-text"></i> Monitoring</div>
+                    <div class="parent-tab-group__buttons">
+                        <button type="button" class="parent-tab" data-parent-tab="audit"><i class="ph ph-clipboard-text"></i> Audit Log</button>
+                    </div>
+                </div>
+            </nav>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="overview">
+            <div class="card-head">Parent Module Overview</div>
+            <p>Monitor parent access, pending service requests, document verification, consents, and account locks.</p>
+            <div class="stats-grid">
+                <div class="stat-card"><span>Total Parents</span><strong id="parent-overview-total">0</strong></div>
+                <div class="stat-card"><span>Linked Students</span><strong id="parent-overview-linked">0</strong></div>
+                <div class="stat-card"><span>Open Requests</span><strong id="parent-overview-requests">0</strong></div>
+                <div class="stat-card"><span>Pending Docs</span><strong id="parent-overview-docs">0</strong></div>
+                <div class="stat-card"><span>Pending Consents</span><strong id="parent-overview-consents">0</strong></div>
+            </div>
+            <div id="parent-overview-breakdown" class="class-card-grid"></div>
+        </section>
+
+        <section class="card-kendo tab-panel active" data-tab-panel="create">
+            <div class="card-head">Parent Mobile Login Sync</div>
+            <div class="sync-rule-banner">
+                <i class="ph ph-device-mobile"></i>
+                <div>
+                    <strong>Real-world rule: parent mobile number is the login.</strong>
+                    <span>Username and first password are the same mobile number. Every active student with that same parent mobile is synced to one parent account automatically.</span>
+                </div>
+            </div>
+            <div class="realworld-flow" aria-label="Parent login sync steps">
+                <div class="flow-card"><b><span>1</span> Search</b><small>Enter student ID, student name, or parent mobile number.</small></div>
+                <div class="flow-card"><b><span>2</span> Verify</b><small>Confirm the detected mobile and students sharing it.</small></div>
+                <div class="flow-card"><b><span>3</span> Sync</b><small>Create or update the parent login and link matching students.</small></div>
+            </div>
+            <div class="create-toolbar">
+                <button type="button" class="btn-outline-kendo" id="download-parent-template"><i class="ph ph-download-simple"></i> Download CSV Template</button>
+                <button type="button" class="btn-outline-kendo" id="import-parent-csv"><i class="ph ph-upload-simple"></i> Import CSV</button>
+                <input id="parent-csv-input" type="file" accept=".csv,text/csv" hidden>
+            </div>
+            <div id="parent-import-summary" class="import-summary"></div>
+            <div class="form-row">
+                <div class="form-group" style="flex:1 1 360px;">
+                    <label>Student ID / Name / Parent Mobile</label>
+                    <input id="parent-student-id" class="add-input" type="text" list="parent-student-options" placeholder="Type mobile, student ID, or student name" autocomplete="off">
+                    <datalist id="parent-student-options"></datalist>
+                </div>
+                <div class="form-group" style="flex:1 1 360px;">
+                    <label>Parent Username / First Password</label>
+                    <input id="parent-mobile-preview" class="add-input" type="text" placeholder="Mobile number will appear here" readonly>
+                </div>
+            </div>
+            <div id="duplicate-mobile-warning" class="import-summary"></div>
+            <div id="mobile-match-preview" class="mobile-match-card" aria-live="polite"></div>
+            <label class="exception-warning" style="background:#ecfeff;border-color:#99f6e4;color:#0f766e;">
+                <input id="parent-reset-to-mobile" type="checkbox" checked style="width:18px;height:18px;accent-color:#14b8a6;margin-top:2px;">
+                <span>Set or reset parent password to the same mobile number during sync. This is the default parent login rule.</span>
+            </label>
+            <button class="btn-kendo" onclick="parentManager.createParent()"><i class="ph ph-arrows-clockwise"></i> Sync Parent Login</button>
+            <span id="parent-create-feedback" style="margin-left:12px;font-weight:600;"></span>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="assign">
+            <div class="card-head">Manual Student Link - Exception Only</div>
+            <div class="exception-warning"><i class="ph ph-warning-circle"></i><span>Use this only for guardian exceptions where the student must be visible to a parent account with a different mobile number. Normal parent accounts should be handled through Mobile Login Sync.</span></div>
+            <div class="assignment-workspace">
+                <div class="assign-main">
+                    <div class="parent-search-wrap">
+                        <div class="form-group"><label>Search Parent</label><input id="assign-parent-search" class="add-input" type="search" placeholder="Search parent name, username, or mobile"></div>
+                        <div class="form-group"><label>Select Parent</label><select id="assign-parent-select" class="add-input"></select></div>
+                        <div id="assign-parent-preview" class="parent-preview"></div>
+                    </div>
+
+                    <div class="form-group"><label>Class</label><select id="assign-class-filter" class="add-input" hidden><option value="">All Classes</option></select></div>
+                    <div id="assign-class-cards" class="class-card-grid" aria-label="Class selector"></div>
+
+                    <div class="form-row">
+                        <div class="form-group"><label>Section</label><select id="assign-section-filter" class="add-input" disabled><option value="">Select Class First</option></select></div>
+                        <div class="form-group"><label>Student Name / ID</label><input id="assign-student-search" class="add-input" type="search" placeholder="Search student name or ID"></div>
+                    </div>
+                    <div id="assign-section-chips" class="section-chip-row" aria-label="Section filters"></div>
+                    <div id="assign-filter-chips" class="filter-chip-row" aria-label="Active filters"></div>
+
+                    <div class="student-picker-toolbar">
+                        <div>
+                            <strong id="assign-visible-count">0 students</strong>
+                            <span id="assign-selected-count">0 selected</span>
+                        </div>
+                        <div class="student-picker-actions">
+                            <div class="card-mode-toggle" aria-label="Student card size">
+                                <button type="button" class="active" data-card-mode="detailed">Detailed</button>
+                                <button type="button" data-card-mode="compact">Compact</button>
+                            </div>
+                            <button type="button" class="btn-outline-kendo" id="assign-select-visible">Select visible</button>
+                            <button type="button" class="btn-outline-kendo" id="assign-clear-visible">Clear visible</button>
+                        </div>
+                    </div>
+                    <div id="assign-student-picker" class="student-picker-list" aria-live="polite"></div>
+                </div>
+
+                <aside class="selected-panel" aria-label="Selected students">
+                    <h3>Selected Students</h3>
+                    <div id="selected-warning" class="selected-warning">Large selection. Please review before assigning.</div>
+                    <div id="selected-students-list" class="selected-list"></div>
+                    <button type="button" class="btn-outline-kendo" id="assign-clear-all">Clear all selected</button>
+                    <button type="button" class="btn-kendo" onclick="parentManager.assignStudentToParent()">Assign Selected Students</button>
+                </div>
+            </div>
+            <span id="assign-feedback" style="margin-left:12px;font-weight:600;"></span>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="parents">
+            <div class="card-head">Parents & Assignments</div>
+            <div class="parents-table-toolbar">
+                <div class="toolbar-left">
+                    <input id="parents-search" type="search" placeholder="Search name, username, mobile, email">
+                    <select id="bulk-parent-action">
+                        <option value="">Bulk Actions</option>
+                        <option value="delete">Delete selected</option>
+                        <option value="reset">Reset passwords</option>
+                        <option value="export">Export selected</option>
+                    </select>
+                    <button type="button" class="btn-outline-kendo" id="apply-bulk-parent-action">Apply</button>
+                </div>
+                <div class="toolbar-right">
+                    <button type="button" class="btn-outline-kendo" id="export-parent-csv">Export CSV</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="k-grid" id="parents-table">
+                    <thead><tr><th><input type="checkbox" id="select-all-parents"></th><th class="sort-th" data-sort-key="username">Username</th><th class="sort-th" data-sort-key="name">Name</th><th>Relationship</th><th class="sort-th" data-sort-key="mobile">Mobiles</th><th class="sort-th" data-sort-key="email">Email</th><th>Address</th><th class="sort-th" data-sort-key="last_login">Last Login</th><th>Status</th><th class="sort-th" data-sort-key="assigned_count">Assigned Students</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div id="parents-mobile-list" class="parents-mobile-list"></div>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="unassign">
+            <div class="card-head">Unassign / Revoke Access</div>
+            <div class="form-row">
+                <div class="form-group"><label>Class</label><select id="unassign-class-filter" class="add-input"></select></div>
+                <div class="form-group"><label>Search</label><input id="unassign-search" class="add-input" type="search" placeholder="Student or parent"></div>
+            </div>
+            <div id="unassign-list" class="student-picker-list"></div>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="messages">
+            <div class="card-head">Sent Messages</div>
+            <div class="form-row">
+                <div class="form-group"><label>Subject</label><input id="bulk-message-subject" class="add-input" type="text" value="Parent communication"></div>
+                <div class="form-group"><label>Channel</label><select id="bulk-message-channel" class="add-input"><option value="portal">Portal</option><option value="sms">SMS</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></div>
+                <div class="form-group" style="flex:1 1 100%;"><label>Message</label><input id="bulk-message-text" class="add-input" type="text" placeholder="Type message for selected parents or all parents"></div>
+            </div>
+            <button type="button" class="btn-kendo" id="send-bulk-parent-message">Send To Selected / All</button>
+            <div class="table-wrap"><table class="k-grid"><thead><tr><th>Date</th><th>Subject</th><th>Channel</th><th>Parent</th><th>Student</th><th>Status</th></tr></thead><tbody id="sent-messages-body"></tbody></table></div>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="requests">
+            <div class="card-head">Parent Requests</div>
+            <p>Approve, review, close, or reject parent requests for meetings, leave, gate pass, ID card, transfer certificate, hostel, transport, and support.</p>
+            <div class="table-wrap"><table class="k-grid"><thead><tr><th>Date</th><th>Parent</th><th>Student</th><th>Type</th><th>Subject</th><th>Status</th><th>Actions</th></tr></thead><tbody id="parent-requests-body"></tbody></table></div>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="documents">
+            <div class="card-head">Document Verification Queue</div>
+            <p>Review parent-uploaded document metadata and mark documents verified or rejected.</p>
+            <div class="table-wrap"><table class="k-grid"><thead><tr><th>Date</th><th>Parent</th><th>Student</th><th>Type</th><th>Name</th><th>Status</th><th>Actions</th></tr></thead><tbody id="parent-documents-body"></tbody></table></div>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="consents">
+            <div class="card-head">Consent Register</div>
+            <p>Track circular acknowledgements, trip consent, medical consent, data consent, and policy acceptance.</p>
+            <div class="table-wrap"><table class="k-grid"><thead><tr><th>Date</th><th>Parent</th><th>Student</th><th>Consent</th><th>Status</th><th>Signed</th></tr></thead><tbody id="parent-consents-body"></tbody></table></div>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="profileChanges">
+            <div class="card-head">Profile Change Approvals</div>
+            <p>Review parent-submitted corrections before applying them to the official parent profile.</p>
+            <div class="table-wrap"><table class="k-grid"><thead><tr><th>Date</th><th>Parent</th><th>Requested Details</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead><tbody id="parent-profile-change-body"></tbody></table></div>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="sessions">
+            <div class="card-head">Parent Login Sessions</div>
+            <p>Monitor parent portal login activity by parent, IP address, device, and method.</p>
+            <div class="form-row">
+                <div class="form-group"><label>Parent Username</label><input id="session-parent-username" class="add-input" type="text" placeholder="Optional username"></div>
+                <button type="button" class="btn-outline-kendo" id="refresh-parent-sessions">Refresh</button>
+                <button type="button" class="btn-outline-kendo" id="revoke-parent-access">Revoke Sessions & Devices</button>
+            </div>
+            <div id="parent-session-summary" class="hint-box"></div>
+            <div class="table-wrap"><table class="k-grid"><thead><tr><th>Date</th><th>Parent</th><th>Method</th><th>IP</th><th>Device</th></tr></thead><tbody id="parent-sessions-body"></tbody></table></div>
+        </section>
+
+        <section class="card-kendo tab-panel" data-tab-panel="audit">
+            <div class="card-head">Audit Log</div>
+            <div class="table-wrap"><table class="k-grid"><thead><tr><th>Date</th><th>Admin</th><th>Action</th><th>Parent</th><th>Details</th></tr></thead><tbody id="audit-log-body"></tbody></table></div>
+        </section>
+    </main>
+
+    <aside id="mobile-selected-drawer" class="mobile-selected-drawer" aria-label="Selected students drawer">
+        <button type="button" id="mobile-selected-toggle" class="mobile-selected-drawer__handle">Selected Students: <span id="mobile-selected-count">0</span></button>
+        <div class="mobile-selected-drawer__body">
+            <div id="mobile-selected-warning" class="selected-warning">Large selection. Please review before assigning.</div>
+            <div id="mobile-selected-list" class="selected-list"></div>
+            <button type="button" class="btn-outline-kendo" id="mobile-clear-all">Clear all selected</button>
+        </div>
+    </aside>
+
+    <div class="mobile-action-bar">
+        <button type="button" class="btn-outline-kendo" id="mobile-drawer-open">Selected (<span id="mobile-action-count">0</span>)</button>
+        <button type="button" class="btn-kendo" id="mobile-primary-action">Create Parent</button>
+    </div>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="ParentManagement.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+
+

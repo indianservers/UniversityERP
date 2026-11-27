@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Result Publication</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="./CollegeExamAnalysis.css">
+    <link rel="stylesheet" href="./college-examination-theme.css">
+</head>
+<body class="college-exam-analysis" data-defer-offline-warmup="true" data-workspace-view="publication">
+<main class="ce-shell">
+    <section class="erp-page-purpose ce-hero">
+        <div class="ce-hero-copy">
+            <div class="ce-hero-icon"><i class="ph ph-exam" aria-hidden="true"></i></div>
+            <div><p><a href="./CollegeAcademics.html">College Academics</a> <span aria-hidden="true">/</span> Examinations</p>
+                <h1 id="ce-page-title">College Result Publication</h1>
+                <p id="ce-page-description" class="ce-description">Review, approve, and publish examination results.</p></div>
+        </div>
+        <a id="ce-setup" class="ce-button ce-quiet" href="./CollegeMasteringExams.html"><i class="ph ph-sliders" aria-hidden="true"></i> Exam setup</a>
+    </section>
+    <section class="ce-context" aria-label="Exam filters">
+        <div class="ce-context-fields">
+            <label>Academic year<select id="ce-year"></select></label>
+            <label>Department<select id="ce-department"></select></label>
+            <label>Regulation<select id="ce-regulation"></select></label>
+            <label class="ce-offering"><span id="ce-offering-label">Exam offering</span><select id="ce-offering"></select></label>
+            <label>Section<select id="ce-section"></select></label>
+        </div>
+        <div id="ce-context-line" class="ce-context-line" hidden></div>
+    </section>
+    <nav class="ce-tabs" aria-label="Examination workspace">
+        <a href="./CollegeExamAnalysis.html" data-ce-view="analysis"><i class="ph ph-chart-bar" aria-hidden="true"></i> Marks analysis</a>
+        <a href="./CollegeMarksEntry.html" data-ce-view="marks"><i class="ph ph-pencil-simple-line" aria-hidden="true"></i> Marks entry</a>
+        <a href="./CollegeResultPublication.html" data-ce-view="publication" aria-current="page"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i> Results &amp; publication</a>
+    </nav>
+    <p id="ce-message" class="ce-message" role="status" aria-live="polite"></p>
+    <div id="ce-workflow-tools" class="ce-roster-actions"></div>
+    <section id="ce-empty" class="ce-empty" hidden><i class="ph ph-exam" aria-hidden="true"></i><h2>No examination offering</h2><p>Select a year or create an offering in Exam setup.</p></section>
+    <section id="ce-roster-card" class="ce-card ce-roster" hidden>
+        <div class="ce-section-head ce-roster-head">
+            <div><h2 id="ce-roster-title">Student results</h2><p id="ce-roster-subtitle"></p></div>
+            <div class="ce-roster-actions">
+                <label class="ce-search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="ce-search" type="search" aria-label="Search student name or ID" placeholder="Find a student"></label>
+            </div>
+        </div>
+        <div id="ce-roster" class="ce-scroll"></div>
+        <div class="ce-pager"><span id="ce-range"></span><div>
+            <button class="ce-button ce-quiet" id="ce-prev" type="button"><i class="ph ph-caret-left" aria-hidden="true"></i> Previous</button>
+            <button class="ce-button ce-quiet" id="ce-next" type="button">Next <i class="ph ph-caret-right" aria-hidden="true"></i></button>
+        </div></div>
+    </section>
+    <dialog id="ce-review" class="ce-dialog">
+        <form id="ce-review-form">
+            <div class="ce-section-head"><div><h2 id="ce-review-title">Update result</h2><p id="ce-review-context"></p></div><button class="ce-button ce-quiet" id="ce-close-review" type="button" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+            <label>Reason <textarea id="ce-review-reason" rows="3" maxlength="255" required></textarea></label>
+            <p class="ce-message" id="ce-review-message" role="status"></p>
+            <button class="ce-button ce-primary" id="ce-review-submit" type="submit">Continue</button>
+        </form>
+    </dialog>
+</main>
+<script type="module" src="./CollegeExamAnalysis.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Document Vault</title>
+    <script src="vendor/icons/phosphor/index.js"></script>
+    <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="FacultyHRM.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+    <link rel="stylesheet" href="FacultyDocumentVault.css">
+<link href="priority-workspaces.css" rel="stylesheet"/><link href="ui-batch-three.css" rel="stylesheet"/></head>
+<body class="dark-theme faculty-hrm-body ui-batch-three ui-vault ui-workspace">
+    <main class="faculty-shell">
+        <div class="faculty-topbar">
+            <div class="faculty-brand">
+                <h1><i class="ph ph-folder-lock"></i> Faculty Document Vault</h1>
+                <p>Centralized repository for faculty certificates, qualifications, IDs, contracts, and institutional documents.</p>
+            </div>
+            <div class="faculty-top-actions">
+                <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-arrow-left"></i> HRM Overview</a>
+                <a class="faculty-chip" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+            <button class="faculty-button primary" type="button" data-workspace="upload"><i class="ph ph-plus"></i> Upload Document</button></div>
+        </div>
+<details class="b3-navigation"><summary>Faculty and HR workspaces</summary><div class="faculty-nav">
+            <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-squares-four"></i> Faculty HRM</a>
+            <a class="faculty-chip" href="FacultyHRMSetup.html"><i class="ph ph-sliders-horizontal"></i> HRM Setup</a>
+            <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-identification-card"></i> Faculty Management</a>
+            <a class="faculty-chip" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+            <a class="faculty-chip active" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+            <a class="faculty-chip" href="FacultyAttendance.html"><i class="ph ph-user-list"></i> Faculty Attendance</a>
+            <a class="faculty-chip" href="FacultyLeaves.html"><i class="ph ph-file-text"></i> Faculty Leaves</a>
+            <a class="faculty-chip" href="FacultyPayroll.html"><i class="ph ph-wallet"></i> Faculty Payroll</a>
+</div></details>
+<section class="vault-kpis"><button class="vault-kpi" data-kpi="all" type="button"><i class="ph ph-users"></i><span>Total Faculty<strong id="doc-kpi-faculty">0</strong></span></button><button class="vault-kpi" data-kpi="all" type="button"><i class="ph ph-files"></i><span>Total Documents<strong id="doc-kpi-total">0</strong></span></button><button class="vault-kpi" data-kpi="verified" type="button"><i class="ph ph-seal-check"></i><span>Verified Documents<strong id="doc-kpi-verified">0</strong></span></button><button class="vault-kpi" data-kpi="attention" type="button"><i class="ph ph-clock"></i><span>Expiring (Next 90 Days)<strong id="doc-kpi-attention">0</strong></span></button><button class="vault-kpi" data-kpi="expired" type="button"><i class="ph ph-warning"></i><span>Expired Documents<strong id="doc-kpi-expired">0</strong></span></button><button class="vault-kpi" data-kpi="missing" type="button"><i class="ph ph-stack"></i><span>Missing Mandatory<strong id="doc-kpi-missing">0</strong></span></button></section><nav aria-label="Vault workspaces" class="vault-tabs"><button class="active" data-workspace="documents" type="button"><i class="ph ph-files"></i><span>Documents<small>View, search &amp; manage</small></span></button><button class="" data-workspace="upload" type="button"><i class="ph ph-upload-simple"></i><span>Upload Document<small>Add new certificate</small></span></button><button class="" data-workspace="backup" type="button"><i class="ph ph-arrows-clockwise"></i><span>Bulk Import / Export<small>Backup, restore &amp; migrate</small></span></button><button class="" data-workspace="drive" type="button"><i class="ph ph-folder"></i><span>Staff Drive<small>Private faculty files</small></span></button><button class="" data-workspace="settings" type="button"><i class="ph ph-gear"></i><span>Settings<small>Types, access &amp; rules</small></span></button></nav> <section class="faculty-grid two vault-pane" hidden="" id="vault-upload">
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Upload Certificate / Document</h3><p>Store qualification certificates like 10th, inter, degree, rank cards, specialization, and institute HR references.</p></div></div>
+                <form id="doc-upload-form">
+                    <div id="doc-drop-zone" class="faculty-upload-zone">
+                        <i class="ph ph-cloud-arrow-up"></i>
+                        <strong>Drop certificate here</strong>
+                        <small>or choose file below. The vault stores the original file for institute reference.</small>
+                    </div>
+                    <div class="faculty-form-grid two">
+                        <div class="faculty-field">
+                            <label for="doc-faculty">Faculty</label>
+                            <select id="doc-faculty" class="faculty-select"></select>
+                        </div>
+                        <div class="faculty-field">
+                            <label for="doc-type">Document Type</label>
+                            <select id="doc-type" class="faculty-select"></select>
+                        </div>
+                        <div class="faculty-field">
+                            <label for="doc-title">Title</label>
+                            <input id="doc-title" class="faculty-input" type="text" placeholder="SSC 10th Certificate / Degree Rank Card">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="doc-file">File</label>
+                            <input id="doc-file" class="faculty-input" type="file" accept=".pdf,.png,.jpg,.jpeg">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="doc-issue-date">Issue Date</label>
+                            <input id="doc-issue-date" class="faculty-input" type="date">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="doc-expiry-date">Expiry Date</label>
+                            <input id="doc-expiry-date" class="faculty-input" type="date">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="doc-reminder-date">Reminder Date</label>
+                            <input id="doc-reminder-date" class="faculty-input" type="date">
+                        </div>
+                    </div>
+                    <div class="faculty-field" style="margin-top:12px;">
+                        <label for="doc-remarks">Remarks</label>
+                        <textarea id="doc-remarks" class="faculty-textarea" placeholder="Certificate no, hall ticket no, university, board, verification note, or institute reference"></textarea>
+                    </div>
+                    <div class="faculty-inline-actions" style="margin-top:14px;">
+                        <button class="faculty-button primary" type="submit"><i class="ph ph-upload-simple"></i> Upload Document</button>
+                        <button class="faculty-button secondary erp-action-load" type="button" id="doc-load-btn"><i class="ph ph-arrow-clockwise"></i> Load Documents</button>
+                    </div>
+<div class="faculty-progress doc-upload-progress" hidden="" id="doc-upload-progress"><span></span></div>
+                </form>
+            </div>
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Renewal / Attention</h3><p>Expired or reminder-due documents for the selected faculty.</p></div></div>
+                <div id="doc-reminders-list" class="faculty-list"></div>
+            </div>
+        </section>
+<section class="faculty-card vault-pane" hidden="" id="vault-backup">
+            <div class="faculty-section-head">
+                <div>
+<h3>Backup &amp; Restore Certificates</h3>
+                    <p>Export all certificate files as a ZIP with manifest.json, or import the same backup later. The JSON identifies faculty ID, certificate ID, type, file name, dates, remarks, and the matching file path.</p>
+                </div>
+            </div>
+            <div class="faculty-form-grid two">
+                <div class="faculty-list">
+                    <div class="faculty-list-item">
+                        <strong>Export Backup</strong>
+                        <small>Creates one ZIP containing manifest.json and original certificate files.</small>
+                        <div class="faculty-inline-actions" style="margin-top:10px;">
+                            <button class="faculty-button primary" type="button" id="doc-backup-export-all-btn"><i class="ph ph-package"></i> Export All Certificates</button>
+                            <button class="faculty-button secondary" type="button" id="doc-backup-export-faculty-btn"><i class="ph ph-folder-user"></i> Export Selected Faculty</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="faculty-list">
+                    <div class="faculty-list-item">
+                        <strong>Import Backup</strong>
+                        <small>Upload a Faculty Document Vault ZIP. Duplicate documents are skipped by default.</small>
+                        <div class="faculty-form-grid two" style="margin-top:10px;">
+                            <div class="faculty-field">
+                                <label for="doc-backup-file">Backup ZIP</label>
+                                <input id="doc-backup-file" class="faculty-input" type="file" accept=".zip,application/zip">
+                            </div>
+                            <label class="faculty-check" style="align-self:end;">
+<input checked="" id="doc-backup-skip-duplicates" type="checkbox"/>
+                                Skip duplicates
+                            </label>
+                        </div>
+                        <div class="faculty-inline-actions" style="margin-top:10px;">
+                            <button class="faculty-button primary" type="button" id="doc-backup-import-btn"><i class="ph ph-upload-simple"></i> Import Backup</button>
+                            <button class="faculty-button secondary" type="button" id="doc-backup-copy-format-btn"><i class="ph ph-brackets-curly"></i> Copy JSON Format</button>
+                        </div>
+                        <small id="doc-backup-result">No backup import run yet.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="vault-pane vault-workspace" id="vault-documents"><aside class="vault-filters"><div class="faculty-section-head"><h3><i class="ph ph-funnel"></i> Filter Documents</h3></div><div id="vault-filter-fields"></div></aside><div class="faculty-table-card vault-library">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Document Library</h3>
+                    <p>Search by certificate ID, faculty ID, faculty name, certificate type, title, file name, or remarks.</p>
+                </div>
+            </div>
+            <div class="faculty-tabs-header">
+                <button class="faculty-tab-link active doc-tab" type="button" data-tab="all"><i class="ph ph-files"></i> All <small id="doc-tab-all">0</small></button>
+                <button class="faculty-tab-link doc-tab" type="button" data-tab="attention"><i class="ph ph-bell-ringing"></i> Expiring <small id="doc-tab-attention">0</small></button>
+                <button class="faculty-tab-link doc-tab" type="button" data-tab="expired"><i class="ph ph-warning-circle"></i> Expired <small id="doc-tab-expired">0</small></button>
+                <button class="faculty-tab-link doc-tab" type="button" data-tab="missing"><i class="ph ph-list-checks"></i> Missing <small id="doc-tab-missing">0</small></button>
+                <button class="faculty-tab-link doc-tab" type="button" data-tab="faculty"><i class="ph ph-folder-user"></i> Faculty View <small id="doc-tab-faculty">0</small></button>
+            </div>
+            <div class="faculty-toolbar doc-vault-toolbar" style="padding:16px 20px;">
+                <div class="faculty-field">
+                    <label for="doc-search">Search</label>
+                    <input id="doc-search" class="faculty-input" type="text" placeholder="Certificate ID, faculty ID, title, file, remarks">
+                </div>
+                <div class="faculty-field">
+                    <label for="doc-type-filter">Certificate Type</label>
+                    <select id="doc-type-filter" class="faculty-select"></select>
+                </div>
+                <div class="faculty-field">
+                    <label for="doc-status-filter">Status</label>
+                    <select id="doc-status-filter" class="faculty-select">
+                        <option value="">All</option>
+                        <option value="active">Active</option>
+                        <option value="attention">Attention</option>
+                        <option value="expired">Expired</option>
+                    </select>
+                </div>
+                <div class="faculty-field">
+                    <label for="doc-department-filter">Department</label>
+                    <select id="doc-department-filter" class="faculty-select"><option value="">All Departments</option></select>
+                </div>
+                <div class="faculty-field">
+                    <label for="doc-designation-filter">Designation</label>
+                    <select id="doc-designation-filter" class="faculty-select"><option value="">All Designations</option></select>
+                </div>
+                <div class="faculty-field">
+                    <label for="doc-date-from">Uploaded From</label>
+                    <input id="doc-date-from" class="faculty-input" type="date">
+                </div>
+                <div class="faculty-field">
+                    <label for="doc-date-to">Uploaded To</label>
+                    <input id="doc-date-to" class="faculty-input" type="date">
+                </div>
+                <div class="faculty-field">
+                    <label for="doc-sort">Sort</label>
+                    <select id="doc-sort" class="faculty-select">
+                        <option value="uploaded_desc">Upload Newest</option>
+                        <option value="uploaded_asc">Upload Oldest</option>
+                        <option value="expiry_asc">Expiry Soon</option>
+                        <option value="faculty_asc">Faculty Name</option>
+                        <option value="type_asc">Certificate Type</option>
+                    </select>
+                </div>
+                <div class="faculty-field" style="align-self:end;">
+                    <button class="faculty-button secondary" type="button" id="doc-copy-share-btn"><i class="ph ph-copy"></i> Copy Share Text</button>
+                </div>
+                <div class="faculty-field" style="align-self:end;">
+                    <button class="faculty-button secondary" type="button" id="doc-whatsapp-btn"><i class="ph ph-whatsapp-logo"></i> WhatsApp</button>
+                </div>
+            </div>
+            <div class="faculty-inline-actions doc-bulk-actions">
+                <span class="faculty-pill active" id="doc-result-count">0 shown</span>
+                <button class="faculty-button secondary" type="button" id="doc-clear-filters-btn"><i class="ph ph-funnel-x"></i> Clear Filters</button>
+                <button class="faculty-button secondary" type="button" id="doc-copy-ids-btn"><i class="ph ph-identification-card"></i> Copy IDs</button>
+                <button class="faculty-button secondary" type="button" id="doc-export-csv-btn"><i class="ph ph-file-csv"></i> Export CSV</button>
+                <button class="faculty-button secondary" type="button" id="doc-print-btn"><i class="ph ph-printer"></i> Print Register</button>
+                <button class="faculty-button secondary" type="button" id="doc-bulk-whatsapp-btn"><i class="ph ph-whatsapp-logo"></i> Share Selected</button>
+                <button class="faculty-button warning" type="button" id="doc-bulk-delete-btn"><i class="ph ph-trash"></i> Delete Selected</button>
+            </div>
+<div class="faculty-list doc-missing-panel" hidden="" id="doc-missing-panel"></div>
+            <div class="faculty-table-wrap">
+                <table class="faculty-table">
+                    <thead>
+                        <tr>
+                            <th><input id="doc-select-all" type="checkbox" aria-label="Select all documents"></th>
+                            <th>Certificate ID</th>
+                            <th>Faculty</th>
+                            <th>Type</th>
+                            <th>Title</th>
+                            <th>File</th>
+                            <th>Issue</th>
+                            <th>Expiry</th>
+                            <th>Reminder</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doc-body"></tbody>
+                </table>
+            </div>
+</div><aside class="faculty-card vault-insights" id="vault-insights"></aside></section><section class="vault-pane" hidden="" id="vault-drive"><div id="vault-drive-faculty"></div></section><section class="faculty-card vault-pane" hidden="" id="vault-settings"><h3>Document policy</h3><p id="vault-policy-status"></p><div id="vault-policy"></div></section>
+    </main>
+<div class="faculty-modal" hidden="" id="doc-preview-modal">
+        <div class="faculty-modal-panel wide vault-drawer" role="dialog" aria-modal="true" aria-labelledby="doc-preview-title">
+            <div class="faculty-section-head">
+                <div>
+                    <h3 id="doc-preview-title">Document Preview</h3>
+                    <p id="doc-preview-meta">Certificate details</p>
+                </div>
+                <button class="faculty-button secondary" type="button" id="doc-preview-close"><i class="ph ph-x"></i> Close</button>
+            </div>
+            <div id="doc-preview-body" class="doc-preview-body"></div>
+        </div>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FacultyDocumentVault.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+<script src="ui-batch-three.mjs" type="module"></script></body>
+</html>

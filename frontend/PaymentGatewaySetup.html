@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Payment Gateway Setup</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        body { margin: 0; background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%); font-family: 'Inter', sans-serif; color: #0f172a; }
+        .shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+        .topbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; margin-bottom: 22px; }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand-badge { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(34,197,94,.14), rgba(14,165,233,.12)); color: #0f766e; font-size: 1.55rem; }
+        .brand h1 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+        .brand p { margin: 4px 0 0; color: #64748b; }
+        .nav-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: #0f172a; background: rgba(255,255,255,.82); border: 1px solid rgba(148,163,184,.22); }
+        .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; margin-bottom: 24px; }
+        .card, .panel { background: #fff; border: 1px solid rgba(148,163,184,.22); border-radius: 24px; box-shadow: 0 24px 60px rgba(15,23,42,.08); }
+        .card { padding: 28px; }
+        .card h2 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+        .card p { margin: 12px 0 0; color: #475569; line-height: 1.65; }
+        .tip-list { padding: 24px; display: grid; gap: 12px; }
+        .tip { padding: 14px 16px; border-radius: 16px; background: #f8fbff; border: 1px solid rgba(14,165,233,.08); }
+        .tip strong { display: block; margin-bottom: 4px; color: #0f766e; }
+        .content { display: grid; grid-template-columns: 1.08fr .92fr; gap: 20px; }
+        .panel { padding: 24px; }
+        .panel h3 { margin: 0 0 18px; font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .form-group { display: grid; gap: 6px; }
+        .form-group label { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; font-weight: 700; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; box-sizing: border-box; border: 1px solid rgba(148,163,184,.22); border-radius: 14px; padding: 12px 14px; font: inherit; background: #fff; }
+        .form-group textarea { resize: vertical; min-height: 98px; }
+        .wide { grid-column: 1 / -1; }
+        .toggle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .toggle-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(148,163,184,.18); background: #f8fbff; }
+        .toggle-card input { width: 18px; height: 18px; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+        .btn { border: none; border-radius: 14px; padding: 12px 18px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #0f766e, #0ea5e9); color: #fff; }
+        .btn-secondary { background: #e2e8f0; color: #0f172a; }
+        .status { margin-top: 12px; color: #475569; }
+        .preview-card { border-radius: 22px; border: 1px solid rgba(14,165,233,.12); background: radial-gradient(circle at top right, rgba(14,165,233,.1), transparent 28%), #fff; padding: 22px; display: grid; gap: 16px; }
+        .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        .preview-badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 12px; background: rgba(14,165,233,.1); color: #0369a1; font-weight: 700; font-size: .82rem; }
+        .preview-list { display: grid; gap: 10px; }
+        .preview-item { padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(148,163,184,.16); background: #f8fbff; }
+        .preview-item strong { color: #0f172a; display: block; margin-bottom: 4px; }
+        .preview-item span { color: #475569; font-size: .92rem; }
+        @media (max-width: 980px) { .hero, .content, .topbar, .form-grid, .toggle-grid { grid-template-columns: 1fr; } }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-badge"><i class="ph ph-credit-card"></i></div>
+                <div>
+                    <h1>Payment Gateway Setup</h1>
+                    <p>Store fee collection gateway credentials, webhook endpoints, and online payment behavior in the database.</p>
+                </div>
+            </div>
+            <a class="nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+        <section class="hero">
+            <div class="card">
+                <h2>Online Fee Collection Setup</h2>
+                <p>Configure the payment gateway your school will use to collect fees online. This setup stores merchant ids, gateway keys, webhook URLs, success redirects, and fee collection preferences so later we can plug the collection flow directly into student fee payment pages.</p>
+            </div>
+            <div class="panel tip-list">
+                <div class="tip"><strong>Gateway Identity</strong>Store provider, merchant id, and secure keys in one place.</div>
+                <div class="tip"><strong>Fee Collection Rules</strong>Choose test/live mode, enable online collection, and set convenience fee behavior.</div>
+                <div class="tip"><strong>Callbacks & Redirects</strong>Keep webhook, success, and cancel URLs ready for payment status handling.</div>
+            </div>
+        </section>
+        <section class="content">
+            <div class="panel">
+                <h3>Gateway Credentials & Fee Collection Rules</h3>
+                <form id="payment-gateway-form">
+                    <div class="form-grid">
+                        <div class="form-group"><label for="pg-provider-name">Gateway Provider</label><input type="text" id="pg-provider-name" placeholder="Razorpay / PayU / Cashfree / PhonePe / CCAvenue"></div>
+                        <div class="form-group"><label for="pg-merchant-id">Merchant ID</label><input type="text" id="pg-merchant-id" placeholder="Merchant id"></div>
+                        <div class="form-group"><label for="pg-gateway-key">Gateway Key / Public Key</label><input type="text" id="pg-gateway-key" placeholder="Gateway public key"></div>
+                        <div class="form-group"><label for="pg-secret-key">Secret Key</label><input type="text" id="pg-secret-key" placeholder="Gateway secret key"></div>
+                        <div class="form-group"><label for="pg-salt-key">Salt Key / Additional Secret</label><input type="text" id="pg-salt-key" placeholder="Optional salt or extra secret"></div>
+                        <div class="form-group"><label for="pg-webhook-secret">Webhook Secret</label><input type="text" id="pg-webhook-secret" placeholder="Webhook signature secret"></div>
+                        <div class="form-group"><label for="pg-webhook-url">Webhook URL</label><input type="url" id="pg-webhook-url" placeholder="https://yourdomain.com/webhooks/payment"></div>
+                        <div class="form-group"><label for="pg-success-url">Success Redirect URL</label><input type="url" id="pg-success-url" placeholder="https://yourdomain.com/payments/success"></div>
+                        <div class="form-group"><label for="pg-cancel-url">Cancel / Failure Redirect URL</label><input type="url" id="pg-cancel-url" placeholder="https://yourdomain.com/payments/failure"></div>
+                        <div class="form-group"><label for="pg-currency-code">Currency</label><select id="pg-currency-code"><option value="INR">INR</option><option value="USD">USD</option><option value="AED">AED</option><option value="EUR">EUR</option></select></div>
+                        <div class="form-group"><label for="pg-convenience-mode">Convenience Fee Mode</label><select id="pg-convenience-mode"><option value="none">No Convenience Fee</option><option value="fixed">Fixed Amount</option><option value="percentage">Percentage</option></select></div>
+                        <div class="form-group"><label for="pg-convenience-value">Convenience Fee Value</label><input type="number" id="pg-convenience-value" min="0" step="0.01" placeholder="0.00"></div>
+                        <div class="form-group wide"><label>Gateway Mode & Collection</label><div class="toggle-grid"><label class="toggle-card"><input type="checkbox" id="pg-collect-online"> <span>Enable Online Fee Collection</span></label><label class="toggle-card"><input type="checkbox" id="pg-test-mode"> <span>Use Test / Sandbox Mode</span></label></div></div>
+                        <div class="form-group wide"><label for="pg-gateway-notes">Gateway Notes</label><textarea id="pg-gateway-notes" placeholder="Optional notes about payment capture, refund path, webhook retry logic, receipt generation, or settlement behavior"></textarea></div>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary erp-action-save"><i class="ph ph-floppy-disk"></i> Save Payment Setup</button>
+                        <button type="button" class="btn btn-secondary" id="pg-refresh-btn"><i class="ph ph-arrow-clockwise"></i> Reload Saved Settings</button>
+                    </div>
+                    <div id="pg-settings-status" class="status"></div>
+                </form>
+            </div>
+            <div class="preview-card">
+                <div class="preview-head">
+                    <div>
+                        <h3 style="margin:0;font-family:'Outfit',sans-serif;font-size:1.3rem;">Collection Snapshot</h3>
+                        <p style="margin:8px 0 0;color:#64748b;">Live summary of the gateway setup saved for future fee collection flows.</p>
+                    </div>
+                    <span class="preview-badge"><i class="ph ph-bank"></i> Stored in Database</span>
+                </div>
+                <div class="preview-list">
+                    <div class="preview-item"><strong id="pg-preview-provider">Gateway provider not set</strong><span id="pg-preview-merchant">Merchant and key details will appear here</span></div>
+                    <div class="preview-item"><strong>Collection Mode</strong><span id="pg-preview-mode">Online collection and test/live mode summary will appear here</span></div>
+                    <div class="preview-item"><strong>Callbacks</strong><span id="pg-preview-links">Webhook and redirect URLs will appear here</span></div>
+                    <div class="preview-item"><strong>Convenience Fee</strong><span id="pg-preview-fee">Convenience fee mode and value will appear here</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="PaymentGatewaySetup.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

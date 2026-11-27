@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Attendance Sync Settings</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        :root {
+            --bg: #f7f9fc;
+            --panel: #ffffff;
+            --line: #dbe3ef;
+            --text: #172033;
+            --muted: #66758a;
+            --accent: #0f9f8f;
+            --accent-strong: #087a70;
+            --soft: #eef8f6;
+            --warn: #9f6115;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .page {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 44px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.25rem;
+            letter-spacing: 0;
+        }
+
+        .subtitle {
+            margin: 8px 0 0;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 760px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn,
+        .link-btn {
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 11px 14px;
+            background: var(--accent);
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+        }
+
+        .btn:hover,
+        .link-btn:hover { background: var(--accent-strong); }
+
+        .btn.secondary,
+        .link-btn.secondary {
+            background: #fff;
+            color: var(--text);
+            border-color: var(--line);
+        }
+
+        .btn.secondary:hover,
+        .link-btn.secondary:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 18px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(20, 35, 60, 0.08);
+        }
+
+        .panel-head {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .panel-head h2 {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .panel-body {
+            padding: 20px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .field {
+            display: grid;
+            gap: 7px;
+        }
+
+        .field label {
+            color: var(--muted);
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .value-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 13px;
+            font: inherit;
+            color: var(--text);
+            background: #fbfdff;
+        }
+
+        input[readonly] { background: #f7f9fc; }
+
+        .icon-btn {
+            width: 44px;
+            min-width: 44px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--text);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent-strong);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: var(--soft);
+            color: var(--accent-strong);
+            font-weight: 800;
+            font-size: 0.84rem;
+        }
+
+        .status.warn {
+            background: #fff7ed;
+            color: var(--warn);
+        }
+
+        .token-box {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #f8fbff;
+            padding: 14px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .token-value {
+            word-break: break-all;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.92rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .hint {
+            color: var(--muted);
+            line-height: 1.6;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .meta {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px;
+            background: #fbfdff;
+        }
+
+        .meta span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .meta strong {
+            display: block;
+            word-break: break-word;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .device-guide {
+            grid-column: 1 / -1;
+        }
+
+        .device-steps {
+            margin: 0;
+            padding-left: 22px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .device-steps strong {
+            color: var(--text);
+        }
+
+        .warning-note {
+            margin: 0;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #fff7ed;
+            color: var(--warn);
+            line-height: 1.55;
+        }
+
+        @media (max-width: 900px) {
+            .topbar,
+            .layout { grid-template-columns: 1fr; flex-direction: column; }
+
+            .actions { justify-content: flex-start; }
+
+            .meta-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <main class="page">
+        <header class="topbar">
+            <div>
+                <h1>Face Attendance Sync Settings</h1>
+                <p class="subtitle">Generate the branch sync token used by Android face attendance devices and confirm the exact branch URLs that should be entered in the app.</p>
+            </div>
+            <nav class="actions">
+                <a class="link-btn secondary" href="FaceAttendanceViewer.html"><i class="ph ph-fingerprint"></i> Viewer</a>
+                <a class="link-btn secondary" href="index.html"><i class="ph ph-house"></i> Home</a>
+            </nav>
+        </header>
+
+        <section class="layout">
+            <article class="panel">
+                <div class="panel-head">
+                    <h2>Android App Values</h2>
+                    <span id="tokenStatus" class="status warn"><i class="ph ph-warning-circle"></i> Checking</span>
+                </div>
+                <div class="panel-body">
+                    <div class="field">
+                        <label for="backendUrl">API Base URL</label>
+                        <div class="value-row">
+                            <input id="backendUrl" readonly>
+                            <button class="icon-btn" data-copy="backendUrl" aria-label="Copy API base URL"><i class="ph ph-copy"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="branchUrl">Website / Branch URL</label>
+                        <div class="value-row">
+                            <input id="branchUrl" readonly>
+                            <button class="icon-btn" data-copy="branchUrl" aria-label="Copy branch URL"><i class="ph ph-copy"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="syncPath">Sync API Path</label>
+                        <div class="value-row">
+                            <input id="syncPath" readonly>
+                            <button class="icon-btn" data-copy="syncPath" aria-label="Copy sync path"><i class="ph ph-copy"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="manualToken">X-Facial-Attendance-Token</label>
+                        <div class="value-row">
+                            <input id="manualToken" autocomplete="off" placeholder="Paste generated token">
+                            <button class="btn erp-action-save" id="saveManualToken" type="button"><i class="ph ph-floppy-disk"></i> Save Token</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="syncEndpoint">Full Sync Endpoint</label>
+                        <div class="value-row">
+                            <input id="syncEndpoint" readonly>
+                            <button class="icon-btn" data-copy="syncEndpoint" aria-label="Copy sync endpoint"><i class="ph ph-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="panel">
+                <div class="panel-head">
+                    <h2>Token</h2>
+                    <button class="btn" id="generateToken" type="button"><i class="ph ph-key"></i> Generate / Rotate</button>
+                </div>
+                <div class="panel-body">
+                    <div class="token-box">
+                        <p class="hint" id="tokenMessage">Generated token will appear here once. Copy it into Android settings.</p>
+                        <div class="token-value" id="generatedToken">No token generated in this session.</div>
+                        <div class="footer-actions">
+                            <button class="btn secondary" id="copyGeneratedToken" type="button"><i class="ph ph-copy"></i> Copy Token</button>
+                            <button class="btn secondary" id="reloadSettings" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                        </div>
+                    </div>
+                    <p class="warning-note"><strong>Important:</strong> generating a new token replaces the current branch token. Existing Android devices must then be updated with the new token.</p>
+
+                    <div class="meta-grid">
+                        <div class="meta">
+                            <span>Tenant</span>
+                            <strong id="tenantId">-</strong>
+                        </div>
+                        <div class="meta">
+                            <span>Branch</span>
+                            <strong id="branchCode">-</strong>
+                        </div>
+                        <div class="meta">
+                            <span>Token Fingerprint</span>
+                            <strong id="tokenFingerprint">-</strong>
+                        </div>
+                        <div class="meta">
+                            <span>Updated</span>
+                            <strong id="tokenUpdated">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <article class="panel device-guide">
+                <div class="panel-head">
+                    <h2>Add a New Android Device</h2>
+                    <span class="status"><i class="ph ph-device-mobile"></i> Automatic registration</span>
+                </div>
+                <div class="panel-body">
+                    <ol class="device-steps">
+                        <li>Open <strong>Settings → Cloud API Configuration</strong> in the Android app.</li>
+                        <li>Copy the API Base URL, Website / Branch URL, Sync API Path, and the existing branch token shown on this page when it was generated.</li>
+                        <li>Run attendance sync or face-template sync in the Android app.</li>
+                        <li>The ERP registers the device automatically after the first successful token-authenticated sync. <strong>No Device ID is entered or created manually.</strong></li>
+                    </ol>
+                    <p class="hint">Device name and Android model are retained only as operational information in the Device Health dashboard; they are not authentication credentials.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FaceAttendanceSyncSettings.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

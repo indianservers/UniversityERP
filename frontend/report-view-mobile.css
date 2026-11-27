@@ -1,0 +1,265 @@
+@media (max-width: 760px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .cw-school-strip.erp-page-topbar,
+  .erp-page-purpose,
+  .topbar,
+  .glass-header {
+    width: calc(100% - 1rem);
+    margin-inline: auto;
+    border-radius: 16px;
+  }
+
+  .cw-school-strip.erp-page-topbar,
+  .topbar,
+  .glass-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .cw-school-brand,
+  .fee-brand,
+  .logo-area {
+    min-width: 0;
+  }
+
+  .cw-school-brand h2,
+  .fee-brand h1,
+  .topbar h1,
+  .erp-page-purpose h1 {
+    font-size: 1.06rem;
+    line-height: 1.22;
+    overflow-wrap: anywhere;
+  }
+
+  .cw-school-brand p,
+  .cw-school-brand span,
+  .fee-brand span,
+  .topbar p,
+  .erp-page-purpose p {
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+
+  .cw-school-actions,
+  .actions,
+  .header-actions,
+  .erp-page-purpose__actions {
+    width: 100%;
+  }
+
+  .cw-school-actions .erp-nav-chip,
+  .erp-page-purpose__actions .erp-nav-chip,
+  .back-chip,
+  .actions .btn,
+  .actions button,
+  .header-actions button,
+  .header-actions .btn-outline {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+    white-space: normal;
+  }
+
+  .erp-page-purpose,
+  .page,
+  .admin-container,
+  .dashboard-content,
+  .main-content,
+  .sv-shell,
+  .progress-layout {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0.7rem;
+  }
+
+  .admin-container,
+  .page {
+    margin-inline: auto;
+  }
+
+  .panel,
+  .glass-panel,
+  .hero-card,
+  .insight-card,
+  .chart-card,
+  .data-card,
+  .summary-card,
+  .controls-panel,
+  .report-stage,
+  .grid-container,
+  .cw-grid-panel,
+  .cw-detail-panel {
+    max-width: 100%;
+    border-radius: 16px;
+  }
+
+  .filter-grid,
+  .filter-row,
+  .filter-row-dual,
+  .filter-row-full,
+  .selection-grid,
+  .presets-grid,
+  .print-option-grid,
+  .grid,
+  .stats-grid,
+  .stat-grid,
+  .summary-grid,
+  .summary-card-row,
+  .distribution-grid,
+  .feature-metric-grid,
+  .feature-card-grid,
+  .report-intelligence-grid,
+  .profile-grid,
+  .info-grid,
+  .executive-grid,
+  .insight-grid,
+  .report-grid,
+  .proficiency-grid,
+  .student-compare-grid,
+  .hero-panel,
+  .intelligence-grid,
+  .stat-banner,
+  .progress-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .field,
+  .filter-group,
+  .input-group {
+    min-width: 0;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .toolbar,
+  .grid-toolbar,
+  .marks-toolbar,
+  .panel-tools,
+  .report-actions,
+  .quick-actions,
+  .actions,
+  .header-actions,
+  .erp-page-purpose__actions {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    align-items: stretch;
+  }
+
+  .analysis-tabs,
+  .subtab-row,
+  .tab-row,
+  .tabs,
+  .neo-tabs,
+  .mobile-tabbar,
+  .template-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .analysis-tabs > *,
+  .subtab-row > *,
+  .tab-row > *,
+  .tabs > *,
+  .neo-tabs > *,
+  .mobile-tabbar > *,
+  .template-tabs > * {
+    flex: 0 0 auto;
+  }
+
+  .table-wrap,
+  .table-responsive,
+  .grid-container,
+  .stats-data-grid,
+  .matrix-grid,
+  .cw-grid-wrap,
+  .cw-table-wrap,
+  .report-host,
+  .report-preview-scroll,
+  .student-picker,
+  .student-picker-grid,
+  .ag-theme-alpine,
+  .ag-theme-quartz,
+  .ag-theme-quartz-dark,
+  .ag-theme-kendo,
+  #leaderboard-grid,
+  #detail-grid,
+  #matrixGrid {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table,
+  .ag-root-wrapper,
+  .matrix-grid .ag-root-wrapper,
+  #leaderboard-grid .ag-root-wrapper,
+  #detail-grid .ag-root-wrapper {
+    min-width: 720px;
+  }
+
+  canvas {
+    max-width: 100%;
+  }
+
+  .report-host {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .cw-school-strip.erp-page-topbar,
+  .erp-page-purpose,
+  .topbar,
+  .glass-header {
+    width: calc(100% - 0.7rem);
+    border-radius: 14px;
+  }
+
+  .erp-page-purpose,
+  .page,
+  .admin-container,
+  .dashboard-content,
+  .main-content,
+  .sv-shell,
+  .progress-layout {
+    padding-inline: 0.5rem;
+  }
+
+  .panel,
+  .glass-panel,
+  .hero-card,
+  .insight-card,
+  .chart-card,
+  .data-card,
+  .summary-card {
+    border-radius: 14px;
+  }
+
+  table,
+  .ag-root-wrapper,
+  .matrix-grid .ag-root-wrapper,
+  #leaderboard-grid .ag-root-wrapper,
+  #detail-grid .ag-root-wrapper {
+    min-width: 660px;
+  }
+}

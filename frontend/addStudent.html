@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Institute ERP - Add Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet"/>
+<link href="./common/common.css" rel="stylesheet"/>
+
+<link href="mobile-ready.css" rel="stylesheet"/>
+<link href="common/button-colors.css" rel="stylesheet"/>
+<link href="./student-registration.css" rel="stylesheet"/></head>
+<body class="student-registration" data-default-theme="theme-light" data-defer-offline-warmup="true">
+<div id="app">
+<section class="cw-school-strip erp-page-topbar">
+<div class="cw-school-brand">
+<div class="cw-school-logo" id="cw-school-logo">IS</div>
+<div>
+<p>Indian Servers Private Limited</p>
+<h2 id="cw-school-name">Institute ERP</h2>
+<span id="cw-school-meta">Student registration workspace</span>
+</div>
+</div>
+<div class="cw-school-actions">
+<a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+</div>
+</section>
+<section class="erp-page-purpose">
+<div>
+<h1><i aria-hidden="true" class="ph ph-user-plus"></i> Student Registration</h1>
+<p>Add a new student with personal, family, contact, academic, and certificate details.</p>
+</div>
+<div class="erp-page-purpose__actions">
+<button class="btn-outline" id="btnBackToReports"><i class="ph ph-chart-bar"></i> Go to Reports</button>
+</div>
+</section><nav aria-label="Breadcrumb" class="registration-breadcrumb erp-breadcrumbs"><a href="index.html"><i class="ph ph-house"></i> Home</a><span>/</span><a href="SearchStudent.html">Students</a><span>/</span><strong>Add Student</strong><a class="registration-edit-link" href="editStudent.html"><i class="ph ph-pencil-simple"></i> Edit existing student</a></nav>
+<main class="dashboard-content registration-workspace">
+<div id="student-global-search-host"></div>
+<div class="tabs-container">
+<!-- Tab Layout Navbar -->
+<div aria-label="Student registration sections" class="tabs-header" role="tablist">
+<button aria-controls="tab-personal" aria-selected="true" class="tab-link active" data-target="tab-personal" id="nav-tab-personal" role="tab" tabindex="0" type="button"><i class="ph ph-identification-card"></i><span>Personal Details</span></button>
+<button aria-controls="tab-family" aria-selected="false" class="tab-link" data-target="tab-family" id="nav-tab-family" role="tab" tabindex="-1" type="button"><i class="ph ph-users-three"></i><span>Family &amp; Background</span></button>
+<button aria-controls="tab-contact" aria-selected="false" class="tab-link" data-target="tab-contact" id="nav-tab-contact" role="tab" tabindex="-1" type="button"><i class="ph ph-map-pin-line"></i><span>Contact &amp; Address</span></button>
+<button aria-controls="tab-academic" aria-selected="false" class="tab-link" data-target="tab-academic" id="nav-tab-academic" role="tab" tabindex="-1" type="button"><i class="ph ph-graduation-cap"></i><span>Academics &amp; Misc</span></button>
+<button aria-controls="tab-certificates" aria-selected="false" class="tab-link" data-target="tab-certificates" id="nav-tab-certificates" role="tab" tabindex="-1" type="button"><i class="ph ph-certificate"></i><span>Certificates</span></button>
+</div>
+<div class="registration-loading" id="loaderConfig" role="status" style="padding: 2rem; text-align: center; color: var(--text-muted);">
+             Loading form configurations...
+           </div>
+<!-- Content Area -->
+<form id="addStudentForm" style="display: none;">
+<!-- TAB 1: PERSONAL -->
+<div aria-labelledby="nav-tab-personal" class="tab-content active" id="tab-personal" role="tabpanel">
+<div class="registration-main"><section class="registration-card"><h2><i class="ph ph-user-circle"></i> Personal Information</h2><div class="form-grid">
+<div class="input-group">
+<label for="StudCourse">Select Course / Class<span aria-hidden="true" class="required-mark"> *</span></label>
+<select id="StudCourse" required=""></select>
+</div>
+<div class="input-group">
+<label for="StudSection">Section<span aria-hidden="true" class="required-mark"> *</span></label>
+<select id="StudSection" required=""></select>
+</div>
+<div class="input-group">
+<label for="StudName">First Name / Given Name<span aria-hidden="true" class="required-mark"> *</span></label>
+<input id="StudName" placeholder="Type here" required="" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudSecondName">Middle Name</label>
+<input id="StudSecondName" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudSurName">Surname / Last Name</label>
+<input id="StudSurName" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudSex">Gender<span aria-hidden="true" class="required-mark"> *</span></label>
+<select id="StudSex" required="">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+</div>
+<div class="input-group">
+<label for="StudId">Student ID<span aria-hidden="true" class="required-mark"> *</span></label>
+<input id="StudId" placeholder="Type here" required="" type="text"/>
+<div aria-live="polite" class="student-id-warning hidden" id="duplicate-student-warning" role="alert">
+<div class="student-id-warning-icon"><i class="ph ph-warning-octagon"></i></div>
+<div>
+<strong id="duplicate-student-warning-title">Student ID already assigned</strong>
+<p id="duplicate-student-warning-text">This Student ID is already being used. Please choose a different ID.</p>
+<span id="duplicate-student-warning-hint">Change the Student ID before saving this record.</span>
+</div>
+</div>
+</div>
+<div class="input-group">
+<label for="StudAdmno">Admission No<span aria-hidden="true" class="required-mark"> *</span></label>
+<input id="StudAdmno" placeholder="Type here" required="" type="text"/>
+</div>
+<div class="input-group">
+<label for="APAAR_Number">APAAR Number</label>
+<input id="APAAR_Number" inputmode="numeric" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Student_Aadhar_Number">Student Aadhar Number</label>
+<input id="Student_Aadhar_Number" inputmode="numeric" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="PEN">PEN (Permanent Enrollment Number)</label>
+<input id="PEN" inputmode="numeric" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Studdobst">Date of Birth</label>
+<input id="Studdobst" type="date"/>
+</div>
+<div class="input-group">
+<label for="Studdojst">Date of Joining</label>
+<input id="Studdojst" type="date"/>
+</div>
+<div class="input-group">
+<label for="Studbloodgroup">Blood Group</label>
+<select id="Studbloodgroup">
+<option value="Unknown">Unknown</option>
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+</select>
+</div>
+</div></section><section class="registration-card"><h3 class="mt-2"><i class="ph ph-seal-check"></i> Identification Marks</h3><div class="form-grid two-columns">
+<div class="input-group">
+<label for="Studidtmarks1">Identification Mark 1</label>
+<input id="Studidtmarks1" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Studidmarks2">Identification Mark 2</label>
+<input id="Studidmarks2" placeholder="Type here" type="text"/>
+</div>
+</div></section></div><aside class="registration-sidebar"><section class="registration-card photo-card"><h3><i class="ph ph-image"></i> Student Photo</h3><div class="photo-drop"><div class="photo-avatar"><i class="ph ph-user"></i><img alt="Selected student photo" hidden="" id="studentPhotoPreview"/></div><strong>Upload Student Photo</strong><p id="photoHelp">JPG, PNG or WEBP · Maximum 2 MB</p><div id="photoControlHost"><div class="input-group">
+<label for="StudentPhoto">Upload Photo</label>
+<input accept="image/jpeg,image/png,image/webp" aria-describedby="photoHelp photoError" id="StudentPhoto" type="file"/>
+</div></div><p id="photoError" role="alert"></p></div><p class="registration-note"><i class="ph ph-info"></i> Use a recent passport-size photo with a clear face.</p></section></aside></div>
+<div aria-labelledby="nav-tab-certificates" class="tab-content" id="tab-certificates" role="tabpanel">
+<div class="registration-main"><section class="registration-card"><h2><i class="ph ph-certificate"></i> Certificate Issue Log</h2><p class="helper-text">Create Study Certificate or Transfer Certificate IDs and save them permanently for future verification.</p><div class="form-grid">
+<div class="input-group">
+<label for="certType">Certificate Type</label>
+<select id="certType">
+<option value="study_certificate">Study Certificate</option>
+<option value="transfer_certificate">Transfer Certificate</option>
+</select>
+</div>
+<div class="input-group">
+<label for="certAcademicYear">Academic Year</label>
+<input id="certAcademicYear" placeholder="Current academic year" type="text"/>
+</div>
+<div class="input-group">
+<label for="certIssuedTo">Issued To</label>
+<input id="certIssuedTo" placeholder="Parent / Student / Office" type="text"/>
+</div>
+<div class="input-group">
+<label for="certConduct">Conduct</label>
+<input id="certConduct" placeholder="Type here" type="text" value="Good"/>
+</div>
+<div class="input-group col-span-full">
+<label for="certReason">Reason / Purpose</label>
+<input id="certReason" placeholder="Higher studies, transfer, scholarship, etc." type="text"/>
+</div>
+<div class="input-group col-span-full">
+<label for="certRemarks">Remarks</label>
+<textarea id="certRemarks" placeholder="Any certificate remarks" rows="3"></textarea>
+</div>
+</div><div class="form-actions">
+<button class="btn-primary" id="btnIssueCertificate" type="button"><i class="ph ph-seal-check"></i> Create Certificate ID</button>
+<button class="btn-primary" hidden="" id="btnPrintStudyCertificate" type="button"><i class="ph ph-printer"></i> Print Study Certificate</button>
+<span class="helper-text" id="certIssueResult"></span>
+</div></section></div><aside class="registration-sidebar"><section class="registration-card"><h3><i class="ph ph-info"></i> Certificate Issuance</h3><ul class="issuance-notes"><li>Create Study or Transfer Certificates for a saved student.</li><li>The server assigns a unique ID to each issuance.</li><li>Records remain available for verification and reports.</li></ul></section><section class="registration-card"><h3><i class="ph ph-shield-check"></i> Verification &amp; Activity</h3><dl class="insight-list"><div><dt>Recent certificates</dt><dd id="certificateCount">—</dd></div><div><dt>Last Issued On</dt><dd id="certificateLast">—</dd></div><div><dt>Issuance Status</dt><dd id="certificateStatus">No student selected</dd></div></dl><p class="helper-text">Activity shows up to 50 recent issuances. Enter a saved Student ID to view its records.</p><button class="btn-outline" id="refreshCertificateActivity" type="button"><i class="ph ph-arrow-clockwise"></i> Refresh activity</button></section></aside></div>
+<!-- TAB 2: FAMILY -->
+<div aria-labelledby="nav-tab-family" class="tab-content" id="tab-family" role="tabpanel">
+<div class="registration-main"><section class="registration-card"><h2><i class="ph ph-users-three"></i> Parent Details</h2><div class="form-grid">
+<div class="input-group">
+<label for="StudFatherName">Father's Name</label>
+<input id="StudFatherName" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Father_Aadhar_Number">Father Aadhar Number</label>
+<input id="Father_Aadhar_Number" inputmode="numeric" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudFatherQualification">Father's Qualification</label>
+<input id="StudFatherQualification" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudFatherOccupation">Father's Occupation</label>
+<input id="StudFatherOccupation" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudMotherName">Mother's Name</label>
+<input id="StudMotherName" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Mother_Aadhar_Number">Mother Aadhar Number</label>
+<input id="Mother_Aadhar_Number" inputmode="numeric" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudMotherQualification">Mother's Qualification</label>
+<input id="StudMotherQualification" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudMotherOccupation">Mother's Occupation</label>
+<input id="StudMotherOccupation" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudAnnIncome">Annual Income</label>
+<input id="StudAnnIncome" min="0" step="any" type="number" value="0.0"/>
+</div>
+</div></section><section class="registration-card"><h3><i class="ph ph-globe"></i> Community &amp; Demographics</h3><div class="form-grid">
+<div class="input-group">
+<label for="Studnationality">Nationality</label>
+<select id="Studnationality"></select>
+</div>
+<div class="input-group">
+<label for="Studreligion">Religion</label>
+<select id="Studreligion"></select>
+</div>
+<div class="input-group">
+<label for="Studcaste">Caste</label>
+<input id="Studcaste" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Studcategory">Category</label>
+<select id="Studcategory"></select>
+</div>
+<div class="input-group">
+<label for="Studsubcategory">Sub Category</label>
+<select id="Studsubcategory"></select>
+</div>
+<div class="input-group">
+<label for="Studmothertongue">Mother Tongue</label>
+<select id="Studmothertongue"></select>
+</div>
+</div></section></div><aside class="registration-sidebar"><section class="registration-card"><h3><i class="ph ph-chart-bar"></i> Profile Insights</h3><div class="insight-intro"><i class="ph ph-users-three"></i><div><strong>Family &amp; Background</strong><p>Parent, community, and demographic information for this student.</p></div></div><dl class="insight-list"><div><dt>Parents</dt><dd id="insightParents">Pending</dd></div><div><dt>Category</dt><dd id="insightCategory">—</dd></div><div><dt>Mother Tongue</dt><dd id="insightTongue">—</dd></div><div><dt>Annual Income</dt><dd id="insightIncome">—</dd></div></dl></section><p class="registration-note"><i class="ph ph-info"></i> Keep parent and community details accurate for reports and scholarships.</p></aside></div>
+<!-- TAB 3: CONTACT -->
+<div aria-labelledby="nav-tab-contact" class="tab-content" id="tab-contact" role="tabpanel">
+<section class="registration-card"><h2><i class="ph ph-house-line"></i> Residential Address</h2><div class="form-grid">
+<div class="col-span-full input-group">
+<label>Residential Address (Door No, Street)</label>
+<div class="split-address-fields">
+<input aria-label="Residential Door No" id="Studresdorno" placeholder="Door No" type="text"/>
+<input aria-label="Residential Street" id="StudresStreet" placeholder="Street" type="text"/>
+</div>
+</div>
+<div class="input-group">
+<label for="Studrescity">City</label>
+<input id="Studrescity" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Studresdist">District</label>
+<input id="Studresdist" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Studresphonenumber">Residential Phone</label>
+<input id="Studresphonenumber" inputmode="tel" placeholder="Type here" type="tel"/>
+</div>
+</div></section><section class="registration-card"><h3 class="mt-2"><i class="ph ph-briefcase"></i> Office Address (Optional)</h3><div class="form-grid">
+<div class="col-span-full input-group">
+<label>Office Address (Door No, Street)</label>
+<div class="split-address-fields">
+<input aria-label="Office Door No" id="StudOffdorno" placeholder="Door No" type="text"/>
+<input aria-label="Office Street" id="StudOffStreet" placeholder="Street" type="text"/>
+</div>
+</div>
+<div class="input-group">
+<label for="StudOffcity">Office City</label>
+<input id="StudOffcity" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudOffdist">Office District</label>
+<input id="StudOffdist" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudOffphonenumber">Office Phone</label>
+<input id="StudOffphonenumber" inputmode="tel" placeholder="Type here" type="tel"/>
+</div>
+</div></section><section class="registration-card"><h3 class="mt-2"><i class="ph ph-phone-call"></i> Direct Contacts &amp; Emergency</h3><div class="form-grid">
+<div class="input-group">
+<label for="StudMobile">Mobile Number</label>
+<input id="StudMobile" inputmode="tel" placeholder="Type here" type="tel"/>
+</div>
+<div class="input-group">
+<label for="Studemail">Email ID</label>
+<input id="Studemail" type="email"/>
+</div>
+<div class="input-group">
+<label for="Studemrgname">Emergency Contact Name</label>
+<input id="Studemrgname" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Studemrgnamenumber">Emergency Number</label>
+<input id="Studemrgnamenumber" inputmode="tel" placeholder="Type here" type="tel"/>
+</div>
+<div class="input-group">
+<label for="Studemrgphysician">Family Physician</label>
+<input id="Studemrgphysician" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Studemrgphysiciannumber">Physician Number</label>
+<input id="Studemrgphysiciannumber" inputmode="tel" placeholder="Type here" type="tel"/>
+</div>
+</div></section></div>
+<!-- TAB 4: ACADEMIC & MISC -->
+<div aria-labelledby="nav-tab-academic" class="tab-content" id="tab-academic" role="tabpanel">
+<section class="registration-card"><h2><i class="ph ph-notepad"></i> Academics &amp; Settings</h2><div class="form-grid">
+<div class="input-group">
+<label for="StudSeatType">Seat Type</label>
+<select id="StudSeatType"></select>
+</div>
+<div class="input-group">
+<label for="Studmedium">Medium</label>
+<select id="Studmedium"></select>
+</div>
+<div class="input-group">
+<label for="StudFirstLang">First Language</label>
+<select id="StudFirstLang"></select>
+</div>
+<div class="input-group">
+<label for="StudSecondLang">Second Language</label>
+<select id="StudSecondLang"></select>
+</div>
+<div class="input-group checkbox-row">
+<label for="StudHostler"><input id="StudHostler" type="checkbox"/> Hosteller (Assigns Hostel fees natively)</label>
+</div>
+<div class="input-group checkbox-row">
+<label for="Studprivate"><input id="Studprivate" type="checkbox"/> Private Shift mode</label>
+</div>
+<div class="input-group">
+<label for="Studattexam">Attended Exam</label>
+<select id="Studattexam"></select>
+</div>
+<div class="input-group">
+<label for="StudRank">Exam Rank</label>
+<input id="StudRank" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="Batch">Batch Allocation</label>
+<select id="Batch"></select>
+</div>
+</div></section><section class="registration-card"><h3><i class="ph ph-certificate"></i> Previous Qualifications</h3><div class="form-grid two-columns">
+<div class="input-group">
+<label for="StudprevInstituteName">Previous Institute</label>
+<input id="StudprevInstituteName" placeholder="Type here" type="text"/>
+</div>
+<div class="input-group">
+<label for="StudPrevInstitueclassstudied">Class Studied</label>
+<input id="StudPrevInstitueclassstudied" placeholder="Type here" type="text"/>
+</div>
+</div><div class="academic-grid-panel mt-2">
+<table class="grid-table" data-skip-empty-state="true" id="academicTable">
+<thead>
+<tr>
+<th>Qualification</th>
+<th>Board/University</th>
+<th>Year of Passing</th>
+<th>Total Marks</th>
+<th>Class/Pct</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="academicTbody">
+<!-- dynamic rows -->
+</tbody>
+</table>
+<button class="btn-outline mt-1" id="btnAddAcademic" type="button"><i class="ph ph-plus-circle"></i> Add Row</button>
+</div><div class="form-grid">
+<div class="input-group">
+<label for="StudRemarks">Remarks</label>
+<textarea class="input-element" id="StudRemarks" rows="2" style="border-radius: 8px; padding: 0.5rem;"></textarea>
+</div>
+</div></section></div>
+<div aria-label="Student form section navigation" class="tab-wizard-nav">
+<button class="btn-outline" id="btnPrevTab" type="button"><i class="ph ph-arrow-left"></i> Previous</button>
+<span class="tab-wizard-status" id="tabWizardStatus">Personal Details</span>
+<button class="btn-primary" id="btnNextTab" type="button">Next <i class="ph ph-arrow-right"></i></button>
+</div>
+<!-- FINAL ACTIONS -->
+<div class="form-actions add-student-actions">
+<div aria-live="polite" class="add-student-status" id="statusMsg" role="status"></div>
+<button class="btn-outline" id="btnResetStudent" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+<button class="btn-primary erp-action-save" id="btnSaveStudent" type="submit"><i class="ph ph-floppy-disk"></i> Save Student to Database</button>
+</div>
+</form><div id="registration-documents"></div>
+</div>
+</main>
+</div>
+<!-- Scripts -->
+<script>
+      try {
+        const themeKey = 'erp_theme';
+        const savedTheme = localStorage.getItem(themeKey);
+        if (!savedTheme || savedTheme === 'default') {
+          localStorage.setItem(themeKey, 'theme-light');
+        }
+      } catch {
+        // Theme storage is optional.
+      }
+    </script>
+<script src="/common/common.js" type="module"></script>
+<script src="/addStudent.js" type="module"></script>
+<script src="common/table-tools.js" type="module"></script>
+</body>
+</html>

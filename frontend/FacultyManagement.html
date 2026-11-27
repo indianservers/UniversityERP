@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Management</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="./vendor/js/xlsx.full.min.js"></script>
+    <script src="./vendor/js/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="FacultyHRM.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="faculty-academic.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="faculty-hrm-body faculty-academic">
+    <div id="academic-workspace"></div>
+    <main class="faculty-shell">
+        <div class="faculty-topbar">
+            <div class="faculty-brand">
+                <h1>Faculty Management</h1>
+                <p>Dedicated master-data workspace for adding, editing, inactivating, reactivating, and deleting faculty records.</p>
+            </div>
+            <div class="faculty-top-actions">
+                
+                <a class="faculty-chip" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+                <a class="faculty-chip" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+                <button class="faculty-button secondary" id="fm-new-btn"><i class="ph ph-plus-circle"></i> New Faculty</button>
+                <button class="faculty-button primary erp-action-save" id="fm-save-btn"><i class="ph ph-floppy-disk"></i> Save Profile</button>
+                <button class="faculty-button secondary" id="fm-inactive-btn"><i class="ph ph-user-minus"></i> Mark Inactive</button>
+                <button class="faculty-button warning" id="fm-delete-btn"><i class="ph ph-trash"></i> Delete Faculty</button>
+                <button class="faculty-button secondary" id="fm-restore-last-btn" hidden><i class="ph ph-arrow-counter-clockwise"></i> Restore Last</button>
+            </div>
+        </div>
+
+        <div class="faculty-nav">
+            
+            
+            <a class="faculty-chip active" href="FacultyManagement.html"><i class="ph ph-identification-card"></i> Faculty Management</a>
+            <a class="faculty-chip" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+            <a class="faculty-chip" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+            
+            
+            
+        </div>
+
+        <div class="faculty-nav faculty-section-nav">
+            <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-list-magnifying-glass"></i> Registry</a>
+            <a class="faculty-chip" href="FacultyManagement.html?section=basic"><i class="ph ph-identification-card"></i> Basic</a>
+            <a class="faculty-chip" href="FacultyManagement.html?section=contact"><i class="ph ph-address-book"></i> Contact</a>
+            <a class="faculty-chip" href="FacultyManagement.html?section=employment"><i class="ph ph-briefcase"></i> Employment</a>
+            
+            <a class="faculty-chip" href="FacultyManagement.html?section=subjects"><i class="ph ph-book-open"></i> Subjects</a>
+            <a class="faculty-chip" href="FacultyManagement.html?section=family"><i class="ph ph-users-three"></i> Family</a>
+            <a class="faculty-chip" href="FacultyManagement.html?section=health"><i class="ph ph-heartbeat"></i> Health</a>
+            <a class="faculty-chip" href="FacultyManagement.html?section=certificates"><i class="ph ph-certificate"></i> Certificates</a>
+            <a class="faculty-chip" href="FacultyManagement.html?section=education"><i class="ph ph-graduation-cap"></i> Education</a>
+            <a class="faculty-chip" href="FacultyManagement.html?section=publications"><i class="ph ph-books"></i> Publications</a>
+            <a class="faculty-chip" href="FacultyProfile360.html?step=5"><i class="ph ph-briefcase"></i> Previous experience</a>
+            <a class="faculty-chip" href="FacultyProfile360.html?step=8"><i class="ph ph-folder-open"></i> Profile documents</a>
+        </div>
+
+        <section class="faculty-master-kpis">
+            <article class="faculty-kpi"><p>Total Faculty</p><h3 id="fm-kpi-total">0</h3></article>
+            <article class="faculty-kpi"><p>Active</p><h3 id="fm-kpi-active">0</h3></article>
+            <article class="faculty-kpi"><p>Inactive</p><h3 id="fm-kpi-inactive">0</h3></article>
+            <article class="faculty-kpi"><p>Departments</p><h3 id="fm-kpi-departments">0</h3></article>
+        </section>
+
+        <section class="faculty-card faculty-advanced-search-card">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Advanced Faculty Search</h3>
+                    <p>Filter by identity, contact, subject, reporting, joining dates, and completion.</p>
+                </div>
+                <div class="faculty-inline-actions">
+                    <button class="faculty-button secondary" type="button" id="fm-advanced-clear-btn"><i class="ph ph-arrow-counter-clockwise"></i> Reset Advanced</button>
+                </div>
+            </div>
+            <div class="faculty-form-grid five faculty-advanced-grid">
+                <div class="faculty-field"><label for="fm-id-filter">Faculty ID</label><input id="fm-id-filter" class="faculty-input" type="text" placeholder="FAC / Employee ID"></div>
+                <div class="faculty-field"><label for="fm-name-filter">Name</label><input id="fm-name-filter" class="faculty-input" type="text" placeholder="First or last name"></div>
+                <div class="faculty-field"><label for="fm-contact-filter">Contact</label><input id="fm-contact-filter" class="faculty-input" type="text" placeholder="Mobile or email"></div>
+                <div class="faculty-field"><label for="fm-qualification-filter">Qualification</label><input id="fm-qualification-filter" class="faculty-input" type="text" placeholder="B.Ed, M.Sc..."></div>
+                <div class="faculty-field"><label for="fm-subject-filter">Subject</label><input id="fm-subject-filter" class="faculty-input" type="text" placeholder="Subject tags"></div>
+                <div class="faculty-field"><label for="fm-reporting-filter">Reporting To</label><input id="fm-reporting-filter" class="faculty-input" type="text" placeholder="Manager / HOD"></div>
+                <div class="faculty-field"><label for="fm-doj-from-filter">Joined From</label><input id="fm-doj-from-filter" class="faculty-input" type="date"></div>
+                <div class="faculty-field"><label for="fm-doj-to-filter">Joined To</label><input id="fm-doj-to-filter" class="faculty-input" type="date"></div>
+                <div class="faculty-field"><label for="fm-completion-min-filter">Min Completion</label><input id="fm-completion-min-filter" class="faculty-input" type="number" min="0" max="100" placeholder="0-100"></div>
+                <div class="faculty-field"><label for="fm-id-doc-filter">ID / Bank</label><input id="fm-id-doc-filter" class="faculty-input" type="text" placeholder="Aadhaar, PAN, bank"></div>
+            </div>
+        </section>
+
+        <section class="faculty-card faculty-direct-list-card">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Faculty List</h3>
+                    <p id="fm-direct-list-count">Loading faculty records...</p>
+                </div>
+                <div class="faculty-inline-actions">
+                    <div class="faculty-view-switch" aria-label="Faculty result view">
+                        <button class="faculty-icon-button active" type="button" data-fm-view="table" title="Table view"><i class="ph ph-table"></i></button>
+                        <button class="faculty-icon-button" type="button" data-fm-view="cards" title="Card view"><i class="ph ph-squares-four"></i></button>
+                        <button class="faculty-icon-button" type="button" data-fm-view="summary" title="Summary view"><i class="ph ph-list-bullets"></i></button>
+                    </div>
+                    <button class="faculty-button secondary" type="button" id="fm-template-btn"><i class="ph ph-download-simple"></i> Template</button>
+                    <button class="faculty-button secondary" type="button" id="fm-direct-refresh-btn"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="faculty-chip-row faculty-department-chips" id="fm-department-chips"></div>
+            <div class="faculty-table-wrap" id="fm-table-view">
+                <table class="faculty-table faculty-direct-list-table">
+                    <thead>
+                        <tr>
+                            <th class="faculty-select-col"><input type="checkbox" id="fm-select-all-direct" aria-label="Select all visible faculty"></th>
+                            <th><button class="faculty-sort-head" type="button" data-sort-key="id">ID</button></th>
+                            <th><button class="faculty-sort-head" type="button" data-sort-key="name">Name</button></th>
+                            <th><button class="faculty-sort-head" type="button" data-sort-key="department">Department</button></th>
+                            <th><button class="faculty-sort-head" type="button" data-sort-key="designation">Designation</button></th>
+                            <th><button class="faculty-sort-head" type="button" data-sort-key="type">Type</button></th>
+                            <th><button class="faculty-sort-head" type="button" data-sort-key="mobile">Mobile</button></th>
+                            <th><button class="faculty-sort-head" type="button" data-sort-key="email">Email</button></th>
+                            <th><button class="faculty-sort-head" type="button" data-sort-key="status">Status</button></th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fm-direct-list-body"></tbody>
+                </table>
+            </div>
+            <div class="faculty-card-results" id="fm-card-view" hidden></div>
+            <div class="faculty-summary-results" id="fm-summary-view" hidden></div>
+        </section>
+
+        <section class="faculty-card faculty-selected-card">
+            <div class="faculty-avatar-block">
+                <div class="faculty-avatar" id="fm-avatar">FM</div>
+                <div>
+                    <h3 id="fm-summary-name">No faculty selected</h3>
+                    <p id="fm-summary-meta">Create a new record or select an existing faculty member.</p>
+                    <div class="faculty-inline-actions">
+                        <button class="faculty-button secondary" type="button" id="fm-photo-btn"><i class="ph ph-image"></i> Photo</button>
+                        <input id="fm-photo-input" type="file" accept="image/*" hidden>
+                        <button class="faculty-button secondary" type="button" id="fm-copy-id-btn"><i class="ph ph-copy"></i> Copy ID</button>
+                        <button class="faculty-button secondary" type="button" id="fm-generate-id-btn"><i class="ph ph-hash"></i> Generate ID</button>
+                        <button class="faculty-button secondary" type="button" id="fm-prev-record-btn"><i class="ph ph-arrow-left"></i> Prev</button>
+                        <button class="faculty-button secondary" type="button" id="fm-next-record-btn">Next <i class="ph ph-arrow-right"></i></button>
+                        <a class="faculty-button secondary" id="fm-view-360-link" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> 360</a>
+                        <a class="faculty-button secondary" id="fm-doc-link" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Docs</a>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="faculty-completion-wrap">
+                <div class="faculty-completion-head"><span>Profile Completion</span><strong id="fm-completion-percent">0%</strong></div>
+                <div class="faculty-progress"><span id="fm-completion-bar"></span></div>
+                <div class="faculty-chip-row" id="fm-missing-chips"></div>
+            </div>
+        </section>
+
+        <section class="faculty-master-shell">
+            <aside class="faculty-card faculty-form-panel">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Faculty Registry</h3>
+                        <p>Select a row to edit, mark inactive, reactivate, or delete.</p>
+                    </div>
+                </div>
+                <div class="faculty-master-filters">
+                    <div class="faculty-field">
+                        <label for="fm-search">Search Faculty</label>
+                        <input id="fm-search" class="faculty-input" type="text" placeholder="ID, name, department, designation, subject">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fm-sort-filter">Sort</label>
+                        <select id="fm-sort-filter" class="faculty-select">
+                            <option value="name">Name</option>
+                            <option value="department">Department</option>
+                            <option value="recent">Recently Edited</option>
+                            <option value="completion">Completion</option>
+                        </select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fm-status-filter">Status</label>
+                        <select id="fm-status-filter" class="faculty-select">
+                            <option value="all">All</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fm-department-filter">Department</label>
+                        <select id="fm-department-filter" class="faculty-select"><option value="">All Departments</option></select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fm-type-filter">Type</label>
+                        <select id="fm-type-filter" class="faculty-select"><option value="">All Types</option></select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fm-employment-filter">Employment</label>
+                        <select id="fm-employment-filter" class="faculty-select"><option value="">All Employment</option></select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fm-missing-filter">Missing Data</label>
+                        <select id="fm-missing-filter" class="faculty-select">
+                            <option value="">Any Record</option>
+                            <option value="missing">Show Missing Data</option>
+                            <option value="mobile_no">Missing Mobile</option>
+                            <option value="email">Missing Email</option>
+                            <option value="bank_account_no">Missing Bank</option>
+                            <option value="aadhaar_no">Missing Aadhaar</option>
+                            <option value="pan_no">Missing PAN</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="faculty-inline-actions" style="margin:12px 0;">
+                    <button class="faculty-button secondary" type="button" id="fm-show-active-btn"><i class="ph ph-user-check"></i> Active</button>
+                    <button class="faculty-button secondary" type="button" id="fm-show-inactive-btn"><i class="ph ph-user-minus"></i> Inactive</button>
+                    <button class="faculty-button secondary" type="button" id="fm-teaching-btn"><i class="ph ph-chalkboard-teacher"></i> Teaching</button>
+                    <button class="faculty-button secondary" type="button" id="fm-nonteaching-btn"><i class="ph ph-briefcase"></i> Non-Teaching</button>
+                    <button class="faculty-button secondary" type="button" id="fm-clear-filters-btn"><i class="ph ph-funnel-x"></i> Clear</button>
+                    <button class="faculty-button secondary" type="button" id="fm-refresh-btn"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                </div>
+                <div class="faculty-inline-actions" style="margin:0 0 12px;">
+                    <button class="faculty-button secondary" type="button" id="fm-export-btn"><i class="ph ph-file-xls"></i> Export</button>
+                    <button class="faculty-button secondary" type="button" id="fm-print-btn"><i class="ph ph-printer"></i> Print</button>
+                    <button class="faculty-button secondary" type="button" id="fm-pdf-btn"><i class="ph ph-file-pdf"></i> Profile PDF</button>
+                    <button class="faculty-button secondary" type="button" id="fm-import-btn"><i class="ph ph-upload-simple"></i> Import</button>
+                    <button class="faculty-button secondary" type="button" id="fm-bulk-btn"><i class="ph ph-stack"></i> Bulk Update</button>
+                    <input id="fm-import-input" type="file" accept=".csv,.xlsx,.xls" hidden>
+                </div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table faculty-master-table">
+                        <thead>
+                            <tr>
+                                <th class="faculty-select-col"><input type="checkbox" id="fm-select-all-registry" aria-label="Select all visible registry rows"></th>
+                                <th><button class="faculty-sort-head" type="button" data-sort-key="id">ID</button></th>
+                                <th><button class="faculty-sort-head" type="button" data-sort-key="name">Name</button></th>
+                                <th><button class="faculty-sort-head" type="button" data-sort-key="department">Department</button></th>
+                                <th><button class="faculty-sort-head" type="button" data-sort-key="type">Type</button></th>
+                                <th><button class="faculty-sort-head" type="button" data-sort-key="completion">Complete</button></th>
+                                <th><button class="faculty-sort-head" type="button" data-sort-key="status">Status</button></th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fm-list-body"></tbody>
+                    </table>
+                </div>
+            </aside>
+
+            <section class="faculty-card faculty-master-workspace" id="fm-editor-subpage" role="dialog" aria-modal="true" aria-labelledby="fm-form-title" hidden>
+                <div class="faculty-section-head">
+                    <div>
+                        <h3 id="fm-form-title">Add Faculty</h3>
+                        <p id="fm-form-subtitle">Use the tabs below to maintain editable faculty master fields.</p>
+                    </div>
+                    <div class="faculty-inline-actions">
+                        <span class="faculty-pill active" id="fm-selected-status">New Profile</span>
+                        <button class="faculty-icon-button faculty-editor-close" type="button" id="fm-editor-close-btn" title="Close"><i class="ph ph-x"></i></button>
+                    </div>
+                </div>
+                <div id="fm-validation-summary" class="faculty-validation-summary" hidden></div>
+                <div id="fm-duplicate-warning" class="faculty-duplicate-warning" role="alert" aria-live="polite" hidden>
+                    <div class="faculty-duplicate-warning-icon"><i class="ph ph-warning-octagon"></i></div>
+                    <div>
+                        <strong id="fm-duplicate-warning-title">Duplicate record warning</strong>
+                        <p id="fm-duplicate-warning-text">This value is already assigned. Change it before saving.</p>
+                        <span>Faculty ID, name, mobile, email, Aadhaar, PAN, and bank account are checked before save.</span>
+                    </div>
+                </div>
+                <div class="faculty-audit-strip">
+                    <span><i class="ph ph-clock-counter-clockwise"></i> Last updated: <strong id="fm-audit-updated">Not available</strong></span>
+                    <span><i class="ph ph-user"></i> Updated by: <strong id="fm-audit-user">Not available</strong></span>
+                </div>
+
+                <div class="faculty-tabs-header" aria-label="Faculty master tabs">
+                    <button class="faculty-tab-link active" type="button" data-target="tab-core"><i class="ph ph-identification-card"></i><span>Basic</span><small id="tab-progress-core">0%</small></button>
+                    <button class="faculty-tab-link" type="button" data-target="tab-contact"><i class="ph ph-address-book"></i><span>Contact</span><small id="tab-progress-contact">0%</small></button>
+                    <button class="faculty-tab-link" type="button" data-target="tab-employment"><i class="ph ph-briefcase"></i><span>Employment</span><small id="tab-progress-employment">0%</small></button>
+                    
+                    <button class="faculty-tab-link" type="button" data-target="tab-subjects"><i class="ph ph-book-open"></i><span>Subjects</span><small id="tab-progress-subjects">0%</small></button>
+                    <button class="faculty-tab-link" type="button" data-target="tab-family"><i class="ph ph-users-three"></i><span>Family</span><small id="tab-progress-family">0%</small></button>
+                    <button class="faculty-tab-link" type="button" data-target="tab-health"><i class="ph ph-heartbeat"></i><span>Health</span><small id="tab-progress-health">0%</small></button>
+                    <button class="faculty-tab-link" type="button" data-target="tab-certificates"><i class="ph ph-certificate"></i><span>Certificates</span><small id="tab-progress-certificates">0%</small></button>
+                    <button class="faculty-tab-link" type="button" data-target="tab-education"><i class="ph ph-graduation-cap"></i><span>Education</span><small id="tab-progress-education">0%</small></button>
+                    <button class="faculty-tab-link" type="button" data-target="tab-publications"><i class="ph ph-books"></i><span>Publications</span><small id="tab-progress-publications">0%</small></button>
+                </div>
+
+                <div class="faculty-editor-layout">
+                    <aside class="faculty-tab-sidebar" aria-label="Faculty section navigator">
+                        <button class="faculty-sidebar-tab active" type="button" data-target="tab-core"><i class="ph ph-identification-card"></i><span>Basic</span><small id="side-progress-core">0%</small></button>
+                        <button class="faculty-sidebar-tab" type="button" data-target="tab-contact"><i class="ph ph-address-book"></i><span>Contact</span><small id="side-progress-contact">0%</small></button>
+                        <button class="faculty-sidebar-tab" type="button" data-target="tab-employment"><i class="ph ph-briefcase"></i><span>Employment</span><small id="side-progress-employment">0%</small></button>
+                        
+                        <button class="faculty-sidebar-tab" type="button" data-target="tab-subjects"><i class="ph ph-book-open"></i><span>Subjects</span><small id="side-progress-subjects">0%</small></button>
+                        <button class="faculty-sidebar-tab" type="button" data-target="tab-family"><i class="ph ph-users-three"></i><span>Family</span><small id="side-progress-family">0%</small></button>
+                        <button class="faculty-sidebar-tab" type="button" data-target="tab-health"><i class="ph ph-heartbeat"></i><span>Health</span><small id="side-progress-health">0%</small></button>
+                        <button class="faculty-sidebar-tab" type="button" data-target="tab-certificates"><i class="ph ph-certificate"></i><span>Certificates</span><small id="side-progress-certificates">0%</small></button>
+                        <button class="faculty-sidebar-tab" type="button" data-target="tab-education"><i class="ph ph-graduation-cap"></i><span>Education</span><small id="side-progress-education">0%</small></button>
+                        <button class="faculty-sidebar-tab" type="button" data-target="tab-publications"><i class="ph ph-books"></i><span>Publications</span><small id="side-progress-publications">0%</small></button>
+                    </aside>
+                    <div class="faculty-editor-main">
+                    <form id="faculty-master-form">
+                        <div class="faculty-tab-content active" id="tab-core">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Core Identity & Employment</h3>
+                                <p>Primary faculty master information and institutional employment fields.</p>
+                            </div>
+                        </div>
+                        <div class="faculty-form-grid three">
+                            <div class="faculty-field"><label for="faculty_id">Faculty ID <span class="required-dot">*</span></label><input id="faculty_id" class="faculty-input" type="text"><small class="field-error" data-error-for="faculty_id"></small></div>
+                            <div class="faculty-field"><label for="first_name">First Name <span class="required-dot">*</span></label><input id="first_name" class="faculty-input" type="text"><small class="field-error" data-error-for="first_name"></small></div>
+                            <div class="faculty-field"><label for="last_name">Last Name</label><input id="last_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="qualification">Highest Qualification</label><input id="qualification" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="experience">Experience</label><input id="experience" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="dob">Date Of Birth</label><input id="dob" class="faculty-input" type="date"></div>
+                            <div class="faculty-field"><label>Age</label><input id="fm-age-display" class="faculty-input" type="text" readonly></div>
+                            <div class="faculty-field"><label for="gender">Gender</label><select id="gender" class="faculty-select"><option value="">Not Set</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+                            <div class="faculty-field"><label for="marital_status">Marital Status</label><select id="marital_status" class="faculty-select"><option value="">Not Set</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+                            <div class="faculty-field"><label for="blood_group">Blood Group</label><select id="blood_group" class="faculty-select"><option value="">Not Set</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+                            <div class="faculty-field"><label for="active">Status</label><select id="active" class="faculty-select"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+                        </div>
+                    </div>
+
+                    <div class="faculty-tab-content" id="tab-contact">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Contact, Address & Emergency</h3>
+                                <p>Direct contact details, address depth, and emergency support details.</p>
+                            </div>
+                        </div>
+                        <div class="faculty-form-grid three">
+                            <div class="faculty-field"><label for="mobile_no">Mobile No</label><input id="mobile_no" class="faculty-input" type="text"><small class="field-error" data-error-for="mobile_no"></small></div>
+                            <div class="faculty-field"><label for="alternate_mobile">Alternate Mobile</label><input id="alternate_mobile" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="landline">Landline</label><input id="landline" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="email">Email</label><input id="email" class="faculty-input" type="email"><small class="field-error" data-error-for="email"></small></div>
+                            <div class="faculty-field"><label for="website">Website</label><input id="website" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="shift_name">Shift Name</label><input id="shift_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="address">Official Address</label><input id="address" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="current_address">Current Address</label><input id="current_address" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="permanent_address">Permanent Address</label><input id="permanent_address" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="city">City</label><input id="city" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="state">State</label><input id="state" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="pincode">Pincode</label><input id="pincode" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="country">Country</label><input id="country" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="emergency_contact_name">Emergency Contact Name</label><input id="emergency_contact_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="emergency_contact_no">Emergency Contact No</label><input id="emergency_contact_no" class="faculty-input" type="text"></div>
+                        </div>
+                    </div>
+
+                    <div class="faculty-tab-content" id="tab-employment">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Employment & Assignment</h3>
+                                <p>Department, designation, service age, and reporting setup.</p>
+                            </div>
+                        </div>
+                        <div class="faculty-form-grid three">
+                            <div class="faculty-field"><label for="designation">Designation</label><input id="designation" class="faculty-input" type="text" list="designation-options"></div>
+                            <div class="faculty-field"><label for="department">Department</label><input id="department" class="faculty-input" type="text" list="department-options"></div>
+                            <div class="faculty-field"><label for="teaching_nonteaching">Teaching / Non-Teaching</label><select id="teaching_nonteaching" class="faculty-select"><option value="">Not Set</option><option>Teaching</option><option>Non-Teaching</option><option>Admin</option><option>Support Staff</option></select></div>
+                            <div class="faculty-field"><label for="employment_type">Employment Type</label><select id="employment_type" class="faculty-select"><option value="">Not Set</option><option>Permanent</option><option>Contract</option><option>Part-time</option><option>Guest</option><option>Temporary</option></select></div>
+                            
+                            <div class="faculty-field"><label for="reporting_to">Reporting To</label><input id="reporting_to" class="faculty-input" type="text" list="faculty-name-options"></div>
+                            <div class="faculty-field"><label for="joining_source">Joining Source</label><input id="joining_source" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="doj">Date Of Joining</label><input id="doj" class="faculty-input" type="date"></div>
+                            <div class="faculty-field"><label>Service Years</label><input id="fm-service-display" class="faculty-input" type="text" readonly></div>
+                        </div>
+                    </div>
+
+                    <input id="salary_grade" type="hidden">
+                    <div class="faculty-tab-content" id="tab-payroll" hidden>
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Identity, Bank & Institutional Mapping</h3>
+                                <p>Government IDs, payroll banking, and institution identifiers.</p>
+                            </div>
+                        </div>
+                        <div class="faculty-form-grid three">
+                            <div class="faculty-field"><label for="aadhaar_no">Aadhaar No</label><input id="aadhaar_no" class="faculty-input" type="text"><small class="field-error" data-error-for="aadhaar_no"></small></div>
+                            <div class="faculty-field"><label for="pan_no">PAN No</label><input id="pan_no" class="faculty-input" type="text"><small class="field-error" data-error-for="pan_no"></small></div>
+                            <div class="faculty-field"><label for="biometric_enroll_id">Biometric Enroll ID</label><input id="biometric_enroll_id" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="bank_name">Bank Name</label><input id="bank_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="bank_account_no">Bank Account No</label><input id="bank_account_no" class="faculty-input" type="text"><small class="field-error" data-error-for="bank_account_no"></small></div>
+                            <div class="faculty-field"><label for="ifsc_code">IFSC Code</label><input id="ifsc_code" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="branch_name">Branch Name</label><input id="branch_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="uan_no">UAN No</label><input id="uan_no" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="pf_no">PF No</label><input id="pf_no" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="esi_no">ESI No</label><input id="esi_no" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="transport_required">Transport Required</label><select id="transport_required" class="faculty-select"><option value="">Not Set</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                            <div class="faculty-field"><label for="hostel_incharge">Hostel Incharge</label><select id="hostel_incharge" class="faculty-select"><option value="">Not Set</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                        </div>
+                    </div>
+
+                    <div class="faculty-tab-content" id="tab-subjects">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Subject Tags</h3>
+                                <p>Use comma-separated subjects. Chips update while typing.</p>
+                            </div>
+                        </div>
+                        <div class="faculty-form-grid three">
+                            <div class="faculty-field"><label for="primary_subject">Primary Subject</label><input id="primary_subject" class="faculty-input subject-field" type="text"></div>
+                            <div class="faculty-field"><label for="secondary_subject">Secondary Subject</label><input id="secondary_subject" class="faculty-input subject-field" type="text"></div>
+                            <div class="faculty-field"><label for="subject_specialization">Subject Specialization</label><input id="subject_specialization" class="faculty-input subject-field" type="text"></div>
+                        </div>
+                        <div class="faculty-chip-row" id="fm-subject-chip-row"></div>
+                    </div>
+
+                    <div class="faculty-tab-content" id="tab-family">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Family & Nominee</h3>
+                                <p>Emergency family context, nominee mapping, dependents, and insurance reference.</p>
+                            </div>
+                            <button class="faculty-button primary erp-action-save" type="button" id="fm-save-family-btn"><i class="ph ph-floppy-disk"></i> Save Family</button>
+                        </div>
+                        <div class="faculty-form-grid three">
+                            <div class="faculty-field"><label for="spouse_name">Spouse Name</label><input id="spouse_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="father_name">Father Name</label><input id="father_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="mother_name">Mother Name</label><input id="mother_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="nominee_name">Nominee Name</label><input id="nominee_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="nominee_relation">Nominee Relation</label><input id="nominee_relation" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="nominee_mobile">Nominee Mobile</label><input id="nominee_mobile" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="dependents">Dependents</label><input id="dependents" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="insurance_no">Insurance No</label><input id="insurance_no" class="faculty-input" type="text"></div>
+                        </div>
+                    </div>
+
+                    <div class="faculty-tab-content" id="tab-health">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Health Profile</h3>
+                                <p>Medical alerts, doctor contact, checkup date, and emergency medicine notes.</p>
+                            </div>
+                            <button class="faculty-button primary erp-action-save" type="button" id="fm-save-health-btn"><i class="ph ph-floppy-disk"></i> Save Health</button>
+                        </div>
+                        <div class="faculty-form-grid three">
+                            <div class="faculty-field"><label for="health_blood_group">Health Blood Group</label><select id="health_blood_group" class="faculty-select"><option value="">Not Set</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+                            <div class="faculty-field"><label for="doctor_name">Doctor Name</label><input id="doctor_name" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="doctor_phone">Doctor Phone</label><input id="doctor_phone" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="last_checkup_date">Last Checkup Date</label><input id="last_checkup_date" class="faculty-input" type="date"></div>
+                            <div class="faculty-field"><label for="allergies">Allergies</label><input id="allergies" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="chronic_conditions">Chronic Conditions</label><input id="chronic_conditions" class="faculty-input" type="text"></div>
+                        </div>
+                        <div class="faculty-form-grid two" style="margin-top:12px;">
+                            <div class="faculty-field"><label for="medical_history">Medical History</label><textarea id="medical_history" class="faculty-textarea"></textarea></div>
+                            <div class="faculty-field"><label for="emergency_medications">Emergency Medications</label><textarea id="emergency_medications" class="faculty-textarea"></textarea></div>
+                            <div class="faculty-field"><label for="health_general_notes">General Notes</label><textarea id="health_general_notes" class="faculty-textarea"></textarea></div>
+                        </div>
+                    </div>
+
+                    <div class="faculty-tab-content" id="tab-certificates">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Service Certificates & Timeline</h3>
+                                <p>Issue certificate entries and review recent memos, complaints, and certificate activity.</p>
+                            </div>
+                            <button class="faculty-button primary" type="button" id="fm-issue-cert-btn"><i class="ph ph-certificate"></i> Issue Certificate</button>
+                        </div>
+                        <div class="faculty-form-grid three">
+                            <div class="faculty-field"><label for="cert_type">Certificate Type</label><select id="cert_type" class="faculty-select"><option value="">Select Type</option><option>Service Certificate</option><option>Experience Certificate</option><option>Conduct Certificate</option><option>Relieving Letter</option><option>Bonafide Staff Certificate</option><option>Other</option></select></div>
+                            <div class="faculty-field"><label for="cert_academic_year">Academic Year</label><input id="cert_academic_year" class="faculty-input" type="text" placeholder="2026-27"></div>
+                            <div class="faculty-field"><label for="cert_issued_to">Issued To</label><input id="cert_issued_to" class="faculty-input" type="text"></div>
+                            <div class="faculty-field"><label for="cert_issued_on">Issued On</label><input id="cert_issued_on" class="faculty-input" type="date"></div>
+                            <div class="faculty-field"><label for="cert_conduct">Conduct</label><input id="cert_conduct" class="faculty-input" type="text" placeholder="Good"></div>
+                            <div class="faculty-field"><label for="cert_purpose">Purpose</label><input id="cert_purpose" class="faculty-input" type="text"></div>
+                        </div>
+                        <div class="faculty-field" style="margin-top:12px;"><label for="cert_remarks">Remarks</label><textarea id="cert_remarks" class="faculty-textarea"></textarea></div>
+                        <div class="faculty-form-grid two faculty-record-grid">
+                            <div>
+                                <h4>Issued Certificates</h4>
+                                <div id="fm-certificate-rows" class="faculty-mini-list"></div>
+                            </div>
+                            <div>
+                                <h4>Communication Timeline</h4>
+                                <div id="fm-timeline-rows" class="faculty-timeline-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faculty-tab-content" id="tab-publications">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Academic Publications & Notes</h3>
+                                <p>Store books, journals, chapters, patents, conference papers, and scholarly output as repeatable rows.</p>
+                            </div>
+                            <div class="faculty-inline-actions">
+                                <button class="faculty-button secondary" type="button" id="fm-toggle-publications-btn"><i class="ph ph-caret-up"></i> Collapse</button>
+                                <button class="faculty-button secondary" type="button" id="fm-add-publication-btn"><i class="ph ph-plus"></i> Add Publication Row</button>
+                            </div>
+                        </div>
+                        <div id="fm-publications-collapsible">
+                            <div id="fm-publication-rows"></div>
+                            <div class="faculty-field" style="margin-top:12px;">
+                                <label for="remarks">Remarks</label>
+                                <textarea id="remarks" class="faculty-textarea"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faculty-tab-content" id="tab-education">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Education Background</h3>
+                                <p>Store multiple educational qualifications for the same faculty profile.</p>
+                            </div>
+                            <div class="faculty-inline-actions">
+                                <button class="faculty-button secondary" type="button" id="fm-toggle-education-btn"><i class="ph ph-caret-up"></i> Collapse</button>
+                                <button class="faculty-button secondary" type="button" id="fm-add-edu-btn"><i class="ph ph-plus"></i> Add Education Row</button>
+                            </div>
+                        </div>
+                        <div id="fm-education-collapsible"><div id="fm-education-rows"></div></div>
+                    </div>
+                    </form>
+
+                    <div class="faculty-master-footer">
+                        <button class="faculty-button secondary" type="button" id="fm-prev-tab-btn"><i class="ph ph-arrow-left"></i> Previous</button>
+                        <span id="fm-tab-status">Core tab</span>
+                        <button class="faculty-button secondary" type="button" id="fm-next-tab-btn">Next <i class="ph ph-arrow-right"></i></button>
+                    </div>
+                    <div class="faculty-sticky-save">
+                        <span id="fm-unsaved-status">No unsaved changes</span>
+                        <div class="faculty-inline-actions">
+                            <button class="faculty-button warning" type="button" id="fm-editor-delete-btn" hidden><i class="ph ph-trash"></i> Delete Faculty</button>
+                            <button class="faculty-button secondary erp-action-save" type="button" id="fm-save-next-btn"><i class="ph ph-floppy-disk-back"></i> Save & Next</button>
+                            <button class="faculty-button primary erp-action-save" type="button" id="fm-sticky-save-btn"><i class="ph ph-floppy-disk"></i> Save</button>
+                            <button class="faculty-button secondary" type="button" id="fm-sticky-close-btn"><i class="ph ph-x"></i> Close</button>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <datalist id="department-options"></datalist>
+    <datalist id="designation-options"></datalist>
+    <datalist id="faculty-name-options"></datalist>
+
+    <div class="faculty-modal" id="fm-confirm-modal" hidden>
+        <div class="faculty-modal-panel">
+            <h3 id="fm-confirm-title">Confirm Action</h3>
+            <p id="fm-confirm-text"></p>
+            <div class="faculty-field" id="fm-inactive-reason-wrap" hidden>
+                <label for="fm-inactive-reason">Inactive Reason</label>
+                <textarea id="fm-inactive-reason" class="faculty-textarea" placeholder="Optional internal reason"></textarea>
+            </div>
+            <div class="faculty-inline-actions">
+                <button class="faculty-button secondary" type="button" id="fm-confirm-cancel-btn">Cancel</button>
+                <button class="faculty-button warning" type="button" id="fm-confirm-ok-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="faculty-modal" id="fm-bulk-modal" hidden>
+        <div class="faculty-modal-panel wide">
+            <h3>Bulk Update Visible Faculty</h3>
+            <div class="faculty-form-grid three">
+                <div class="faculty-field"><label for="fm-bulk-department">Department</label><input id="fm-bulk-department" class="faculty-input" type="text" list="department-options"></div>
+                <div class="faculty-field"><label for="fm-bulk-designation">Designation</label><input id="fm-bulk-designation" class="faculty-input" type="text" list="designation-options"></div>
+                <div class="faculty-field"><label for="fm-bulk-status">Status</label><select id="fm-bulk-status" class="faculty-select"><option value="">No Change</option><option value="true">Active</option><option value="false">Inactive</option></select></div>
+            </div>
+            <p id="fm-bulk-count">Visible records: 0</p>
+            <div class="faculty-inline-actions">
+                <button class="faculty-button secondary" type="button" id="fm-bulk-cancel-btn">Cancel</button>
+                <button class="faculty-button primary" type="button" id="fm-bulk-apply-btn">Apply Bulk Update</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="faculty-modal" id="fm-export-modal" hidden>
+        <div class="faculty-modal-panel wide">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Export Faculty List</h3>
+                    <p id="fm-export-meta">Visible records: 0</p>
+                </div>
+            </div>
+            <div class="faculty-export-columns" id="fm-export-columns"></div>
+            <div class="faculty-inline-actions">
+                <button class="faculty-button secondary" type="button" id="fm-export-cancel-btn">Cancel</button>
+                <button class="faculty-button secondary" type="button" id="fm-export-pdf-btn"><i class="ph ph-file-pdf"></i> PDF</button>
+                <button class="faculty-button primary" type="button" id="fm-export-excel-btn"><i class="ph ph-file-xls"></i> Excel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="faculty-modal" id="fm-import-preview-modal" hidden>
+        <div class="faculty-modal-panel wide">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Import Preview</h3>
+                    <p id="fm-import-preview-meta">Review rows before saving.</p>
+                </div>
+            </div>
+            <div class="faculty-table-wrap">
+                <table class="faculty-table faculty-import-preview-table">
+                    <thead>
+                        <tr>
+                            <th>Row</th>
+                            <th>Faculty ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Messages</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fm-import-preview-body"></tbody>
+                </table>
+            </div>
+            <div class="faculty-inline-actions">
+                <button class="faculty-button secondary" type="button" id="fm-import-preview-cancel-btn">Cancel</button>
+                <button class="faculty-button primary erp-action-save" type="button" id="fm-import-preview-save-btn"><i class="ph ph-upload-simple"></i> Save Ready Rows</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="faculty-modal" id="fm-print-preview-modal" hidden>
+        <div class="faculty-modal-panel wide">
+            <h3>Print Preview</h3>
+            <div id="fm-print-preview-body" class="faculty-print-preview"></div>
+            <div class="faculty-inline-actions">
+                <button class="faculty-button secondary" type="button" id="fm-print-preview-cancel-btn">Cancel</button>
+                <button class="faculty-button secondary" type="button" id="fm-print-preview-pdf-btn"><i class="ph ph-file-pdf"></i> Download PDF</button>
+                <button class="faculty-button primary" type="button" id="fm-print-preview-confirm-btn"><i class="ph ph-printer"></i> Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FacultyManagement.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

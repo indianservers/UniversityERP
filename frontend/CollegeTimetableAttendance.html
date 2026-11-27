@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Timetable to Attendance</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-defer-offline-warmup="true" data-college-operation="timetable">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>College Timetable to Attendance</h1><p>Turn saved Timetable Builder slots into dated attendance sessions.</p></div>
+        <a class="ca-button secondary" href="./TimetableBuilder2.html">Timetable Builder 2.0</a> <a class="ca-button secondary" href="./CollegeAcademics.html?view=teaching">Manage sessions and substitutions</a>
+    </header>
+    <p id="attendance-status" role="status" aria-live="polite" hidden></p>
+    <section class="ca-panel">
+        <form id="operation-filter">
+            <div class="ca-fields">
+                <label>Academic year<select name="year" required></select></label>
+                <label>Start date<input name="start_date" type="date" required></label>
+                <label>End date<input name="end_date" type="date" required></label>
+                <button id="add-mapping" class="ca-button secondary" type="button">Add slot mapping</button>
+            </div>
+            <div id="slot-mappings"></div>
+            <button class="ca-button primary">Generate attendance sessions</button>
+        </form>
+    </section>
+</main>
+<script type="module" src="./college-operations.js"></script>
+</body>
+</html>

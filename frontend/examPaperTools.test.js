@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { paperErrors,parsePastedRows } from './examPaperTools.js';
+test('imports Excel columns, header and CRLF',()=>{const result=parsePastedRows('Subject\tMax\tPass\r\nEnglish\t100\t35\r\nMaths\t50\t20');assert.equal(result.error,'');assert.equal(result.rows.length,2);assert.equal(result.rows[1].pass_mark,20);});
+test('subject-only lines use supplied bulk defaults',()=>assert.deepEqual(parsePastedRows(' English \nMaths',50,20).rows[0],{index:1,name:'English',max:50,pass_mark:20}));
+test('empty and oversized imports are rejected',()=>{assert.ok(parsePastedRows('').error);assert.ok(parsePastedRows(Array(13).fill('English').join('\n')).error);});
+test('invalid pasted row identifies row number',()=>assert.match(parsePastedRows('English\t100\t35\nMaths\t50\t60').error,/Row 2/));
+test('blank pass marks are not silently converted to zero',()=>assert.ok(parsePastedRows('Maths\t100\t').error));
+test('extra spreadsheet columns are rejected',()=>assert.ok(parsePastedRows('Maths\t100\t35\textra').error));
+test('decimal, negative and infinite marks are rejected',()=>{for(const max of ['2.5','-1','Infinity'])assert.ok(paperErrors({name:'English',max,pass:0})[1]);});
+test('zero pass mark is valid',()=>assert.deepEqual(paperErrors({name:'English',max:100,pass:0}),['','','']));
+test('pass above max is explained',()=>assert.match(paperErrors({name:'English',max:50,pass:60})[2],/cannot exceed/));
+test('missing or oversized subject name is explained',()=>{assert.ok(paperErrors({name:' ',max:100,pass:35})[0]);assert.ok(paperErrors({name:'x'.repeat(46),max:100,pass:35})[0]);});

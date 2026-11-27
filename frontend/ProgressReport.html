@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Progress Report</title>
+    <script src="vendor/js/chart.umd.js"></script>
+    <script src="vendor/js/xlsx.full.min.js"></script>
+    <script src="vendor/js/html2canvas.min.js"></script>
+    <script src="vendor/js/jspdf.umd.min.js"></script>
+    <script src="vendor/js/html2pdf.bundle.min.js"></script>
+    <script src="vendor/icons/phosphor/index.js"></script>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="ProgressReport.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="report-view-mobile.css">
+    <link rel="stylesheet" href="assessment-ui.css">
+    <link rel="stylesheet" href="progress-report-sharing.css">
+    <link rel="stylesheet" href="progress-workspace.css">
+</head>
+<body class="assessment-ui" data-defer-offline-warmup="true">
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Progress report builder</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="erp-page-purpose">
+        <div class="assessment-purpose-copy"><span class="assessment-purpose-icon" aria-hidden="true"><i class="ph ph-file-text"></i></span><div>
+            <h1>Student Progress Report</h1>
+            <p>Build printable student, section, and class progress reports.</p>
+        </div></div>
+        <div class="erp-page-purpose__actions">
+            <a href="MasteringExams.html" class="erp-nav-chip"><i class="ph ph-exam"></i> Setup</a>
+            <a href="StudentPerformance.html" class="erp-nav-chip"><i class="ph ph-chart-line-up"></i> Performance</a>
+            <a href="FeePayment.html" class="erp-nav-chip"><i class="ph ph-wallet"></i> Fees</a>
+            <a href="Administration.html" class="erp-nav-chip"><i class="ph ph-gear"></i> Administration</a>
+        </div>
+    </section>
+
+    <nav class="erp-breadcrumbs" aria-label="Breadcrumb"><a href="index.html"><i class="ph ph-house" aria-hidden="true"></i> Home</a><span class="erp-breadcrumbs__sep">/</span><span>Exams</span><span class="erp-breadcrumbs__sep">/</span><strong>Progress Report</strong></nav>
+
+    <div class="progress-layout">
+        <aside class="controls-panel glass-panel">
+            <div class="controls-hero">
+                <div>
+                    <p class="panel-kicker">Academic Publishing Desk</p>
+                    <h1>Professional Progress Report Builder</h1>
+                    <p class="panel-copy">Build polished student, section, and class progress reports with current academic-year data, teacher remarks, and print-ready layouts.</p>
+                </div>
+                <div class="hero-chips">
+                    <span class="hero-chip" id="pr-current-year-chip"><i class="ph ph-calendar-blank"></i> AY ---</span>
+                    <span class="hero-chip" id="pr-today-chip"><i class="ph ph-clock"></i> ---</span>
+                </div>
+            </div>
+
+            <!-- Accordion 1: Report Filters -->
+            <details class="ctrl-section" open>
+                <summary class="ctrl-section-head">
+                    <span><i class="ph ph-funnel"></i> Report Filters</span>
+                    <i class="ph ph-caret-down ctrl-caret"></i>
+                </summary>
+                <div class="ctrl-section-body">
+                    <p id="pr-current-year-note" class="helper-text">Current Academic Year: ---</p>
+                    <div class="form-group">
+                        <label for="pr-academic-year">Academic Year</label>
+                        <select id="pr-academic-year"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Report Style</label>
+                        <select id="pr-template" class="hidden"></select>
+                        <div id="pr-template-cards" class="template-card-grid"></div>
+                        <p id="pr-template-desc" class="helper-text template-desc"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-course">Course</label>
+                        <select id="pr-course"><option value="">Select Course</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-section">Section</label>
+                        <select id="pr-section" disabled><option value="">Select Section</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-student">Student</label>
+                        <select id="pr-student" disabled><option value="">Select Student</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Selected Exams</label>
+                        <div id="pr-exam-list" class="exam-checklist">
+                            <p class="empty-hint">Choose a course to load exams.</p>
+                        </div>
+                        <div class="exam-tools">
+                            <button id="pr-exams-all" type="button" class="btn btn-chip">Select All</button>
+                            <button id="pr-exams-clear" type="button" class="btn btn-chip">Clear</button>
+                        </div>
+                    </div>
+                    <div class="selection-brief">
+                        <div class="selection-brief-head">
+                            <h3><i class="ph ph-stack-plus"></i> Selection Snapshot</h3>
+                            <span class="selection-pulse">Live</span>
+                        </div>
+                        <div class="selection-grid">
+                            <div class="selection-card"><span>Course</span><strong id="pr-selection-course">Not selected</strong></div>
+                            <div class="selection-card"><span>Section</span><strong id="pr-selection-section">Not selected</strong></div>
+                            <div class="selection-card"><span>Student</span><strong id="pr-selection-student">Not selected</strong></div>
+                            <div class="selection-card"><span>Exams</span><strong id="pr-selection-exams">0 selected</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Accordion 2: Display Options -->
+            <details class="ctrl-section" open>
+                <summary class="ctrl-section-head">
+                    <span><i class="ph ph-sliders"></i> Display Options</span>
+                    <i class="ph ph-caret-down ctrl-caret"></i>
+                </summary>
+                <div class="ctrl-section-body">
+                    <div class="form-group">
+                        <label for="pr-include-attendance">Attendance In Report</label>
+                        <select id="pr-include-attendance">
+                            <option value="yes">Include Attendance</option>
+                            <option value="no">Hide Attendance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-display-mode">Marks / Grades Display</label>
+                        <select id="pr-display-mode">
+                            <option value="marks">Marks Only</option>
+                            <option value="both" selected>Marks + Grades</option>
+                            <option value="grades">Grades Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-include-photo">Student Photo In Report</label>
+                        <select id="pr-include-photo">
+                            <option value="yes">Include Photo</option>
+                            <option value="no">Hide Photo</option>
+                        </select>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Accordion 3: Print Options -->
+            <details class="ctrl-section" open>
+                <summary class="ctrl-section-head">
+                    <span><i class="ph ph-printer"></i> Print Options</span>
+                    <i class="ph ph-caret-down ctrl-caret"></i>
+                </summary>
+                <div class="ctrl-section-body">
+                    <div class="quick-presets">
+                        <p class="presets-label"><i class="ph ph-lightning"></i> Quick Presets</p>
+                        <div class="presets-grid">
+                            <button type="button" class="preset-btn" data-preset="parent-meeting">Parent Meeting</button>
+                            <button type="button" class="preset-btn" data-preset="school-archive">School Archive</button>
+                            <button type="button" class="preset-btn" data-preset="exam-review">Exam Review</button>
+                            <button type="button" class="preset-btn" data-preset="minimal">Minimal Card</button>
+                        </div>
+                    </div>
+                    <div class="print-option-grid">
+                        <div class="form-group">
+                            <label for="pr-print-length">Report Length</label>
+                            <select id="pr-print-length">
+                                <option value="1">1 Page Compact</option>
+                                <option value="2" selected>2 Pages Detailed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pr-print-layout">Layout</label>
+                            <select id="pr-print-layout">
+                                <option value="compact">Compact</option>
+                                <option value="detailed" selected>Detailed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Chart Type</label>
+                        <select id="pr-print-chart-type" class="hidden">
+                            <option value="bar">Bar Chart</option>
+                            <option value="horizontal-bar">Horizontal Bar Chart</option>
+                            <option value="line">Line Chart</option>
+                            <option value="radar">Radar Chart</option>
+                            <option value="doughnut">Doughnut Chart</option>
+                            <option value="progress">Progress Bars</option>
+                            <option value="heatmap">Heatmap Table</option>
+                            <option value="area">Area Trend</option>
+                            <option value="comparison-bars">Student vs Avg Bars</option>
+                            <option value="mini-cards">Mini Score Cards</option>
+                        </select>
+                        <div id="pr-chart-type-chips" class="chart-type-chips"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-chart-placement">Chart Placement</label>
+                        <select id="pr-chart-placement">
+                            <option value="inside" selected>Inside Report</option>
+                            <option value="separate">Separate Chart Page</option>
+                        </select>
+                    </div>
+                    <label class="print-option-row" for="pr-print-bw">
+                        <input type="checkbox" id="pr-print-bw" checked>
+                        <span><strong>Black and white print</strong><small>Ink-friendly A4 copy for school records.</small></span>
+                    </label>
+                    <label class="print-option-row" for="pr-print-charts">
+                        <input type="checkbox" id="pr-print-charts">
+                        <span><strong>Print Exams Charts</strong><small>Dynamic selected-exam charts in the printed report.</small></span>
+                    </label>
+                    <label class="print-option-row" for="pr-print-class-avg">
+                        <input type="checkbox" id="pr-print-class-avg" checked>
+                        <span><strong>Include Class Average</strong><small>Show class average in printed marks and charts.</small></span>
+                    </label>
+                </div>
+            </details>
+
+            <!-- Accordion 4: Optional Sections (tabbed) -->
+            <details class="ctrl-section">
+                <summary class="ctrl-section-head">
+                    <span><i class="ph ph-layout"></i> Optional Sections</span>
+                    <i class="ph ph-caret-down ctrl-caret"></i>
+                </summary>
+                <div class="ctrl-section-body">
+                    <div class="addons-tabs">
+                        <div class="addons-tab-nav">
+                            <button type="button" class="addons-tab-btn active" data-tab="core">Core</button>
+                            <button type="button" class="addons-tab-btn" data-tab="analytics">Analytics</button>
+                            <button type="button" class="addons-tab-btn" data-tab="admin">Admin</button>
+                        </div>
+                        <div class="addons-tab-panel" data-panel="core">
+                            <label class="print-option-row" for="pr-print-summary"><input type="checkbox" id="pr-print-summary" checked><span><strong>Parent Summary</strong><small>Short score, rank, attendance, strengths, and support areas.</small></span></label>
+                            <label class="print-option-row" for="pr-print-attendance"><input type="checkbox" id="pr-print-attendance" checked><span><strong>Attendance Block</strong><small>Working days, present days, and attendance percentage.</small></span></label>
+                            <label class="print-option-row" for="pr-print-remarks"><input type="checkbox" id="pr-print-remarks" checked><span><strong>Teacher Remarks</strong><small>Print typed remarks or auto narrative.</small></span></label>
+                            <label class="print-option-row" for="pr-print-signatures"><input type="checkbox" id="pr-print-signatures" checked><span><strong>Signature Area</strong><small>Class teacher, principal, and parent signature lines.</small></span></label>
+                        </div>
+                        <div class="addons-tab-panel hidden" data-panel="analytics">
+                            <label class="print-option-row" for="pr-print-term-comparison"><input type="checkbox" id="pr-print-term-comparison"><span><strong>Term Comparison</strong><small>Selected exam trend with improvement indicator.</small></span></label>
+                            <label class="print-option-row" for="pr-print-subject-improvement"><input type="checkbox" id="pr-print-subject-improvement"><span><strong>Subject Improvement</strong><small>Subject-wise first to latest exam change.</small></span></label>
+                            <label class="print-option-row" for="pr-print-topper"><input type="checkbox" id="pr-print-topper"><span><strong>Avg + Topper Compare</strong><small>Student, class average, and highest/topper signal.</small></span></label>
+                            <label class="print-option-row" for="pr-print-grade-distribution"><input type="checkbox" id="pr-print-grade-distribution"><span><strong>Grade Distribution</strong><small>A/B/C/D style count from selected marks.</small></span></label>
+                        </div>
+                        <div class="addons-tab-panel hidden" data-panel="admin">
+                            <label class="print-option-row" for="pr-print-result-status"><input type="checkbox" id="pr-print-result-status"><span><strong>Promotion / Result Status</strong><small>Pass, promoted, or needs improvement summary.</small></span></label>
+                            <label class="print-option-row" for="pr-print-skills"><input type="checkbox" id="pr-print-skills"><span><strong>Skills / Behaviour</strong><small>Discipline, homework, participation, punctuality.</small></span></label>
+                            <label class="print-option-row" for="pr-print-qr"><input type="checkbox" id="pr-print-qr"><span><strong>QR Verification</strong><small>Printable QR-style report verification box.</small></span></label>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Accordion 5: Remarks & Signatures -->
+            <details class="ctrl-section">
+                <summary class="ctrl-section-head">
+                    <span><i class="ph ph-note-pencil"></i> Remarks & Signatures</span>
+                    <i class="ph ph-caret-down ctrl-caret"></i>
+                </summary>
+                <div class="ctrl-section-body">
+                    <div class="form-group">
+                        <label for="pr-remarks-preset">Remarks Library</label>
+                        <select id="pr-remarks-preset">
+                            <option value="">Custom Remarks</option>
+                            <option value="Excellent progress. Shows strong understanding, consistent effort, and positive classroom participation.">Excellent progress</option>
+                            <option value="Good performance. With regular revision and focused practice, the student can improve further.">Good performance</option>
+                            <option value="Steady progress observed. Needs more regular practice in the identified support areas.">Steady progress</option>
+                            <option value="Needs improvement. Parent support, daily revision, and timely homework completion are recommended.">Needs improvement</option>
+                            <option value="Very good participation and learning attitude. Continue strengthening accuracy and presentation.">Good participation</option>
+                            <option value="Attendance and consistency need attention. Regular presence will improve academic confidence.">Attendance focus</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-remarks">Remarks</label>
+                        <textarea id="pr-remarks" rows="4" placeholder="Teacher remarks, strengths, support areas, targets..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-sign-left">Left Signature</label>
+                        <input type="text" id="pr-sign-left" placeholder="Class Teacher">
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-sign-center">Center Signature</label>
+                        <input type="text" id="pr-sign-center" placeholder="Principal">
+                    </div>
+                    <div class="form-group">
+                        <label for="pr-sign-right">Right Signature</label>
+                        <input type="text" id="pr-sign-right" placeholder="Parent / Guardian">
+                    </div>
+                </div>
+            </details>
+
+            <!-- Generate Zone -->
+            <div class="generate-zone">
+                <div class="scope-selector">
+                    <label class="scope-btn">
+                        <input type="radio" name="pr-scope" value="student" checked>
+                        <span><i class="ph ph-user-circle"></i> Student</span>
+                    </label>
+                    <label class="scope-btn">
+                        <input type="radio" name="pr-scope" value="section">
+                        <span><i class="ph ph-users-three"></i> Section</span>
+                    </label>
+                    <label class="scope-btn">
+                        <input type="radio" name="pr-scope" value="class">
+                        <span><i class="ph ph-buildings"></i> Class</span>
+                    </label>
+                </div>
+                <p id="pr-scope-note" class="scope-note hidden"></p>
+                <button id="pr-generate" class="btn btn-primary btn-generate">
+                    <i class="ph ph-play-circle"></i> Generate Report
+                </button>
+                <div class="output-actions">
+                    <button id="pr-export-pdf" class="btn" disabled><i class="ph ph-file-pdf"></i> PDF</button>
+                    <button id="pr-email" class="btn" disabled><i class="ph ph-envelope"></i> Email</button>
+                    <button id="pr-sms" class="btn" disabled><i class="ph ph-chat-text"></i> SMS</button>
+                    <button id="pr-whatsapp" class="btn" disabled><i class="ph ph-whatsapp-logo"></i> WhatsApp</button>
+                    <button id="pr-print" class="btn" disabled><i class="ph ph-printer"></i> Print</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="report-host">
+            <div id="pr-empty" class="empty-state glass-panel">
+                <div class="empty-illustration">
+                    <i class="ph ph-chart-line-up"></i>
+                </div>
+                <h2>Progress report preview will appear here</h2>
+                <p>Select academic year, course, section, student, and at least one exam, then generate the report.</p>
+            </div>
+
+            <div id="pr-report" class="report-sheet hidden">
+                <section class="school-header">
+                    <div class="school-header-logo">
+                        <img id="pr-school-logo" class="hidden" alt="Institute logo">
+                    </div>
+                    <div class="school-header-copy">
+                        <h1 id="pr-school-name">Institute Name</h1>
+                        <p id="pr-school-subline" class="subline"></p>
+                        <p id="pr-school-address-1"></p>
+                        <p id="pr-school-address-2"></p>
+                        <p id="pr-school-address-3"></p>
+                        <p id="pr-school-contact"></p>
+                    </div>
+                </section>
+
+                <section class="report-intelligence-grid">
+                    <article class="intelligence-card intelligence-card-overall">
+                        <span>Overall Student Score</span>
+                        <strong id="pr-intel-overall">0%</strong>
+                        <small id="pr-intel-total">0 / 0 total marks</small>
+                    </article>
+                    <article class="intelligence-card intelligence-card-class-gap">
+                        <span>Class Comparison</span>
+                        <strong id="pr-intel-class-gap">0%</strong>
+                        <small id="pr-intel-class-note">Awaiting exam analysis</small>
+                    </article>
+                    <article class="intelligence-card intelligence-card-attendance">
+                        <span>Attendance Signal</span>
+                        <strong id="pr-intel-attendance">0%</strong>
+                        <small id="pr-intel-attendance-note">Attendance summary will appear here</small>
+                    </article>
+                    <article class="intelligence-card intelligence-card-rank">
+                        <span>Class Rank</span>
+                        <strong id="pr-intel-rank">-</strong>
+                        <small id="pr-intel-rank-note">Rank will appear after exam analysis</small>
+                    </article>
+                    <article class="intelligence-card intelligence-card-coverage">
+                        <span>Coverage</span>
+                        <strong id="pr-intel-coverage">0 exams</strong>
+                        <small id="pr-intel-coverage-note">No subjects profiled yet</small>
+                    </article>
+                </section>
+
+                <section class="report-narrative-strip">
+                    <div class="narrative-icon">
+                        <i class="ph ph-sparkle"></i>
+                    </div>
+                    <div>
+                        <span class="narrative-label">Report Insight</span>
+                        <p id="pr-summary-narrative">Generate a report to see the professional summary insight for this learner.</p>
+                    </div>
+                </section>
+
+                <section class="report-section report-section-profile">
+                    <div class="section-title-row">
+                        <h2>1. Student Basic Profile</h2>
+                    </div>
+                    <div class="profile-grid">
+                        <div class="photo-card">
+                            <img id="pr-student-photo" alt="Student photo">
+                        </div>
+                        <div class="info-card">
+                            <div class="info-grid">
+                                <div><span>Student ID</span><strong id="pr-stud-id"></strong></div>
+                                <div><span>Admission No</span><strong id="pr-admn-no"></strong></div>
+                                <div><span>Name</span><strong id="pr-stud-name"></strong></div>
+                                <div><span>Father Name</span><strong id="pr-father-name"></strong></div>
+                                <div><span>Mother Name</span><strong id="pr-mother-name"></strong></div>
+                                <div><span>Gender</span><strong id="pr-gender"></strong></div>
+                                <div><span>Course</span><strong id="pr-course-label"></strong></div>
+                                <div><span>Section</span><strong id="pr-section-label"></strong></div>
+                                <div><span>Academic Year</span><strong id="pr-ay-label"></strong></div>
+                                <div><span>DOB</span><strong id="pr-dob"></strong></div>
+                                <div><span>Mobile</span><strong id="pr-mobile"></strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="report-section report-section-attendance">
+                    <div class="section-title-row">
+                        <h2>2. Attendance</h2>
+                        <div class="attendance-pill" id="pr-attendance-summary">0%</div>
+                    </div>
+                    <table id="pr-attendance-table" class="report-table attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Attendance</th>
+                                <th>Jan</th>
+                                <th>Feb</th>
+                                <th>Mar</th>
+                                <th>Apr</th>
+                                <th>May</th>
+                                <th>Jun</th>
+                                <th>Jul</th>
+                                <th>Aug</th>
+                                <th>Sep</th>
+                                <th>Oct</th>
+                                <th>Nov</th>
+                                <th>Dec</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pr-attendance-body"></tbody>
+                    </table>
+                </section>
+
+                <section class="report-section report-section-exams">
+                    <div class="section-title-row">
+                        <h2>3. Exams and Marks</h2>
+                    </div>
+                    <div id="pr-exam-sections" class="exam-sections"></div>
+                </section>
+
+                <section class="report-section report-section-remarks">
+                    <div class="section-title-row">
+                        <h2>4. Remarks and Signatures</h2>
+                    </div>
+                    <div class="remarks-box" id="pr-remarks-preview"></div>
+                    <div class="signature-row">
+                        <div class="signature-box">
+                            <span id="pr-sign-left-preview">Class Teacher</span>
+                        </div>
+                        <div class="signature-box">
+                            <span id="pr-sign-center-preview">Principal</span>
+                        </div>
+                        <div class="signature-box">
+                            <span id="pr-sign-right-preview">Parent / Guardian</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="pr-batch-stack" class="batch-stack hidden"></div>
+        </main>
+    </div>
+
+    <div class="theme-fab-wrap">
+        <button class="theme-fab-btn" id="themeFabToggle" type="button" aria-label="Theme settings">
+            <span>🎨</span>
+        </button>
+        <div class="theme-fab-panel hidden" id="themeFabPanel">
+            <label for="globalThemeSelect">Theme</label>
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+
+    <script type="module" src="ProgressReport.js"></script>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

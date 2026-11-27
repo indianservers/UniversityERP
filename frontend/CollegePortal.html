@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Portal</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeAcademics.css">
+    <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="./college-campus.css">
+    <link rel="stylesheet" href="./college-examination-theme.css">
+</head>
+<body class="campus-page campus-portal">
+<header class="campus-nav">
+    <div class="campus-brand"><span class="campus-mark"><i class="ph ph-graduation-cap" aria-hidden="true"></i></span><div><strong>College Portal</strong><small id="portal-role">Academic workspace</small></div></div>
+    <button id="logout" type="button" class="campus-secondary"><i class="ph ph-sign-out" aria-hidden="true"></i> Sign out</button>
+</header>
+<main class="campus-shell">
+    <section class="campus-hero portal-hero" aria-labelledby="portal-heading">
+        <div>
+            <p class="campus-eyebrow"><i class="ph ph-books" aria-hidden="true"></i> Academic workspace</p>
+            <h1 id="portal-heading">Your college records</h1>
+            <p id="portal-intro">Find your enrolments, attendance and examination results in one place.</p>
+        </div>
+        <div class="portal-hero-links" id="portal-shortcuts" hidden>
+            <a href="#portal-results" id="portal-results-link" hidden><i class="ph ph-chart-line-up" aria-hidden="true"></i> Results</a>
+            <a href="#portal-enrolment-panel"><i class="ph ph-notebook" aria-hidden="true"></i> Enrolments</a>
+            <a href="#portal-notices" id="portal-notices-link" hidden><i class="ph ph-bell" aria-hidden="true"></i> Attendance</a>
+            <a href="./CollegeSubjectAttendanceReport.html" id="portal-attendance-report" hidden><i class="ph ph-chart-bar" aria-hidden="true"></i> Attendance report</a>
+            <a href="./CollegePromotion.html" id="portal-promotion-link" hidden><i class="ph ph-arrow-up-right" aria-hidden="true"></i> Promotion review</a>
+            <a href="./CollegeAttendanceAlerts.html" id="portal-attendance-alerts" hidden><i class="ph ph-bell" aria-hidden="true"></i> Attendance alerts</a>
+            <a href="./CollegeDepartmentReports.html" id="portal-department-reports" hidden><i class="ph ph-chart-bar" aria-hidden="true"></i> Department reports</a>
+            <a href="./CollegeExamApplications.html" id="portal-exam-applications" hidden><i class="ph ph-clipboard-text" aria-hidden="true"></i> Exam applications</a>
+            <a href="./CollegeTermRegistration.html" id="portal-term-registration" hidden><i class="ph ph-list-checks" aria-hidden="true"></i> Term registration</a>
+        </div>
+    </section>
+    <p id="portal-status" class="campus-status" role="status">Loading enrolments…</p>
+    <section id="portal-overview" class="portal-metrics" aria-label="Academic overview" hidden></section>
+    <section id="portal-results" class="campus-panel" hidden>
+        <div class="campus-panel-head"><span class="campus-panel-icon"><i class="ph ph-chart-line-up" aria-hidden="true"></i></span><div><h2>Examination results</h2><p>Published grades, credits and progression by term.</p></div></div>
+        <div id="portal-grade-statement"></div>
+    </section>
+    <section id="portal-notices" class="campus-panel" hidden aria-labelledby="portal-notices-title">
+        <div class="campus-panel-head"><span class="campus-panel-icon campus-amber"><i class="ph ph-bell-ringing" aria-hidden="true"></i></span><div><h2 id="portal-notices-title">Attendance notices</h2><p>Shortages, condonations and detentions for your records.</p></div></div>
+        <ul id="portal-notice-list" class="portal-notice-list"></ul>
+    </section>
+    <section id="portal-enrolment-panel" class="campus-panel" hidden aria-labelledby="portal-enrolments-title">
+        <div class="campus-panel-head"><span class="campus-panel-icon"><i class="ph ph-notebook" aria-hidden="true"></i></span><div><h2 id="portal-enrolments-title">Subject enrolments</h2><p id="portal-enrolment-count"></p></div></div>
+        <div class="portal-filters">
+            <label class="portal-search"><span>Find a student or subject</span><span class="portal-input-icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input type="search" id="portal-search" placeholder="Name, ID or subject code" autocomplete="off"></span></label>
+            <label><span>Academic year</span><select id="portal-year"><option value="">All years</option></select></label>
+            <label><span>Term</span><select id="portal-term"><option value="">All terms</option></select></label>
+        </div>
+        <div class="portal-table" role="region" aria-label="Subject enrolment records" tabindex="0">
+            <div class="portal-table-head" aria-hidden="true"><span>Student</span><span>Subject</span><span>Academic term</span><span>Lab batch</span></div>
+            <ul id="portal-enrolments" class="portal-enrolments" aria-label="Subject enrolments"></ul>
+        </div>
+        <p id="portal-enrolment-empty" class="campus-empty" hidden>No records match these filters.</p>
+        <div id="portal-pagination" class="portal-pagination" hidden><button id="portal-prev" class="campus-secondary" type="button"><i class="ph ph-caret-left" aria-hidden="true"></i> Previous</button><span id="portal-range" aria-live="polite"></span><button id="portal-next" class="campus-secondary" type="button">Next <i class="ph ph-caret-right" aria-hidden="true"></i></button></div>
+    </section>
+</main>
+<footer class="campus-footer">College Portal</footer>
+<script type="module" src="./CollegePortal.js"></script>
+</body>
+</html>

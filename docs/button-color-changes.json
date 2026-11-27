@@ -1,0 +1,913 @@
+{
+  "html_pages_checked": 138,
+  "pages_modified": 56,
+  "buttons_modified": 124,
+  "changes": [
+    {
+      "page": "frontend/addStudent.html",
+      "buttons": [
+        {
+          "label": "Save Student to Database",
+          "id": "btnSaveStudent",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/Administration.html",
+      "buttons": [
+        {
+          "label": "Save Institute Profile",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/AdmissionsPipeline.html",
+      "buttons": [
+        {
+          "label": "Save Lead",
+          "id": "lead-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Follow-up",
+          "id": "followup-save-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/AssignmentTracker.html",
+      "buttons": [
+        {
+          "label": "Save reminder settings",
+          "id": "save-reminders",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/AttendanceAbsenteesShare.html",
+      "buttons": [
+        {
+          "label": "Save Template",
+          "id": "save-template",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/Cashbook.html",
+      "buttons": [
+        {
+          "label": "Save Entry",
+          "id": "cb-save",
+          "color": "green"
+        },
+        {
+          "label": "Load",
+          "id": "cb-load",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/CertificateTemplates.html",
+      "buttons": [
+        {
+          "label": "Save template",
+          "id": null,
+          "color": "green"
+        },
+        {
+          "label": "Load class & preview",
+          "id": null,
+          "color": "blue"
+        },
+        {
+          "label": "Load more students",
+          "id": "load-more-students",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/ClassAttendance.html",
+      "buttons": [
+        {
+          "label": "Save Month",
+          "id": "save-calendar",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/ClasswiseView.html",
+      "buttons": [
+        {
+          "label": "Load Students",
+          "id": "btn-load-class",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/CompanyAdmin.html",
+      "buttons": [
+        {
+          "label": "Save & Connect",
+          "id": "saveMasterBtn",
+          "color": "green"
+        },
+        {
+          "label": "Save Tenant",
+          "id": "saveBtn",
+          "color": "green"
+        },
+        {
+          "label": "Load Health",
+          "id": "healthBtn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FaceAttendanceSyncSettings.html",
+      "buttons": [
+        {
+          "label": "Save Token",
+          "id": "saveManualToken",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FaceAttendanceViewer.html",
+      "buttons": [
+        {
+          "label": "Load Records",
+          "id": "btn-load",
+          "color": "blue"
+        },
+        {
+          "label": "Save Stage",
+          "id": "btn-save-workflow",
+          "color": "green"
+        },
+        {
+          "label": "Save Faculty Batch",
+          "id": "btn-save-faculty-batch",
+          "color": "green"
+        },
+        {
+          "label": "Save Student Batch",
+          "id": "btn-save-student-batch",
+          "color": "green"
+        },
+        {
+          "label": "Save Payroll Batch",
+          "id": "btn-save-payroll-batch",
+          "color": "green"
+        },
+        {
+          "label": "Save Correction",
+          "id": "btn-save-correction",
+          "color": "green"
+        },
+        {
+          "label": "Save Shift / Payroll Rule",
+          "id": "btn-save-payroll-rule",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FacultyAttendance.html",
+      "buttons": [
+        {
+          "label": "Save Daily",
+          "id": "save-faculty-attendance-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Periods",
+          "id": "period-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Load",
+          "id": "period-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Save Month Wise",
+          "id": "monthly-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Load",
+          "id": "monthly-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Load Face Logs",
+          "id": "face-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Load Summary",
+          "id": "summary-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Load Late Register",
+          "id": "late-load-btn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FacultyDocumentVault.html",
+      "buttons": [
+        {
+          "label": "Load Documents",
+          "id": "doc-load-btn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FacultyHRM.html",
+      "buttons": [
+        {
+          "label": "Save HR Setup",
+          "id": "hr-setup-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Load Summary",
+          "id": "hr-summary-refresh-btn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FacultyHRMProfile360.html",
+      "buttons": [
+        {
+          "label": "Load Profile 360",
+          "id": "p360-load-btn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FacultyHRMSetup.html",
+      "buttons": [
+        {
+          "label": "Save Leave",
+          "id": "leave-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Component",
+          "id": "component-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Formula",
+          "id": "formula-save-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FacultyLeaves.html",
+      "buttons": [
+        {
+          "label": "Save Leave Type",
+          "id": "lc-save-type-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Special Leave",
+          "id": "lsa-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Holiday",
+          "id": "fh-save-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FacultyManagement.html",
+      "buttons": [
+        {
+          "label": "Save Profile",
+          "id": "fm-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Family",
+          "id": "fm-save-family-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Health",
+          "id": "fm-save-health-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save & Next",
+          "id": "fm-save-next-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save",
+          "id": "fm-sticky-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Ready Rows",
+          "id": "fm-import-preview-save-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FacultyPayroll.html",
+      "buttons": [
+        {
+          "label": "Load Snapshot",
+          "id": "fp-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Save Status",
+          "id": "fp-operation-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Load Register",
+          "id": "fp-register-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Save Adjustment",
+          "id": "fpadj-save-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FeeAuditLog.html",
+      "buttons": [
+        {
+          "label": "Load Logs",
+          "id": "fal-load-btn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FeeMastering.html",
+      "buttons": [
+        {
+          "label": "Load Transactions",
+          "id": "ft-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Load Student Fees",
+          "id": "sf-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Load Concessions-Class",
+          "id": "cc-load-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Load Concessions All-Class",
+          "id": "cc-load-all-btn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/FeePayment.html",
+      "buttons": [
+        {
+          "label": "Save PDF",
+          "id": "btn-save-pdf",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/GoogleDriveDocuments.html",
+      "buttons": [
+        {
+          "label": "Save storage settings",
+          "id": null,
+          "color": "green"
+        },
+        {
+          "label": "Save binding",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/GrievanceManagement.html",
+      "buttons": [
+        {
+          "label": "Save Ticket",
+          "id": "grievance-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Filter",
+          "id": "grievance-save-filter-btn",
+          "color": "green"
+        },
+        {
+          "label": "Load Archived",
+          "id": "grievance-load-archived-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Save Quick Ticket",
+          "id": "grievance-quick-save",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/HallTickets.html",
+      "buttons": [
+        {
+          "label": "Load Students",
+          "id": "btnLoadStudents",
+          "color": "blue"
+        },
+        {
+          "label": "Save PDF",
+          "id": "btnSavePdf",
+          "color": "green"
+        },
+        {
+          "label": "Load Selected",
+          "id": "btnLoadSelectedBatch",
+          "color": "blue"
+        },
+        {
+          "label": "Load Latest",
+          "id": "btnLoadLatestBatch",
+          "color": "blue"
+        },
+        {
+          "label": "Load Batches",
+          "id": "btnLoadBatches",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/HomePage3.html",
+      "buttons": [
+        {
+          "label": "Save",
+          "id": "saveShortcuts",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/HostelManagement.html",
+      "buttons": [
+        {
+          "label": "Save Hostel Profile",
+          "id": "hostel-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save room configuration",
+          "id": "hostel-room-save",
+          "color": "green"
+        },
+        {
+          "label": "Save Attendance",
+          "id": "hostel-attendance-save",
+          "color": "green"
+        },
+        {
+          "label": "Save roll call",
+          "id": "hostel-bulk-save",
+          "color": "green"
+        },
+        {
+          "label": "Save Menu",
+          "id": "hostel-mess-save",
+          "color": "green"
+        },
+        {
+          "label": "Save Visitor",
+          "id": "hostel-visitor-save",
+          "color": "green"
+        },
+        {
+          "label": "Save Item",
+          "id": "hostel-inventory-save",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/LessonsPlan.html",
+      "buttons": [
+        {
+          "label": "Save Lesson Plan",
+          "id": "savePlanBtn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/LibraryManagement.html",
+      "buttons": [
+        {
+          "label": "Save policy",
+          "id": "policy-save",
+          "color": "green"
+        },
+        {
+          "label": "Save title",
+          "id": null,
+          "color": "green"
+        },
+        {
+          "label": "Save rack",
+          "id": null,
+          "color": "green"
+        },
+        {
+          "label": "Save copy",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/MasteringExams.html",
+      "buttons": [
+        {
+          "label": "Save Default",
+          "id": "me-default-save",
+          "color": "green"
+        },
+        {
+          "label": "Save as Template",
+          "id": "me-save-template",
+          "color": "green"
+        },
+        {
+          "label": "Save Configuration",
+          "id": "me-save-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/MasteringGrades.html",
+      "buttons": [
+        {
+          "label": "Save Grade Rule",
+          "id": "mg-save",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/MasteringMarks.html",
+      "buttons": [
+        {
+          "label": "Load Marksheet",
+          "id": "mm-load-marksheet",
+          "color": "blue"
+        },
+        {
+          "label": "Save Changes",
+          "id": "mm-save",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/MegaCommunication.html",
+      "buttons": [
+        {
+          "label": "Load Recipients",
+          "id": "mega-load-preview-btn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/MessageTemplates.html",
+      "buttons": [
+        {
+          "label": "Save Template",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/parent/ParentDashboard.html",
+      "buttons": [
+        {
+          "label": "Save Consent",
+          "id": "submitParentConsentBtn",
+          "color": "green"
+        },
+        {
+          "label": "Save Preferences",
+          "id": "saveParentPreferencesBtn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/PaymentGatewaySetup.html",
+      "buttons": [
+        {
+          "label": "Save Payment Setup",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/ProjectGovernance.html",
+      "buttons": [
+        {
+          "label": "Save Toggle",
+          "id": "saveFeature",
+          "color": "green"
+        },
+        {
+          "label": "Save Visibility",
+          "id": "saveWidget",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/SchoolEventPlannerManage.html",
+      "buttons": [
+        {
+          "label": "Save Event",
+          "id": "event-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Save Task",
+          "id": "task-save-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/SetUpSchoolDetails.html",
+      "buttons": [
+        {
+          "label": "Save Institute Details",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/SmsApiSetup.html",
+      "buttons": [
+        {
+          "label": "Save SMS Setup",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/SmsBridgeConsole.html",
+      "buttons": [
+        {
+          "label": "Load History",
+          "id": "smsLoadHistoryBtn",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "page": "frontend/Statistics.html",
+      "buttons": [
+        {
+          "label": "Save Layout",
+          "id": "stats-save-layout",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/StudentAttendance.html",
+      "buttons": [
+        {
+          "label": "Save Institute Default",
+          "id": "save-default-periods-btn",
+          "color": "green"
+        },
+        {
+          "label": "Load Day",
+          "id": "load-attendance-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Save Attendance",
+          "id": "save-attendance-btn",
+          "color": "green"
+        },
+        {
+          "label": "Load Monthly Attendance",
+          "id": "load-monthly-attendance-btn",
+          "color": "blue"
+        },
+        {
+          "label": "Save Monthly Present Days",
+          "id": "save-monthly-attendance-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/StudentDetailedView.html",
+      "buttons": [
+        {
+          "label": "Save Health Profile",
+          "id": "btn-save-health-profile",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/StudentSupport.html",
+      "buttons": [
+        {
+          "label": "Save record",
+          "id": "support-save",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/TelegramBotConnector.html",
+      "buttons": [
+        {
+          "label": "Save Connector",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/TimetableBuilder.html",
+      "buttons": [
+        {
+          "label": "Save Generated Timetable",
+          "id": "save-generated-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/TimetableBuilder2.html",
+      "buttons": [
+        {
+          "label": "Save Generated Timetable",
+          "id": "save-generated-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/TransferCertificate.html",
+      "buttons": [
+        {
+          "label": "Save / Issue TC",
+          "id": "tc-save-btn",
+          "color": "green"
+        },
+        {
+          "label": "Load",
+          "id": "tc-register-load",
+          "color": "blue"
+        },
+        {
+          "label": "Load",
+          "id": "tc-issued-load",
+          "color": "blue"
+        },
+        {
+          "label": "Save Settings",
+          "id": null,
+          "color": "green"
+        },
+        {
+          "label": "Save / Issue TC",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/TransportManagement.html",
+      "buttons": [
+        {
+          "label": "Save Stop",
+          "id": "btn-add-stop",
+          "color": "green"
+        },
+        {
+          "label": "Save Bus",
+          "id": "btn-save-bus",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/Usage.html",
+      "buttons": [
+        {
+          "label": "Save pack",
+          "id": "savePlan",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/UserManagement.html",
+      "buttons": [
+        {
+          "label": "Save Access",
+          "id": "save-access-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/VisitorManagement.html",
+      "buttons": [
+        {
+          "label": "Save Visitor",
+          "id": "visitor-save-btn",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/WhatsAppApiSetup.html",
+      "buttons": [
+        {
+          "label": "Save WhatsApp Setup",
+          "id": null,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "page": "frontend/WhatsAppWebCommunication.html",
+      "buttons": [
+        {
+          "label": "Load Exams",
+          "id": "wa-load-report-exams",
+          "color": "blue"
+        },
+        {
+          "label": "Load Summary",
+          "id": "wa-load-fee-summary",
+          "color": "blue"
+        }
+      ]
+    }
+  ],
+  "dynamic_buttons": {
+    "implementation": "frontend/common/button-colors.js",
+    "entry": "frontend/common/common.js",
+    "behavior": "Save/Saving green; Load/Loading blue; inserted controls and changed labels/classes are observed",
+    "validation": "node scripts/test-button-colors.cjs"
+  }
+}

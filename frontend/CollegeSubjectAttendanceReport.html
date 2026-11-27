@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subject Attendance Report</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-default-theme="theme-light" data-defer-offline-warmup="true" data-attendance-view="report">
+<main class="college-attendance" id="college-subject-attendance">
+    <header class="ca-topbar">
+        <span class="ca-title-icon"><i class="ph ph-calendar-check" aria-hidden="true"></i></span>
+        <div><h1>Subject Attendance Report</h1><p>Review student attendance, shortages, and exam eligibility by subject.</p></div>
+        <a class="ca-button secondary" id="teaching-link" href="./CollegeAcademics.html?view=teaching">Teaching schedule</a>
+        <a class="ca-button secondary" href="./CollegeAttendanceAlerts.html">Attendance alerts &amp; mentor follow-up</a>
+        <a class="ca-button secondary" id="attendance-portal-link" href="./CollegePortal.html" hidden>Department portal</a>
+    </header>
+    <nav class="ca-tabs" aria-label="Attendance views">
+        <a href="./CollegeSubjectAttendance.html" data-tab="marking"><i class="ph ph-check-square-offset" aria-hidden="true"></i> Mark Attendance</a>
+        <a href="./CollegeSubjectAttendanceReport.html" data-tab="report"><i class="ph ph-chart-bar" aria-hidden="true"></i> Subject Attendance Report</a>
+    </nav>
+    <div id="attendance-status" role="status" aria-live="polite" hidden></div>
+    <section class="ca-panel">
+        <div class="ca-fields">
+            <label>Academic year<select id="academic-year"></select></label>
+            <label>Curriculum<select id="curriculum"></select></label>
+            <label>Semester / year<select id="term"></select></label>
+            <label>Subject<select id="subject"></select></label>
+            <label>From date<input id="report-from" type="date"></label>
+            <label>To date<input id="report-to" type="date"></label>
+            <label>Eligibility cutoff<input id="report-cutoff" type="date"></label>
+        </div>
+    </section>
+    <section>
+        <div class="ca-panel">
+            <div class="ca-card-heading"><h2>Subject attendance and exam eligibility</h2></div>
+            <div class="ca-summary" id="report-summary"></div>
+            <div class="ca-toolbar">
+                <label>Find student or subject<input id="report-search" type="search" placeholder="Name, student ID or subject code"></label>
+                <label>Section<select id="report-section"></select></label>
+                <label>Lab batch<select id="report-lab"></select></label>
+                <label>Eligibility<select id="report-state"><option value="">All decisions</option><option value="eligible">Eligible</option><option value="shortage">Shortage</option><option value="condoned">Condoned</option><option value="detained">Detained</option><option value="pending">Pending</option></select></label>
+                <label>Report view<select id="report-view"><option value="students">Student register</option><option value="sessions">Class-by-class register</option><option value="shortages">Shortage analysis</option><option value="trends">Weekly trends</option><option value="eligibility">Exam eligibility</option></select></label>
+                <label id="trend-group-field" hidden>Compare by<select id="trend-group"><option value="section">Section</option><option value="lab">Lab batch</option></select></label>
+                <button class="ca-button secondary" id="export-report" type="button" disabled>Download view CSV</button>
+            </div>
+            <p id="report-context"></p>
+            <div class="ca-actions" id="session-grid-pages" hidden>
+                <button class="ca-button secondary" id="session-grid-prev" type="button">Previous sessions</button>
+                <span id="session-grid-range" aria-live="polite"></span>
+                <button class="ca-button secondary" id="session-grid-next" type="button">Next sessions</button>
+            </div>
+            <div class="ca-table-scroll" id="attendance-report"></div>
+            <dialog id="student-session-dialog" class="ca-panel">
+                <div class="ca-card-heading"><h2 id="student-session-title"></h2><form method="dialog"><button class="ca-button secondary">Close</button></form></div>
+                <div class="ca-table-scroll" id="student-session-history"></div>
+            </dialog>
+        </div>
+        <div class="ca-report-settings" id="report-settings" hidden>
+            <details class="ca-panel">
+                <summary>Attendance Policy</summary>
+                <form class="ca-settings-form" id="attendance-policy">
+                    <label>Minimum percent<input name="minimum_percent" type="number" min="0" max="100" step=".01" required></label>
+                    <label>Calculation<select name="calculation_scope"><option value="subject">Per subject</option><option value="aggregate">Across the term</option></select></label>
+                    <label class="ca-checkbox"><input name="duty_leave_counts" type="checkbox"> Count duty leave as attended</label>
+                    <label>Reason<input name="reason" maxlength="255" required></label>
+                    <button class="ca-button primary">Save Policy</button>
+                </form>
+            </details>
+            <details class="ca-panel">
+                <summary>Condonation and Detention</summary>
+                <form class="ca-settings-form" id="eligibility-decision">
+                    <label>Student and subject<select name="registration" required></select></label>
+                    <label>Decision<select name="decision"><option value="condoned">Condone shortage</option><option value="detained">Detain</option><option value="clear">Clear decision</option></select></label>
+                    <label>Reason<input name="reason" maxlength="255" required></label>
+                    <button class="ca-button primary">Save Decision</button>
+                </form>
+            </details>
+        </div>
+    </section>
+</main>
+<script type="module" src="./CollegeSubjectAttendance.js"></script>
+</body>
+</html>

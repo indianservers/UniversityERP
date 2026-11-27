@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Module</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="TransportManagement.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Transport administration</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="erp-page-purpose">
+        <div>
+            <h1>Transport Module</h1>
+            <p>Manage routes, buses, stops, and student pickup/drop mapping.</p>
+        </div>
+        <div class="erp-page-purpose__actions">
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+            <a href="Administration.html" class="erp-nav-chip"><i class="ph ph-gear"></i> Administration</a>
+        </div>
+    </section>
+
+    <main class="transport-shell">
+        <section class="transport-hero">
+            <div>
+                <p class="eyebrow">Admin Only</p>
+                <h1>Transport Command Deck</h1>
+                <p class="hero-copy">Manage bus routes, stoppings, vehicle inventory, and student pickup/drop mapping from one screen.</p>
+            </div>
+            <div class="metric-strip">
+                <article class="metric-card"><span>Routes</span><strong id="tm-route-count">0</strong></article>
+                <article class="metric-card"><span>Stops</span><strong id="tm-stop-count">0</strong></article>
+                <article class="metric-card"><span>Buses</span><strong id="tm-bus-count">0</strong></article>
+                <article class="metric-card"><span>Students Mapped</span><strong id="tm-assignment-count">0</strong></article>
+            </div>
+        </section>
+
+        <section class="transport-grid">
+            <article class="transport-card">
+                <div class="card-head">
+                    <div>
+                        <h3><i class="ph ph-signpost"></i> Route Master</h3>
+                        <p>Create and maintain bus routes.</p>
+                    </div>
+                </div>
+                <div class="form-inline route-inline">
+                    <div class="field route-field">
+                        <label for="route-name">Route Name</label>
+                        <input id="route-name" type="text" class="add-input" placeholder="Route name, for example Route 1">
+                    </div>
+                    <button id="btn-add-route" class="btn btn-primary"><i class="ph ph-plus"></i> Add Route</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-grid">
+                        <thead><tr><th data-grid="routes" data-sort="Route">Route</th><th data-grid="routes" data-sort="stop_count">Stops</th><th data-grid="routes" data-sort="student_count">Students</th><th data-grid="routes" data-sort="bus_count">Buses</th><th data-grid="routes" data-sort="first_pickup_time">Timing Window</th><th>Action</th></tr></thead>
+                        <tbody id="routes-body"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="transport-card">
+                <div class="card-head">
+                    <div>
+                        <h3><i class="ph ph-map-pin-line"></i> Stop Master</h3>
+                        <p>Assign stoppings under each route.</p>
+                    </div>
+                </div>
+                <div class="form-grid compact">
+                    <div class="field">
+                        <label for="stop-route">Route</label>
+                        <select id="stop-route" class="add-input"></select>
+                    </div>
+                    <div class="field">
+                        <label for="stop-order">Stop Order</label>
+                        <input id="stop-order" type="number" class="add-input" min="1" placeholder="1">
+                    </div>
+                    <div class="field">
+                        <label for="stop-name">Stop</label>
+                        <input id="stop-name" type="text" class="add-input" placeholder="Stop name">
+                    </div>
+                    <div class="field">
+                        <label for="stop-pickup-time">Pickup Time</label>
+                        <input id="stop-pickup-time" type="time" class="add-input">
+                    </div>
+                    <div class="field">
+                        <label for="stop-drop-time">Drop Time</label>
+                        <input id="stop-drop-time" type="time" class="add-input">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button id="btn-add-stop" class="btn btn-primary erp-action-save"><i class="ph ph-plus-circle"></i> Save Stop</button>
+                    <button id="btn-reset-stop" class="btn btn-secondary" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+                    <span id="stop-form-status" class="subtle"></span>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-grid">
+                        <thead><tr><th data-grid="stops" data-sort="RouteNo">Route</th><th data-grid="stops" data-sort="StopOrder">Order</th><th data-grid="stops" data-sort="Stop">Stop</th><th data-grid="stops" data-sort="PickupTime">Pickup</th><th data-grid="stops" data-sort="DropTime">Drop</th><th data-grid="stops" data-sort="student_count">Students</th><th>Action</th></tr></thead>
+                        <tbody id="stops-body"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="transport-card">
+            <div class="card-head">
+                <div>
+                    <h3><i class="ph ph-bus"></i> Bus Master</h3>
+                    <p>Add buses and tag them to routes.</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field"><label for="bus-vin">Bus ID / VIN</label><input id="bus-vin" type="text" class="add-input" placeholder="Unique bus code"></div>
+                <div class="field"><label for="bus-plate">Vehicle Number</label><input id="bus-plate" type="text" class="add-input" placeholder="Registration number"></div>
+                <div class="field"><label for="bus-route">Route</label><select id="bus-route" class="add-input"></select></div>
+                <div class="field"><label for="bus-capacity">Capacity</label><input id="bus-capacity" type="number" class="add-input" min="0" placeholder="50"></div>
+                <div class="field"><label for="bus-model">Model</label><input id="bus-model" type="text" class="add-input" placeholder="Bus model"></div>
+                <div class="field"><label for="bus-year">Model Year</label><input id="bus-year" type="text" class="add-input" placeholder="2026"></div>
+                <div class="field"><label for="bus-make">Make</label><input id="bus-make" type="text" class="add-input" placeholder="Brand / make"></div>
+                <div class="field"><label for="bus-color">Color</label><input id="bus-color" type="text" class="add-input" placeholder="Color"></div>
+                <div class="field"><label for="bus-type">Type</label><input id="bus-type" type="text" class="add-input" placeholder="Institute Bus / Van"></div>
+                <div class="field"><label for="bus-driver">Driver Name</label><input id="bus-driver" type="text" class="add-input" placeholder="Assigned driver"></div>
+                <div class="field"><label for="bus-mobile">Driver Mobile</label><input id="bus-mobile" type="text" class="add-input" placeholder="Contact number"></div>
+                <div class="field field-span-2"><label for="bus-notes">Notes</label><input id="bus-notes" type="text" class="add-input" placeholder="Maintenance note / remarks"></div>
+            </div>
+            <div class="form-actions">
+                <button id="btn-save-bus" class="btn btn-primary erp-action-save"><i class="ph ph-floppy-disk"></i> Save Bus</button>
+                <span id="bus-form-status" class="subtle"></span>
+            </div>
+            <div class="table-wrap">
+                <table class="data-grid">
+                    <thead><tr><th data-grid="buses" data-sort="VIN">Bus ID</th><th data-grid="buses" data-sort="Plate_tag">Vehicle No</th><th data-grid="buses" data-sort="Route">Route</th><th data-grid="buses" data-sort="Current_Driver">Driver</th><th data-grid="buses" data-sort="Capacity">Capacity</th><th data-grid="buses" data-sort="Model">Model</th><th>Action</th></tr></thead>
+                    <tbody id="buses-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="transport-card">
+            <div class="card-head split">
+                <div>
+                    <h3><i class="ph ph-student"></i> Student Transport Assignment</h3>
+                    <p>Map each student to pickup and drop routes.</p>
+                </div>
+                <div class="filter-row labeled-filters">
+                    <div class="field">
+                        <label for="assignment-query">Student Search</label>
+                        <input id="assignment-query" type="text" class="add-input" placeholder="Search student ID / name / mobile">
+                    </div>
+                    <div class="field">
+                        <label for="assignment-course">Class Filter</label>
+                        <select id="assignment-course" class="add-input">
+                            <option value="">All Classes</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="assignment-section">Section Filter</label>
+                        <select id="assignment-section" class="add-input">
+                            <option value="">All Sections</option>
+                        </select>
+                    </div>
+                    <button id="btn-refresh-assignments" class="btn btn-secondary"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-grid">
+                    <thead>
+                        <tr>
+                            <th data-grid="assignments" data-sort="Stud_ID">Student ID</th><th data-grid="assignments" data-sort="Stud_Name">Name</th><th data-grid="assignments" data-sort="Course">Class</th><th data-grid="assignments" data-sort="Section">Section</th><th data-grid="assignments" data-sort="InRouteNo">Pickup Route</th><th data-grid="assignments" data-sort="InStop">Pickup Stop</th><th data-grid="assignments" data-sort="OutRouteNo">Drop Route</th><th data-grid="assignments" data-sort="OutStop">Drop Stop</th><th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assignments-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="TransportManagement.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

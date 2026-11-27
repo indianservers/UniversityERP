@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Style Fee Desk</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="WhatsAppFeeDesk.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body data-default-theme="theme-light">
+    <header class="wfd-topbar erp-page-topbar">
+        <div class="wfd-brand">
+            <div class="wfd-brand-mark"><i class="ph ph-whatsapp-logo"></i></div>
+            <div>
+                <p id="wfd-school-name">Institute ERP</p>
+                <h1>Fee Desk</h1>
+            </div>
+        </div>
+        <div class="wfd-actions">
+            <span class="wfd-chip" id="wfd-year-chip">AY ---</span>
+            <a href="index.html" class="wfd-back"><i class="ph ph-arrow-left"></i><span>Back to Dashboard</span></a>
+        </div>
+    </header>
+
+    <main class="wfd-shell">
+        <aside class="wfd-phone">
+            <section class="wfd-panel wfd-directory">
+                <div class="wfd-panel-head">
+                    <div>
+                        <p>Browse</p>
+                        <h2 id="wfd-list-title">Classes</h2>
+                    </div>
+                    <button type="button" class="wfd-icon-btn" id="wfd-back-step" title="Back" aria-label="Back">
+                        <i class="ph ph-arrow-left"></i>
+                    </button>
+                </div>
+
+                <div class="wfd-search-wrap">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="search" id="wfd-search" placeholder="Search">
+                </div>
+
+                <div class="wfd-step-tabs" aria-label="Selection steps">
+                    <button type="button" class="active" data-step-jump="classes">Classes</button>
+                    <button type="button" data-step-jump="sections">Sections</button>
+                    <button type="button" data-step-jump="students">Students</button>
+                </div>
+
+                <div class="wfd-list" id="wfd-list" aria-live="polite"></div>
+            </section>
+        </aside>
+
+        <section class="wfd-chat">
+            <article class="wfd-panel wfd-thread">
+                <div class="wfd-thread-head">
+                    <div class="wfd-avatar wfd-avatar-large" id="wfd-active-avatar">FD</div>
+                    <div class="wfd-thread-title">
+                        <p id="wfd-active-kicker">Select a class</p>
+                        <h2 id="wfd-active-title">Fee Reports and Fee Payment</h2>
+                        <span id="wfd-active-subtitle">Choose class, section, and student to check fee transactions.</span>
+                    </div>
+                    <div class="wfd-mode-toggle" role="tablist" aria-label="Fee desk mode">
+                        <button type="button" class="active" data-mode="report"><i class="ph ph-chart-bar"></i><span>Fee Reports</span></button>
+                        <button type="button" data-mode="payment"><i class="ph ph-currency-inr"></i><span>Fee Payment</span></button>
+                    </div>
+                </div>
+
+                <div class="wfd-chat-body" id="wfd-chat-body">
+                    <div class="wfd-empty">
+                        <i class="ph ph-chats-circle"></i>
+                        <h3>Start from Classes</h3>
+                        <p>The fee desk will show sections, students with photos, and then fee transactions.</p>
+                    </div>
+                </div>
+
+                <div class="wfd-thread-footer">
+                    <button type="button" class="wfd-primary" id="wfd-refresh"><i class="ph ph-arrows-clockwise"></i><span>Refresh</span></button>
+                    <a class="wfd-secondary" href="FeeReports.html"><i class="ph ph-table"></i><span>Open Existing Reports</span></a>
+                    <a class="wfd-secondary" href="FeePayment.html"><i class="ph ph-receipt"></i><span>Open Existing Payment</span></a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="WhatsAppFeeDesk.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

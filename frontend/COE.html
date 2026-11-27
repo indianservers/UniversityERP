@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Examination Control</title>
+    <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="./coe.css">
+    <script type="module" src="./coe.js"></script>
+</head>
+<body data-coe-workspace>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="access-status" role="status">Opening the examination workspace…</div>
+    <div class="coe-shell" id="workspace" hidden>
+        <aside class="coe-sidebar">
+            <div class="coe-brand">
+                <span class="brand-mark" aria-hidden="true"><i class="ph ph-graduation-cap"></i></span>
+                <span>Examination<br>Control</span>
+            </div>
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>
+                <i class="ph ph-list" aria-hidden="true"></i><span>Menu</span>
+            </button>
+            <nav id="navigation" aria-label="Examination workspace"></nav>
+            <div class="coe-account">
+                <span id="account-avatar" class="account-avatar" aria-hidden="true"></span>
+                <div class="account-identity"><strong id="account"></strong><span id="account-role"></span></div>
+                <button id="logout" type="button" title="Sign out" aria-label="Sign out"><i class="ph ph-sign-out" aria-hidden="true"></i></button>
+            </div>
+        </aside>
+        <main id="main-content" tabindex="-1">
+            <header class="coe-header">
+                <h1 id="title" tabindex="-1"></h1>
+                <p id="year-field" hidden><span>Academic year</span><strong id="year"></strong></p>
+            </header>
+            <p id="notice" role="status" aria-live="polite" hidden></p>
+            <div id="view"></div>
+        </main>
+    </div>
+</body>
+</html>

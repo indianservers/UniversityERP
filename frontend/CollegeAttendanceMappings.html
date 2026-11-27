@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Attendance Role Mappings</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-defer-offline-warmup="true">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>Attendance Role Mappings</h1><p>Assign principals, HODs, class teachers, and mentors to their student attendance responsibilities.</p></div>
+        <a class="ca-button secondary" href="./CollegeFacultyAttendanceAccess.html">Subject marking permissions</a>
+    </header>
+    <p id="attendance-status" role="status" hidden></p>
+    <form id="role-mapping" class="ca-panel" hidden>
+        <div class="ca-fields">
+            <label>Responsibility<select name="scope_type">
+                <option value="principal">Principal</option><option value="hod">Head of department</option>
+                <option value="class_teacher">Class teacher</option><option value="mentor">Mentor</option>
+            </select></label>
+            <label>Account<select name="user_id" required></select></label>
+            <label data-scope="hod" hidden>Department<select name="department"></select></label>
+            <label data-scope="class_teacher" hidden>Curriculum<select name="curriculum_id"></select></label>
+            <label data-scope="class_teacher" hidden>Academic year<select name="academic_year"></select></label>
+            <label data-scope="class_teacher" hidden>Section<select name="section"></select></label>
+            <label data-scope="mentor" hidden>Student ID<input name="student_id" maxlength="45" autocomplete="off"></label>
+        </div>
+        <p id="role-scope-description"></p>
+        <button type="submit" class="ca-button primary">Save Mapping</button>
+    </form>
+    <section class="ca-panel">
+        <h2>Attendance mappings</h2>
+        <div id="attendance-role-table" class="ca-table-scroll"></div>
+    </section>
+</main>
+<script type="module" src="./CollegeAttendanceMappings.js"></script>
+</body>
+</html>

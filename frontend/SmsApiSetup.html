@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - SMS API Setup</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        body { margin: 0; background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%); font-family: 'Inter', sans-serif; color: #0f172a; }
+        .shell { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+        .topbar, .hero, .content { display: grid; gap: 20px; }
+        .topbar { grid-template-columns: 1fr auto; align-items: center; margin-bottom: 22px; }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand-badge { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(249,115,22,.16), rgba(250,204,21,.16)); color: #c2410c; font-size: 1.55rem; }
+        .brand h1 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+        .brand p { margin: 4px 0 0; color: #64748b; }
+        .nav-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: #0f172a; background: rgba(255,255,255,.82); border: 1px solid rgba(148,163,184,.22); }
+        .hero { grid-template-columns: 1.2fr .8fr; margin-bottom: 24px; }
+        .card, .panel { background: #fff; border: 1px solid rgba(148,163,184,.22); border-radius: 24px; box-shadow: 0 24px 60px rgba(15,23,42,.08); }
+        .card { padding: 28px; }
+        .card h2 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+        .card p { margin: 12px 0 0; color: #475569; line-height: 1.65; }
+        .tip-list { padding: 24px; display: grid; gap: 12px; }
+        .tip { padding: 14px 16px; border-radius: 16px; background: #fffaf5; border: 1px solid rgba(249,115,22,.12); }
+        .tip strong { display: block; margin-bottom: 4px; color: #c2410c; }
+        .content { grid-template-columns: 1.08fr .92fr; }
+        .panel { padding: 24px; }
+        .panel h3 { margin: 0 0 18px; font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .form-group { display: grid; gap: 6px; }
+        .form-group label { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; font-weight: 700; }
+        .form-group input, .form-group textarea { width: 100%; box-sizing: border-box; border: 1px solid rgba(148,163,184,.22); border-radius: 14px; padding: 12px 14px; font: inherit; background: #fff; }
+        .form-group textarea { resize: vertical; min-height: 98px; }
+        .wide { grid-column: 1 / -1; }
+        .toggle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .toggle-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(148,163,184,.18); background: #fffaf5; }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+        .btn { border: none; border-radius: 14px; padding: 12px 18px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; }
+        .btn-secondary { background: #e2e8f0; color: #0f172a; }
+        .status { margin-top: 12px; color: #475569; }
+        .preview-card { border-radius: 22px; border: 1px solid rgba(249,115,22,.12); background: radial-gradient(circle at top right, rgba(249,115,22,.08), transparent 28%), #fff; padding: 22px; display: grid; gap: 16px; }
+        .preview-item { padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(148,163,184,.16); background: #fffaf5; }
+        .preview-item strong { display: block; margin-bottom: 4px; }
+        .preview-item span { color: #475569; }
+        @media (max-width: 980px) { .hero, .content, .topbar, .form-grid, .toggle-grid { grid-template-columns: 1fr; } }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-badge"><i class="ph ph-device-mobile"></i></div>
+                <div><h1>SMS API Setup</h1><p>Store SMS provider credentials now and use them later for reminders, notices, and fee alerts.</p></div>
+            </div>
+            <a class="nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+        <section class="hero">
+            <div class="card">
+                <h2>SMS Gateway Readiness</h2>
+                <p>Save the sender id, route, credentials, API URLs, and template base information in the database so future student and parent messaging can reuse a clean gateway profile.</p>
+            </div>
+            <div class="panel tip-list">
+                <div class="tip"><strong>Bulk Messaging</strong>Keep bulk mode details ready for reminders and announcements.</div>
+                <div class="tip"><strong>Unicode Support</strong>Use Unicode mode for multilingual parent communication.</div>
+                <div class="tip"><strong>Template Flow</strong>Store sender and entity details for DLT-aware providers.</div>
+            </div>
+        </section>
+        <section class="content">
+            <div class="panel">
+                <h3>Gateway Profile</h3>
+                <form id="sms-settings-form">
+                    <div class="form-grid">
+                        <div class="form-group"><label for="sms-provider-name">Provider Name</label><input id="sms-provider-name" type="text" placeholder="MSG91 / Textlocal / Fast2SMS / Custom API"></div>
+                        <div class="form-group"><label for="sms-api-base-url">API Base URL</label><input id="sms-api-base-url" type="url" placeholder="https://api.provider.com/send"></div>
+                        <div class="form-group"><label for="sms-sender-id">Sender ID</label><input id="sms-sender-id" type="text" placeholder="SCHERP"></div>
+                        <div class="form-group"><label for="sms-route-name">Route Name</label><input id="sms-route-name" type="text" placeholder="transactional / promotional"></div>
+                        <div class="form-group"><label for="sms-username">Username / Client ID</label><input id="sms-username" type="text" placeholder="Gateway username"></div>
+                        <div class="form-group"><label for="sms-entity-id">Entity ID</label><input id="sms-entity-id" type="text" placeholder="DLT entity id"></div>
+                        <div class="form-group wide"><label for="sms-api-key">API Key / Token</label><textarea id="sms-api-key" placeholder="Store gateway API key or token"></textarea></div>
+                        <div class="form-group wide"><label for="sms-template-base-url">Template API / Docs URL</label><input id="sms-template-base-url" type="url" placeholder="Optional endpoint or documentation URL for message templates"></div>
+                        <div class="form-group wide"><label>Capabilities</label><div class="toggle-grid"><label class="toggle-card"><input id="sms-supports-unicode" type="checkbox"> <span>Unicode</span></label><label class="toggle-card"><input id="sms-supports-flash" type="checkbox"> <span>Flash SMS</span></label><label class="toggle-card"><input id="sms-supports-bulk" type="checkbox"> <span>Bulk Send</span></label></div></div>
+                        <div class="form-group wide"><label for="sms-notes">Notes</label><textarea id="sms-notes" placeholder="Any provider rules, DLT notes, daily caps, or approval notes"></textarea></div>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary erp-action-save"><i class="ph ph-floppy-disk"></i> Save SMS Setup</button>
+                        <button type="button" class="btn btn-secondary" id="sms-refresh-btn"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+                    </div>
+                    <div id="sms-settings-status" class="status"></div>
+                </form>
+            </div>
+            <div class="preview-card">
+                <div class="preview-item"><strong id="sms-preview-provider">Provider not set</strong><span id="sms-preview-url">API URL will appear here</span></div>
+                <div class="preview-item"><strong>Sender Profile</strong><span id="sms-preview-sender">Sender id, route, and entity id will appear here</span></div>
+                <div class="preview-item"><strong>Capabilities</strong><span id="sms-preview-capabilities">Gateway capability summary will appear here</span></div>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="SmsApiSetup.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

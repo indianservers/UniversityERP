@@ -1,0 +1,17 @@
+<VirtualHost *:80>
+    ServerName mt-test.gowthamaeducationalinstitutions.com
+
+    DocumentRoot /var/www/ai-school-shared/frontend
+
+    ProxyPreserveHost On
+    ProxyPass /api http://127.0.0.1:8000/api
+    ProxyPassReverse /api http://127.0.0.1:8000/api
+
+    <Directory /var/www/ai-school-shared/frontend>
+        Require all granted
+        AllowOverride All
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/ai-school-multitenant-error.log
+    CustomLog ${APACHE_LOG_DIR}/ai-school-multitenant-access.log combined
+</VirtualHost>

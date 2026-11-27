@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute Event Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="CampusOperations.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .ops-scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .ops-scenario-btn {
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            background: rgba(248, 250, 252, 0.92);
+            color: #0f172a;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.18s ease;
+            font: inherit;
+        }
+
+        .ops-scenario-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(14, 165, 233, 0.32);
+            box-shadow: 0 12px 26px rgba(14, 165, 233, 0.12);
+        }
+
+        .ops-scenario-btn strong,
+        .ops-scenario-btn span {
+            display: block;
+        }
+
+        .ops-scenario-btn span {
+            margin-top: 6px;
+            color: #64748b;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 1100px) {
+            .ops-scenario-grid {
+                grid-template-columns: repeat(2, minmax(160px, 1fr));
+            }
+        }
+
+        @media (max-width: 680px) {
+            .ops-scenario-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="logo-area">
+            <i class="ph ph-pencil-simple-line" style="font-size:1.8rem;color:#7c3aed;"></i>
+            <div>
+                <h2>Institute Event Management</h2>
+                <p class="ops-subtle">Create, edit, assign, and execute real institute events with operational tasks.</p>
+            </div>
+        </div>
+        <div class="actions">
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+            <a href="SchoolEventPlanner.html" class="nav-link"><i class="ph ph-eye"></i> View Events</a>
+            <a href="index.html" class="nav-link"><i class="ph ph-house"></i> Home</a>
+        </div>
+    </header>
+
+    <main class="ops-shell">
+        <section class="ops-hero">
+            <div>
+                <p class="ops-eyebrow">Operational Setup</p>
+                <h1>Build real event workflows for institute life: national celebrations, annual day, exams, PTM, tours, and farewell</h1>
+                <p class="ops-copy">This page is for data entry and control. Create the event, define audience and venue, assign coordinator, set budget, then map tasks like stage, transport, sound, notice, exam hall, refreshments, and discipline duty.</p>
+            </div>
+            <div class="ops-hero-grid">
+                <article class="ops-metric"><span>Total Events</span><strong id="event-total">0</strong></article>
+                <article class="ops-metric"><span>Pipeline</span><strong id="event-pipeline">0</strong></article>
+                <article class="ops-metric"><span>Upcoming</span><strong id="event-upcoming">0</strong></article>
+                <article class="ops-metric"><span>Overdue Tasks</span><strong id="event-overdue">0</strong></article>
+            </div>
+        </section>
+
+        <section class="ops-card">
+            <div class="ops-card-head">
+                <div>
+                    <h3><i class="ph ph-sparkle"></i> Real-Life Event Templates</h3>
+                    <p>Use a preset to quickly start common institute scenarios, then adjust details as needed.</p>
+                </div>
+                <span class="ops-pill">Optional starter templates</span>
+            </div>
+            <div class="ops-scenario-grid">
+                <button type="button" class="ops-scenario-btn" data-template="independence">
+                    <strong>Independence Day</strong>
+                    <span>Flag hoisting, cultural program, guest seating, sound, discipline, refreshments.</span>
+                </button>
+                <button type="button" class="ops-scenario-btn" data-template="annual-day">
+                    <strong>Annual Day</strong>
+                    <span>Stage, rehearsals, invitations, costume, chief guest, prize distribution, lighting.</span>
+                </button>
+                <button type="button" class="ops-scenario-btn" data-template="ptm">
+                    <strong>PTM</strong>
+                    <span>Parent schedule, teacher seating, report cards, counselling desks, sign-in flow.</span>
+                </button>
+                <button type="button" class="ops-scenario-btn" data-template="farewell">
+                    <strong>Farewell</strong>
+                    <span>Decor, farewell speeches, photos, student seating, mementos, refreshments.</span>
+                </button>
+                <button type="button" class="ops-scenario-btn" data-template="exam-week">
+                    <strong>Exam Week</strong>
+                    <span>Hall plan, invigilation, timetable display, stationery, paper handling, supervision.</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="ops-sidebar-grid">
+            <article class="ops-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-fireworks"></i> Event Form</h3>
+                        <p>Create or edit a real institute event record.</p>
+                    </div>
+                    <span class="ops-pill" id="event-form-status">New event</span>
+                </div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="event-title">Event Title</label><input id="event-title" class="ops-input" type="text" placeholder="Independence Day Celebration"></div>
+                    <div class="ops-field">
+                        <label for="event-type">Event Type</label>
+                        <select id="event-type" class="ops-select">
+                            <option value="">Select type</option>
+                            <option value="National Day">National Day</option>
+                            <option value="Annual Day">Annual Day</option>
+                            <option value="Cultural Program">Cultural Program</option>
+                            <option value="Farewell">Farewell</option>
+                            <option value="Parent Teacher Meeting">Parent Teacher Meeting</option>
+                            <option value="Examination">Examination</option>
+                            <option value="Assembly">Assembly</option>
+                            <option value="Holiday">Holiday</option>
+                            <option value="Sports Day">Sports Day</option>
+                            <option value="Field Trip">Field Trip</option>
+                            <option value="Workshop">Workshop</option>
+                        </select>
+                    </div>
+                    <div class="ops-field">
+                        <label for="event-audience">Audience</label>
+                        <select id="event-audience" class="ops-select">
+                            <option value="">Select audience</option>
+                            <option value="Whole Institute">Whole Institute</option>
+                            <option value="Primary Section">Primary Section</option>
+                            <option value="Junior Wing">Junior Wing</option>
+                            <option value="Senior Wing">Senior Wing</option>
+                            <option value="Staff Only">Staff Only</option>
+                            <option value="Parents">Parents</option>
+                            <option value="Selected Class / Section">Selected Class / Section</option>
+                        </select>
+                    </div>
+                    <div class="ops-field">
+                        <label for="event-status">Status</label>
+                        <select id="event-status" class="ops-select">
+                            <option value="planning">Planning</option>
+                            <option value="approval">Approval</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="ops-field"><label for="event-start-date">Start Date</label><input id="event-start-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="event-end-date">End Date</label><input id="event-end-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="event-venue">Venue</label><input id="event-venue" class="ops-input" type="text" placeholder="Campus ground / Hall / Exam block"></div>
+                    <div class="ops-field"><label for="event-coordinator">Coordinator</label><input id="event-coordinator" class="ops-input" type="text" placeholder="Teacher / Admin Lead"></div>
+                    <div class="ops-field"><label for="event-budget">Budget</label><input id="event-budget" class="ops-input" type="number" placeholder="25000"></div>
+                    <div class="ops-field span-4"><label for="event-description">Description</label><textarea id="event-description" class="ops-textarea" placeholder="Program notes, academic purpose, chief guest, schedule, event flow"></textarea></div>
+                    <div class="ops-field span-4"><label for="event-checklist">Checklist Notes</label><textarea id="event-checklist" class="ops-textarea" placeholder="Stage setup, notice, student seating, transport, guest hospitality, invigilation, refreshments"></textarea></div>
+                </div>
+                <div class="ops-actions">
+                    <button class="btn btn-primary erp-action-save" id="event-save-btn"><i class="ph ph-floppy-disk"></i> Save Event</button>
+                    <button class="btn btn-secondary" id="event-reset-btn" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+                    <a class="btn btn-secondary" id="event-open-view-btn" href="SchoolEventPlanner.html"><i class="ph ph-eye"></i> Open View Page</a>
+                </div>
+            </article>
+
+            <article class="ops-sidebar-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-list-checks"></i> Event Task Desk</h3>
+                        <p>Add owner-wise execution tasks for the selected event.</p>
+                    </div>
+                    <span class="ops-pill" id="task-selected-event">No event selected</span>
+                </div>
+                <div class="ops-form-grid compact">
+                    <div class="ops-field"><label for="task-title">Task</label><input id="task-title" class="ops-input" type="text" placeholder="Prepare stage backdrop"></div>
+                    <div class="ops-field"><label for="task-owner">Owner</label><input id="task-owner" class="ops-input" type="text" placeholder="Teacher / Staff name"></div>
+                    <div class="ops-field"><label for="task-due-date">Due Date</label><input id="task-due-date" class="ops-input" type="date"></div>
+                    <div class="ops-field">
+                        <label for="task-status">Status</label>
+                        <select id="task-status" class="ops-select">
+                            <option value="pending">Pending</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="done">Done</option>
+                            <option value="blocked">Blocked</option>
+                        </select>
+                    </div>
+                    <div class="ops-field span-2"><label for="task-notes">Notes</label><textarea id="task-notes" class="ops-textarea" placeholder="Task note, vendor follow-up, coordination note"></textarea></div>
+                </div>
+                <div class="ops-actions">
+                    <button class="btn btn-primary erp-action-save" id="task-save-btn"><i class="ph ph-plus-circle"></i> Save Task</button>
+                </div>
+                <div class="ops-table-wrap">
+                    <table class="ops-table">
+                        <thead><tr><th>Task</th><th>Owner</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="tasks-body"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="ops-card">
+            <div class="ops-card-head">
+                <div>
+                    <h3><i class="ph ph-calendar-blank"></i> Existing Events</h3>
+                    <p>Choose an event to edit it, manage tasks, or remove it.</p>
+                </div>
+                <div class="ops-filter-row">
+                    <input id="event-search" class="ops-input" type="text" placeholder="Search by title / venue / coordinator">
+                    <select id="event-filter-status" class="ops-select">
+                        <option value="">All Status</option>
+                        <option value="planning">Planning</option>
+                        <option value="approval">Approval</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <input id="event-filter-month" class="ops-input" type="month">
+                    <button class="btn btn-secondary" id="event-refresh-btn"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="ops-table-wrap">
+                <table class="ops-table">
+                    <thead><tr><th>Event</th><th>Schedule</th><th>Venue</th><th>Coordinator</th><th>Tasks</th><th>Actions</th></tr></thead>
+                    <tbody id="events-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="SchoolEventPlannerManage.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

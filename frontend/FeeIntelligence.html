@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fee Intelligence · Institute ERP</title>
+  <link rel="stylesheet" href="common/common.css">
+  <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css">
+  <link rel="stylesheet" href="vendor/css/ag-grid.css">
+  <link rel="stylesheet" href="vendor/css/ag-theme-quartz.css">
+  <link rel="stylesheet" href="FeeIntelligence.css">
+  <script src="vendor/js/chart.umd.js"></script>
+</head>
+<body class="fi-app" data-default-theme="theme-light" data-skip-global-chrome="true">
+  <a class="fi-skip" href="#fi-main">Skip to financial intelligence</a>
+  <aside class="fi-rail" aria-label="School navigation">
+    <a class="fi-rail-logo" href="index.html" aria-label="School home"><i aria-hidden="true" class="ph ph-graduation-cap"></i></a>
+    <nav>
+      <a href="index.html"><i aria-hidden="true" class="ph ph-house"></i><span>Home</span></a>
+      <a href="SearchStudent.html"><i aria-hidden="true" class="ph ph-users"></i><span>Students</span></a>
+      <a href="FeeIntelligence.html" class="active" aria-current="page"><i aria-hidden="true" class="ph ph-coins"></i><span>Fees</span></a>
+      <a href="MasteringMarks.html"><i aria-hidden="true" class="ph ph-book-open"></i><span>Academics</span></a>
+      <a href="Cashbook.html"><i aria-hidden="true" class="ph ph-bank"></i><span>Finance</span></a>
+      <a href="FeeReports.html"><i aria-hidden="true" class="ph ph-files"></i><span>Reports</span></a>
+      <a href="Statistics.html"><i aria-hidden="true" class="ph ph-chart-line-up"></i><span>Analytics</span></a>
+      <a href="Administration.html"><i aria-hidden="true" class="ph ph-gear"></i><span>Settings</span></a>
+    </nav>
+  </aside>
+  <div class="fi-page">
+    <header class="fi-header">
+      <a class="cw-school-brand" href="index.html" aria-label="School dashboard"><div class="cw-school-logo" data-school-logo>IS</div><div><h2 id="cw-school-name">Institute ERP</h2><p>Learn · Grow · Excel</p></div></a>
+      <div class="fi-product"><strong>Fee Intelligence</strong><span>Educational ERP <b>·</b> <i aria-hidden="true" class="ph ph-cloud"></i> Powered by Indian Servers Private Limited</span></div>
+      <div class="fi-header-actions"><button type="button" data-action="focus-search" aria-label="Search financial records"><i aria-hidden="true" class="ph ph-magnifying-glass"></i></button><a href="MessageQueue.html" aria-label="Message queue"><i aria-hidden="true" class="ph ph-bell"></i></a><a href="index.html" aria-label="All applications"><i aria-hidden="true" class="ph ph-squares-four"></i></a><div class="fi-account"><span id="fi-avatar">IS</span><div><strong id="fi-user">School workspace</strong><small id="fi-role">Financial analytics</small></div></div></div>
+    </header>
+    <main id="fi-main" class="fi-main">
+      <section class="fi-heading"><div class="fi-heading-copy"><span class="fi-crown"><i aria-hidden="true" id="fi-title-icon" class="ph ph-crown"></i></span><div><h1 id="fi-title">Executive Command Center</h1><p id="fi-subtitle">Fee performance, collections intelligence, and revenue health.</p></div></div><div class="fi-actions"><button type="button" data-action="refresh"><i aria-hidden="true" class="ph ph-arrows-clockwise"></i> Refresh Data</button><details id="fi-export-menu"><summary><i aria-hidden="true" class="ph ph-download-simple"></i> Export <i aria-hidden="true" class="ph ph-caret-down"></i></summary><div class="fi-menu"><button data-export="csv">CSV spreadsheet</button><button data-export="xlsx">Excel workbook</button><button data-export="pdf">PDF report</button><button data-action="print">Print report</button></div></details><button data-action="schedule"><i aria-hidden="true" class="ph ph-calendar-blank"></i> Scheduled Reports</button><button class="fi-ai-button" data-action="insights"><i aria-hidden="true" class="ph ph-sparkle"></i> Analysis</button></div></section>
+      <nav class="fi-tabs" role="tablist" aria-label="Fee intelligence views">
+        <button id="fi-tab-executive" role="tab" aria-controls="fi-view" aria-selected="true" data-tab="executive"><i aria-hidden="true" class="ph ph-gauge"></i> Executive Command Center</button>
+        <button id="fi-tab-revenue" role="tab" aria-controls="fi-view" aria-selected="false" tabindex="-1" data-tab="revenue"><i aria-hidden="true" class="ph ph-chart-bar"></i> Revenue Intelligence</button>
+        <button id="fi-tab-recovery" role="tab" aria-controls="fi-view" aria-selected="false" tabindex="-1" data-tab="recovery"><i aria-hidden="true" class="ph ph-target"></i> Collections &amp; Recovery</button>
+        <button id="fi-tab-heads" role="tab" aria-controls="fi-view" aria-selected="false" tabindex="-1" data-tab="heads"><i aria-hidden="true" class="ph ph-stack"></i> Fee Head Analytics</button>
+        <button id="fi-tab-audit" role="tab" aria-controls="fi-view" aria-selected="false" tabindex="-1" data-tab="audit"><i aria-hidden="true" class="ph ph-table"></i> Transactional Audit Grid</button>
+      </nav>
+      <form id="fi-filters" class="fi-filters">
+        <div class="fi-filter-intro"><i aria-hidden="true" class="ph ph-funnel"></i><div><strong>Smart Filters</strong><small>One consistent financial scope</small></div><button type="button" id="fi-filter-toggle" aria-expanded="true" aria-controls="fi-filter-fields"><i aria-hidden="true" class="ph ph-caret-up"></i><span class="fi-sr">Toggle filters</span></button></div>
+        <div id="fi-filter-fields" class="fi-filter-fields">
+          <label>Academic session<select id="academicYear" name="year" required></select></label>
+          <label>Program / Course<select id="course" name="course" multiple size="1" aria-describedby="fi-multiselect-help"></select></label>
+          <label>Section<select id="section" name="section" multiple size="1"></select></label>
+          <label>Fee head<select id="feeType" name="head" multiple size="1"></select></label>
+          <label>Fee structure<select name="structure"><option value="Standard">Standard · per fee head</option><option value="AllInOneRow">Multi-head · per student</option></select></label>
+          <label>View by<select name="group"><option value="course">Course / Class</option><option value="section">Class &amp; Section</option><option value="seat">Seat type</option><option value="category">Student category</option></select></label>
+          <details class="fi-more-filters"><summary><i aria-hidden="true" class="ph ph-sliders-horizontal"></i> More filters</summary><div class="fi-advanced-grid">
+            <label>Receipts from<input type="date" name="from"></label><label>Receipts through<input type="date" name="to"></label>
+            <label>Payment mode<select name="mode" multiple size="1"></select></label><label>Balance status<select name="status"><option value="">All statuses</option><option>Settled</option><option>Partial</option><option>Unpaid</option><option>Advance</option></select></label>
+            <label>Student category<select name="category" multiple size="1"></select></label><label>Seat type<select name="seat" multiple size="1"></select></label>
+            <label>Student population<select name="population"><option value="active">Active students &amp; orphan records</option><option value="all">All students, including inactive</option><option value="inactive">Inactive students only</option></select></label>
+            <label>Institution / Branch<input id="fi-institution" readonly value="Current authenticated institution"></label>
+            <label class="fi-check"><input type="checkbox" name="exceptions"> Records requiring review</label>
+          </div></details>
+          <div class="fi-filter-bottom"><label class="fi-search"><i aria-hidden="true" class="ph ph-magnifying-glass"></i><input type="search" name="search" id="fi-search" placeholder="Search student, phone, receipt, reference or fee head…"></label><button type="submit" class="fi-primary"><i aria-hidden="true" class="ph ph-check"></i> Apply Filters</button><button type="button" data-action="reset">Reset</button><button type="button" data-action="save-preset" title="Save these filters on this device"><i aria-hidden="true" class="ph ph-bookmark-simple"></i> Save</button><button type="button" data-action="load-preset">Load saved</button></div>
+          <small id="fi-multiselect-help">Multi-select: use Ctrl / ⌘ or your phone’s selection list. Search above narrows student records.</small>
+        </div>
+      </form>
+      <div class="fi-scope"><span id="fi-scope-text">Loading institution ledger…</span><button data-action="policy"><i aria-hidden="true" class="ph ph-info"></i> Calculation policy</button><span id="fi-updated"></span></div>
+      <div id="fi-status" role="status" aria-live="polite"></div>
+      <div id="fi-view" role="tabpanel" aria-labelledby="fi-tab-executive" tabindex="0"><div class="fi-skeleton" aria-label="Loading fee intelligence"><span></span><span></span><span></span></div></div>
+      <footer class="fi-footer"><span>Powered by Indian Servers Private Limited</span><span>Read-only analytics · Amounts rounded per source line to paise</span><a href="FeeReports.html">Open legacy Fee Reports <i aria-hidden="true" class="ph ph-arrow-up-right"></i></a></footer>
+    </main>
+  </div>
+  <aside id="fi-inspector" class="fi-inspector" aria-labelledby="fi-inspector-title" hidden></aside>
+  <div id="fi-inspector-backdrop" class="fi-inspector-backdrop" hidden></div>
+  <dialog id="fi-dialog" aria-labelledby="fi-dialog-title"><header><h2 id="fi-dialog-title"></h2><button data-action="close-dialog" aria-label="Close dialog"><i aria-hidden="true" class="ph ph-x"></i></button></header><div id="fi-dialog-content"></div></dialog>
+  <div id="fi-toast" role="status" aria-live="polite"></div><section id="fi-print-report" aria-label="Printable report"></section>
+  <script type="module" src="FeeIntelligence.js"></script>
+</body>
+</html>

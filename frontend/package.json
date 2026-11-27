@@ -1,0 +1,44 @@
+{
+  "name": "frontend",
+  "version": "2.4.16",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node ../scripts/check-frontend-encoding.mjs && vite build",
+    "check:encoding": "node ../scripts/check-frontend-encoding.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.1"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/outfit": "^5.2.6",
+    "@phosphor-icons/web": "^2.1.2",
+    "@tensorflow/tfjs": "^4.22.0",
+    "@zxing/library": "0.23.0",
+    "ag-grid-community": "^35.2.0",
+    "axios": "^1.14.0",
+    "bootstrap": "^5.3.6",
+    "chart.js": "^4.4.9",
+    "d3": "^7.9.0",
+    "dayjs": "^1.11.13",
+    "echarts": "^6.1.0",
+    "fabric": "^7.4.0",
+    "html2canvas": "^1.4.1",
+    "html2pdf.js": "^0.14.0",
+    "interactjs": "^1.10.27",
+    "jquery": "^3.7.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "jsqr": "1.4.0",
+    "lodash": "^4.17.21",
+    "lucide-static": "^0.511.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "qrcode-generator": "^2.0.4",
+    "sortablejs": "^1.15.6",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}

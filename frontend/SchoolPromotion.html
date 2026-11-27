@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>School Student Promotion</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-defer-offline-warmup="true">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>School Student Promotion</h1><p>Review one class and section at a time before applying the new academic year placement.</p></div>
+        <a class="ca-button secondary" href="./Administration.html">Academic year settings</a>
+    </header>
+    <p id="attendance-status" role="status" hidden></p>
+    <form id="promotion-context" class="ca-panel" hidden>
+        <div class="ca-fields">
+            <label>Previous academic year<select name="source_year" required></select></label>
+            <label>New academic year<select name="target_year" required></select></label>
+            <label>Current class<select name="course" required></select></label>
+            <label>Current section<select name="section" required></select></label>
+        </div>
+        <p><button class="ca-button primary" type="submit">Review Students</button></p>
+    </form>
+    <section id="promotion-review" class="ca-panel" hidden>
+        <h2 id="promotion-cohort">Review students</h2>
+        <p>Mark students who passed for promotion. Retain failed students in the same class and record reasons and leaving dates for exits.</p>
+        <div class="ca-toolbar">
+            <label>Promote to class<select id="promotion-class"></select></label>
+            <label>Promote to section<select id="promotion-section"></select></label>
+            <button id="default-promote" class="ca-button secondary" type="button">Mark undecided students for promotion</button>
+        </div>
+        <form id="promotion-decisions">
+            <div id="promotion-roster" class="ca-table-scroll"></div>
+            <p><button class="ca-button primary" type="submit">Apply Selected Decisions</button></p>
+        </form>
+    </section>
+    <section id="promotion-audit" class="ca-panel" hidden>
+        <h2>Applied decisions</h2>
+        <div id="promotion-history" class="ca-table-scroll"></div>
+    </section>
+</main>
+<script type="module" src="./SchoolPromotion.js"></script>
+</body>
+</html>

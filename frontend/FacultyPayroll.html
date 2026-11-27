@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Payroll</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="FacultyHRM.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="dark-theme faculty-hrm-body">
+    <main class="faculty-shell">
+        <div class="faculty-topbar">
+            <div class="faculty-brand">
+                <h1>Faculty Payroll</h1>
+                <p>Dedicated payroll workspace for salary heads, increments, salary slip generation, and salary history.</p>
+            </div>
+            <div class="faculty-top-actions">
+                <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-arrow-left"></i> HRM Overview</a>
+            </div>
+        </div>
+
+        <div class="faculty-nav">
+            <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-squares-four"></i> Faculty HRM</a>
+            <a class="faculty-chip" href="FacultyHRMSetup.html"><i class="ph ph-sliders-horizontal"></i> HRM Setup</a>
+            <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-identification-card"></i> Faculty Management</a>
+            <a class="faculty-chip" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+            <a class="faculty-chip" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+            <a class="faculty-chip" href="FacultyAttendance.html"><i class="ph ph-user-list"></i> Faculty Attendance</a>
+            <a class="faculty-chip" href="FacultyLeaves.html"><i class="ph ph-file-text"></i> Faculty Leaves</a>
+            <a class="faculty-chip active" href="FacultyPayroll.html"><i class="ph ph-wallet"></i> Faculty Payroll</a>
+        </div>
+
+        <section class="faculty-card" style="margin-bottom:18px;">
+            <div class="faculty-toolbar">
+                <div class="faculty-field">
+                    <label for="fp-faculty">Faculty</label>
+                    <select id="fp-faculty" class="faculty-select"></select>
+                </div>
+                <div class="faculty-field" style="align-self:end;">
+                    <button class="faculty-button secondary erp-action-load" id="fp-load-btn"><i class="ph ph-magnifying-glass"></i> Load Snapshot</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty-grid kpis">
+            <div class="faculty-kpi"><p>Additions</p><h3 id="fp-additions-total">0</h3></div>
+            <div class="faculty-kpi"><p>Deductions</p><h3 id="fp-deductions-total">0</h3></div>
+            <div class="faculty-kpi"><p>Net Adjustment</p><h3 id="fp-net-total">0</h3></div>
+            <div class="faculty-kpi"><p>Increments</p><h3 id="fp-increments-total">0</h3></div>
+            <div class="faculty-kpi"><p>Paid Leave Days</p><h3 id="fp-paid-leave-days">0</h3></div>
+            <div class="faculty-kpi"><p>LOP Days</p><h3 id="fp-lop-days">0</h3></div>
+        </section>
+
+        <section class="faculty-card faculty-monthly-hr-card" style="margin-bottom:18px;">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Payroll Preview</h3>
+                    <p>Preview salary using HR setup, leave, attendance, late coming, LOP, increments, and manual payroll heads.</p>
+                </div>
+                <div class="faculty-inline-actions">
+                    <button class="faculty-button secondary" id="fp-preview-btn" type="button"><i class="ph ph-calculator"></i> Preview Payroll</button>
+                    <button class="faculty-button primary" id="fp-use-preview-btn" type="button"><i class="ph ph-arrow-down"></i> Use Preview for Slip</button>
+                </div>
+            </div>
+            <div class="faculty-grid four faculty-hr-preview-grid" id="fp-preview-kpis"></div>
+            <div class="faculty-grid two" style="margin-top:14px;">
+                <div class="faculty-list" id="fp-preview-breakup"></div>
+                <div class="faculty-list" id="fp-preview-issues"></div>
+            </div>
+        </section>
+
+        <section class="faculty-grid two" style="margin-bottom:18px;">
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Salary Slip Generator</h3><p>Create month-wise salary slip snapshots from current payroll heads and increments.</p></div></div>
+                <div class="faculty-form-grid three">
+                    <div class="faculty-field">
+                        <label for="fpslip-month">Salary Month</label>
+                        <input id="fpslip-month" class="faculty-input" type="month">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fpslip-basic">Basic Pay</label>
+                        <input id="fpslip-basic" class="faculty-input" type="number" min="0" step="0.01" placeholder="Enter monthly basic pay">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fpslip-remarks">Remarks</label>
+                        <input id="fpslip-remarks" class="faculty-input" type="text" placeholder="Optional payroll note">
+                    </div>
+                </div>
+                <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+                    <button class="faculty-button primary" id="fpslip-generate-btn"><i class="ph ph-receipt"></i> Generate Salary Slip</button>
+                    <button class="faculty-button secondary" id="fpslip-pdf-btn" type="button"><i class="ph ph-file-pdf"></i> Payslip PDF</button>
+                    <button class="faculty-button secondary" id="fpslip-print-btn" type="button"><i class="ph ph-printer"></i> Print</button>
+                    <button class="faculty-button secondary" id="fpslip-whatsapp-btn" type="button"><i class="ph ph-whatsapp-logo"></i> WhatsApp</button>
+                    <button class="faculty-button secondary" id="fpslip-email-btn" type="button"><i class="ph ph-envelope-simple"></i> Email</button>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Latest Slip Preview</h3><p>Most recent salary-slip totals for the selected faculty.</p></div></div>
+                <div class="faculty-list" id="fpslip-preview-list"></div>
+            </div>
+        </section>
+
+        <section class="faculty-grid two" style="margin-bottom:18px;">
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Approval & Payment</h3><p>Track Draft, Reviewed, Approved, Paid, and On Hold payroll operations.</p></div></div>
+                <div class="faculty-form-grid three">
+                    <div class="faculty-field">
+                        <label for="fp-status">Payroll Status</label>
+                        <select id="fp-status" class="faculty-select">
+                            <option>Draft</option>
+                            <option>Reviewed</option>
+                            <option>Approved</option>
+                            <option>Paid</option>
+                            <option>On Hold</option>
+                        </select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fp-payment-mode">Payment Mode</label>
+                        <select id="fp-payment-mode" class="faculty-select">
+                            <option value="">Not Paid</option>
+                            <option>Bank Transfer</option>
+                            <option>UPI</option>
+                            <option>Cheque</option>
+                            <option>Cash</option>
+                        </select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fp-paid-on">Paid On</label>
+                        <input id="fp-paid-on" class="faculty-input" type="date">
+                    </div>
+                </div>
+                <div class="faculty-form-grid two" style="margin-top:12px;">
+                    <div class="faculty-field">
+                        <label for="fp-payment-ref">UTR / Cheque / Transaction Ref</label>
+                        <input id="fp-payment-ref" class="faculty-input" type="text" placeholder="Enter transaction reference">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fp-hold-reason">Hold Reason</label>
+                        <input id="fp-hold-reason" class="faculty-input" type="text" placeholder="Required if salary is on hold">
+                    </div>
+                </div>
+                <div class="faculty-inline-actions" style="margin-top:14px;">
+                    <label class="faculty-mini-chip muted" style="cursor:pointer;"><input id="fp-lock-month" type="checkbox"> Lock payroll month</label>
+                    <button class="faculty-button primary erp-action-save" id="fp-operation-save-btn" type="button"><i class="ph ph-check-circle"></i> Save Status</button>
+                </div>
+            </div>
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Payroll Audit Trail</h3><p>Who generated, approved, paid, locked, and last updated this salary slip.</p></div></div>
+                <div class="faculty-list" id="fp-audit-list"></div>
+            </div>
+        </section>
+
+        <section class="faculty-table-card" style="margin-bottom:18px;">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Monthly Payroll Register</h3>
+                    <p>Institute-wide payroll report for review, approval, and export.</p>
+                </div>
+                <div class="faculty-inline-actions">
+                    <button class="faculty-button secondary erp-action-load" id="fp-register-load-btn" type="button"><i class="ph ph-list-checks"></i> Load Register</button>
+                    <button class="faculty-button secondary" id="fp-register-csv-btn" type="button"><i class="ph ph-file-csv"></i> CSV</button>
+                    <button class="faculty-button secondary" id="fp-register-excel-btn" type="button"><i class="ph ph-file-xls"></i> Excel</button>
+                    <button class="faculty-button secondary" id="fp-register-pdf-btn" type="button"><i class="ph ph-file-pdf"></i> PDF</button>
+                </div>
+            </div>
+            <div class="faculty-table-wrap">
+                <table class="faculty-table">
+                    <thead>
+                        <tr><th>Faculty</th><th>Preview</th><th>Approval</th><th>Gross</th><th>Additions</th><th>Increments</th><th>Deductions</th><th>Net Pay</th><th>Payment</th><th>Lock</th><th>Issues</th></tr>
+                    </thead>
+                    <tbody id="fp-register-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="faculty-table-card" style="margin-bottom:18px;">
+            <div class="faculty-section-head"><div><h3>Department Payroll Summary</h3><p>Department-wise totals for accounts review.</p></div></div>
+            <div class="faculty-table-wrap">
+                <table class="faculty-table">
+                    <thead>
+                        <tr><th>Department</th><th>Faculty</th><th>Gross</th><th>Deductions</th><th>Net Pay</th><th>Generated</th><th>Issues</th></tr>
+                    </thead>
+                    <tbody id="fp-department-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="faculty-grid two">
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Add Payroll Head</h3><p>Record allowance, bonus, or deduction items.</p></div></div>
+                <div class="faculty-form-grid two">
+                    <div class="faculty-field">
+                        <label for="fpadj-type">Type</label>
+                        <select id="fpadj-type" class="faculty-select">
+                            <option value="addition">Addition</option>
+                            <option value="deduction">Deduction</option>
+                        </select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fpadj-head">Head Name</label>
+                        <input id="fpadj-head" class="faculty-input" type="text" placeholder="HRA / Special Allowance / PF">
+                    </div>
+                </div>
+                <div class="faculty-field" style="margin-top:12px;">
+                    <label for="fpadj-amount">Amount</label>
+                    <input id="fpadj-amount" class="faculty-input" type="number" min="0" step="0.01">
+                </div>
+                <div style="margin-top:14px;"><button class="faculty-button primary erp-action-save" id="fpadj-save-btn"><i class="ph ph-plus-circle"></i> Save Adjustment</button></div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-section-head"><div><h3>Add Increment</h3><p>Record annual or special pay increments.</p></div></div>
+                <div class="faculty-form-grid two">
+                    <div class="faculty-field">
+                        <label for="fpincr-date">On Date</label>
+                        <input id="fpincr-date" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fpincr-amount">Amount</label>
+                        <input id="fpincr-amount" class="faculty-input" type="number" min="0" step="0.01">
+                    </div>
+                </div>
+                <div style="margin-top:14px;"><button class="faculty-button secondary" id="fpincr-save-btn"><i class="ph ph-trend-up"></i> Add Increment</button></div>
+            </div>
+        </section>
+
+        <section class="faculty-grid two" style="margin-top:18px;">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Payroll Heads</h3><p>Additions and deductions currently recorded for the selected faculty.</p></div></div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead>
+                            <tr><th>Additions</th><th>Amount</th><th>Deductions</th><th>Amount</th></tr>
+                        </thead>
+                        <tbody id="fp-heads-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="faculty-table-card">
+                <div class="faculty-section-head"><div><h3>Increment History</h3><p>Recorded increment history for the selected staff member.</p></div></div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead>
+                            <tr><th>Date</th><th>Amount</th></tr>
+                        </thead>
+                        <tbody id="fp-increments-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty-table-card" style="margin-top:18px;">
+            <div class="faculty-section-head"><div><h3>Salary Slip & Payroll History</h3><p>Month-wise salary-slip snapshots for the selected faculty member.</p></div></div>
+            <div class="faculty-table-wrap">
+                <table class="faculty-table">
+                    <thead>
+                        <tr><th>Month</th><th>Status</th><th>Basic Pay</th><th>Additions</th><th>Deductions</th><th>Increments</th><th>Gross</th><th>Net</th><th>Payment</th><th>Remarks</th><th>Generated</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="fpslip-history-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FacultyPayroll.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transfer Certificate Module</title>
+    <link rel="stylesheet" href="common/common.css" />
+    <link
+      rel="stylesheet"
+      href="TransferCertificate.css?v=20261105-tc-restore-1"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="mobile-ready.css" />
+      <link rel="stylesheet" href="common/button-colors.css">
+</head>
+  <body
+    class="theme-light"
+    data-default-theme="theme-light"
+    data-force-default-theme="true"
+  >
+    <section class="cw-school-strip erp-page-topbar">
+      <div class="cw-school-brand">
+        <div class="cw-school-logo" id="cw-school-logo">IS</div>
+        <div>
+          <p>Indian Servers Private Limited</p>
+          <h2 id="cw-school-name">Institute ERP</h2>
+          <span id="cw-school-meta">Special certificate desk</span>
+        </div>
+      </div>
+      <div class="cw-school-actions">
+        <a class="erp-nav-chip" href="index.html"
+          ><i class="ph ph-arrow-left"></i> Back to Dashboard</a
+        >
+      </div>
+    </section>
+
+    <section class="erp-page-purpose">
+      <div>
+        <h1>Transfer Certificate</h1>
+        <p>Create, edit, archive, and print TC records with certificate IDs.</p>
+      </div>
+      <div class="erp-page-purpose__actions">
+        <button id="tc-new-btn" class="btn btn-secondary" type="button">
+          <i class="ph ph-plus-circle"></i> New TC
+        </button>
+        <button id="tc-cancel-btn" class="btn btn-secondary" type="button">
+          <i class="ph ph-x-circle"></i> Cancel TC
+        </button>
+        <button id="tc-print-btn" class="btn btn-primary" type="button">
+          <i class="ph ph-printer"></i> Print TC
+        </button>
+        <button id="tc-whatsapp-btn" class="btn btn-secondary" type="button">
+          <i class="ph ph-whatsapp-logo"></i> Share TC on WhatsApp
+        </button>
+        <button id="tc-download-btn" class="btn btn-secondary" type="button">
+          <i class="ph ph-download-simple"></i> Download PDF
+        </button>
+      </div>
+    </section>
+
+    <main class="tc-page">
+      <nav class="tc-workflow" aria-label="Certificate steps">
+        <button type="button" data-step="select">
+          <b>1</b> Select student
+        </button>
+        <button type="button" data-step="review">
+          <b>2</b> Review details
+        </button>
+        <button type="button" data-step="output"><b>3</b> Issue & share</button>
+      </nav>
+      <section
+        id="tc-student-summary"
+        class="tc-summary"
+        aria-label="Selected student"
+      >
+        <p>Select a student or open a saved certificate to begin.</p>
+      </section>
+      <div id="tc-validation" class="tc-validation" role="alert" hidden></div>
+      <section
+        id="tc-checklist"
+        class="tc-checklist"
+        aria-label="Pre-issue checklist"
+      ></section>
+      <nav class="tc-tabs" aria-label="Transfer Certificate workspace">
+        <button class="tc-tab is-active" type="button" data-tc-tab="issue">
+          <i class="ph ph-file-plus"></i> Issue TC
+        </button>
+        <button class="tc-tab" type="button" data-tc-tab="issued">
+          <i class="ph ph-archive"></i> Issued Certificates
+        </button>
+        <button class="tc-tab" type="button" data-tc-tab="bulk">
+          <i class="ph ph-stack-plus"></i> Bulk Generate
+        </button>
+      </nav>
+
+      <section class="tc-tab-panel is-active tc-shell" id="tc-tab-issue">
+        <section class="tc-panel tc-form-panel">
+          <div class="tc-panel-head">
+            <div>
+              <h2><i class="ph ph-student"></i> Student & TC Details</h2>
+              <p>
+                Search a student, verify details, then issue or update the
+                Transfer Certificate.
+              </p>
+            </div>
+            <span id="tc-mode-chip">New Certificate</span>
+          </div>
+
+          <div class="tc-search-row">
+            <input
+              id="tc-student-search"
+              placeholder="Search Student ID, name, admission no, father name"
+            />
+            <button id="tc-search-btn" class="btn btn-secondary" type="button">
+              <i class="ph ph-magnifying-glass"></i> Search
+            </button>
+          </div>
+          <div class="tc-student-list" id="tc-student-list"></div>
+          <div id="tc-issued-alert" class="tc-issued-alert hidden"></div>
+          <div id="tc-fee-alert" class="tc-issued-alert hidden"></div>
+
+          <form id="tc-form" class="tc-form" novalidate>
+            <label
+              >Father name<input id="tc-father-name" maxlength="180"
+            /></label>
+            <label
+              >Mother name<input id="tc-mother-name" maxlength="180"
+            /></label>
+            <label
+              >Guardian name<input id="tc-guardian-name" maxlength="180"
+            /></label>
+            <input type="hidden" id="tc-certificate-id" />
+            <label>Student ID<input id="tc-stud-id" required readonly /></label>
+            <label>Student Name<input id="tc-stud-name" readonly /></label>
+            <label>Admission No<input id="tc-admn-no" readonly /></label>
+            <label
+              >Class / Section<input id="tc-class-section" readonly
+            /></label>
+            <label
+              >Academic Year<input
+                id="tc-academic-year"
+                placeholder="2025-2026"
+            /></label>
+            <label
+              >Class Joined<input id="tc-class-joined" placeholder="I Class"
+            /></label>
+            <label
+              >Class Left<input id="tc-class-left" placeholder="X Class"
+            /></label>
+            <label
+              >Date of Leaving<input id="tc-date-leaving" type="date"
+            /></label>
+            <label
+              >TC Application Date<input id="tc-application-date" type="date"
+            /></label>
+            <label>Issue Date<input id="tc-issue-date" type="date" /></label>
+            <label>Promotion<input id="tc-promotion" value="YES" /></label>
+            <label>Fees Paid<input id="tc-fees-paid" value="YES" /></label>
+            <label>Conduct<input id="tc-conduct" value="Satisfactory" /></label>
+            <label
+              >Duplicate?<select id="tc-duplicate">
+                <option value="false">No</option>
+                <option value="true">Yes</option>
+              </select></label
+            >
+            <label
+              >Original TC ID<input
+                id="tc-original-cert-id"
+                readonly
+                placeholder="Filled for duplicate TC"
+            /></label>
+            <label class="span-2"
+              >Duplicate Reason<input
+                id="tc-duplicate-reason"
+                placeholder="Lost original / damaged / parent request"
+            /></label>
+            <label class="span-2"
+              >Correction Note<input
+                id="tc-correction-note"
+                placeholder="Correction details, if this is a corrected copy"
+            /></label>
+            <label class="span-2"
+              >Subjects Studied<input
+                id="tc-subjects"
+                placeholder="Telugu, Hindi, English, Maths, Science, Social"
+            /></label>
+            <label class="span-2"
+              >Attendance<input
+                id="tc-attendance"
+                placeholder="e.g. 210 / 230 working days"
+            /></label>
+            <label class="span-2"
+              >Abilities / Character Notes<input
+                id="tc-abilities"
+                placeholder="Good character and conduct"
+            /></label>
+            <label class="span-2"
+              >Reason for Leaving<input
+                id="tc-reason"
+                placeholder="Parent request / higher studies / transfer"
+            /></label>
+            <label
+              >Collected By<input
+                id="tc-collected-by"
+                placeholder="Parent/guardian name"
+            /></label>
+            <label
+              >Collector Mobile<input
+                id="tc-collected-mobile"
+                placeholder="Mobile number"
+            /></label>
+            <label
+              >Relation<input
+                id="tc-collected-relation"
+                placeholder="Father / Mother / Guardian"
+            /></label>
+            <label
+              >Attachment Name<input
+                id="tc-attachment-name"
+                placeholder="Request letter / proof name"
+            /></label>
+            <label class="span-2"
+              >Attachment Note<textarea
+                id="tc-attachment-note"
+                rows="2"
+                placeholder="Document reference or notes"
+              ></textarea>
+            </label>
+            <label class="tc-checkbox span-2"
+              ><input id="tc-deactivate-student" type="checkbox" /> Mark student
+              inactive after original TC issue</label
+            >
+            <label class="tc-checkbox span-2"
+              ><input id="tc-allow-fee-due" type="checkbox" /> Allow TC even if
+              fee dues exist</label
+            >
+            <div class="span-2 tc-optional-section">
+              <div class="tc-optional-head">
+                <h3>Optional TC Print Fields</h3>
+                <span>Tick a field to print it on the certificate.</span>
+              </div>
+              <div id="tc-optional-fields" class="tc-optional-grid"></div>
+            </div>
+            <label class="span-2"
+              >Remarks<textarea id="tc-remarks" rows="3"></textarea>
+            </label>
+            <label
+              >Status<select id="tc-status">
+                <option value="issued">Issued</option>
+                <option value="draft">Draft</option>
+              </select></label
+            >
+            <div class="tc-save-row">
+              <button class="btn btn-primary erp-action-save" id="tc-save-btn" type="submit">
+                <i class="ph ph-floppy-disk"></i> Save / Issue TC
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="tc-panel">
+          <div class="tc-panel-head">
+            <div>
+              <h2><i class="ph ph-file-text"></i> Certificate Preview</h2>
+              <p>
+                Print-ready preview updates after saving or selecting a record.
+              </p>
+            </div>
+            <strong id="tc-preview-id">TC Draft</strong>
+          </div>
+          <div class="tc-print-mode">
+            <label
+              >Print Header
+              <select class="tc-header-choice" aria-label="Print header">
+                <option value="app">Header from App</option>
+                <option value="letterhead">Letterhead (content only)</option>
+              </select>
+            </label>
+            <span
+              >A4 single page per TC. Letterhead leaves space for your
+              preprinted header.</span
+            >
+            <label
+              >Print Copy Type
+              <select id="tc-print-copy-type">
+                <option value="auto">Auto from saved TC</option>
+                <option value="original">Print as Original</option>
+                <option value="duplicate">Print as Duplicate</option>
+              </select>
+            </label>
+            <span
+              >Print-only setting. It does not create another original TC.</span
+            >
+          </div>
+          <div class="tc-preview-actions">
+            <button
+              type="button"
+              id="tc-open-preview"
+              class="btn btn-secondary"
+            >
+              A4 Preview & Print Settings</button
+            ><span id="tc-output-summary"></span
+            ><span id="tc-readability" role="status"></span>
+          </div>
+          <div class="tc-print-log" id="tc-print-log"></div>
+          <details class="tc-history">
+            <summary>Correction & cancellation history</summary>
+            <div id="tc-history-list">
+              Open a saved certificate to view its history.
+            </div>
+          </details>
+
+          <article id="tc-print-area" class="tc-certificate">
+            <div class="tc-cert-border">
+              <p class="tc-cert-kicker" id="pv-copy-type">
+                Original / Duplicate Transfer Certificate
+              </p>
+              <h2>Transfer Certificate</h2>
+              <div class="tc-cert-meta">
+                <span
+                  >Certificate ID: <strong id="pv-cert-id">Draft</strong></span
+                >
+                <span>Issue Date: <strong id="pv-issue-date">--</strong></span>
+              </div>
+              <table class="tc-cert-table">
+                <tbody id="tc-preview-body"></tbody>
+              </table>
+              <p class="tc-cert-note" id="pv-remarks">
+                This certificate is issued as per institute records.
+              </p>
+              <div class="tc-sign-row">
+                <div><span>Prepared By</span></div>
+                <div><span>Principal / Headmaster</span></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="tc-register-head">
+            <h2><i class="ph ph-archive"></i> TC Register</h2>
+            <div>
+              <input
+                id="tc-register-search"
+                placeholder="Search TC ID, admn no, student ID, name"
+              />
+              <select id="tc-register-status">
+                <option value="">All</option>
+                <option value="issued">Issued</option>
+                <option value="draft">Draft</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <button
+                id="tc-register-load"
+                class="btn btn-secondary erp-action-load"
+                type="button"
+              >
+                Load
+              </button>
+            </div>
+          </div>
+          <div class="tc-register-list" id="tc-register-list"></div>
+        </section>
+      </section>
+
+      <section class="tc-tab-panel" id="tc-tab-issued">
+        <section class="tc-panel">
+          <div class="tc-panel-head">
+            <div>
+              <h2><i class="ph ph-archive"></i> Issued TC Certificates</h2>
+              <p>
+                Track issued date, time, student ID, class, section, duplicate
+                status, and reprint any certificate.
+              </p>
+            </div>
+            <button
+              id="tc-issued-export"
+              class="btn btn-secondary"
+              type="button"
+            >
+              <i class="ph ph-download-simple"></i> Export CSV
+            </button>
+          </div>
+          <div class="tc-issued-summary" id="tc-issued-summary">
+            <span><strong>0</strong> issued records</span>
+            <span><strong>0</strong> originals</span>
+            <span><strong>0</strong> duplicates</span>
+          </div>
+          <div class="tc-issued-filters">
+            <input
+              id="tc-issued-search"
+              placeholder="Search TC ID, admn no, student ID, name"
+            />
+            <select id="tc-issued-course">
+              <option value="">All Classes</option>
+            </select>
+            <select id="tc-issued-section">
+              <option value="">All Sections</option>
+            </select>
+            <input id="tc-issued-from" type="date" title="Issued from" />
+            <input id="tc-issued-to" type="date" title="Issued to" />
+            <button id="tc-issued-load" class="btn btn-primary erp-action-load" type="button">
+              <i class="ph ph-magnifying-glass"></i> Load
+            </button>
+          </div>
+          <div class="tc-issued-table-wrap">
+            <table class="tc-issued-table">
+              <thead>
+                <tr>
+                  <th>TC ID</th>
+                  <th>Issued Date</th>
+                  <th>Time</th>
+                  <th>Student ID</th>
+                  <th>Student</th>
+                  <th>Class</th>
+                  <th>Section</th>
+                  <th>Type</th>
+                  <th>Printed</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="tc-issued-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="tc-tab-panel" id="tc-tab-bulk">
+        <section class="tc-panel">
+          <div class="tc-panel-head">
+            <div>
+              <h2><i class="ph ph-stack-plus"></i> Bulk Issue TC</h2>
+              <p>
+                Generate Transfer Certificates for a whole class or a selected
+                section with each student's own data.
+              </p>
+            </div>
+            <span id="tc-bulk-count">Select class</span>
+          </div>
+          <form id="tc-bulk-form" class="tc-bulk-form">
+            <label
+              >Class<select id="tc-bulk-course" required>
+                <option value="">Select Class</option>
+              </select></label
+            >
+            <label
+              >Section<select id="tc-bulk-section">
+                <option value="">Whole Class</option>
+              </select></label
+            >
+            <label
+              >Academic Year<input
+                id="tc-bulk-academic-year"
+                placeholder="2025-2026"
+            /></label>
+            <label
+              >Class Joined<input
+                id="tc-bulk-class-joined"
+                placeholder="I Class"
+            /></label>
+            <label
+              >Class Left<input
+                id="tc-bulk-class-left"
+                placeholder="Auto from student class"
+            /></label>
+            <label
+              >Issue Date<input id="tc-bulk-issue-date" type="date"
+            /></label>
+            <label
+              >Application Date<input id="tc-bulk-application-date" type="date"
+            /></label>
+            <label
+              >Date of Leaving<input id="tc-bulk-leaving-date" type="date"
+            /></label>
+            <label>Promotion<input id="tc-bulk-promotion" value="YES" /></label>
+            <label>Fees Paid<input id="tc-bulk-fees-paid" value="YES" /></label>
+            <label
+              >Conduct<input id="tc-bulk-conduct" value="Satisfactory"
+            /></label>
+            <label
+              >Subjects<input
+                id="tc-bulk-subjects"
+                placeholder="Common subject list"
+            /></label>
+            <label class="span-2"
+              >Reason for Leaving<input
+                id="tc-bulk-reason"
+                placeholder="Parent request / course completed"
+            /></label>
+            <label class="span-2"
+              >Note Text<textarea
+                id="tc-bulk-note"
+                rows="2"
+                placeholder="Optional note printed on each TC"
+              ></textarea>
+            </label>
+            <label class="span-2"
+              >Duplicate reason<input
+                id="tc-bulk-duplicate-reason"
+                maxlength="255"
+                placeholder="Required when generating duplicates"
+            /></label>
+            <label class="tc-checkbox span-2"
+              ><input id="tc-bulk-duplicates" type="checkbox" /> Generate
+              duplicate TC for students who already have original TC</label
+            >
+            <label class="tc-checkbox span-2"
+              ><input id="tc-bulk-deactivate" type="checkbox" /> Mark students
+              inactive after original TC issue</label
+            >
+            <label class="tc-checkbox span-2"
+              ><input id="tc-bulk-allow-fee-due" type="checkbox" /> Allow
+              students with fee dues</label
+            >
+            <div class="tc-save-row">
+              <button
+                id="tc-bulk-preview"
+                class="btn btn-secondary"
+                type="button"
+              >
+                <i class="ph ph-users"></i> Preview Students
+              </button>
+              <button
+                id="tc-bulk-popup"
+                class="btn btn-secondary"
+                type="button"
+              >
+                <i class="ph ph-list-magnifying-glass"></i> View Popup
+              </button>
+              <button class="btn btn-primary" type="submit">
+                <i class="ph ph-stack-plus"></i> Generate TC
+              </button>
+              <button
+                id="tc-bulk-print"
+                class="btn btn-secondary"
+                type="button"
+                disabled
+              >
+                <i class="ph ph-printer"></i> Print Generated
+              </button>
+              <button
+                id="tc-bulk-print-duplicates"
+                class="btn btn-secondary"
+                type="button"
+              >
+                <i class="ph ph-copy"></i> Print Existing Duplicates
+              </button>
+              <button
+                id="tc-bulk-download"
+                class="btn btn-secondary"
+                type="button"
+                disabled
+              >
+                <i class="ph ph-download-simple"></i> Download Batch
+              </button>
+            </div>
+          </form>
+          <div id="tc-bulk-review" aria-live="polite"></div>
+          <div id="tc-bulk-result" class="tc-bulk-result"></div>
+          <div class="tc-print-mode">
+            <label
+              >Print Header
+              <select class="tc-header-choice" aria-label="Print header">
+                <option value="app">Header from App</option>
+                <option value="letterhead">Letterhead (content only)</option>
+              </select>
+            </label>
+            <span
+              >A4 single page per TC. Letterhead leaves space for your
+              preprinted header.</span
+            >
+          </div>
+          <div id="tc-bulk-print-area" class="tc-bulk-print-area"></div>
+        </section>
+      </section>
+
+      <section class="tc-panel tc-settings-panel">
+        <div class="tc-panel-head">
+          <div>
+            <h2><i class="ph ph-sliders-horizontal"></i> TC Settings</h2>
+            <p>Configure certificate number format and issue safeguards.</p>
+          </div>
+        </div>
+        <form id="tc-settings-form" class="tc-bulk-form">
+          <label class="span-2"
+            >Certificate ID Format<input
+              id="tc-id-format"
+              placeholder="TC-{year}-{seq:05d}"
+          /></label>
+          <label class="tc-checkbox"
+            ><input id="tc-setting-block-dues" type="checkbox" /> Block TC if
+            fee dues exist</label
+          >
+          <label class="tc-checkbox"
+            ><input id="tc-setting-auto-inactive" type="checkbox" /> Auto mark
+            student inactive</label
+          >
+          <div
+            id="tc-default-controls"
+            class="span-2 tc-default-controls"
+          ></div>
+          <div class="tc-save-row">
+            <button class="btn btn-primary erp-action-save" type="submit">
+              <i class="ph ph-floppy-disk"></i> Save Settings
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="tc-modal hidden" id="tc-student-popup" aria-hidden="true">
+      <div
+        class="tc-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tc-popup-title"
+      >
+        <div class="tc-modal-head">
+          <div>
+            <h2 id="tc-popup-title">Selected Students</h2>
+            <p id="tc-popup-subtitle">Class / section student data</p>
+          </div>
+          <button
+            id="tc-popup-close"
+            class="tc-modal-close"
+            type="button"
+            aria-label="Close student popup"
+          >
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+        <div class="tc-modal-body">
+          <table class="tc-issued-table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Admn No</th>
+                <th>Class</th>
+                <th>Section</th>
+                <th>Father</th>
+                <th>TC Status</th>
+              </tr>
+            </thead>
+            <tbody id="tc-popup-students"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc-sticky-actions">
+      <span id="tc-save-state" role="status">No unsaved changes</span
+      ><button type="submit" form="tc-form" class="btn btn-primary erp-action-save">
+        Save / Issue TC</button><button type="button" id="tc-sticky-preview" class="btn btn-secondary">
+        Preview & Print</button
+      ><button type="button" id="tc-sticky-share" class="btn btn-secondary">
+        Share PDF
+      </button>
+    </div>
+    <dialog
+      id="tc-output-dialog"
+      class="tc-output-dialog"
+      aria-labelledby="tc-output-title"
+    >
+      <div class="tc-dialog-head">
+        <h2 id="tc-output-title">A4 Preview & Print</h2>
+        <button
+          type="button"
+          data-close-dialog
+          aria-label="Close print settings"
+        >
+          Close
+        </button>
+      </div>
+      <div class="tc-output-layout">
+        <section class="tc-output-settings">
+          <div id="tc-print-controls"></div>
+          <label id="tc-preview-student-wrap" hidden
+            >Preview student<select
+              id="tc-preview-student"
+              aria-label="Preview student"
+            ></select
+          ></label>
+          <label
+            >Letterhead top space (mm)<input
+              id="tc-letterhead-space"
+              type="number"
+              min="0"
+              max="70"
+              step="1"
+              value="35"
+          /></label>
+          <fieldset class="tc-logo-controls">
+            <legend>Logo at top</legend>
+            <label class="tc-logo-toggle"
+              ><input id="tc-show-logo" type="checkbox" checked /> Show school
+              logo</label
+            >
+            <small id="tc-logo-status"
+              >Uses the logo saved in main school settings. No separate upload
+              is needed. Printed only with App Header.</small
+            >
+          </fieldset>
+          <p id="tc-print-fit" role="status"></p>
+          <p>One A4 page per certificate. Check small text before printing.</p>
+          <button type="button" id="tc-confirm-print" class="btn btn-primary">
+            Print TC
+          </button>
+          <button
+            type="button"
+            id="tc-dialog-download"
+            class="btn btn-secondary"
+          >
+            Download PDF
+          </button>
+        </section>
+        <div class="tc-a4-viewport">
+          <div class="tc-output-root" id="tc-a4-preview"></div>
+        </div>
+      </div>
+    </dialog>
+    <dialog
+      id="tc-share-dialog"
+      class="tc-share-dialog"
+      aria-labelledby="tc-share-title"
+    >
+      <div class="tc-dialog-head">
+        <h2 id="tc-share-title">Share TC PDF on WhatsApp</h2>
+        <button type="button" data-close-dialog>Close</button>
+      </div>
+      <p id="tc-share-file"></p>
+      <p id="tc-share-layout"></p>
+      <label
+        >Recipient<select id="tc-share-recipient">
+          <option value="choose">Choose in WhatsApp</option>
+          <option value="collector">Collector mobile</option>
+          <option value="custom">Enter another number</option>
+        </select></label
+      >
+      <label
+        >WhatsApp number, including country code<input
+          id="tc-share-phone"
+          type="tel"
+          placeholder="e.g. 919876543210"
+      /></label>
+      <label>Message<textarea id="tc-share-message" rows="3"></textarea></label>
+      <p id="tc-share-help">Preparing a single-page PDF…</p>
+      <div class="tc-share-actions">
+        <button
+          type="button"
+          id="tc-share-send"
+          class="btn btn-primary"
+          disabled
+        >
+          Share PDF</button
+        ><button
+          type="button"
+          id="tc-share-download"
+          class="btn btn-secondary"
+          disabled
+        >
+          Download attachment</button
+        ><button type="button" id="tc-share-preview" class="btn btn-secondary">
+          Preview PDF layout
+        </button>
+      </div>
+    </dialog>
+    <script
+      type="module"
+      src="common/common.js?v=20260529-tc-contrast-fix"
+    ></script>
+    <script
+      type="module"
+      src="TransferCertificate.js"
+    ></script>
+    <script type="module" src="common/table-tools.js"></script>
+  </body>
+</html>

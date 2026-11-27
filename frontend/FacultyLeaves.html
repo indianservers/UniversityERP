@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Leaves</title>
+    <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="common/attendance-local-fonts.css">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="FacultyHRM.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+<style>body:has(#fl-applications-body) table th.erp-resizable-heading{position:sticky!important;top:0;z-index:3}body:has(#fl-applications-body) button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}@media(max-width:600px){body:has(#fl-applications-body) .faculty-button{min-height:42px}}</style><link rel="stylesheet" href="faculty-leaves-usability.css">    <link rel="stylesheet" href="common/button-colors.css">
+<link rel="stylesheet" href="faculty-leaves-workspace.css">
+</head>
+<body class="dark-theme faculty-hrm-body">
+    <main class="faculty-shell">
+        <div class="faculty-topbar">
+            <div class="faculty-brand">
+                <h1>Faculty Leaves</h1>
+                <p>Complete leave management for faculty — applications, approvals, balances, and holidays.</p>
+            </div>
+            <div class="faculty-top-actions">
+                <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-arrow-left"></i> HRM Overview</a>
+            </div>
+        </div>
+
+        <div class="faculty-nav">
+            <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-squares-four"></i> Faculty HRM</a>
+            <a class="faculty-chip" href="FacultyHRMSetup.html"><i class="ph ph-sliders-horizontal"></i> HRM Setup</a>
+            <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-identification-card"></i> Faculty Management</a>
+            <a class="faculty-chip" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+            <a class="faculty-chip" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+            <a class="faculty-chip" href="FacultyAttendance.html"><i class="ph ph-user-list"></i> Faculty Attendance</a>
+            <a class="faculty-chip active" href="FacultyLeaves.html"><i class="ph ph-file-text"></i> Faculty Leaves</a>
+            <a class="faculty-chip" href="FacultyPayroll.html"><i class="ph ph-wallet"></i> Faculty Payroll</a>
+        </div>
+
+        <section class="faculty-card" style="margin-bottom:18px;">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Leave Configuration</h3>
+                    <p>Configure leave metadata, default yearly quotas, active leave types, and special faculty-specific leave in one place.</p>
+                </div>
+                <button class="faculty-button secondary" type="button" id="fl-config-refresh-btn"><i class="ph ph-arrows-clockwise"></i> Refresh Config</button>
+            </div>
+            <div class="faculty-form-grid two">
+                <div class="faculty-card soft-panel">
+                    <div class="faculty-section-head">
+                        <div>
+                            <h3>Leave Type Metadata</h3>
+                            <p>Create or update normal leave categories.</p>
+                        </div>
+                    </div>
+                    <div class="faculty-form-grid two">
+                        <div class="faculty-field">
+                            <label for="lc-type-name">Leave Type</label>
+                            <input id="lc-type-name" class="faculty-input" type="text" list="leave-type-options" placeholder="Special Leave">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="lc-default-days">Default Days</label>
+                            <input id="lc-default-days" class="faculty-input" type="number" min="0" step="0.5" value="0">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="lc-description">Description</label>
+                            <input id="lc-description" class="faculty-input" type="text" placeholder="What this leave is used for">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="lc-active">Status</label>
+                            <select id="lc-active" class="faculty-select"><option value="true">Active</option><option value="false">Inactive</option></select>
+                        </div>
+                    </div>
+                    <div class="faculty-inline-actions" style="margin-top:12px;">
+                        <label class="faculty-mini-check"><input id="lc-paid" type="checkbox" checked> Paid</label>
+                        <label class="faculty-mini-check"><input id="lc-carry" type="checkbox"> Carry Forward</label>
+                        <label class="faculty-mini-check"><input id="lc-approval" type="checkbox" checked> Approval Required</label>
+                    </div>
+                    <div style="margin-top:14px;">
+                        <button class="faculty-button primary erp-action-save" type="button" id="lc-save-type-btn"><i class="ph ph-floppy-disk"></i> Save Leave Type</button>
+                    </div>
+                </div>
+
+                <div class="faculty-card soft-panel">
+                    <div class="faculty-section-head">
+                        <div>
+                            <h3>Special Faculty Leave</h3>
+                            <p>Add extra quota for one faculty member for an academic year.</p>
+                        </div>
+                    </div>
+                    <div class="faculty-form-grid two">
+                        <div class="faculty-field">
+                            <label for="lsa-faculty">Faculty</label>
+                            <select id="lsa-faculty" class="faculty-select"></select>
+                        </div>
+                        <div class="faculty-field">
+                            <label for="lsa-type">Leave Type</label>
+                            <select id="lsa-type" class="faculty-select"></select>
+                        </div>
+                        <div class="faculty-field">
+                            <label for="lsa-year">Academic Year</label>
+                            <input id="lsa-year" class="faculty-input" type="text" placeholder="2026-27">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="lsa-days">Allotted Days</label>
+                            <input id="lsa-days" class="faculty-input" type="number" min="0" step="0.5" value="1">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="lsa-from">Valid From</label>
+                            <input id="lsa-from" class="faculty-input" type="date">
+                        </div>
+                        <div class="faculty-field">
+                            <label for="lsa-to">Valid To</label>
+                            <input id="lsa-to" class="faculty-input" type="date">
+                        </div>
+                    </div>
+                    <div class="faculty-field" style="margin-top:12px;">
+                        <label for="lsa-reason">Reason</label>
+                        <textarea id="lsa-reason" class="faculty-textarea" placeholder="Example: maternity, management approved special duty, exam duty compensation"></textarea>
+                    </div>
+                    <div style="margin-top:14px;">
+                        <button class="faculty-button primary erp-action-save" type="button" id="lsa-save-btn"><i class="ph ph-user-plus"></i> Save Special Leave</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faculty-form-grid two" style="margin-top:18px;">
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead><tr><th>Leave Type</th><th>Default</th><th>Rules</th><th>Status</th><th></th></tr></thead>
+                        <tbody id="lc-types-body"></tbody>
+                    </table>
+                </div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead><tr><th>Faculty</th><th>Leave</th><th>Days</th><th>Validity</th><th>Reason</th></tr></thead>
+                        <tbody id="lsa-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <datalist id="leave-type-options"></datalist>
+
+        <section class="faculty-grid two">
+            <div class="faculty-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Create Leave Application</h3>
+                        <p>Submit casual, sick, earned, half-day, on-duty, WFH, or LOP requests with approval workflow.</p>
+                    </div>
+                </div>
+                <div class="faculty-form-grid two">
+                    <div class="faculty-field">
+                        <label for="fl-faculty">Faculty</label>
+                        <select id="fl-faculty" class="faculty-select"></select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fl-type">Leave Type</label>
+                        <select id="fl-type" class="faculty-select"></select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fl-from">From Date</label>
+                        <input id="fl-from" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fl-to">To Date</label>
+                        <input id="fl-to" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fl-session">Session Mode</label>
+                        <select id="fl-session" class="faculty-select">
+                            <option value="Full Day">Full Day</option>
+                            <option value="Half Day">Half Day</option>
+                        </select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fl-status-filter">Application Status Filter</label>
+                        <select id="fl-status-filter" class="faculty-select"></select>
+                    </div>
+                </div>
+                <div class="faculty-field" style="margin-top:12px;">
+                    <label for="fl-reason">Reason</label>
+                    <textarea id="fl-reason" class="faculty-textarea" placeholder="Describe the reason, relief arrangement, or any note for approver."></textarea>
+                </div>
+                <div style="margin-top:14px;">
+                    <button class="faculty-button primary" id="fl-submit-btn"><i class="ph ph-paper-plane-tilt"></i> Submit Leave Application</button>
+                </div>
+            </div>
+
+            <div class="faculty-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Create Holiday</h3>
+                        <p>Add institution or faculty-specific holidays for easy planning.</p>
+                    </div>
+                </div>
+                <div class="faculty-form-grid two">
+                    <div class="faculty-field">
+                        <label for="fh-date">Holiday Date</label>
+                        <input id="fh-date" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fh-title">Title</label>
+                        <input id="fh-title" class="faculty-input" type="text" placeholder="Ugadi / Staff Workshop / College Holiday">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fh-type">Holiday Type</label>
+                        <input id="fh-type" class="faculty-input" type="text" value="Holiday">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fh-applies">Applies To</label>
+                        <input id="fh-applies" class="faculty-input" type="text" value="All Faculty">
+                    </div>
+                </div>
+                <div class="faculty-field" style="margin-top:12px;">
+                    <label for="fh-remarks">Remarks</label>
+                    <textarea id="fh-remarks" class="faculty-textarea" placeholder="Optional note about working calendar, events, or attendance exemptions."></textarea>
+                </div>
+                <div style="margin-top:14px;">
+                    <button class="faculty-button secondary erp-action-save" id="fh-save-btn"><i class="ph ph-calendar-plus"></i> Save Holiday</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty-grid two" style="margin-top:18px;">
+            <div class="faculty-table-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Leave Applications</h3>
+                        <p>Track pending, approved, rejected, and cancelled requests with inline approval actions.</p>
+                    </div>
+                </div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead>
+                            <tr>
+                                <th>Faculty</th>
+                                <th>Type</th>
+                                <th>Dates</th>
+                                <th>Days</th>
+                                <th>Status</th>
+                                <th>Reason</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fl-applications-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="faculty-table-card">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Leave Balance Ledger</h3>
+                        <p>Allotted, used, and remaining casual, sick, and earned leave balances.</p>
+                    </div>
+                </div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead>
+                            <tr>
+                                <th>Faculty</th>
+                                <th colspan="3">Configured Leave Balances</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fl-balances-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty-table-card" style="margin-top:18px;">
+            <div class="faculty-section-head">
+                <div>
+                    <h3>Holiday Calendar Table</h3>
+                    <p>Configured HR holidays and special closure days for faculty operations.</p>
+                </div>
+            </div>
+            <div class="faculty-table-wrap">
+                <table class="faculty-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Applies To</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fh-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FacultyLeaves.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

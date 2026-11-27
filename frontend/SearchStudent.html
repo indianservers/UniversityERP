@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute ERP | Advanced student search</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="common/themes.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="SearchStudent.css">
+    <link rel="stylesheet" href="SearchStudent.workspace.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- AG Grid -->
+    <script src="./vendor/js/ag-grid-community.min.js"></script>
+</head>
+
+<body class="theme-light" data-default-theme="theme-light" data-force-default-theme="true">
+    <header class="workspace-topbar">
+        <a class="workspace-brand" href="index.html"><i class="ph ph-book-open-text"></i><span><span data-school-name>Institute ERP</span><small>by Indian Servers</small></span></a>
+        <nav aria-label="Breadcrumb"><a href="index.html" aria-label="Dashboard"><i class="ph ph-house"></i></a><span>›</span> Students <span>/</span><strong>Advanced search</strong></nav>
+        <span id="search-academic-year-note" class="academic-year"><i class="ph ph-calendar-blank"></i> Academic year: —</span>
+        <span class="workspace-admin"><span>AS</span> Admin</span>
+    </header>
+    <section class="workspace-heading"><div><h1>Advanced student search</h1><p>Find the right students with precise filters.</p></div>
+        <div class="saved-searches"><label for="saved-searches">Saved searches</label><select id="saved-searches"><option value="">Select a saved search...</option></select><button id="save-search" class="outline-button"><i class="ph ph-bookmark-simple"></i> Save search</button></div>
+    </section>
+    <div class="workspace-search"><div class="quick-search-slot"></div><button id="top-search" class="primary-button"><i class="ph ph-magnifying-glass"></i> Search</button></div>
+    <div class="app-container">
+        <!-- Filter Panel -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header"><h3>Filters <span id="filter-count" class="count-badge">0</span></h3></div>
+            <label class="find-filter"><i class="ph ph-magnifying-glass"></i><input id="find-filter" placeholder="Find a filter..." aria-label="Find a filter"></label>
+            <div class="filter-sections-container">
+                <div class="filter-section">
+                    <h4 class="section-title">Quick Search</h4>
+                    <div class="filter-group">
+                        <label>Search</label>
+                        <input type="text" id="flt-quick-search" placeholder="Student ID, admission no, PEN, Aadhar, or name...">
+                    </div>
+                </div>
+
+                <!-- Identification -->
+                <div class="filter-section">
+                    <h4 class="section-title">Identity</h4>
+                    <div class="filter-group">
+                        <label>Admission No</label>
+                        <input type="text" id="flt-admno" placeholder="Enter Admission No...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Student ID</label>
+                        <input type="text" id="flt-studid" placeholder="Enter Student ID...">
+                    </div>
+                    <div class="filter-group">
+                        <label>PEN</label>
+                        <input type="text" id="flt-pen" placeholder="Enter PEN...">
+                    </div>
+                    <div class="filter-group">
+                        <label>APAAR Number</label>
+                        <input type="text" id="flt-apaar" placeholder="Enter APAAR Number...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Student Aadhar</label>
+                        <input type="text" id="flt-student-aadhar" placeholder="Enter Student Aadhar...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Father Aadhar</label>
+                        <input type="text" id="flt-father-aadhar" placeholder="Enter Father Aadhar...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Mother Aadhar</label>
+                        <input type="text" id="flt-mother-aadhar" placeholder="Enter Mother Aadhar...">
+                    </div>
+                </div>
+
+                <!-- Course Info -->
+                <div class="filter-section">
+                    <h4 class="section-title">Course & Section</h4>
+                    <div class="filter-group">
+                        <label>Course</label>
+                        <select id="flt-course">
+                            <option value="">All Courses</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Section</label>
+                        <select id="flt-section">
+                            <option value="">All Sections</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Names -->
+                <div class="filter-section">
+                    <h4 class="section-title">Personal Details</h4>
+                    <div class="filter-group">
+                        <label>Student Name</label>
+                        <input type="text" id="flt-name" placeholder="Name contains...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Surname</label>
+                        <input type="text" id="flt-surname" placeholder="Surname contains...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Father Name</label>
+                        <input type="text" id="flt-father-name" placeholder="Father name contains...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Mother Name</label>
+                        <input type="text" id="flt-mother-name" placeholder="Mother name contains...">
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-group half">
+                            <label>Gender</label>
+                            <select id="flt-sex">
+                                <option value="">All</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classification -->
+                <div class="filter-section">
+                    <h4 class="section-title">Classification</h4>
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select id="flt-category">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Sub Category</label>
+                        <select id="flt-subcategory">
+                            <option value="">All SubCategories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Contact & Other -->
+                <div class="filter-section">
+                    <h4 class="section-title">Other Info</h4>
+                    <div class="filter-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="flt-phone" placeholder="Any phone number...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Blood Group</label>
+                        <select id="flt-bloodgroup">
+                            <option value="">All Groups</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Village/City</label>
+                        <input type="text" id="flt-village" placeholder="Location...">
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h4 class="section-title">Seat & Hostel</h4>
+                    <div class="filter-group">
+                        <label>Seat Type</label>
+                        <select id="flt-seattype">
+                            <option value="">All Seat Types</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Hostler</label>
+                        <select id="flt-hostler">
+                            <option value="">All Students</option>
+                            <option value="true">Hostler</option>
+                            <option value="false">Day Scholar</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-footer"><button id="btn-search" disabled class="primary-button"><i class="ph ph-funnel"></i> Apply filters</button><button id="btn-reset"><i class="ph ph-arrows-clockwise"></i> Reset all</button></div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace flex-grow flex-col"><div id="active-filters" aria-live="polite"></div>
+            <div class="results-header glass-panel">
+                <div class="r-info">
+                    <h3><i class="ph ph-users-four"></i> Search Results</h3>
+                    <p id="lbl-total-count" class="text-neutral">Showing 0 matching students</p>
+                </div>
+                <div class="r-actions">
+                    <div class="view-switch"><button data-view="grid" class="is-active"><i class="ph ph-list-bullets"></i> Table</button><button data-view="card"><i class="ph ph-squares-four"></i> Cards</button></div>
+                    <select id="show-style" hidden><option value="grid">Table</option><option value="card">Cards</option><option value="summary">Summary</option></select>
+                    <div class="card-size-control" hidden><input id="card-size-slider" type="range" min="0" max="2" value="1"><span id="card-size-label">Medium</span></div>
+                    <details class="control-menu"><summary><i class="ph ph-gear"></i> Columns</summary><div id="column-options"></div></details>
+                    <button id="density-toggle" title="Toggle row density" aria-label="Toggle row density"><i class="ph ph-list"></i><i class="ph ph-caret-down"></i></button>
+                    <details class="control-menu export-menu"><summary><i class="ph ph-download-simple"></i> Export <i class="ph ph-caret-down"></i></summary><div>
+                    <button id="btn-export-cards-pdf" class="export-btn export-btn--pdf" type="button">
+                        <i class="ph ph-file-pdf"></i> Export Cards PDF
+                    </button>
+                    <button id="btn-export-excel" class="export-btn export-btn--excel" type="button">
+                        <i class="ph ph-file-xls"></i> Export Excel
+                    </button>
+                    <button id="btn-export-csv" class="export-btn export-btn--csv" type="button">
+                        <i class="ph ph-file-csv"></i> Export CSV
+                    </button>
+                    <button id="btn-print-results" class="export-btn export-btn--print" type="button">
+                        <i class="ph ph-printer"></i> Print
+                    </button>
+                    </div></details>
+                </div>
+            </div>
+            <div id="selection-bar" class="selection-bar" hidden><strong id="selection-count">0 selected</strong><button id="export-selected"><i class="ph ph-download-simple"></i> Export selected</button><button id="clear-selection" class="text-button">Clear selection</button></div>
+
+            <!-- Results Grid -->
+            <div class="glass-panel mt-4 flex-grow flex-col relative">
+                <div id="searchGrid" class="search-grid ag-theme-alpine flex-grow"></div>
+                <div id="mobileGridView" class="mobile-grid-view hidden" aria-live="polite"></div>
+                <div id="studentCardView" class="student-card-view hidden" aria-live="polite"></div>
+                <div id="studentSummaryView" class="student-summary-view hidden" aria-live="polite"></div>
+                
+                <!-- Inner Loader -->
+                <div id="grid-loader" class="inner-loader hidden">
+                    <div class="loading-dots"><span></span><span></span><span></span><span></span></div>
+                    <span class="mt-2">Fetching students...</span>
+                </div>
+            </div>
+            <footer class="workspace-status"><span><i class="ph ph-info"></i> Filters combine to narrow results.</span><span id="search-status" role="status">Ready to search</span></footer>
+        </main>
+    </div>
+
+    <!-- Global Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loader-text">Initializing Search...</div>
+    </div>
+
+    <button id="btn-search-floating" disabled class="mobile-floating-search" type="button" aria-label="Search students">
+        <i class="ph ph-magnifying-glass"></i>
+        <span>Search Students</span>
+    </button>
+
+    <script type="module" src="SearchStudent.js"></script>
+    <script type="module" src="common/common.js?v=20260529-light-default-pages"></script>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>University Organization</title>
+  <link rel="stylesheet" href="./common/common.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header"><div><p class="eyebrow">University Administration</p><h1>Organization hierarchy</h1><p class="muted">Manage the tenant's institution, colleges, campuses, departments, programmes and batches.</p></div></header>
+    <section class="card">
+      <form id="org-form" class="form-grid">
+        <label>Node type<select id="node-type" required></select></label>
+        <label>Parent<select id="parent-id"><option value="">No parent</option></select></label>
+        <label>Name<input id="node-name" maxlength="180" required></label>
+        <label>Code<input id="node-code" maxlength="60"></label>
+        <label class="wide">Metadata JSON<textarea id="metadata-json" rows="2">{}</textarea></label>
+        <button class="primary" type="submit">Create node</button><span id="form-status" class="muted"></span>
+      </form>
+    </section>
+    <section class="card"><div class="toolbar"><label>Filter type<select id="filter-type"></select></label><button id="refresh" type="button">Refresh</button></div><div id="org-table" class="table-wrap"></div></section>
+    <section class="card"><h2>College-wise access</h2><form id="access-form" class="form-grid"><label>Username<input id="access-username" required maxlength="120"></label><label>Organization node<select id="access-node" required></select></label><label>Scope role<input id="access-role" value="member" maxlength="40"></label><button class="primary" type="submit">Grant access</button></form><div id="access-status" class="muted"></div><div id="access-table" class="table-wrap"></div></section>
+  </main>
+  <script type="module" src="./UniversityOrganization.js"></script>
+</body>
+</html>

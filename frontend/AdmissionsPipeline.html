@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions Pipeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="CampusOperations.css?v=20260529-admissions-closing">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <style>
+        @media (min-width: 981px) {
+            .admission-modal-panel {
+                max-width: 1040px;
+            }
+
+            #lead-form-modal .ops-card,
+            #followup-form-modal .ops-card {
+                padding: 16px 18px;
+            }
+
+            #lead-form-modal .ops-form-grid {
+                grid-template-columns: 1.15fr 1.15fr 0.82fr 0.82fr 0.95fr 0.95fr;
+                gap: 10px 12px;
+                align-items: end;
+            }
+
+            #lead-form-modal .admission-form-section,
+            #lead-form-modal .ops-field.span-4 {
+                grid-column: 1 / -1;
+            }
+
+            #lead-form-modal #lead-student-name,
+            #lead-form-modal #lead-parent-name,
+            #lead-form-modal #lead-email,
+            #lead-form-modal #lead-next-action {
+                min-width: 0;
+            }
+
+            #lead-form-modal .ops-field:has(#lead-student-name),
+            #lead-form-modal .ops-field:has(#lead-parent-name),
+            #lead-form-modal .ops-field:has(#lead-email),
+            #lead-form-modal .ops-field:has(#lead-next-action) {
+                grid-column: span 2;
+            }
+
+            #lead-form-modal .ops-field:has(#lead-followup-date) {
+                grid-column: span 1;
+            }
+
+            #lead-form-modal .ops-select,
+            #lead-form-modal .ops-input,
+            #lead-form-modal .ops-textarea,
+            #followup-form-modal .ops-select,
+            #followup-form-modal .ops-input,
+            #followup-form-modal .ops-textarea,
+            #admission-tab-closing .ops-select,
+            #admission-tab-closing .ops-input {
+                min-height: 38px;
+                padding: 9px 10px;
+                border-radius: 10px;
+                font-size: 0.92rem;
+            }
+
+            #lead-form-modal .ops-field label,
+            #followup-form-modal .ops-field label,
+            #admission-tab-closing .ops-field label {
+                font-size: 0.76rem;
+            }
+
+            #lead-form-modal .ops-textarea {
+                min-height: 74px;
+            }
+
+            #followup-form-modal .ops-form-grid.compact {
+                grid-template-columns: 130px 140px 160px 1fr 155px 150px;
+                gap: 10px 12px;
+            }
+
+            #followup-form-modal .ops-field.span-2 {
+                grid-column: 1 / -1;
+            }
+
+            #admission-tab-board > .ops-card-head:nth-of-type(2) {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            #admission-tab-board .ops-filter-row {
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+                gap: 8px;
+                padding: 10px;
+                border: 1px solid rgba(226, 232, 240, 0.9);
+                border-radius: 12px;
+                background: rgba(248, 250, 252, 0.76);
+            }
+
+            #admission-tab-board .ops-filter-row .ops-input,
+            #admission-tab-board .ops-filter-row .ops-select {
+                flex: 0 0 auto;
+                width: auto;
+                min-height: 36px;
+                padding: 8px 10px;
+                border-radius: 9px;
+                font-size: 0.88rem;
+            }
+
+            #lead-search {
+                width: 240px !important;
+            }
+
+            #lead-filter-stage,
+            #lead-filter-bucket,
+            #lead-filter-assigned {
+                width: 150px !important;
+            }
+
+            #lead-filter-status,
+            #lead-filter-archive,
+            #lead-filter-priority,
+            #lead-filter-source,
+            #lead-filter-source-category,
+            #lead-filter-type {
+                width: 126px !important;
+            }
+
+            #lead-filter-class {
+                width: 86px !important;
+            }
+
+            #lead-refresh-btn {
+                min-height: 36px;
+                padding: 8px 12px;
+                border-radius: 9px;
+            }
+
+            #admission-tab-closing .ops-form-grid.compact {
+                grid-template-columns: 1.35fr 0.9fr 0.9fr 0.9fr;
+                gap: 10px 12px;
+            }
+
+            #admission-tab-closing .ops-field.span-2 {
+                grid-column: span 2;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Pre-admission flow workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <main class="ops-shell">
+        <section class="ops-hero">
+            <div>
+                <p class="ops-eyebrow">Pre-Admission Flow</p>
+                <h1>Track every enquiry before it becomes a student</h1>
+                <p class="ops-copy">Capture parent calls, walk-ins, sources, counselling notes, next actions, and follow-up schedules in one operational pipeline.</p>
+            </div>
+            <div class="ops-hero-grid">
+                <article class="ops-metric"><span>Total Leads</span><strong id="lead-total">0</strong></article>
+                <article class="ops-metric"><span>Open</span><strong id="lead-open">0</strong></article>
+                <article class="ops-metric"><span>Won</span><strong id="lead-won">0</strong></article>
+                <article class="ops-metric"><span>Lost</span><strong id="lead-lost">0</strong></article>
+                <article class="ops-metric"><span>Due Today</span><strong id="lead-today">0</strong></article>
+                <article class="ops-metric"><span>Overdue</span><strong id="lead-overdue">0</strong></article>
+            </div>
+        </section>
+
+        <nav class="admission-tabs" aria-label="Admissions pipeline sections">
+            <button class="admission-tab active" type="button" data-tab-target="board">
+                <i class="ph ph-list-checks"></i>
+                <span>Lead Board</span>
+            </button>
+            <button class="admission-tab" type="button" data-tab-target="followup">
+                <i class="ph ph-phone-call"></i>
+                <span>Follow-up Desk</span>
+            </button>
+            <button class="admission-tab" type="button" data-tab-target="closing">
+                <i class="ph ph-handshake"></i>
+                <span>Closing</span>
+            </button>
+            <button class="admission-tab" type="button" data-tab-target="analytics">
+                <i class="ph ph-chart-pie-slice"></i>
+                <span>Analytics</span>
+            </button>
+        </nav>
+
+        <div class="admission-modal hidden" id="lead-form-modal" aria-hidden="true">
+            <div class="admission-modal-panel">
+            <article class="ops-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-user-plus"></i> Lead Form</h3>
+                        <p>Add or update an enquiry lead.</p>
+                    </div>
+                    <div class="ops-actions">
+                        <span class="ops-pill" id="lead-form-status">New lead</span>
+                        <button class="btn btn-secondary" id="lead-form-close-btn" type="button"><i class="ph ph-x"></i> Close</button>
+                    </div>
+                </div>
+                <div class="admission-warning hidden" id="duplicate-warning"></div>
+                <div class="ops-form-grid">
+                    <div class="admission-form-section span-4">Student and Parent</div>
+                    <div class="ops-field"><label for="lead-student-name">Student Name</label><input id="lead-student-name" class="ops-input" type="text" placeholder="Student name"></div>
+                    <div class="ops-field"><label for="lead-parent-name">Parent Name</label><input id="lead-parent-name" class="ops-input" type="text" placeholder="Parent / guardian"></div>
+                    <div class="ops-field"><label for="lead-phone">Primary Phone</label><input id="lead-phone" class="ops-input" type="text" placeholder="Primary phone"></div>
+                    <div class="ops-field"><label for="lead-alt-phone">Alternate Phone</label><input id="lead-alt-phone" class="ops-input" type="text" placeholder="Alternate phone"></div>
+                    <div class="ops-field"><label for="lead-email">Email</label><input id="lead-email" class="ops-input" type="email" placeholder="Parent email"></div>
+                    <div class="admission-form-section span-4">Admission Interest</div>
+                    <div class="ops-field"><label for="lead-class">Class Interest</label><select id="lead-class" class="ops-select"><option value="">Loading classes...</option></select></div>
+                    <div class="ops-field"><label for="lead-year">Academic Year</label><select id="lead-year" class="ops-select"><option value="">Loading academic years...</option></select></div>
+                    <div class="ops-field"><label for="lead-source-category">Source Category</label><select id="lead-source-category" class="ops-select"><option value="">Select category</option><option>Direct</option><option>Digital</option><option>Partner</option><option>Internal</option><option>Referral</option><option>Event</option></select></div>
+                    <div class="ops-field"><label for="lead-source">Lead Source</label><select id="lead-source" class="ops-select"><option value="">Select source</option><option>Walk-in</option><option>Phone Call</option><option>WhatsApp</option><option>Website</option><option>Google Ads</option><option>Facebook</option><option>Instagram</option><option>Education Consultancy</option><option>Admission Agent</option><option>Faculty Referral</option><option>Staff Referral</option><option>Existing Parent</option><option>Alumni Referral</option><option>School Event</option><option>Education Fair</option></select></div>
+                    <div class="ops-field"><label for="lead-source-partner">Partner / Faculty</label><input id="lead-source-partner" class="ops-input" type="text" placeholder="Consultancy, faculty, agent, parent"></div>
+                    <div class="ops-field"><label for="lead-campaign">Campaign</label><input id="lead-campaign" class="ops-input" type="text" placeholder="Open house / summer campaign"></div>
+                    <div class="ops-field"><label for="lead-type">Lead Type</label><select id="lead-type" class="ops-select"><option value="">Select type</option><option>New Admission</option><option>Transfer Admission</option><option>Hostel Admission</option><option>Transport Enquiry</option><option>Scholarship Enquiry</option><option>Lateral Entry</option></select></div>
+                    <div class="ops-field"><label for="lead-quality">Lead Quality</label><select id="lead-quality" class="ops-select"><option value="">Auto / Manual quality</option><option>High Intent</option><option>Qualified</option><option>Nurture</option><option>Low Fit</option></select></div>
+                    <div class="ops-field"><label for="lead-fee-plan">Fee Plan Interest</label><select id="lead-fee-plan" class="ops-select"><option value="">Select fee signal</option><option>Regular Fee</option><option>Installments Needed</option><option>Scholarship Needed</option><option>Corporate / Sponsor</option><option>Fee Concern</option></select></div>
+                    <div class="ops-field"><label for="lead-area">Area / Location</label><input id="lead-area" class="ops-input" type="text" placeholder="Locality, mandal, city"></div>
+                    <div class="ops-field"><label for="lead-contact-time">Preferred Contact</label><input id="lead-contact-time" class="ops-input" type="text" placeholder="Morning / evening / after 6 PM"></div>
+                    <div class="ops-field"><label for="lead-transport">Transport</label><select id="lead-transport" class="ops-select"><option value="">Unknown</option><option>Required</option><option>Not Required</option><option>Maybe</option></select></div>
+                    <div class="ops-field"><label for="lead-hostel">Hostel</label><select id="lead-hostel" class="ops-select"><option value="">Unknown</option><option>Required</option><option>Not Required</option><option>Maybe</option></select></div>
+                    <div class="admission-form-section span-4">Pipeline and Owner</div>
+                    <div class="ops-field"><label for="lead-stage">Stage</label><select id="lead-stage" class="ops-select"><option value="new">New</option><option value="contacted">Contacted</option><option value="visit_scheduled">Visit Scheduled</option><option value="visit_done">Visit Done</option><option value="application_started">Application Started</option><option value="closing">Closing</option></select></div>
+                    <div class="ops-field"><label for="lead-priority">Priority</label><select id="lead-priority" class="ops-select"><option value="warm">Warm</option><option value="hot">Hot</option><option value="cold">Cold</option></select></div>
+                    <div class="ops-field"><label for="lead-status">Status</label><select id="lead-status" class="ops-select" disabled title="Use Closing, Archive or Restore to change status"><option value="open">Open</option><option value="won">Won</option><option value="lost">Lost</option><option value="closed">Closed</option><option value="archived">Archived</option></select></div>
+                    <div class="ops-field"><label for="lead-assigned">Assigned To</label><select id="lead-assigned" class="ops-select"><option value="">Select counsellor</option></select></div>
+                    <div class="ops-field span-2"><label for="lead-followup-date">Next Follow-up Date</label><input id="lead-followup-date" class="ops-input" type="date"></div>
+                    <div class="ops-field span-2"><label for="lead-next-action">Next Action</label><input id="lead-next-action" class="ops-input" type="text" placeholder="Schedule campus tour / send brochure"></div>
+                    <div class="admission-form-section span-4">Address and Notes</div>
+                    <div class="ops-field span-4"><label for="lead-address">Address</label><input id="lead-address" class="ops-input" type="text" placeholder="Address"></div>
+                    <div class="ops-field span-4"><label for="lead-notes">Notes</label><textarea id="lead-notes" class="ops-textarea" placeholder="Lead notes, parent concerns, sibling details, institute preference"></textarea></div>
+                </div>
+                <div class="ops-actions">
+                    <button class="btn btn-primary erp-action-save" id="lead-save-btn"><i class="ph ph-floppy-disk"></i> Save Lead</button>
+                    <button class="btn btn-secondary" id="lead-reset-btn" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+                </div>
+            </article>
+            </div>
+        </div>
+
+        <section class="admission-tab-panel" id="admission-tab-followup" data-tab-panel="followup">
+            <article class="ops-sidebar-card admission-full-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-phone-call"></i> Follow-up Desk</h3>
+                        <p>Log calls and move the lead forward.</p>
+                    </div>
+                    <div class="ops-actions">
+                        <span class="ops-pill" id="followup-selected">No lead selected</span>
+                        <button class="btn btn-primary" id="followup-new-btn" type="button"><i class="ph ph-plus-circle"></i> Add Follow-up</button>
+                    </div>
+                </div>
+                <div class="admission-followup-panels">
+                    <section class="admission-mini-panel">
+                        <h4>Due Today</h4>
+                        <div id="followup-today-list" class="admission-mini-list"></div>
+                    </section>
+                    <section class="admission-mini-panel">
+                        <h4>Overdue</h4>
+                        <div id="followup-overdue-list" class="admission-mini-list"></div>
+                    </section>
+                    <section class="admission-mini-panel">
+                        <h4>Calendar</h4>
+                        <div id="followup-calendar-list" class="admission-mini-list"></div>
+                    </section>
+                </div>
+                <div class="ops-table-wrap">
+                    <table class="ops-table">
+                        <thead><tr><th>Date</th><th>Mode</th><th>Outcome</th><th>Next Stage</th><th>Actions</th></tr></thead>
+                        <tbody id="followups-body"></tbody>
+                    </table>
+                </div>
+                <div class="admission-timeline" id="lead-contact-timeline"></div>
+            </article>
+        </section>
+
+        <div class="admission-modal hidden" id="followup-form-modal" aria-hidden="true">
+            <div class="admission-modal-panel small">
+                <article class="ops-card">
+                    <div class="ops-card-head">
+                        <div>
+                            <h3><i class="ph ph-phone-call"></i> Follow-up Form</h3>
+                            <p>Add or update a conversation entry.</p>
+                        </div>
+                        <div class="ops-actions">
+                            <span class="ops-pill" id="followup-form-status">New follow-up</span>
+                            <button class="btn btn-secondary" id="followup-form-close-btn" type="button"><i class="ph ph-x"></i> Close</button>
+                        </div>
+                    </div>
+                    <div class="ops-form-grid compact">
+                        <div class="ops-field"><label for="followup-date">Follow-up Date</label><input id="followup-date" class="ops-input" type="date"></div>
+                        <div class="ops-field"><label for="followup-mode">Mode</label><select id="followup-mode" class="ops-select"><option value="Call">Call</option><option value="WhatsApp">WhatsApp</option><option value="SMS">SMS</option><option value="Visit">Visit</option><option value="Email">Email</option><option value="Meeting">Meeting</option></select></div>
+                        <div class="ops-field"><label for="followup-outcome">Outcome</label><select id="followup-outcome" class="ops-select"><option value="">Select outcome</option><option>Interested</option><option>No Response</option><option>Visit Fixed</option><option>Not Interested</option><option>Call Back</option></select></div>
+                        <div class="ops-field"><label for="followup-template">Template</label><select id="followup-template" class="ops-select"><option value="">Use template</option><option value="Shared admission details and requested parent to visit campus.">Admission details shared</option><option value="Parent did not answer. Schedule another call.">No response call back</option><option value="Campus visit fixed. Confirm documents and timing.">Visit fixed confirmation</option><option value="Sent fee structure, brochure, and class details.">Brochure shared</option><option value="Parent is comparing schools. Follow up with scholarship or transport details.">Decision support</option></select></div>
+                        <div class="ops-field"><label for="followup-next-stage">Next Stage</label><select id="followup-next-stage" class="ops-select"><option value="">No stage change</option><option value="new">New</option><option value="contacted">Contacted</option><option value="visit_scheduled">Visit Scheduled</option><option value="visit_done">Visit Done</option><option value="application_started">Application Started</option><option value="closing">Closing</option></select></div>
+                        <div class="ops-field"><label for="followup-next-date">Next Follow-up</label><input id="followup-next-date" class="ops-input" type="date"></div>
+                        <div class="ops-field span-2"><label for="followup-remarks">Remarks</label><textarea id="followup-remarks" class="ops-textarea" placeholder="Summary of the conversation"></textarea></div>
+                    </div>
+                    <div class="ops-actions">
+                        <button class="btn btn-primary erp-action-save" id="followup-save-btn"><i class="ph ph-floppy-disk"></i> Save Follow-up</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <section class="ops-card admission-tab-panel active" id="admission-tab-board" data-tab-panel="board">
+            <div class="ops-card-head">
+                <div>
+                    <h3><i class="ph ph-list-checks"></i> Lead Board</h3>
+                    <p>Filter enquiries, identify overdue follow-ups, and open a lead for action.</p>
+                </div>
+                <button class="btn btn-primary" id="lead-new-btn" type="button"><i class="ph ph-user-plus"></i> New Lead</button>
+            </div>
+            <div class="admission-quick-row">
+                <article class="admission-mini-panel"><span>Hot Leads</span><strong id="lead-hot-count">0</strong></article>
+                <article class="admission-mini-panel"><span>Conversion</span><strong id="lead-conversion-rate">0%</strong></article>
+                <article class="admission-mini-panel"><span>Avg Score</span><strong id="lead-average-score">0</strong></article>
+                <article class="admission-mini-panel"><span>Active Counsellors</span><strong id="lead-counsellor-count">0</strong></article>
+                <article class="admission-mini-panel"><span>Partner Leads</span><strong id="lead-partner-count">0</strong></article>
+                <article class="admission-mini-panel"><span>Faculty Leads</span><strong id="lead-faculty-count">0</strong></article>
+            </div>
+            <div class="ops-card-head">
+                <div></div>
+                <div class="ops-filter-row">
+                    <input id="lead-search" class="ops-input" type="text" placeholder="Search name / phone / class">
+                    <select id="lead-filter-stage" class="ops-select"><option value="">All Stages</option><option value="new">New</option><option value="contacted">Contacted</option><option value="visit_scheduled">Visit Scheduled</option><option value="visit_done">Visit Done</option><option value="application_started">Application Started</option><option value="closing">Closing</option></select>
+                    <select id="lead-filter-status" class="ops-select"><option value="">All Status</option><option value="open">Open</option><option value="won">Won</option><option value="lost">Lost</option><option value="closed">Closed</option><option value="archived">Archived</option></select>
+                    <select id="lead-filter-archive" class="ops-select"><option value="active">Active</option><option value="archived">Archived</option><option value="all">All Leads</option></select>
+                    <select id="lead-filter-bucket" class="ops-select"><option value="">Any Follow-up</option><option value="today">Due Today</option><option value="overdue">Overdue</option><option value="upcoming">Upcoming</option></select>
+                    <input id="lead-filter-class" class="ops-input" type="text" placeholder="Class">
+                    <select id="lead-filter-source-category" class="ops-select"><option value="">All Source Types</option><option>Direct</option><option>Digital</option><option>Partner</option><option>Internal</option><option>Referral</option><option>Event</option></select>
+                    <input id="lead-filter-source" class="ops-input" type="text" placeholder="Source / partner">
+                    <select id="lead-filter-type" class="ops-select"><option value="">All Lead Types</option><option>New Admission</option><option>Transfer Admission</option><option>Hostel Admission</option><option>Transport Enquiry</option><option>Scholarship Enquiry</option><option>Lateral Entry</option></select>
+                    <select id="lead-filter-priority" class="ops-select"><option value="">All Priority</option><option value="hot">Hot</option><option value="warm">Warm</option><option value="cold">Cold</option></select>
+                    <select id="lead-filter-assigned" class="ops-select"><option value="">All Counsellors</option></select>
+                    <button class="btn btn-secondary" id="lead-refresh-btn"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="admission-kanban" id="lead-kanban"></div>
+            <div class="ops-table-wrap">
+                <table class="ops-table">
+                    <thead><tr><th>Lead</th><th>Contact</th><th>Interest</th><th>Stage</th><th>Score</th><th>Follow-up</th><th>Actions</th></tr></thead>
+                    <tbody id="leads-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="ops-card admission-tab-panel" id="admission-tab-analytics" data-tab-panel="analytics">
+            <div class="ops-card-head">
+                <div>
+                    <h3><i class="ph ph-chart-pie-slice"></i> Pipeline Analytics</h3>
+                    <p>Source quality, stage spread, counsellor workload, and conversion signals.</p>
+                </div>
+            </div>
+            <div class="admission-analytics-grid">
+                <section class="admission-mini-panel">
+                    <h4>Stage Breakdown</h4>
+                    <div id="stage-breakdown" class="admission-bar-list"></div>
+                </section>
+                <section class="admission-mini-panel">
+                    <h4>Lead Source Analytics</h4>
+                    <div id="source-analytics" class="admission-bar-list"></div>
+                </section>
+                <section class="admission-mini-panel">
+                    <h4>Source Category</h4>
+                    <div id="source-category-analytics" class="admission-bar-list"></div>
+                </section>
+                <section class="admission-mini-panel">
+                    <h4>Partner / Faculty Performance</h4>
+                    <div id="partner-analytics" class="admission-bar-list"></div>
+                </section>
+                <section class="admission-mini-panel">
+                    <h4>Counsellor Workload</h4>
+                    <div id="counsellor-workload" class="admission-bar-list"></div>
+                </section>
+                <section class="admission-mini-panel">
+                    <h4>Admission Probability</h4>
+                    <div id="probability-summary" class="admission-probability-grid"></div>
+                </section>
+            </div>
+        </section>
+
+        <section class="ops-card admission-tab-panel" id="admission-tab-closing" data-tab-panel="closing">
+            <div class="ops-card-head">
+                <div>
+                    <h3><i class="ph ph-handshake"></i> Closing Desk</h3>
+                    <p>Close qualified leads as won or lost with admission details and documents.</p>
+                </div>
+            </div>
+            <div class="admission-closing-grid">
+                <section class="admission-mini-panel">
+                    <h4>Selected Lead</h4>
+                    <div class="ops-form-grid compact">
+                        <div class="ops-field span-2"><label for="closing-lead-select">Lead</label><select id="closing-lead-select" class="ops-select"><option value="">Select lead</option></select></div>
+                        <div class="ops-field"><label for="closing-admission-no">Admission Number</label><input id="closing-admission-no" class="ops-input" type="text" placeholder="Admission no"></div>
+                        <div class="ops-field"><label for="closing-class">Admission Class</label><select id="closing-class" class="ops-select"><option value="">Select class</option></select></div>
+                        <div class="ops-field"><label for="closing-joining-date">Joining Date</label><input id="closing-joining-date" class="ops-input" type="date"></div>
+                        <div class="ops-field"><label for="closing-fee-status">Application Fee</label><select id="closing-fee-status" class="ops-select"><option value="">Select status</option><option>Pending</option><option>Paid</option><option>Waived</option><option>Refunded</option></select></div>
+                        <div class="ops-field span-2"><label for="closing-lost-reason">Lost Reason</label><select id="closing-lost-reason" class="ops-select"><option value="">Select lost reason</option><option>Fees Too High</option><option>Distance / Transport</option><option>Chose Another School</option><option>No Response</option><option>Not Eligible</option><option>Parent Not Interested</option></select></div>
+                    </div>
+                    <div class="admission-checklist">
+                        <label><input type="checkbox" value="Birth Certificate"> Birth Certificate</label>
+                        <label><input type="checkbox" value="Transfer Certificate"> Transfer Certificate</label>
+                        <label><input type="checkbox" value="Aadhaar / ID Proof"> Aadhaar / ID Proof</label>
+                        <label><input type="checkbox" value="Photos"> Photos</label>
+                        <label><input type="checkbox" value="Previous Marks Memo"> Previous Marks Memo</label>
+                    </div>
+                    <div class="ops-actions">
+                        <button class="btn btn-primary" id="closing-won-btn" type="button"><i class="ph ph-check-circle"></i> Close as Won</button>
+                        <button class="btn btn-secondary" id="closing-lost-btn" type="button"><i class="ph ph-x-circle"></i> Close as Lost</button>
+                        <button class="btn btn-secondary" id="closing-convert-btn" type="button"><i class="ph ph-student"></i> Convert Lead to Student</button>
+                    </div>
+                </section>
+                <section class="admission-mini-panel">
+                    <h4>Closing Report</h4>
+                    <div id="closing-report" class="admission-bar-list"></div>
+                    <h4>Lost Reasons</h4>
+                    <div id="closing-lost-reasons" class="admission-bar-list"></div>
+                    <h4>Source-wise Closing</h4>
+                    <div id="closing-source-report" class="admission-bar-list"></div>
+                </section>
+            </div>
+        </section>
+
+        <aside class="admission-drawer hidden" id="lead-detail-drawer" aria-hidden="true">
+            <div class="admission-drawer-panel">
+                <div class="ops-card-head">
+                    <div>
+                        <h3 id="detail-lead-title">Lead Details</h3>
+                        <p id="detail-lead-subtitle"></p>
+                    </div>
+                    <button class="btn btn-secondary" id="detail-close-btn" type="button"><i class="ph ph-x"></i> Close</button>
+                </div>
+                <div id="lead-detail-body" class="admission-detail-body"></div>
+                <div class="admission-timeline" id="lead-detail-timeline"></div>
+            </div>
+        </aside>
+
+        <aside class="admission-drawer hidden" id="followup-detail-drawer" aria-hidden="true">
+            <div class="admission-drawer-panel">
+                <div class="ops-card-head">
+                    <div>
+                        <h3 id="detail-followup-title">Follow-up Details</h3>
+                        <p id="detail-followup-subtitle"></p>
+                    </div>
+                    <button class="btn btn-secondary" id="followup-detail-close-btn" type="button"><i class="ph ph-x"></i> Close</button>
+                </div>
+                <div id="followup-detail-body" class="admission-detail-body"></div>
+            </div>
+        </aside>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="AdmissionsPipeline.js?v=20260529-admissions-closing"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

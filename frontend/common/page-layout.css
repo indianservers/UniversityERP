@@ -1,0 +1,608 @@
+/* One shared top navigation row. Side panels with working forms stay available. */
+html body.app-full-width[class] {
+  --nav-width: 0px !important;
+  --rail-width: 0px !important;
+  --sidebar-width: 0px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html
+  body.app-full-width[class]
+  :is(
+    [data-app-side-menu="true"],
+    .app-replaced-header,
+    .app-legacy-brand,
+    .app-duplicate-dashboard-link,
+    .erp-compact-index,
+    #ma-menu,
+    #menuToggle
+  ) {
+  display: none !important;
+}
+html body.app-full-width[class] .app-global-header {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 40;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 24px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 66px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 10px 24px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e3deeb !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #17122e !important;
+  box-shadow: 0 1px 3px #21103806 !important;
+  grid-column: 1/-1 !important;
+  grid-row: auto !important;
+  flex-shrink: 0;
+  overflow: visible !important;
+}
+html body.app-full-width[class] .app-dashboard-logo {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: #15102e !important;
+  text-decoration: none !important;
+  background: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-family: Inter, Arial, sans-serif !important;
+  line-height: 1.1 !important;
+}
+html body.app-full-width[class] .app-logo-mark {
+  width: 38px;
+  height: 36px;
+  color: #4820b6;
+  display: block;
+}
+html body.app-full-width[class] .app-logo-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html body.app-full-width[class] .app-logo-copy {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.7px !important;
+  white-space: normal;
+  max-width: min(52vw, 620px);
+  overflow-wrap: anywhere;
+}
+html body.app-full-width[class] .app-logo-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+html body.app-full-width[class] .app-logo-copy small {
+  display: block;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  margin-top: 4px;
+  color: #302543 !important;
+  line-height: 14px !important;
+}
+html body.app-full-width[class] .app-header-context {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  gap: 12px;
+}
+html body.app-full-width[class] .app-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-left: auto;
+  min-width: 0;
+  flex-shrink: 0;
+}
+html body.app-full-width[class] .app-dashboard-back {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-width: none !important;
+  padding: 7px 13px !important;
+  margin: 0 !important;
+  border: 1px solid #d9d0e7 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #382174 !important;
+  box-shadow: 0 1px 2px #25103a08 !important;
+  text-decoration: none !important;
+  font:
+    600 13px/20px Inter,
+    Arial,
+    sans-serif !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+html body.app-full-width[class] .app-dashboard-back svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+html body.app-full-width[class] .app-dashboard-back:hover {
+  background: #f4effc !important;
+  border-color: #b9a6db !important;
+}
+html
+  body.app-full-width[class]
+  :is(.app-dashboard-logo, .app-dashboard-back):focus-visible {
+  outline: 3px solid #a894d7 !important;
+  outline-offset: 4px;
+}
+html
+  body.app-full-width[class]
+  :is(
+    .ma-main,
+    .ai3d-main,
+    .fi-main,
+    .sp-main,
+    .admin-content,
+    .dashboard-content
+  ) {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+html body.app-full-width[class] .erp-company-footer {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: auto !important;
+}
+html body.app-full-width[class] :is(.admin-container, .fee-workspace > .page) {
+  display: block !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html
+  body.app-full-width[class]
+  :is(.fee-topbar, .fee-breadcrumb, .fee-hero, .fee-work-panel) {
+  grid-area: auto !important;
+  grid-column: 1/-1 !important;
+  grid-row: auto !important;
+}
+html body.app-full-width[class] .admin-navigation {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex-basis: auto !important;
+  margin: 0 0 16px !important;
+}
+html body.app-full-width[class] .app-workflow-tabs {
+  position: static !important;
+  inset: auto !important;
+  float: none !important;
+  transform: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 8px;
+  padding: 12px !important;
+  margin: 0 0 16px !important;
+  border: 1px solid #e0d9e9 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #201637 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html
+  body.app-full-width[class]
+  .app-workflow-tabs
+  :is(
+    .settings-brand,
+    .fee-brand,
+    .fee-main-nav,
+    .fee-extra-nav,
+    .fee-sidebar-note,
+    .sidebar-group > h3
+  ) {
+  display: none !important;
+}
+html body.app-full-width[class] .app-workflow-tabs .sidebar-group {
+  display: contents !important;
+}
+html body.app-full-width[class] .app-workflow-tabs .tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+html body.app-full-width[class] .app-workflow-tabs :is(.tab-btn, .tab-link) {
+  width: auto !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid #ded5ea !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #312044 !important;
+  font-size: 13px !important;
+  flex: 0 1 auto !important;
+  white-space: normal;
+}
+html
+  body.app-full-width[class]
+  .app-workflow-tabs
+  :is(.tab-btn.active, .tab-link.active) {
+  background: #eee7fc !important;
+  border-color: #c4b1e6 !important;
+  color: #3f1a9a !important;
+}
+html body.app-full-width[class] .ma-workspace {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+html body.app-full-width[class] .ma-settings {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  order: -1;
+  display: block !important;
+  border-radius: 12px !important;
+}
+html body.app-full-width[class] .ma-settings-scroll {
+  max-height: none !important;
+  overflow: visible !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+html
+  body.app-full-width[class]
+  :is(#ma-filter-close, #ma-filter-toggle, .ma-backdrop) {
+  display: none !important;
+}
+html body.app-full-width[class] .bs-shell {
+  grid-template-columns: minmax(0, 1fr) !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+html body.app-full-width[class] .bs-sidebar {
+  position: static !important;
+  width: 100% !important;
+  max-height: none !important;
+}
+html body.app-full-width[class] .bs-class-list {
+  max-height: 270px;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+html
+  body.app-full-width[class]
+  .bs-topbar
+  :is(.bs-brand-mark, #bs-school-name) {
+  display: none !important;
+}
+html body.app-full-width[data-inventory-workspace="true"] #app {
+  display: block !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  min-width: 0 !important;
+}
+html body.app-full-width[data-inventory-workspace="true"] #app > .main {
+  margin-left: 0 !important;
+  width: auto !important;
+  padding-top: 20px !important;
+  grid-column: 1/-1 !important;
+}
+html body.app-full-width[data-inventory-workspace="true"] #app > .topbar {
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  padding-left: 20px !important;
+}
+html body.app-full-width.student-workspace .sw-command {
+  margin: 0 !important;
+  width: 330px !important;
+}
+html body.app-full-width.student-workspace .sw-crumb {
+  font-size: 13px !important;
+}
+html
+  body.app-full-width.student-workspace
+  :is(.theme-fab-wrap, .erp-compact-index) {
+  display: none !important;
+}
+html body.app-full-width[class] .theme-fab-wrap {
+  right: 20px !important;
+  bottom: 20px !important;
+  top: auto !important;
+}
+html body.app-full-width[class] .app-global-header .sw-admin {
+  width: 35px !important;
+  height: 35px !important;
+}
+@media (max-width: 1100px) {
+  html body.app-full-width[class] .app-global-header {
+    gap: 16px !important;
+    padding-inline: 18px !important;
+  }
+  html body.app-full-width[class] .app-header-actions {
+    gap: 10px;
+  }
+  html body.app-full-width.student-workspace .sw-command {
+    width: 240px !important;
+  }
+  html
+    body.app-full-width[class]
+    .app-header-context:has(+ .app-header-actions .sw-command) {
+    max-width: 190px;
+  }
+}
+@media (max-width: 760px) {
+  html body.app-full-width[class] .app-global-header {
+    gap: 10px !important;
+    min-height: 62px !important;
+    padding: 10px 14px !important;
+    flex-wrap: wrap !important;
+  }
+  html body.app-full-width[class] .app-logo-copy {
+    font-size: 20px !important;
+  }
+  html body.app-full-width[class] .app-logo-mark {
+    width: 31px;
+    height: 31px;
+  }
+  html body.app-full-width[class] .app-logo-copy small {
+    font-size: 10px !important;
+    margin-top: 2px;
+  }
+  html body.app-full-width[class] .app-header-context {
+    flex: 1;
+    min-width: 0;
+    order: 3;
+    flex-basis: 100%;
+  }
+  html body.app-full-width[class] .app-header-context:empty {
+    display: none;
+  }
+  html body.app-full-width[class] .app-header-actions {
+    gap: 7px;
+  }
+  html body.app-full-width[class] .app-dashboard-back {
+    font-size: 11px !important;
+    padding: 6px 9px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+  html body.app-full-width.student-workspace .sw-command {
+    width: 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    font-size: 0 !important;
+    min-height: 28px !important;
+    height: 28px !important;
+  }
+  html body.app-full-width.student-workspace .sw-command span,
+  html body.app-full-width.student-workspace .sw-admin {
+    display: none !important;
+  }
+  html body.app-full-width.student-workspace .sw-crumb {
+    font-size: 12px !important;
+    gap: 10px !important;
+  }
+  html body.app-full-width[class] .ma-settings-scroll {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  html body.app-full-width[class] .app-global-header {
+    display: none !important;
+  }
+}
+html body.app-full-width[class] .app-global-header .theme-fab-wrap {
+  display: block !important;
+  position: relative !important;
+  inset: auto !important;
+  width: 36px !important;
+  height: 36px !important;
+  flex-shrink: 0;
+}
+html body.app-full-width[class] .app-global-header .theme-fab-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-height: 0 !important;
+  padding: 6px !important;
+  border: 1px solid #e0d8e9 !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #4d317a !important;
+  box-shadow: none !important;
+}
+html body.app-full-width[class] .app-global-header .theme-fab-btn span {
+  display: none !important;
+}
+html body.app-full-width[class] .app-global-header .theme-fab-panel {
+  top: 44px !important;
+  bottom: auto !important;
+  right: 0 !important;
+}
+/* Student reference styles use an ID scope; override its old rail-era offsets. */
+html body.app-full-width#student-reference-root {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+}
+html body.app-full-width#student-reference-root .app-global-header .sw-command {
+  margin: 0 !important;
+  width: 330px !important;
+}
+html
+  body.app-full-width#student-reference-root
+  .app-global-header
+  .theme-fab-wrap {
+  display: block !important;
+  position: relative !important;
+  inset: auto !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+html
+  body.app-full-width#student-reference-root
+  .app-global-header
+  .theme-fab-btn {
+  min-width: 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html
+  body.app-full-width#student-reference-root
+  .app-global-header
+  .theme-fab-panel {
+  top: 44px !important;
+  bottom: auto !important;
+  right: 0 !important;
+}
+@media (max-width: 760px) {
+  html
+    body.app-full-width#student-reference-root
+    .app-global-header
+    .sw-command {
+    display: none !important;
+  }
+  html body.app-full-width#student-reference-root .app-global-header .sw-admin {
+    display: none !important;
+  }
+}
+html body.app-full-width[class] .admin-container {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100% !important;
+}
+html body.app-full-width.fee-workspace > .page {
+  padding: 0 24px 30px !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+html body.app-full-width.fee-workspace .fee-topbar.erp-page-topbar {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 14px 0 !important;
+}
+html body.app-full-width[class] #ai3d-main {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: auto !important;
+}
+html body.app-full-width[data-app-page="attendanceintelligence.html"] > .page {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: auto !important;
+}
+html body.app-full-width[data-app-page="homepage3.html"] > main {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 20px 24px !important;
+}
+/* Local collection/section navigation becomes a horizontal strip, with IDs intact. */
+html body.app-full-width[class] .library-layout {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 20px !important;
+}
+html body.app-full-width[class] .library-layout > .library-nav {
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 100%;
+  width: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  height: auto !important;
+  border: 1px solid #ded6e8 !important;
+  border-radius: 9px !important;
+  padding: 10px !important;
+  background: #fff !important;
+}
+html
+  body.app-full-width[class]
+  .library-layout
+  > .library-nav
+  :is(
+    .eyebrow,
+    .side-divider,
+    .sidebar-note,
+    .library-nav-note,
+    .library-nav > span
+  ) {
+  display: none !important;
+}
+html body.app-full-width[class] .library-layout > .library-nav :is(button, a) {
+  margin: 0 !important;
+  width: auto !important;
+  padding: 8px 12px !important;
+  min-height: 34px !important;
+  border-radius: 6px !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
+}
+html body.app-full-width[class] .library-layout > .library-content {
+  flex: 1 1 600px;
+  min-width: 0;
+  width: auto !important;
+}
+html body.app-full-width[class] .library-layout > .library-details {
+  flex: 0 1 280px;
+  position: static !important;
+  width: auto !important;
+}

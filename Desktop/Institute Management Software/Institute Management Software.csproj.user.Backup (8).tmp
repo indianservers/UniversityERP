@@ -1,0 +1,590 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="Administration\Administration.DataWipes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\Administration.Finance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\Administration.Hostel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\Administration.Library.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\Administration.Notifications.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\Administration.SystemDefaults.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\AdminResetCenter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ApplicationLogs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ApplicationUsage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\CollegeTimetableAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\DataTransfer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\DocumentLibrary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ExamSeatingArrangement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ExamSeatingArrangement.Roster.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ExamSeatingArrangement.Session.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ExamSeatingArrangement.SessionActions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\GoogleDriveDocuments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ImportFromExcel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\InstituteLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\InstituteSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ProjectGovernance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\ProjectGuide.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\SchoolEventPlanner.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\SchoolEventPlannerManage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\SecureDataTransfer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\TimetableBuilder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\TimetableBuilder2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\UserManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\VisitorManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Administration\VisualAssetLibrary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\AttendanceAbsenteesShare.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\AttendanceAnalysis.Export.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\AttendanceIntelligence.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\ClassAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\CollegeAttendanceAlerts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\CollegeAttendanceMappings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\CollegeFacultyAttendanceAccess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\CollegeSubjectAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\CollegeSubjectAttendanceReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\FaceAttendanceSyncSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\FaceAttendanceViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\StudentAttendance.Calendar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\StudentAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\StudentAttendance.Period.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Attendance\TransportManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="College\CollegeApprovals.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="College\CollegePortal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="College\CollegePromotion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="College\CollegeTermRegistration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="College\CollegeUniversitySubjectMappings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\MegaCommunication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\MessageQueue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\MessageTemplates.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\ParentDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\ParentDashboardEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\ParentLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\ParentLoginEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\ParentManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\SmsApiSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\SmsBridgeConsole.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\TelegramBotConnector.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\WhatsAppApiSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\WhatsAppConnect.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Communication\WhatsAppWebCommunication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\AcademicIntelligence3D.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\AIAcademicIntelligence.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ClassExamMarks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ClassExamMarks.Data.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ClassExamMarks.Drilldowns.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ClassExamMarksDrilldown.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ClasswiseAnalysis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ClasswiseAnalysis.Output.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\CollegeExamAnalysis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\CollegeExamApplications.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\CollegeMarksEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\CollegeMarksEntry.Data.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\CollegeResultPublication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ExaminationOffice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ExaminationOfficeLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\HallTickets.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MarksAnalysis.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MarksAnalysis.Output.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MasteringExams.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MasteringExams.Drafts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MasteringExams.SubjectTools.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MasteringGrades.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MasteringMarks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MasteringMarks.Drafts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MasteringMarks.Template.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\MasteringMarks.Tools.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ProgressReport.ChartTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ProgressReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ProgressReport.Layouts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ProgressReport.Print.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\ProgressReport.PrintSections.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Exams\StudentPerformance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty360\FacultyDocumentVault.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty360\FacultyHRMProfile360.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty360\FacultyProfile360.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\AssignmentTracker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyBulkEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyCoreEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyExportDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyHRM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyHRMSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyLeaves.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyPayroll.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyRegistration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\FacultyStatusDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\LessonsPlan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Faculty\TeacherMeetings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeAuditLog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeIntelligence.AuditViews.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeIntelligence.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeIntelligence.Executive.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeIntelligence.Grid.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeIntelligence.Heads.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeIntelligence.Trends.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeIntelligenceHeadAccounts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeIntelligenceInspector.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeeMastering.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\FeePayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\PaymentGatewaySetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Fees\WhatsAppFeeDesk.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryAudit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryCategories.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryCollections.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryDrafts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryGoodsReceived.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryInvoices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryIssues.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryMovements.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryOrders.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryOverview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryPayments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryPurchases.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryReturns.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventorySales.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventoryStockCount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\InventorySuppliers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Inventory\PettyCashbook.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Library\LibraryCirculationDialogs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Library\LibraryManagement.Analytics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Library\LibraryManagement.Catalog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Library\LibraryManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Library\LibraryManagement.Members.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Library\LibraryManagement.Racks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Library\LibraryManagement.Reports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Library\LibraryMasterEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Onboarding\CollegeSignup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Onboarding\SignupStatus.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Onboarding\SignupTerms.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Platform\CompanyAdmin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Platform\GowthamaBranches.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Platform\MadinaBranches.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Platform\PlatformDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Platform\PlatformLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Settings\DatabaseInstallation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Settings\DatabaseReinstallation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Shell\LocalSetupForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Shell\ModuleNavigation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Shell\PendingModuleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Shell\QuickActionEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Shell\ScreenFinder.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\AddStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\AdmissionsPipeline.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\AdvancedDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\BrowserStudents.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CertificateTemplatePreview.Bulk.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CertificateTemplatePreview.Student.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CertificateTemplates.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CertificateTemplates.Import.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\ClasswiseView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CollegeAcademics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CollegeAcademicSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CollegeDepartmentReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CollegeMasteringExams.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\CollegeMasteringGrades.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\EditStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\GrievanceManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\HostelManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\SchoolPromotion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\SearchStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\StudentDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\StudentDetailedView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\StudentOperationsDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\StudentOverviewDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\StudentStatistics.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\StudentSupport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\TransferCertificate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\TransferCertificateBulk.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Students\TransferCertificateSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

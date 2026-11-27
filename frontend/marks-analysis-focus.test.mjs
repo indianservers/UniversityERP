@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {focusedSeries} from './marks-analysis-focus.mjs';
+const paper=(score,status='Pass',max=100)=>({name:'Physics',score,status,max,percentage:typeof score==='number'?score/max*100:score==='AB'?0:null,grade:'B'});
+const series=(papers,result='Incomplete',marks=false)=>focusedSeries([{id:'s1',name:'Student',history:papers.map((p,i)=>({exam:'E'+i,result,papers:p?[p]:[]}))}],papers.map((_,i)=>'E'+i),'Physics',{marks})[0];
+test('entered subject remains visible when another paper is incomplete',()=>{assert.deepEqual(series([paper(40,'Pass',50)]).data,[80]);});
+test('zero and absence remain zero, while blank, exempt and not applicable stay gaps',()=>{assert.deepEqual(series([paper(0,'Fail'),paper('AB','Absent'),paper(null,'Not Entered'),paper('EX','Exempt'),null]).data,[0,0,null,null,null]);});
+test('marks mode returns obtained marks instead of normalized percentages',()=>{assert.deepEqual(series([paper(40,'Pass',50)],'Pass',true).data,[40]);assert.deepEqual(series([paper('AB','Absent')],'Fail',true).data,[0]);});
+test('focus tooltips identify paper status separately from overall exam status',()=>{const data=series([paper(40,'Pass',50)]);assert.match(data.details[0].join(' '),/Physics: 40\/50/);assert.match(data.details[0].join(' '),/Paper: Pass · Exam: Incomplete/);});
+test('exam order and students without focused paper observations remain intact',()=>{const data=focusedSeries([{id:'a',name:'One',history:[{exam:'Final',papers:[paper(90)]},{exam:'First',papers:[paper(60)]}]},{id:'b',name:'Two',history:[]}],['First','Final'],'Physics');assert.deepEqual(data.map(s=>s.data),[[60,90],[null,null]]);});

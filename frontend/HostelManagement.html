@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete school and college hostel management workspace for room allocation, mess, attendance, outpass, safety, visitors, maintenance, inventory, announcements, and reports.">
+    <title>Hostel Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="CampusOperations.css">
+    <link rel="stylesheet" href="common/campus-masters.css">
+    <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <style>
+        .hostel-tabs { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0; padding:8px; border:1px solid rgba(148,163,184,.24); border-radius:18px; background:rgba(255,255,255,.72); box-shadow:0 18px 44px rgba(15,23,42,.08); }
+        .hostel-tab { min-height:42px; display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; border-radius:14px; padding:9px 13px; background:transparent; color:#475569; font:inherit; font-weight:900; cursor:pointer; }
+        .hostel-tab.is-active { border-color:rgba(37,99,235,.22); background:linear-gradient(180deg,#fff,#eff6ff); color:#1d4ed8; box-shadow:0 10px 24px rgba(37,99,235,.12); }
+        .hostel-tab-panel { display:none; }
+        .hostel-tab-panel.is-active { display:block; }
+        .hostel-actions, .hostel-kpi-grid, .hostel-report-grid, .hostel-room-grid { display:grid; gap:12px; }
+        .hostel-actions { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); margin-bottom:14px; }
+        .hostel-kpi-grid, .hostel-report-grid, .hostel-room-grid { grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+        .hostel-mini-card { padding:14px; border:1px solid rgba(148,163,184,.24); border-radius:14px; background:rgba(255,255,255,.88); }
+        .hostel-mini-card span { display:block; color:#64748b; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; }
+        .hostel-mini-card strong { display:block; margin-top:6px; color:#0f172a; font-size:1.55rem; }
+        .hostel-split { display:grid; grid-template-columns:minmax(320px, 1fr) minmax(320px, 1fr); gap:16px; }
+        .hostel-list { display:grid; gap:8px; margin-top:12px; }
+        .hostel-list-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border:1px solid rgba(148,163,184,.22); border-radius:12px; background:#fff; }
+        .hostel-drawer, .hostel-modal { position:fixed; inset:0; z-index:1200; display:none; background:rgba(15,23,42,.48); }
+        .hostel-drawer.is-open, .hostel-modal.is-open { display:grid; }
+        .hostel-drawer { justify-items:end; }
+        .hostel-drawer-card, .hostel-modal-card { width:min(760px,96vw); max-height:100dvh; overflow:auto; background:#fff; box-shadow:0 28px 80px rgba(15,23,42,.28); }
+        .hostel-drawer-card { padding:20px; }
+        .hostel-modal { place-items:center; padding:20px; }
+        .hostel-modal-card { border-radius:18px; padding:18px; }
+        .hostel-drawer-head, .hostel-modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
+        .hostel-detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+        .hostel-detail-grid div { padding:10px; border:1px solid #e2e8f0; border-radius:12px; background:#f8fafc; }
+        .hostel-detail-grid span { display:block; color:#64748b; font-size:12px; font-weight:900; }
+        .hostel-detail-grid p { margin:4px 0 0; color:#0f172a; }
+        .hostel-print-only { display:none; }
+        @media (max-width: 860px) {
+            .hostel-tabs { flex-wrap:nowrap; overflow-x:auto; }
+            .hostel-tab { flex:0 0 auto; white-space:nowrap; }
+            .hostel-split, .hostel-detail-grid { grid-template-columns:1fr; }
+        }
+        @media print {
+            body * { visibility:hidden; }
+            #hostel-report-print, #hostel-report-print * { visibility:visible; }
+            #hostel-report-print { display:block; position:absolute; inset:0; padding:24px; background:#fff; }
+        }
+    </style>
+    <link rel="stylesheet" href="HostelManagement.css?v=20261106-reference-v9">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Residential operations workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <p id="hostel-loading" role="status" class="ops-subtle">Loading Hostel workspace…</p>
+    <main class="ops-shell" inert aria-busy="true">
+        <p id="hostel-operation-status" role="alert" style="color:#9f3030"></p>
+        <div id="hostel-module-setup"></div>
+        <section class="ops-hero">
+            <div>
+                <p class="ops-eyebrow">Residential Operations</p>
+                <h1>Complete hostel management for schools and colleges</h1>
+                <p class="ops-copy">Manage allocation, rooms, attendance, outpass, visitors, mess, safety, health notes, maintenance, inventory, announcements, and hostel reports without duplicating student master data.</p>
+            </div>
+            <div class="ops-hero-grid">
+                <article class="ops-metric"><span>Total Students</span><strong id="hostel-students-count">0</strong></article>
+                <article class="ops-metric"><span>Hostlers</span><strong id="hostel-hostlers-count">0</strong></article>
+                <article class="ops-metric"><span>Hostels</span><strong id="hostel-hostels-count">0</strong></article>
+                <article class="ops-metric"><span>Occupied Rooms</span><strong id="hostel-rooms-count">0</strong></article>
+            </div>
+        </section>
+
+        <nav class="hostel-tabs" aria-label="Hostel workspace tabs">
+            <button class="hostel-tab is-active" type="button" data-hostel-tab="dashboard"><i class="ph ph-gauge"></i> Dashboard</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="students"><i class="ph ph-student"></i> Students</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="allocation"><i class="ph ph-bed"></i> Allocation</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="rooms"><i class="ph ph-door"></i> Rooms</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="attendance"><i class="ph ph-check-square-offset"></i> Attendance</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="outpass"><i class="ph ph-sign-out"></i> Outpass</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="mess"><i class="ph ph-fork-knife"></i> Mess</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="health"><i class="ph ph-heartbeat"></i> Health & Safety</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="visitors"><i class="ph ph-identification-badge"></i> Visitors</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="incidents"><i class="ph ph-warning-diamond"></i> Incidents</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="maintenance"><i class="ph ph-wrench"></i> Maintenance</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="inventory"><i class="ph ph-package"></i> Inventory</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="announcements"><i class="ph ph-megaphone"></i> Announcements</button>
+            <button class="hostel-tab" type="button" data-hostel-tab="reports"><i class="ph ph-chart-bar"></i> Reports</button>
+        </nav>
+
+        <section class="hostel-tab-panel is-active" id="hostel-tab-dashboard">
+            <div class="hostel-actions">
+                <button class="btn btn-primary" id="hostel-open-allocation"><i class="ph ph-plus-circle"></i> Allocate Room</button>
+                <button class="btn btn-secondary" id="hostel-open-attendance"><i class="ph ph-check-square"></i> Mark Attendance</button>
+                <button class="btn btn-secondary" id="hostel-open-outpass"><i class="ph ph-sign-out"></i> New Outpass</button>
+                <button class="btn btn-secondary" id="hostel-open-visitor"><i class="ph ph-identification-badge"></i> Visitor Entry</button>
+                <button class="btn btn-secondary" id="hostel-export-csv"><i class="ph ph-download-simple"></i> Export CSV</button>
+            </div>
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-pulse"></i> Hostel Control Desk</h3><p>Current residents, configured beds and full-history operational alerts.</p></div></div>
+                <div class="hostel-kpi-grid">
+                    <article class="hostel-mini-card"><span>Active Hostellers</span><strong id="hostel-active-kpi">0</strong></article>
+                    <article class="hostel-mini-card"><span>Vacant Beds</span><strong id="hostel-vacant-kpi">0</strong></article>
+                    <article class="hostel-mini-card"><span>Pending Outpass</span><strong id="hostel-outpass-kpi">0</strong></article>
+                    <article class="hostel-mini-card"><span>Health Alerts</span><strong id="hostel-health-kpi">0</strong></article>
+                </div>
+                <div class="hostel-list" id="hostel-alert-list"></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-students">
+            <section class="ops-card">
+                <div class="ops-card-head">
+                    <div><h3><i class="ph ph-magnifying-glass"></i> Hostel Student Directory</h3><p>Fetch students classwise, section wise, or directly by student ID.</p></div>
+                    <div class="ops-filter-row">
+                        <input id="hostel-search" aria-label="Search students" class="ops-input" type="text" placeholder="Search ID / name / mobile">
+                        <select id="hostel-course" aria-label="Class filter" class="ops-select"><option value="">All Classes</option></select>
+                        <select id="hostel-section" aria-label="Section filter" class="ops-select" disabled><option value="">All Sections</option></select>
+                        <select id="hostel-student-filter" aria-label="Student filter" class="ops-select" disabled><option value="">All Student IDs</option></select>
+                        <select id="hostel-status-filter" aria-label="Hostel status filter" class="ops-select"><option value="">All Status</option><option value="active">Active Hostlers</option><option value="day_scholar">Day Scholars</option><option value="inactive">Inactive</option></select>
+                        <button class="btn btn-secondary" id="hostel-clear-filters" type="button"><i class="ph ph-x-circle"></i> Clear</button>
+                        <button class="btn btn-secondary" id="hostel-refresh-btn" type="button"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                    </div>
+                </div>
+                <div class="ops-table-wrap">
+                    <table class="ops-table">
+                        <thead><tr><th>Student</th><th>Class</th><th>Contact</th><th>Hostel Status</th><th>Room / Bed</th><th>Block</th><th>Check-in</th><th>Mess Plan</th><th>Guardian</th><th>Actions</th></tr></thead>
+                        <tbody id="hostel-students-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-allocation">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-house-line"></i> Hostel Profile & Allocation</h3><p>Selected student's hostel-only fields.</p></div><span class="ops-pill" id="hostel-form-status">No student selected</span></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-stud-id">Student ID</label><input id="hostel-stud-id" class="ops-input" type="text" readonly></div>
+                    <div class="ops-field"><label for="hostel-status">Hostel Status</label><select id="hostel-status" class="ops-select"><option value="active">Active</option><option value="inactive">Inactive</option><option value="day_scholar">Day Scholar</option></select></div>
+                    <div class="ops-field"><label for="hostel-name">Hostel Name</label><div class="campus-combo-row"><select id="hostel-name" class="ops-select"><option value="">Select hostel name</option></select><button type="button" class="btn btn-secondary" data-allocation-add="room">+ Add room</button></div></div>
+                    <div class="ops-field"><label for="hostel-block">Block</label><div class="campus-combo-row"><select id="hostel-block" class="ops-select"><option value="">Select block</option></select></div></div>
+                    <div class="ops-field"><label for="hostel-room">Room Number</label><div class="campus-combo-row"><select id="hostel-room" class="ops-select"><option value="">Select room number</option></select><button type="button" class="btn btn-secondary" data-allocation-add="room">+ Add room</button></div></div>
+                    <div class="ops-field"><label for="hostel-bed">Bed Number</label><div class="campus-combo-row"><select id="hostel-bed" class="ops-select"><option value="">Select bed number</option></select><button type="button" class="btn btn-secondary" data-allocation-add="bed">+ Add bed</button></div></div>
+                    <div class="ops-field"><label for="hostel-admission-date">Admission Date</label><input id="hostel-admission-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-checkout-date">Checkout Date</label><input id="hostel-checkout-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-guardian-contact">Guardian Contact</label><input id="hostel-guardian-contact" class="ops-input" type="text" placeholder="Emergency number"></div>
+                    <div class="ops-field"><label for="hostel-local-guardian">Local Guardian</label><input id="hostel-local-guardian" class="ops-input" type="text" placeholder="Local guardian"></div>
+                    <div class="ops-field"><label for="hostel-warden">Warden Name</label><input id="hostel-warden" class="ops-input" type="text" placeholder="Warden"></div>
+                    <div class="ops-field"><label for="hostel-mess-plan">Mess Plan</label><select id="hostel-mess-plan" class="ops-select"><option value="">Select Plan</option><option>Regular</option><option>Vegetarian</option><option>Special Diet</option><option>Medical Diet</option></select></div>
+                    <div class="ops-field"><label for="hostel-fee-plan">Fee plan status</label><input class="ops-input" id="hostel-fee-plan" placeholder="Reference only; payments are recorded in Fees"></div>
+                    <div class="ops-field span-2"><label for="hostel-medical">Medical Notes</label><textarea id="hostel-medical" class="ops-textarea" placeholder="Allergies, medication, health alerts"></textarea></div>
+                    <div class="ops-field span-2"><label for="hostel-emergency">Emergency Notes</label><textarea id="hostel-emergency" class="ops-textarea" placeholder="Escalation steps, parent instructions"></textarea></div>
+                </div>
+                <div class="ops-actions">
+                    <button class="btn btn-primary erp-action-save" id="hostel-save-btn" type="button"><i class="ph ph-floppy-disk"></i> Save Hostel Profile</button>
+                    <button class="btn btn-secondary" id="hostel-reset-btn" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Reset</button>
+                    <button class="btn btn-secondary" id="hostel-view-selected" type="button"><i class="ph ph-eye"></i> View Details</button>
+                </div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-rooms">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-door"></i> Room & Bed Planner</h3><p>Occupancy, capacity, vacant beds, and room-wise student lists.</p></div><button class="btn btn-secondary" id="hostel-room-print" type="button"><i class="ph ph-printer"></i> Print Room Chart</button></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="room-master-hostel_name">Hostel name</label><input class="ops-input" id="room-master-hostel_name" list="room-master-hostels" maxlength="120"></div>
+                    <div class="ops-field"><label for="room-master-block_name">Block</label><input class="ops-input" id="room-master-block_name" list="room-master-blocks" maxlength="120"></div>
+                    <div class="ops-field"><label for="room-master-room_number">Room number</label><input class="ops-input" id="room-master-room_number" maxlength="50"></div>
+                    <div class="ops-field"><label for="room-master-beds">Bed labels (comma separated)</label><input class="ops-input" id="room-master-beds" placeholder="1, 2, 3, 4"></div>
+                    <div class="ops-field"><label for="room-master-blocked">Blocked beds (comma separated)</label><input class="ops-input" id="room-master-blocked" placeholder="4"></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary erp-action-save" id="hostel-room-save">Save room configuration</button></div>
+                <div class="campus-setup-links"><a class="btn btn-secondary" href="Administration.html?tab=hostel-tab">Rooms &amp; beds in settings</a><button class="btn btn-secondary" type="button" id="hostel-add-individual-bed">+ Add individual bed</button></div><datalist id="room-master-hostels"></datalist><datalist id="room-master-blocks"></datalist><div class="hostel-room-grid" id="hostel-room-grid"></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-attendance">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-check-square-offset"></i> Hostel Attendance</h3><p>Night roll call, morning attendance, leave, and absent list.</p></div></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-attendance-date">Date</label><input id="hostel-attendance-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-attendance-session">Session</label><select id="hostel-attendance-session" class="ops-select"><option>Night Roll Call</option><option>Morning</option><option>Study Hour</option></select></div>
+                    <div class="ops-field"><label for="hostel-attendance-student">Student</label><select id="hostel-attendance-student" class="ops-select"><option value="">Select Student</option></select></div>
+                    <div class="ops-field"><label for="hostel-attendance-status">Status</label><select id="hostel-attendance-status" class="ops-select"><option>Present</option><option>Absent</option><option>Leave</option><option>Late</option></select></div>
+                    <div class="ops-field span-2"><label for="hostel-attendance-note">Note</label><input id="hostel-attendance-note" class="ops-input" type="text" placeholder="Optional note"></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary erp-action-save" id="hostel-attendance-save" type="button"><i class="ph ph-check"></i> Save Attendance</button></div>
+                <details class="ops-card"><summary>Bulk roll call — all active hostellers</summary><p>Choose statuses below. Unmarked rows are skipped. Uses the date and session above.</p><div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Student</th><th>Room / bed</th><th>Status</th></tr></thead><tbody id="hostel-bulk-attendance"></tbody></table></div><button class="btn btn-primary erp-action-save" id="hostel-bulk-save" type="button">Save roll call</button></details>
+                <div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Date</th><th>Session</th><th>Student</th><th>Status</th><th>Note</th><th>Action</th></tr></thead><tbody id="hostel-attendance-body"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-outpass">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-sign-out"></i> Outpass & Leave Desk</h3><p>Create, approve, return, and track student movement.</p></div></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-outpass-student">Student</label><select id="hostel-outpass-student" class="ops-select"><option value="">Select Student</option></select></div>
+                    <div class="ops-field"><label for="hostel-outpass-type">Type</label><select id="hostel-outpass-type" class="ops-select"><option>Outpass</option><option>Home Leave</option><option>Medical Leave</option><option>Emergency</option></select></div>
+                    <div class="ops-field"><label for="hostel-outpass-from">From</label><input id="hostel-outpass-from" class="ops-input" type="datetime-local"></div>
+                    <div class="ops-field"><label for="hostel-outpass-to">Expected Return</label><input id="hostel-outpass-to" class="ops-input" type="datetime-local"></div>
+                    <div class="ops-field span-2"><label for="hostel-outpass-reason">Reason</label><input id="hostel-outpass-reason" class="ops-input" type="text" placeholder="Reason / guardian pickup / destination"></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary" id="hostel-outpass-save" type="button"><i class="ph ph-plus-circle"></i> Create Outpass</button></div>
+                <div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Student</th><th>Type</th><th>From</th><th>Return</th><th>Status</th><th>Actions</th></tr></thead><tbody id="hostel-outpass-body"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-mess">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-fork-knife"></i> Mess & Diet Management</h3><p>Meal plans, diet requests, menu notes, and mess reports.</p></div></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-mess-date">Date</label><input id="hostel-mess-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-mess-meal">Meal</label><select id="hostel-mess-meal" class="ops-select"><option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Dinner</option></select></div>
+                    <div class="ops-field"><label for="hostel-mess-menu">Menu</label><input id="hostel-mess-menu" class="ops-input" type="text" placeholder="Menu items"></div>
+                    <div class="ops-field"><label for="hostel-mess-special">Special Diet Count</label><input id="hostel-mess-special" class="ops-input" type="number" min="0" value="0"></div>
+                    <div class="ops-field span-2"><label for="hostel-mess-note">Kitchen Note</label><input id="hostel-mess-note" class="ops-input" type="text" placeholder="Allergy / fasting / inspection note"></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary erp-action-save" id="hostel-mess-save" type="button"><i class="ph ph-floppy-disk"></i> Save Menu</button></div>
+                <div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Date</th><th>Meal</th><th>Menu</th><th>Special Diet</th><th>Note</th><th>Action</th></tr></thead><tbody id="hostel-mess-body"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-health">
+            <div class="hostel-split">
+                <section class="ops-card">
+                    <div class="ops-card-head"><div><h3><i class="ph ph-heartbeat"></i> Health & Emergency Alerts</h3><p>Track medical concerns, emergency notes, and guardian contacts.</p></div></div>
+                    <div class="hostel-list" id="hostel-health-list"></div>
+                </section>
+                <section class="ops-card">
+                    <div class="ops-card-head"><div><h3><i class="ph ph-shield-check"></i> Safety Inspection</h3><p>Fire, hygiene, electrical, and room inspection register.</p></div></div>
+                    <div class="ops-form-grid">
+                        <div class="ops-field"><label for="hostel-inspection-date">Date</label><input id="hostel-inspection-date" class="ops-input" type="date"></div>
+                        <div class="ops-field"><label for="hostel-inspection-area">Area</label><input id="hostel-inspection-area" class="ops-input" type="text" placeholder="Block / floor / kitchen"></div>
+                        <div class="ops-field"><label for="hostel-inspection-status">Status</label><select id="hostel-inspection-status" class="ops-select"><option>Safe</option><option>Needs Repair</option><option>Critical</option></select></div>
+                        <div class="ops-field"><label for="hostel-inspection-owner">Owner</label><input id="hostel-inspection-owner" class="ops-input" type="text" placeholder="Warden / Maintenance"></div>
+                        <div class="ops-field span-2"><label for="hostel-inspection-note">Observation</label><input id="hostel-inspection-note" class="ops-input" type="text"></div>
+                    </div>
+                    <div class="ops-actions"><button class="btn btn-primary" id="hostel-inspection-save" type="button"><i class="ph ph-plus-circle"></i> Add Inspection</button></div>
+                    <div class="hostel-list" id="hostel-inspection-list"></div>
+                </section>
+            </div>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-visitors">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-identification-badge"></i> Visitor & Guardian Log</h3><p>Parent visits, local guardian visits, in/out time, and purpose.</p></div></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-visitor-student">Student</label><select id="hostel-visitor-student" class="ops-select"><option value="">General hostel visit</option></select></div>
+                    <div class="ops-field"><label for="hostel-visitor-name">Visitor Name</label><input id="hostel-visitor-name" class="ops-input" type="text" placeholder="Visitor name"></div>
+                    <div class="ops-field"><label for="hostel-visitor-relation">Relation</label><input id="hostel-visitor-relation" class="ops-input" type="text" placeholder="Parent / Guardian"></div>
+                    <div class="ops-field"><label for="hostel-visitor-mobile">Mobile</label><input id="hostel-visitor-mobile" class="ops-input" type="text" placeholder="Mobile number"></div>
+                    <div class="ops-field"><label for="hostel-visitor-date">Date</label><input id="hostel-visitor-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-visitor-in">In Time</label><input id="hostel-visitor-in" class="ops-input" type="time"></div>
+                    <div class="ops-field"><label for="hostel-visitor-out">Out Time</label><input id="hostel-visitor-out" class="ops-input" type="time"></div>
+                    <div class="ops-field"><label for="hostel-visitor-status">Status</label><select id="hostel-visitor-status" class="ops-select"><option value="inside">Inside</option><option value="left">Left</option><option value="expected">Expected</option></select></div>
+                    <div class="ops-field span-2"><label for="hostel-visitor-purpose">Purpose</label><input id="hostel-visitor-purpose" class="ops-input" type="text" placeholder="Visit purpose"></div>
+                    <div class="ops-field span-2"><label for="hostel-visitor-notes">Notes</label><input id="hostel-visitor-notes" class="ops-input" type="text"></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary erp-action-save" id="hostel-visitor-save" type="button"><i class="ph ph-plus-circle"></i> Save Visitor</button></div>
+                <div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Date</th><th>Visitor</th><th>Student</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody id="hostel-visitor-body"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-incidents">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-warning-diamond"></i> Discipline & Incident Register</h3><p>Incident type, severity, action taken, and responsible staff.</p></div></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-incident-date">Date</label><input id="hostel-incident-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-incident-student">Student</label><select id="hostel-incident-student" class="ops-select"><option value="">Select Student</option></select></div>
+                    <div class="ops-field"><label for="hostel-incident-type">Type</label><select id="hostel-incident-type" class="ops-select"><option>Discipline</option><option>Late Entry</option><option>Room Issue</option><option>Health Emergency</option><option>Other</option></select></div>
+                    <div class="ops-field"><label for="hostel-incident-severity">Severity</label><select id="hostel-incident-severity" class="ops-select"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+                    <div class="ops-field"><label for="hostel-incident-status">Status</label><select id="hostel-incident-status" class="ops-select"><option>Open</option><option>Under Review</option><option>Closed</option></select></div>
+                    <div class="ops-field"><label for="hostel-incident-reported">Reported By</label><input id="hostel-incident-reported" class="ops-input" type="text" placeholder="Warden / staff"></div>
+                    <div class="ops-field span-2"><label for="hostel-incident-action">Action Taken</label><input id="hostel-incident-action" class="ops-input" type="text"></div>
+                    <div class="ops-field span-2"><label for="hostel-incident-notes">Notes</label><input id="hostel-incident-notes" class="ops-input" type="text"></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary" id="hostel-incident-save" type="button"><i class="ph ph-plus-circle"></i> Add Incident</button></div>
+                <div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Date</th><th>Student</th><th>Type</th><th>Severity</th><th>Status</th><th>Action</th></tr></thead><tbody id="hostel-incident-body"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-maintenance">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-wrench"></i> Maintenance Complaints</h3><p>Room repairs, hygiene, electrical, plumbing, and housekeeping issues.</p></div></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-maintenance-date">Date</label><input id="hostel-maintenance-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-maintenance-area">Area</label><input id="hostel-maintenance-area" class="ops-input" type="text" placeholder="Hostel / block / room"></div>
+                    <div class="ops-field"><label for="hostel-maintenance-category">Category</label><select id="hostel-maintenance-category" class="ops-select"><option>Electrical</option><option>Plumbing</option><option>Furniture</option><option>Cleaning</option><option>Security</option><option>Other</option></select></div>
+                    <div class="ops-field"><label for="hostel-maintenance-priority">Priority</label><select id="hostel-maintenance-priority" class="ops-select"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+                    <div class="ops-field"><label for="hostel-maintenance-owner">Assigned To</label><input id="hostel-maintenance-owner" class="ops-input" type="text" placeholder="Maintenance owner"></div>
+                    <div class="ops-field"><label for="hostel-maintenance-status">Status</label><select id="hostel-maintenance-status" class="ops-select"><option>Open</option><option>In Progress</option><option>Resolved</option></select></div>
+                    <div class="ops-field span-2"><label for="hostel-maintenance-complaint">Complaint</label><input id="hostel-maintenance-complaint" class="ops-input" type="text"></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary" id="hostel-maintenance-save" type="button"><i class="ph ph-plus-circle"></i> Add Complaint</button></div>
+                <div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Date</th><th>Area</th><th>Category</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody id="hostel-maintenance-body"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-inventory">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-package"></i> Student Belongings & Asset Inventory</h3><p>Issued hostel assets, returned items, condition, and belongings notes.</p></div></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-inventory-student">Student</label><select id="hostel-inventory-student" class="ops-select"><option value="">General hostel item</option></select></div>
+                    <div class="ops-field"><label for="hostel-inventory-item">Item</label><input id="hostel-inventory-item" class="ops-input" type="text" placeholder="Mattress / cupboard key / luggage"></div>
+                    <div class="ops-field"><label for="hostel-inventory-qty">Quantity</label><input id="hostel-inventory-qty" class="ops-input" type="number" min="1" value="1"></div>
+                    <div class="ops-field"><label for="hostel-inventory-condition">Condition</label><select id="hostel-inventory-condition" class="ops-select"><option>Good</option><option>Damaged</option><option>Needs Replacement</option><option>Returned</option></select></div>
+                    <div class="ops-field"><label for="hostel-inventory-issued">Issue Date</label><input id="hostel-inventory-issued" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-inventory-returned">Return Date</label><input id="hostel-inventory-returned" class="ops-input" type="date"></div>
+                    <div class="ops-field span-2"><label for="hostel-inventory-notes">Notes</label><input id="hostel-inventory-notes" class="ops-input" type="text"></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary erp-action-save" id="hostel-inventory-save" type="button"><i class="ph ph-plus-circle"></i> Save Item</button></div>
+                <div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>Student</th><th>Item</th><th>Qty</th><th>Condition</th><th>Dates</th><th>Action</th></tr></thead><tbody id="hostel-inventory-body"></tbody></table></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-announcements">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-megaphone"></i> Hostel Announcement Board</h3><p>Publish notices for all hostellers, hostels, blocks, or wardens.</p></div></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-announcement-title">Title</label><input id="hostel-announcement-title" class="ops-input" type="text" placeholder="Announcement title"></div>
+                    <div class="ops-field"><label for="hostel-announcement-audience">Audience</label><input id="hostel-announcement-audience" class="ops-input" type="text" value="All Hostellers"></div>
+                    <div class="ops-field"><label for="hostel-announcement-publish">Publish Date</label><input id="hostel-announcement-publish" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-announcement-expiry">Expiry Date</label><input id="hostel-announcement-expiry" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="hostel-announcement-status">Status</label><select id="hostel-announcement-status" class="ops-select"><option>Active</option><option>Draft</option><option>Expired</option></select></div>
+                    <div class="ops-field span-2"><label for="hostel-announcement-message">Message</label><textarea id="hostel-announcement-message" class="ops-textarea" placeholder="Enter announcement message…"></textarea></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-primary" id="hostel-announcement-save" type="button"><i class="ph ph-plus-circle"></i> Publish Notice</button></div>
+                <div class="hostel-list" id="hostel-announcement-list"></div>
+            </section>
+        </section>
+
+        <section class="hostel-tab-panel" id="hostel-tab-reports">
+            <section class="ops-card">
+                <div class="ops-card-head"><div><h3><i class="ph ph-chart-bar"></i> Hostel Reports</h3><p>Full-history operational totals. Register tabs show the most recent 100–300 entries; totals here include all saved entries.</p></div><button class="btn btn-secondary" id="hostel-print-report" type="button"><i class="ph ph-printer"></i> Print Report</button></div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="hostel-report-from">From date</label><input class="ops-input" type="date" id="hostel-report-from"></div>
+                    <div class="ops-field"><label for="hostel-report-to">To date</label><input class="ops-input" type="date" id="hostel-report-to"></div>
+                    <div class="ops-field"><label for="hostel-report-register">Register to export</label><select class="ops-select" id="hostel-report-register"><option value="attendance">Attendance</option><option value="outpasses">Outpass</option><option value="mess">Mess</option><option value="inspections">Safety inspections</option><option value="visitors">Visitors</option><option value="incidents">Incidents</option><option value="maintenance">Maintenance</option><option value="inventory">Inventory</option><option value="announcements">Announcements</option></select></div>
+                </div>
+                <div class="ops-actions"><button class="btn btn-secondary" id="hostel-report-apply">Apply dates</button><button class="btn btn-secondary" id="hostel-report-export">Export full register CSV</button></div><p id="hostel-export-status" class="ops-subtle" role="status" aria-live="polite"></p><p class="ops-subtle">Dates filter each operational register's event date. Hostel, block, warden and mess-plan totals show current residents.</p>
+                <div class="hostel-report-grid" id="hostel-report-grid"></div><details class="ops-card"><summary>Recent operation history</summary><div id="hostel-audit-list"></div></details>
+            </section>
+        </section>
+    </main>
+
+    <aside class="hostel-drawer" id="hostel-view-drawer" aria-hidden="true">
+        <div class="hostel-drawer-card" role="dialog" aria-modal="true" aria-labelledby="hostel-drawer-title">
+            <div class="hostel-drawer-head">
+                <div><h2 id="hostel-drawer-title">Hostel Student Details</h2><p class="ops-subtle" id="hostel-drawer-subtitle">Read-only hostel profile</p></div>
+                <button class="btn btn-secondary" id="hostel-drawer-close" type="button" aria-label="Close details"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="hostel-detail-grid" id="hostel-detail-grid"></div>
+        </div>
+    </aside>
+
+    <div id="hostel-report-print" class="hostel-print-only"></div>
+
+    <script type="module" src="HostelManagement.js?v=20261107-complete-register-history-v11"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

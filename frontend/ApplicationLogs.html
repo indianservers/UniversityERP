@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP 2.4.16 - Application, API, and DB Logs</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="common/themes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="priority-workspaces.css">
+    <link rel="stylesheet" href="bottom-ten.css">
+</head>
+<body class="ui-workspace ui-logs" data-skip-global-chrome="true">
+    <main class="logs-shell">
+        <div class="logs-topbar">
+            <a class="logs-back-link" href="index.html">
+                <i class="ph ph-arrow-left"></i>
+                <span>Back to Dashboard</span>
+            </a>
+        </div>
+
+        <section class="logs-hero">
+            <div class="logs-title">
+                <i class="ph ph-file-text"></i>
+                <div>
+                    <h1>Application Logs</h1>
+                    <p class="logs-subtitle">Shows only issue entries like DB failures, API errors, frontend errors, and backend exceptions.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="logs-panel" style="margin-bottom:1rem;">
+            <div class="logs-meta">
+                <span>System Health</span>
+                <span id="health-status">Loading health...</span>
+            </div>
+            <div class="health-grid">
+                <div class="health-card"><span>Backend</span><strong id="health-backend">--</strong><small id="health-backend-note"></small></div>
+                <div class="health-card"><span>Database</span><strong id="health-db">--</strong><small id="health-db-note"></small></div>
+                <div class="health-card"><span>Latest Backup</span><strong id="health-backup">--</strong><small id="health-backup-note"></small></div>
+                <div class="health-card"><span>Last Restore</span><strong id="health-restore">--</strong><small id="health-restore-note"></small></div>
+                <div class="health-card"><span>Disk Free</span><strong id="health-disk">--</strong><small id="health-disk-note"></small></div>
+                <div class="health-card"><span>Errors / Failed API</span><strong id="health-errors">--</strong><small id="health-errors-note"></small></div>
+            </div>
+            <div class="logs-actions">
+                <button id="btn-refresh-health" class="btn btn-primary"><i class="ph ph-pulse"></i> Refresh Health</button>
+                <button id="btn-run-backup-scheduler" class="btn btn-warning"><i class="ph ph-database"></i> Run Backup Scheduler</button>
+                <a class="logs-back-link" style="min-height:38px;padding:.5rem .8rem;" href="DataTransfer.html#secure-bundles"><i class="ph ph-database"></i> Backup & Restore</a>
+            </div>
+        </section>
+
+        <section class="logs-panel">
+            <div class="logs-controls">
+                <div class="logs-group">
+                    <label for="log-source">Source</label>
+                    <select id="log-source">
+                        <option value="all">All Sources</option>
+                        <option value="backend">Backend</option>
+                        <option value="frontend">Frontend</option>
+                        <option value="db">DB</option>
+                    </select>
+                </div>
+                <div class="logs-group">
+                    <label for="log-level">Issue Level</label>
+                    <select id="log-level">
+                        <option value="ERROR">Error</option>
+                    </select>
+                </div>
+                <div class="logs-group">
+                    <label for="log-file">Log File</label>
+                    <select id="log-file">
+                        <option value="">Latest Matching Files</option>
+                    </select>
+                </div>
+                <div class="logs-group">
+                    <label for="log-limit">Rows</label>
+                    <input id="log-limit" type="number" min="20" max="2000" step="20" value="100">
+                </div>
+                <div class="logs-actions">
+                    <button id="btn-refresh" class="btn btn-primary"><i class="ph ph-arrow-clockwise"></i> Refresh</button>
+                    <button id="btn-copy-top-errors" class="btn btn-primary"><i class="ph ph-copy"></i> Copy Top 20 Errors</button>
+
+
+
+                </div><details class="log-maintenance"><summary>Log maintenance</summary><p>Clearing or deleting log entries affects diagnostic history. Existing confirmation and permission checks apply.</p><div class="logs-actions"><button id="btn-clear-logs" class="btn btn-danger"><i class="ph ph-trash"></i> Clear</button><button id="btn-delete-log-files" class="btn btn-warning"><i class="ph ph-file-x"></i> Delete Files</button><button id="btn-delete-all-log-files" class="btn btn-danger"><i class="ph ph-files"></i> Delete All Log Files</button></div></details>
+            </div>
+
+            <div class="logs-meta">
+                <span id="logs-status">Loading logs...</span>
+                <span id="logs-current-file"></span>
+            </div>
+
+            <div class="logs-table-wrap">
+                <table class="logs-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Source</th>
+                            <th>Level</th>
+                            <th>Event</th>
+                            <th>Message</th>
+                            <th>Logger</th>
+                            <th>Details</th>
+                            <th>Copy</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-tbody">
+                        <tr><td colspan="8">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="ApplicationLogs.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons Plan & Execution</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        :root {
+            --lp-bg: linear-gradient(180deg, #eef4ff 0%, #f8fbff 100%);
+            --lp-panel: rgba(255, 255, 255, .95);
+            --lp-line: rgba(148, 163, 184, .28);
+            --lp-text: #14213d;
+            --lp-soft: #60708a;
+            --lp-accent: #1d4ed8;
+            --lp-accent-2: #0f766e;
+            --lp-warm: #f59e0b;
+            --lp-danger: #dc2626;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; background: var(--lp-bg); color: var(--lp-text); }
+        .page {
+            width: min(1500px, calc(100% - 28px));
+            margin: 20px auto 40px;
+            display: grid;
+            gap: 16px;
+        }
+        .hero, .panel {
+            background: var(--lp-panel);
+            border: 1px solid var(--lp-line);
+            border-radius: 24px;
+            box-shadow: 0 22px 44px rgba(15, 23, 42, .08);
+        }
+        .hero {
+            padding: 22px 24px;
+            display: grid;
+            grid-template-columns: 1.35fr .85fr;
+            gap: 18px;
+            align-items: center;
+        }
+        .hero h1 { margin: 10px 0 8px; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.05; }
+        .hero p { margin: 0; color: var(--lp-soft); line-height: 1.7; max-width: 760px; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(29, 78, 216, .1);
+            color: var(--lp-accent);
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            font-size: .76rem;
+        }
+        .hero-side {
+            border-radius: 22px;
+            padding: 18px;
+            background: linear-gradient(135deg, rgba(29, 78, 216, .08), rgba(15, 118, 110, .09));
+            border: 1px solid rgba(29, 78, 216, .14);
+            display: grid;
+            gap: 12px;
+        }
+        .live-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .72);
+            color: var(--lp-text);
+            font-weight: 600;
+        }
+        .live-chip strong { color: var(--lp-accent); }
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .kpi {
+            padding: 16px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .94);
+            border: 1px solid var(--lp-line);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+        }
+        .kpi label {
+            display: block;
+            color: var(--lp-soft);
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .kpi strong { display: block; font-size: 1.9rem; line-height: 1; }
+        .kpi span { display: block; color: var(--lp-soft); margin-top: 7px; font-size: .86rem; }
+        .shell {
+            display: grid;
+            grid-template-columns: minmax(360px, .9fr) minmax(0, 1.5fr);
+            gap: 16px;
+            align-items: start;
+        }
+        .panel { padding: 20px; }
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .panel-head h2 { margin: 0; font-size: 1.18rem; }
+        .panel-head p { margin: 4px 0 0; color: var(--lp-soft); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+        .field--wide { grid-column: 1 / -1; }
+        .field label {
+            font-size: .82rem;
+            font-weight: 700;
+            color: #3d4c65;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            min-width: 0;
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, .36);
+            background: #fff;
+            color: var(--lp-text);
+            padding: 11px 13px;
+            font: inherit;
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .field textarea { min-height: 92px; resize: vertical; }
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: rgba(29, 78, 216, .48);
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, .1);
+        }
+        .toolbar, .filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .toolbar { margin-top: 14px; }
+        .btn, .btn-muted, .btn-danger, .btn-ghost {
+            border: 0;
+            border-radius: 14px;
+            padding: 11px 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+        }
+        .btn:hover, .btn-muted:hover, .btn-danger:hover, .btn-ghost:hover { transform: translateY(-1px); }
+        .btn {
+            background: linear-gradient(135deg, var(--lp-accent), #2563eb);
+            color: #fff;
+            box-shadow: 0 14px 24px rgba(37, 99, 235, .18);
+        }
+        .btn-muted {
+            background: #e2e8f0;
+            color: #17304d;
+        }
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--lp-danger);
+        }
+        .btn-ghost {
+            background: rgba(29, 78, 216, .08);
+            color: var(--lp-accent);
+        }
+        .quick-strip {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .quick-chip {
+            border: 1px solid rgba(29, 78, 216, .14);
+            border-radius: 999px;
+            padding: 8px 13px;
+            background: rgba(29, 78, 216, .06);
+            color: var(--lp-accent);
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .meta-note {
+            color: var(--lp-soft);
+            font-size: .88rem;
+        }
+        .board {
+            display: grid;
+            gap: 14px;
+        }
+        .lesson-card {
+            border-radius: 22px;
+            border: 1px solid rgba(148, 163, 184, .28);
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            padding: 18px;
+            box-shadow: 0 16px 28px rgba(15, 23, 42, .05);
+        }
+        .lesson-top, .lesson-meta, .lesson-actions, .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .lesson-top { justify-content: space-between; margin-bottom: 12px; }
+        .lesson-title { margin: 0; font-size: 1.14rem; }
+        .lesson-sub { color: var(--lp-soft); margin-top: 4px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+        .badge-plan { background: rgba(59, 130, 246, .1); color: #1d4ed8; }
+        .badge-pending { background: rgba(251, 191, 36, .18); color: #b45309; }
+        .badge-in_progress { background: rgba(14, 165, 233, .14); color: #0369a1; }
+        .badge-completed { background: rgba(34, 197, 94, .14); color: #15803d; }
+        .badge-partially_completed { background: rgba(168, 85, 247, .14); color: #7e22ce; }
+        .badge-skipped, .badge-cancelled { background: rgba(239, 68, 68, .14); color: #b91c1c; }
+        .lesson-meta {
+            color: var(--lp-soft);
+            font-size: .9rem;
+            margin-bottom: 12px;
+        }
+        .lesson-columns {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 14px;
+        }
+        .lesson-box {
+            border-radius: 18px;
+            padding: 14px;
+            background: rgba(244, 247, 251, .92);
+            border: 1px solid rgba(148, 163, 184, .18);
+        }
+        .lesson-box h3 {
+            margin: 0 0 10px;
+            font-size: .96rem;
+            color: #1f3b62;
+        }
+        .lesson-box p {
+            margin: 0;
+            color: #314661;
+            line-height: 1.65;
+            white-space: pre-wrap;
+        }
+        .timeline {
+            margin-top: 14px;
+            align-items: stretch;
+        }
+        .timeline-item {
+            flex: 1 1 220px;
+            border-radius: 16px;
+            padding: 12px 13px;
+            background: rgba(15, 23, 42, .04);
+            border: 1px solid rgba(148, 163, 184, .16);
+        }
+        .timeline-item strong { display: block; margin-bottom: 4px; }
+        .timeline-item span { color: var(--lp-soft); font-size: .84rem; display: block; margin-bottom: 5px; }
+        .empty {
+            padding: 34px 20px;
+            border: 1px dashed rgba(148, 163, 184, .5);
+            border-radius: 18px;
+            text-align: center;
+            color: var(--lp-soft);
+            background: rgba(255, 255, 255, .6);
+        }
+        .loader {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            color: var(--lp-soft);
+            font-weight: 600;
+        }
+        .loader.is-visible { display: inline-flex; }
+        .pulse {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            background: var(--lp-accent);
+            box-shadow: 0 0 0 rgba(37, 99, 235, .45);
+            animation: lpPulse 1.4s infinite;
+        }
+        @keyframes lpPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, .45); }
+            70% { box-shadow: 0 0 0 11px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        @media (max-width: 1240px) {
+            .hero, .shell { grid-template-columns: 1fr; }
+            .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 920px) {
+            .lesson-columns { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            .page { width: min(100% - 18px, 100%); margin-top: 12px; }
+            .hero, .panel { border-radius: 18px; }
+            .hero, .panel { padding: 16px; }
+            .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div>
+                <span class="hero-badge"><i class="ph ph-notebook"></i> Faculty Planning Desk</span>
+                <h1>Lessons Plan, Live Execution, and Daily Teaching Trace</h1>
+                <p>
+                    Plan lessons class-wise, couple them to faculty subjects, and update execution in real time while the period is running.
+                    This module is designed to sit between faculty data, class allocation, and future AI academic intelligence.
+                </p>
+            </div>
+            <div class="hero-side">
+                <div class="live-chip"><i class="ph ph-calendar-blank"></i> Academic Year: <strong id="heroAcademicYear">-</strong></div>
+                <div class="live-chip"><i class="ph ph-clock-countdown"></i> Auto refresh every <strong>45 sec</strong></div>
+                <div class="live-chip"><i class="ph ph-user-circle"></i> Logged in as <strong id="heroUser">-</strong></div>
+                <div class="live-chip"><i class="ph ph-pulse"></i> Real-time lesson execution for faculty and admin review</div>
+            </div>
+        </section>
+
+        <section class="kpis">
+            <article class="kpi"><label>Total Plans</label><strong id="kpiTotal">0</strong><span>All lesson cards in current filter</span></article>
+            <article class="kpi"><label>Today</label><strong id="kpiToday">0</strong><span>Plans scheduled for selected date range</span></article>
+            <article class="kpi"><label>Pending</label><strong id="kpiPending">0</strong><span>Still waiting to start</span></article>
+            <article class="kpi"><label>In Progress</label><strong id="kpiLive">0</strong><span>Live periods currently running</span></article>
+            <article class="kpi"><label>Completed</label><strong id="kpiDone">0</strong><span>Lessons completed with execution trace</span></article>
+            <article class="kpi"><label>Overdue</label><strong id="kpiOverdue">0</strong><span>Past lessons needing closure</span></article>
+        </section>
+
+        <div class="shell">
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="plannerTitle">Create Lesson Plan</h2>
+                        <p>Faculty, class, section, subject, topic, delivery method, homework, and follow-up all stay together here.</p>
+                    </div>
+                    <div class="loader" id="plannerLoader"><span class="pulse"></span> Saving lesson plan...</div>
+                </div>
+
+                <form id="lessonPlanForm">
+                    <div class="grid">
+                        <div class="field">
+                            <label for="planFaculty">Faculty</label>
+                            <select id="planFaculty" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="planDate">Lesson Date</label>
+                            <input id="planDate" type="date" required>
+                        </div>
+                        <div class="field">
+                            <label for="planCourse">Course / Class</label>
+                            <select id="planCourse" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="planSection">Section</label>
+                            <select id="planSection" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="planSubject">Subject</label>
+                            <select id="planSubject" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="planPeriod">Period No</label>
+                            <input id="planPeriod" type="number" min="1" max="20" placeholder="1">
+                        </div>
+                        <div class="field">
+                            <label for="planStartTime">Planned Start</label>
+                            <input id="planStartTime" type="time">
+                        </div>
+                        <div class="field">
+                            <label for="planEndTime">Planned End</label>
+                            <input id="planEndTime" type="time">
+                        </div>
+                        <div class="field">
+                            <label for="planStatus">Plan Status</label>
+                            <select id="planStatus"></select>
+                        </div>
+                        <div class="field">
+                            <label for="planMode">Delivery Mode</label>
+                            <select id="planMode"></select>
+                        </div>
+                        <div class="field">
+                            <label for="planMethod">Teaching Method</label>
+                            <select id="planMethod"></select>
+                        </div>
+                        <div class="field">
+                            <label for="planAssessment">Assessment Mode</label>
+                            <input id="planAssessment" type="text" placeholder="Oral, worksheet, notebook check">
+                        </div>
+                        <div class="field field--wide">
+                            <label for="planTopic">Topic / Title</label>
+                            <input id="planTopic" type="text" placeholder="Introduction to Fractions" required>
+                        </div>
+                        <div class="field field--wide">
+                            <label for="planChapter">Chapter / Unit</label>
+                            <input id="planChapter" type="text" placeholder="Chapter 3 - Fractions">
+                        </div>
+                        <div class="field field--wide">
+                            <label for="planObjective">Learning Objective</label>
+                            <textarea id="planObjective" placeholder="What should students understand by the end of this period?"></textarea>
+                        </div>
+                        <div class="field field--wide">
+                            <label for="planActivity">Planned Activity / Execution Flow</label>
+                            <textarea id="planActivity" placeholder="Concept demo, blackboard explanation, group activity, recap, notebook work"></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="planAids">Teaching Aids</label>
+                            <input id="planAids" type="text" placeholder="Smart board, chart, lab kit">
+                        </div>
+                        <div class="field">
+                            <label for="planNextAction">Next Class Follow-up</label>
+                            <input id="planNextAction" type="text" placeholder="Revise examples and assign practice set">
+                        </div>
+                        <div class="field field--wide">
+                            <label for="planHomework">Homework / Practice</label>
+                            <textarea id="planHomework" placeholder="Homework or continuation task for students"></textarea>
+                        </div>
+                        <div class="field field--wide">
+                            <label for="planRemarks">Remarks</label>
+                            <textarea id="planRemarks" placeholder="Any notes for principal, coordinator, or self-review"></textarea>
+                        </div>
+                    </div>
+                    <div class="toolbar">
+                        <button class="btn erp-action-save" type="submit" id="savePlanBtn">Save Lesson Plan</button>
+                        <button class="btn-muted" type="button" id="resetPlanBtn">Reset</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Live Lesson Register</h2>
+                        <p>Filter by faculty, class, section, and execution state. Start, complete, skip, or leave running notes without leaving the page.</p>
+                    </div>
+                    <div class="loader" id="boardLoader"><span class="pulse"></span> Refreshing live lessons...</div>
+                </div>
+
+                <div class="quick-strip">
+                    <button class="quick-chip" type="button" id="quickTodayBtn">Today</button>
+                    <button class="quick-chip" type="button" id="quickMyDeskBtn">My Desk</button>
+                    <button class="quick-chip" type="button" id="quickOverdueBtn">Overdue</button>
+                    <button class="quick-chip" type="button" id="refreshBoardBtn">Refresh Now</button>
+                </div>
+
+                <div class="grid" style="margin-bottom: 12px;">
+                    <div class="field">
+                        <label for="filterFaculty">Faculty</label>
+                        <select id="filterFaculty"></select>
+                    </div>
+                    <div class="field">
+                        <label for="filterStatus">Execution Status</label>
+                        <select id="filterStatus"></select>
+                    </div>
+                    <div class="field">
+                        <label for="filterCourse">Course / Class</label>
+                        <select id="filterCourse"></select>
+                    </div>
+                    <div class="field">
+                        <label for="filterSection">Section</label>
+                        <select id="filterSection"></select>
+                    </div>
+                    <div class="field">
+                        <label for="filterDateFrom">From Date</label>
+                        <input id="filterDateFrom" type="date">
+                    </div>
+                    <div class="field">
+                        <label for="filterDateTo">To Date</label>
+                        <input id="filterDateTo" type="date">
+                    </div>
+                </div>
+
+                <div class="filters-row">
+                    <button class="btn-ghost" type="button" id="applyFiltersBtn">Apply Filters</button>
+                    <button class="btn-muted" type="button" id="clearFiltersBtn">Clear Filters</button>
+                    <span class="meta-note" id="boardMetaNote">Live lesson board is ready.</span>
+                </div>
+
+                <div class="board" id="lessonBoard" style="margin-top: 16px;"></div>
+            </section>
+        </div>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="LessonsPlan.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

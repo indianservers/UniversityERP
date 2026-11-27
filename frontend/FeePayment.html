@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Fee Payment</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="common/themes.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="FeePayment.css?v=receipt-table-v1">
+    <link rel="stylesheet" href="FeeReceipt.css">
+    <link rel="stylesheet" href="fee-payment-reference.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="./vendor/icons/phosphor/index.js"></script>
+    <!-- AG Grid -->
+    <script src="./vendor/js/ag-grid-community.min.js"></script>
+    <script src="./vendor/js/html2canvas.min.js"></script>
+    <script src="./vendor/js/jspdf.umd.min.js"></script>
+    <script src="./vendor/js/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+
+<body class="theme-light fee-reference" data-default-theme="theme-light">
+    <header class="top-nav fee-page-header">
+        <div class="fee-school-topline">
+            <div class="fee-school-brand">
+                <div id="fee-page-school-logo" class="fee-school-logo" aria-hidden="true">SE</div>
+                <h2 id="fee-page-school-name" class="fee-school-name" data-school-name>Institute ERP</h2>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-whatsapp-fee-reminder">Send WhatsApp Pending Fee Reminder</button>
+            <a href="index.html" class="erp-back-dashboard-link fee-back-dashboard" aria-label="Back to Dashboard">
+                <i class="ph ph-arrow-left"></i>
+                <span>Back to Dashboard</span>
+            </a>
+        </div>
+        <nav class="fee-breadcrumb" aria-label="Breadcrumb"><a href="index.html">⌂ Home</a><span>›</span><a href="FeeReports.html">Fees</a><span>›</span><strong>Fee Payment</strong></nav><div class="fee-purpose-line"><div class="fee-title-icon"><i class="ph ph-wallet"></i></div><div>
+            <h1>Fee Payment</h1>
+            <p>Collect student fees, record payments and generate receipts.</p>
+            <a id="fee-college-roster" href="./CollegeTermRegistration.html" hidden>Approved college term rosters</a></div><img class="fee-hero-art" src="assets/fee-management.svg" alt="" aria-hidden="true">
+        </div>
+        <nav class="fee-mobile-flow" aria-label="Fee payment steps">
+            <a href="#student-search"><i class="ph ph-student"></i><span>Student</span></a>
+            <a href="#inp-paidby"><i class="ph ph-wallet"></i><span>Payment</span></a>
+            <a href="#feeGrid"><i class="ph ph-check-circle"></i><span>Dues</span></a>
+        </nav>
+    </header>
+
+    <section class="fee-metrics" aria-label="Live fee summary">
+        <article><i class="ph ph-users"></i><div><span>Students in Section</span><strong id="fee-stat-students">—</strong><small>Choose a class and section</small></div></article>
+        <article><i class="ph ph-currency-inr"></i><div><span>Collected Today</span><strong id="fee-stat-collected">—</strong><small>Selected student's payments</small></div></article>
+        <article><i class="ph ph-hourglass"></i><div><span>Total Outstanding</span><strong id="fee-stat-outstanding">—</strong><small>Selected student · current year</small></div></article>
+        <article><i class="ph ph-receipt"></i><div><span>Receipts Today</span><strong id="fee-stat-receipts">—</strong><small>Selected student's receipts</small></div></article>
+    </section>
+    <div class="app-container">
+        <!-- Sidebar Filter Panel -->
+        <aside class="sidebar glass-panel">
+            <h3><i class="ph ph-magnifying-glass"></i> Find Student</h3>
+            <p id="fee-current-year-note" class="helper-text" style="padding:0 0 8px;">Current Academic Year: ---</p>
+            <div class="filter-group">
+                <label>Course</label>
+                <select id="sel-course">
+                    <option value="">Select Course...</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Section</label>
+                <select id="sel-section" disabled>
+                    <option value="">Select Section...</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Student</label>
+                <input type="text" id="student-search" placeholder="Search by name or ID..." disabled />
+                <div id="student-mini-grid" class="student-mini-grid ag-theme-alpine hidden"></div>
+                <div id="student-loading" class="student-loading hidden">
+                    <div class="loading-dots"><span></span><span></span><span></span><span></span></div>
+                    <span>Loading ledger...</span>
+                </div>
+                <label class="fee-photo-toggle" for="chk-show-student-photo">
+                    <input type="checkbox" id="chk-show-student-photo" />
+                    <span>Show student photo during fee payment</span>
+                </label>
+                <p class="helper-text fee-photo-helper">
+                    Use this as a quick parent confirmation before collecting fee.
+                </p>
+            </div>
+            
+            <details class="fee-search-options"><summary>Photo confirmation</summary><div id="fee-photo-options"></div></details>
+        </aside>
+
+        <div class="fee-empty glass-panel" id="fee-empty"><i class="ph ph-student"></i><h2>Ready to collect a payment</h2><p>Choose a class, section and student to view fee dues, enter a payment and generate a receipt.</p><span>1. Find student → 2. Select dues → 3. Record payment</span></div>
+        <!-- Main Workspace -->
+        <main class="main-workspace hidden" id="main-workspace">
+            <div class="student-header glass-panel">
+                <div class="student-photo-confirm hidden" id="student-photo-confirm">
+                    <img id="student-confirm-photo" src="" alt="Selected student photo">
+                    <span id="student-confirm-caption">Photo confirmation</span>
+                </div>
+                <div class="s-info">
+                    <h2 id="lbl-student-name">Student Name</h2>
+                    <p id="lbl-student-id" class="text-neutral">ID: ---</p>
+                    <p id="lbl-father-name" class="student-meta">Father: ---</p>
+                    <p id="lbl-mother-name" class="student-meta">Mother: ---</p>
+                </div>
+                <div class="s-summary">
+                    <p>Total Outstanding: <strong id="lbl-total-outstanding" class="text-danger">₹ 0.00</strong></p>
+                    <p>Selected Total: <strong id="lbl-selected-total-top" class="text-primary">₹ 0.00</strong></p>
+                </div>
+            </div>
+
+            <!-- Due Fees Grid -->
+            <div class="glass-panel mt-4 flex-grow flex-col dues-panel">
+                <div class="panel-header">
+                    <h3><i class="ph ph-coins"></i> Fee Dues <span id="fee-pending-count" class="pending-pill">Select a student</span></h3>
+                    <div class="pay-actions">
+                        <button class="btn-process" id="btn-process-payment">
+                            <i class="ph ph-check-circle-fill"></i>
+                            <span>Process Payment</span>
+                            <div class="btn-process-glow"></div>
+                        </button>
+                    </div>
+                </div>
+                <!-- Fee Dues Grid -->
+                <div id="feeGrid" class="fp-grid-wrap fee-grid-wrap mt-2"></div>
+                <p class="helper-text mt-1"><i class="ph ph-info"></i> Editing <strong class="text-primary">Amount to Pay</strong> automatically selects the fee. Selected fees are highlighted in blue. Enter 0 to deselect.</p>
+            </div>
+
+            <section class="glass-panel payment-details" id="payment-details">
+            <h3><i class="ph ph-receipt"></i> Payment Details</h3>
+            <div class="filter-group">
+                <label>Payment Date</label>
+                <input type="date" id="inp-date" />
+            </div>
+            <div class="filter-group">
+                <label>Received Time</label>
+                <input type="time" id="inp-time" />
+            </div>
+            <div class="filter-group">
+                <label>Paid By (Name)</label>
+                <input type="text" id="inp-paidby" placeholder="Enter the payer’s name" autocomplete="off" />
+            </div>
+            <div class="filter-group">
+                <label>Mode of Transaction</label>
+                <select id="sel-payment-mode">
+                    <option value="Cash" selected>Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Card">Card</option>
+                    <option value="Cheque">Cheque</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="filter-group hidden" id="ack-number-group">
+                <label>Acknowledgement / UTR No.</label>
+                <input type="text" id="inp-ack-number" placeholder="Required for UPI / Bank / Card / Cheque" />
+            </div>
+            <div class="filter-group">
+                <label for="inp-sms-mobile">Receipt Mobile Number</label>
+                <input type="text" id="inp-sms-mobile" placeholder="Registered student mobile number" readonly />
+            </div>
+            <div class="filter-group">
+                <label>Remarks / Cheque No.</label>
+                <textarea id="inp-details" rows="2" placeholder="Cheque details, remarks..."></textarea>
+            </div>
+            <div class="filter-group fee-sms-group">
+                <label>Send Receipt Notification</label>
+                <label class="fee-sms-toggle" for="chk-send-sms">
+                    <input type="checkbox" id="chk-send-sms" checked />
+                    <span>SMS</span>
+                </label>
+                <label class="fee-sms-toggle" for="chk-send-whatsapp">
+                    <input type="checkbox" id="chk-send-whatsapp" checked />
+                    <span>WhatsApp</span>
+                </label>
+                <label class="fee-sms-toggle" for="chk-send-parent-app">
+                    <input type="checkbox" id="chk-send-parent-app" checked />
+                    <span>Parent App</span>
+                </label>
+                <p id="fee-live-phone" class="helper-text" role="status">Checking SMS phone…</p>
+                <p id="fee-sms-status" class="helper-text fee-sms-helper" role="status">
+                    After payment, SMS is sent through the live Android phone to the registered mobile number.
+                </p>
+                <button class="btn btn-secondary fee-sms-manage" id="btn-open-sms-devices" type="button">
+                    <i class="ph ph-device-mobile-speaker"></i> SMS Device Connections
+                </button>
+                <button class="btn btn-secondary" id="btn-retry-receipt-sms" type="button" hidden>Retry receipt SMS</button>
+            </div>
+            <div class="filter-group">
+                <label>Fine Amount (₹)</label>
+                <input type="number" id="inp-fine" value="0" min="0" step="1" />
+            </div>
+<div class="payment-footer"><button type="button" class="btn btn-secondary" id="btn-clear-payment"><i class="ph ph-arrow-counter-clockwise"></i> Clear</button></div></section>
+            <!-- Transaction History Grid -->
+            <div class="glass-panel mt-4 flex-grow flex-col history-panel">
+                <div class="panel-header">
+                    <h3><i class="ph ph-clock-counter-clockwise"></i> Previous Transactions <small>(selected student · current academic year)</small></h3>
+                </div>
+                <div id="historyGrid" class="fp-grid-wrap history-grid-wrap mt-2"></div>
+            </div>
+        </main>
+    </div>
+
+    <section class="fee-quick-links"><button type="button" id="fee-open-reprint"><i class="ph ph-printer"></i><span><strong>Print / Reprint Receipt</strong><small>Find a receipt by number</small></span><b>→</b></button><a href="FeeReports.html"><i class="ph ph-list-checks"></i><span><strong>View Student Dues</strong><small>Check pending fee details</small></span><b>→</b></a><a href="FeeReports.html"><i class="ph ph-chart-bar"></i><span><strong>Fee Receipts Report</strong><small>Daily / monthly collection</small></span><b>→</b></a></section>
+    <details class="fee-advanced glass-panel" id="fee-receipt-options"><summary>Receipt tools &amp; preferences</summary>            <hr class="divider">
+            <h3><i class="ph ph-buildings"></i> Receipt Header</h3>
+            <p class="helper-text" style="padding:0;">Header, address, subtitle, logo, and signature labels now come only from <strong>Administration → Institute Profile</strong>.</p>
+            <hr class="divider">
+            <h3><i class="ph ph-printer"></i> Reprint Receipt</h3>
+            <div class="filter-group">
+                <label>Receipt ID</label>
+                <input type="number" id="inp-reprint-receipt-id" min="1" placeholder="Enter receipt number" />
+            </div>
+            <button class="btn btn-secondary" id="btn-reprint-receipt">
+                <i class="ph ph-arrow-counter-clockwise"></i> Reprint Receipt
+            </button>
+            <hr class="divider">
+            <h3><i class="ph ph-palette"></i> Receipt Template</h3>
+            <div class="filter-group">
+                <label>Receipt Style</label>
+                <select id="sel-receipt-style" class="receipt-style-select" title="Receipt style">
+                    <option value="default">Crystal Blue</option>
+                    <option value="classic">Classic Ledger</option>
+                    <option value="royal">Royal Indigo</option>
+                    <option value="emerald">Emerald Premium</option>
+                    <option value="sunset">Sunset Glow</option>
+                </select>
+            </div>
+            <div class="filter-group fee-year-lock">
+                <label>Academic Year</label>
+                <div class="fee-year-badge" id="fee-locked-year">
+                    <i class="ph ph-lock-key"></i>
+                    <span>Loading current year...</span>
+                </div>
+
+                <small class="helper-text">Fee collection is locked to the current academic year configured in Administration.</small>
+            </div>
+</details>
+    <section class="fee-shortcuts-bar" aria-label="Fee payment keyboard shortcuts">
+        <span><kbd>Alt</kbd>+<kbd>S</kbd> Search student</span>
+        <span><kbd>Alt</kbd>+<kbd>B</kbd> Paid by</span>
+        <span><kbd>Alt</kbd>+<kbd>A</kbd> Select dues</span>
+        <span><kbd>Alt</kbd>+<kbd>P</kbd> Process</span>
+        <span><kbd>Alt</kbd>+<kbd>R</kbd> Reprint</span>
+        <span><kbd>Ctrl</kbd>+<kbd>P</kbd> Print receipt</span>
+        <span><kbd>Esc</kbd> Close receipt</span>
+    </section>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loader-text">Loading Details...</div>
+    </div>
+    
+    <dialog id="payment-review" aria-labelledby="payment-review-title">
+        <form method="dialog">
+            <h2 id="payment-review-title">Review payment</h2>
+            <p id="payment-review-student"></p>
+            <p>Payment method: <strong id="payment-review-mode"></strong></p>
+            <div class="payment-review-table">
+                <table data-skip-empty-state="true">
+                    <thead><tr><th>Fee header</th><th>Paying now</th><th>Balance after</th></tr></thead>
+                    <tbody id="payment-review-items"></tbody>
+                </table>
+            </div>
+            <p>Fine: <strong id="payment-review-fine"></strong></p>
+            <p class="payment-review-total">Total to collect: <strong id="payment-review-total"></strong></p>
+            <div class="payment-review-actions">
+                <button class="btn btn-secondary" value="cancel" autofocus>Back to edit</button>
+                <button class="btn btn-primary" value="confirm">Confirm payment</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="receipt-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel receipt-shell">
+            <div class="receipt-success">
+                <h2 class="text-success"><i class="ph ph-check-circle"></i> Payment Successful</h2>
+                <p class="mt-2 text-neutral">Receipt generated successfully. Review and print the official copy below.</p>
+            </div>
+
+            <div id="receipt-print-area" class="receipt-sheet" data-table-tools="off">
+                <div class="receipt-watermark">PAID</div>
+                <div class="receipt-top">
+                    <div class="receipt-logo-box">
+                        <img id="receipt-org-logo" class="receipt-org-logo hidden" alt="Institute logo">
+                    </div>
+                    <div class="receipt-org">
+                        <p class="receipt-kicker">Official Fee Receipt</p>
+                        <h1 id="receipt-org-name">School / College Name</h1>
+                        <p id="receipt-org-tagline" class="receipt-tagline">Academic Excellence Receipt Copy</p>
+                        <p id="receipt-org-address-1" class="receipt-address">Institution address</p>
+                        <p id="receipt-org-address-2" class="receipt-address"></p>
+                        <p id="receipt-org-address-3" class="receipt-address"></p>
+                        <p id="receipt-org-contact" class="receipt-address">Contact details</p>
+                    </div>
+                    <div class="receipt-badge-box">
+                        <div class="receipt-badge">Receipt</div>
+                        <div class="receipt-meta-chip">
+                            <span>No.</span>
+                            <strong id="modal-receipt-no">---</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-grid">
+                    <div class="receipt-card">
+                        <h4>Student Details</h4>
+                        <div class="receipt-info-list">
+                            <div><span>Student ID</span><strong id="receipt-student-id">---</strong></div>
+                            <div><span>Name</span><strong id="receipt-student-name">---</strong></div>
+                            <div><span>Father Name</span><strong id="receipt-father-name">---</strong></div>
+                            <div><span>Mother Name</span><strong id="receipt-mother-name">---</strong></div>
+                            <div><span>Class</span><strong id="receipt-class">---</strong></div>
+                            <div><span>Section</span><strong id="receipt-section">---</strong></div>
+                            <div><span>Academic Year</span><strong id="receipt-ay">---</strong></div>
+                            <div><span>Admission No</span><strong id="receipt-admn-no">---</strong></div>
+                        </div>
+                    </div>
+                    <div class="receipt-card">
+                        <h4>Payment Details</h4>
+                        <div class="receipt-info-list">
+                            <div><span>Date</span><strong id="receipt-date">---</strong></div>
+                            <div><span>Time</span><strong id="receipt-time">---</strong></div>
+                            <div><span>Paid By</span><strong id="receipt-paid-by">---</strong></div>
+                            <div><span>Mode</span><strong id="receipt-payment-mode">Cash</strong></div>
+                            <div><span>Ack / UTR</span><strong id="receipt-ack-number">---</strong></div>
+                            <div><span>Remarks</span><strong id="receipt-remarks">---</strong></div>
+                            <div><span>Fee Paid</span><strong id="receipt-total-paid">---</strong></div>
+                            <div><span>Outstanding Before</span><strong id="receipt-before-balance">---</strong></div>
+                            <div><span>Outstanding After</span><strong id="receipt-after-balance">---</strong></div>
+                            <div><span>Status</span><strong id="receipt-status">Paid</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-table-wrap">
+                    <table class="receipt-table" data-skip-empty-state="true">
+                        <thead>
+                            <tr>
+                                <th>Fee Type</th>
+                                <th>Outstanding Before</th>
+                                <th>Paid Now</th>
+                                <th>Balance After</th>
+                            </tr>
+                        </thead>
+                        <tbody id="receipt-items-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="receipt-footer-grid">
+                    <div class="receipt-note-box">
+                        <h4>Notes</h4>
+                        <p id="receipt-note">Thank you for your payment.</p>
+                    </div>
+                    <div class="receipt-summary-box">
+                        <div><span>Fee Paid</span><strong id="receipt-summary-paid">---</strong></div>
+                        <div><span>Fine / Extra</span><strong id="receipt-summary-fine">---</strong></div>
+                        <div><span>Total Collected</span><strong id="receipt-summary-total">---</strong></div>
+                        <div class="grand"><span>Balance Due</span><strong id="receipt-summary-balance">---</strong></div>
+                    </div>
+                </div>
+
+                <div class="receipt-signatures">
+                    <div>
+                        <span id="receipt-sign-left-label">Received By</span>
+                        <strong id="receipt-received-by">Cash Counter</strong>
+                    </div>
+                    <div>
+                        <span id="receipt-sign-center-label">Authorized Signatory</span>
+                        <strong>Accounts Office</strong>
+                    </div>
+                </div>
+            </div>
+
+            <p id="receipt-sms-delivery" class="helper-text" role="status" hidden></p>
+            <div class="modal-actions receipt-modal-actions mt-4">
+                <button class="btn btn-secondary" id="btn-retry-modal-sms" type="button" hidden>Retry receipt SMS</button>
+                <button class="btn btn-secondary" id="btn-send-whatsapp"><i class="ph ph-whatsapp-logo"></i> WhatsApp</button>
+                <button class="btn btn-secondary" id="btn-send-whatsapp-pdf"><i class="ph ph-file-pdf"></i> WhatsApp PDF</button>
+                <button class="btn btn-secondary" id="btn-send-email"><i class="ph ph-envelope-simple"></i> Email</button>
+                <button class="btn btn-secondary erp-action-save" id="btn-save-pdf"><i class="ph ph-file-pdf"></i> Save PDF</button>
+                <button class="btn btn-primary" id="btn-print-receipt"><i class="ph ph-printer"></i> Print Receipt</button>
+                <button class="btn btn-primary" id="btn-print-duplicate"><i class="ph ph-copy-simple"></i> Print with Duplicate</button>
+                <button class="btn btn-primary" id="btn-print-half"><i class="ph ph-printer"></i> Print Half</button>
+                <button class="btn btn-primary" id="btn-print-bw-half"><i class="ph ph-printer"></i> Print B/W Half</button>
+                <button class="btn btn-secondary" id="btn-close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="FeePayment.js?v=receipt-sms-resend-v1"></script>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+
+

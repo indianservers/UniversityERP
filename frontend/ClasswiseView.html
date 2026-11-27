@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Classwise View</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="common/themes.css">
+    <link rel="stylesheet" href="ClasswiseView.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="./vendor/js/chart.umd.js"></script>
+    
+    <!-- AG Grid -->
+    <!-- ag-grid-enterprise requires a license key — loaded from CDN intentionally -->
+    <script src="https://cdn.jsdelivr.net/npm/ag-grid-enterprise/dist/ag-grid-enterprise.min.js"></script>
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body data-default-theme="theme-neo-tactile">
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Classwise student intelligence workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <div class="cw-shell">
+        <section class="glass-panel command-bar">
+            <div class="command-intro">
+                <div class="command-icon"><i class="ph ph-users-three"></i></div>
+                <div>
+                    <h1>Classwise Student Directory</h1>
+                </div>
+            </div>
+            <div class="command-controls">
+                <div class="filter-group compact-filter">
+                    <label for="sel-course">Course / Class</label>
+                    <select id="sel-course">
+                        <option value="">Loading...</option>
+                    </select>
+                </div>
+                <div class="filter-group compact-filter">
+                    <label for="sel-section">Section</label>
+                    <select id="sel-section" disabled>
+                        <option value="">Select Course First...</option>
+                    </select>
+                </div>
+                <button id="btn-load-class" class="btn btn-primary command-btn erp-action-load" disabled>
+                    <i class="ph ph-magnifying-glass"></i> Load Students
+                </button>
+            </div>
+        </section>
+
+        <section class="glass-panel cw-lookup-panel" id="student-lookup-panel">
+            <button type="button" class="cw-lookup-toggle" id="student-lookup-toggle" aria-expanded="true" aria-controls="student-lookup-body">
+                <span><i class="ph ph-magnifying-glass"></i> Quick Student Lookup</span>
+                <i class="ph ph-caret-up"></i>
+            </button>
+            <div class="cw-lookup-body" id="student-lookup-body">
+                <div class="cw-lookup-search">
+                    <label for="student-inline-search">Find student inside this page</label>
+                    <div class="cw-lookup-input-row">
+                        <div class="cw-lookup-input-wrap">
+                            <i class="ph ph-identification-card"></i>
+                            <input type="text" id="student-inline-search" placeholder="Search by student ID, admission no, name, or mobile">
+                        </div>
+                        <button type="button" class="btn btn-primary" id="btn-inline-student-search">
+                            <i class="ph ph-magnifying-glass"></i> Search
+                        </button>
+                    </div>
+                    <p class="cw-lookup-hint">Results stay here. Classwise grid and preview remain available below.</p>
+                </div>
+                <aside class="cw-lookup-result" id="student-lookup-result">
+                    <div class="cw-lookup-empty">
+                        <i class="ph ph-student"></i>
+                        <p>Search a student to show basic details here.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <main class="cw-main hidden" id="main-workspace">
+            <section class="cw-insights-panel" id="class-insights-panel" aria-label="Class smart insights">
+                <div class="cw-insight-card">
+                    <span>Total Students</span>
+                    <strong id="insight-total">0</strong>
+                    <small>Loaded in this class view</small>
+                </div>
+                <div class="cw-insight-card danger">
+                    <span>Fee Pending</span>
+                    <strong id="insight-fee-pending">0</strong>
+                    <small>Based on available fee flags</small>
+                </div>
+                <div class="cw-insight-card warning">
+                    <span>Attendance Below 75%</span>
+                    <strong id="insight-low-attendance">0</strong>
+                    <small>Students needing follow-up</small>
+                </div>
+                <div class="cw-insight-card danger">
+                    <span>Exam Risk</span>
+                    <strong id="insight-exam-risk">0</strong>
+                    <small>Low marks / risk indicators</small>
+                </div>
+                <div class="cw-insight-card warning">
+                    <span>Missing Documents</span>
+                    <strong id="insight-missing-docs">0</strong>
+                    <small>Identity/profile gaps</small>
+                </div>
+                <div class="cw-insight-card success">
+                    <span>New Admissions</span>
+                    <strong id="insight-new-admissions">0</strong>
+                    <small>Recent joining records</small>
+                </div>
+            </section>
+
+            <!-- Grid View Panel -->
+            <div class="glass-panel cw-grid-panel">
+                <div class="panel-header">
+                    <div class="title-stack">
+                        <h3 class="section-title" id="grid-title"><i class="ph ph-users-three"></i> Students</h3>
+                        <p class="panel-subtitle">Sort, filter, and click any student row to open a live preview card.</p>
+                    </div>
+                    <div class="metrics">
+                        <div class="quick-search-wrapper">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="quick-filter" placeholder="Search students..." class="search-input">
+                        </div>
+                        <span class="badge" id="metric-total">Total: 0</span>
+                        <span class="badge" id="metric-male">Boys: 0</span>
+                        <span class="badge" id="metric-female">Girls: 0</span>
+                        <button type="button" class="btn btn-secondary" id="btn-compare-students">
+                            <i class="ph ph-scales"></i> Compare 2-5
+                        </button>
+                    </div>
+                </div>
+                <div class="table-scroll-container">
+                    <div id="myGrid" class="ag-theme-quartz" style="height: 600px; width: 100%;"></div>
+                </div>
+            </div>
+
+            <section class="glass-panel cw-compare-panel hidden" id="student-compare-panel">
+                <div class="cw-compare-head">
+                    <div>
+                        <h3><i class="ph ph-scales"></i> Quick Student Comparison</h3>
+                        <p>Select 2 to 5 students from the grid, then compare profile, attendance, fees, and exam signal here.</p>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="btn-close-compare"><i class="ph ph-x"></i> Close</button>
+                </div>
+                <div id="student-compare-content" class="cw-compare-content">
+                    <div class="cw-detail-note"><i class="ph ph-info"></i>Select 2 to 5 students in the grid and click Compare.</div>
+                </div>
+            </section>
+
+            <section class="glass-panel cw-student-detail hidden" id="student-detail-panel">
+                <div class="cw-detail-empty" id="student-detail-empty">
+                    <i class="ph ph-hand-pointing"></i>
+                    <p>Select a student row to load complete profile, fee, exams, attendance, and history below the grid.</p>
+                </div>
+                <div class="cw-detail-content hidden" id="student-detail-content">
+                    <div class="cw-detail-hero">
+                        <div class="cw-detail-photo-wrap">
+                            <img id="detail-photo" src="" alt="Selected student photo">
+                        </div>
+                        <div class="cw-detail-hero-copy">
+                            <span class="cw-detail-kicker">Selected Student Intelligence</span>
+                            <h2 id="detail-name">Student Name</h2>
+                            <div class="cw-detail-badges">
+                                <span id="detail-id">ID: ---</span>
+                                <span id="detail-class">Class: ---</span>
+                                <span id="detail-ay">Academic Year: ---</span>
+                            </div>
+                        </div>
+                        <a class="btn btn-primary cw-open-profile" id="detail-open-profile" href="#">
+                            <i class="ph ph-arrow-square-out"></i> Full Page
+                        </a>
+                    </div>
+
+                    <div class="cw-detail-toolbar">
+                        <div class="cw-detail-nav">
+                            <button type="button" class="btn btn-secondary" id="detail-prev-student"><i class="ph ph-caret-left"></i> Previous</button>
+                            <button type="button" class="btn btn-secondary" id="detail-next-student">Next <i class="ph ph-caret-right"></i></button>
+                        </div>
+                        <div class="cw-detail-size-toggle" role="group" aria-label="Student detail panel height">
+                            <button type="button" class="cw-size-btn active" data-size="comfort">Comfort</button>
+                            <button type="button" class="cw-size-btn" data-size="compact">Compact</button>
+                            <button type="button" class="cw-size-btn" data-size="full">Full View</button>
+                        </div>
+                    </div>
+
+                    <section class="cw-ai-summary" id="detail-ai-summary">
+                        <div class="cw-ai-icon"><i class="ph ph-sparkle"></i></div>
+                        <div>
+                            <span>AI Academic Intelligence</span>
+                            <p>Select a student to generate an instant academic, fee, and attendance summary.</p>
+                        </div>
+                    </section>
+
+                    <div class="cw-tabs" id="student-detail-tabs">
+                        <button class="cw-tab active" data-tab="detail-profile"><i class="ph ph-user-circle"></i> Profile</button>
+                        <button class="cw-tab" data-tab="detail-attendance"><i class="ph ph-calendar-check"></i> Attendance</button>
+                        <button class="cw-tab" data-tab="detail-fees"><i class="ph ph-wallet"></i> Fees</button>
+                        <button class="cw-tab" data-tab="detail-exams"><i class="ph ph-exam"></i> Exams</button>
+                        <button class="cw-tab" data-tab="detail-teacher"><i class="ph ph-chalkboard-teacher"></i> Teacher View</button>
+                        <button class="cw-tab" data-tab="detail-history"><i class="ph ph-folder-open"></i> History</button>
+                    </div>
+
+                    <div class="cw-tab-panel active" id="detail-profile">
+                        <div class="cw-sub-tabs">
+                            <button class="cw-sub-tab active" data-subtab="profile-basic">Basic</button>
+                            <button class="cw-sub-tab" data-subtab="profile-family">Family</button>
+                            <button class="cw-sub-tab" data-subtab="profile-address">Address</button>
+                            <button class="cw-sub-tab" data-subtab="profile-identity">Identity</button>
+                        </div>
+                        <div class="cw-sub-panel active" id="profile-basic"></div>
+                        <div class="cw-sub-panel" id="profile-family"></div>
+                        <div class="cw-sub-panel" id="profile-address"></div>
+                        <div class="cw-sub-panel" id="profile-identity"></div>
+                    </div>
+
+                    <div class="cw-tab-panel" id="detail-attendance"></div>
+                    <div class="cw-tab-panel" id="detail-fees"></div>
+                    <div class="cw-tab-panel" id="detail-exams"></div>
+                    <div class="cw-tab-panel" id="detail-teacher"></div>
+                    <div class="cw-tab-panel" id="detail-history"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 4-Dot Loader -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="cw-loader-card">
+            <div class="cw-loader-icon"><i class="ph ph-student"></i></div>
+            <h3 id="loader-title">Loading Student Intelligence</h3>
+            <p id="loader-message">Preparing the classwise workspace...</p>
+            <div class="cw-progress-track">
+                <div class="cw-progress-bar" id="loader-progress-bar"></div>
+            </div>
+            <span id="loader-percent">0%</span>
+        </div>
+    </div>
+
+    <div class="cw-theme-fab">
+        <button type="button" id="cw-theme-toggle" class="cw-theme-toggle" aria-label="Change theme">
+            <i class="ph ph-palette"></i>
+        </button>
+        <div class="cw-theme-panel hidden" id="cw-theme-panel">
+            <label for="globalThemeSelect">Theme</label>
+            <select id="globalThemeSelect" data-default-theme="theme-neo-tactile" aria-label="Classwise View theme">
+                <option value="default">Default</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Blue</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="ClasswiseView.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

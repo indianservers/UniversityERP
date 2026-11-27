@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="../parent-app.webmanifest" />
+    <link rel="icon" href="../public/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../public/favicon.svg" />
+    <title>Parent Dashboard - AI Institute ERP</title>
+    <link rel="stylesheet" href="../vendor/css/offline-fonts.css">
+    <link rel="stylesheet" href="../vendor/icons/phosphor/regular/style.css">
+    <script src="../vendor/js/html2pdf.bundle.min.js"></script>
+    <script src="../vendor/js/chart.umd.js"></script>
+    <link rel="stylesheet" href="../common/common.css" />
+    <link rel="stylesheet" href="../meeting-portal.css" />
+    <style>
+        #sharedHallTicket { margin-bottom: 16px; }
+        #parentHallTicketDialog { width: min(39rem, calc(100% - 2rem)); max-height: 90vh; padding: 1.5rem; border: 1px solid #cbd5e1; border-radius: .75rem; }
+        #parentHallTicketDialog::backdrop { background: #0f172a99; }
+        #parentHallTicketDialog dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem .8rem; }
+        #parentHallTicketDialog dt { font-weight: bold; }
+        #parentHallTicketDialog dd { margin: 0; }
+        #parentHallTicketDialog table { width: 100%; }
+        #parentHallTicketDialog th, #parentHallTicketDialog td { text-align: left; padding: .35rem; }
+        .parent-hall-ticket-actions { display: flex; gap: .5rem; margin-top: 1rem; }
+        @media print {
+            body.printing-parent-hall-ticket > :not(#parentHallTicketDialog), .parent-hall-ticket-actions { display: none !important; }
+            body.printing-parent-hall-ticket #parentHallTicketDialog { position: static; margin: 0; width: auto; max-height: none; overflow: visible; border: none; }
+            body.printing-parent-hall-ticket #parentHallTicketDialog::backdrop { display: none; }
+        }
+        :root{
+            --kendo-surface:#ffffff;
+            --kendo-border:#e5e7eb;
+            --kendo-accent:#3b82f6;
+            --kendo-accent-dark:#1d4ed8;
+            --kendo-bg:#f3f4f6;
+            --kendo-shadow:0 10px 30px rgba(15,23,42,.12);
+            --kendo-text:#1f2937;
+            --kendo-muted:#64748b;
+            --kendo-panel:#f8fafc;
+            --kendo-heading:#0f172a;
+        }
+        :root[data-theme="dark"]{
+            --kendo-surface:#111827;
+            --kendo-border:#334155;
+            --kendo-accent:#60a5fa;
+            --kendo-accent-dark:#93c5fd;
+            --kendo-bg:#0b1120;
+            --kendo-shadow:0 10px 30px rgba(0,0,0,.34);
+            --kendo-text:#e5e7eb;
+            --kendo-muted:#94a3b8;
+            --kendo-panel:#172033;
+            --kendo-heading:#f8fafc;
+        }
+        body{font-family:'Inter',sans-serif;margin:0;background:radial-gradient(circle at 8% 8%,rgba(59,130,246,.16),transparent 28%),var(--kendo-bg);color:var(--kendo-text);min-height:100vh;}
+        .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:linear-gradient(90deg,#1f2937,#0f172a);color:white;box-shadow:0 4px 12px rgba(0,0,0,.2);position:sticky;top:0;z-index:30;}
+        .topbar h1{font-size:1.15rem;margin:0;letter-spacing:.3px;}
+        .topbar-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+        .mobile-tools-toggle{display:none;}
+        .btn-flat{border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 14px;background:rgba(255,255,255,.1);color:white;cursor:pointer;transition:.2s;backdrop-filter:blur(6px);} 
+        .btn-flat:hover{background:rgba(255,255,255,.18);}
+        .layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;margin:16px;align-items:start;}
+        .layout.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr);}
+        .card{background:var(--kendo-surface);border-radius:14px;box-shadow:var(--kendo-shadow);padding:16px;border:1px solid rgba(226,232,240,.7);}
+        .student-card{position:sticky;top:84px;max-height:calc(100vh - 104px);overflow:auto;}
+        .student-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+        .sidebar-toggle-btn{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;}
+        .layout.sidebar-collapsed .student-card{padding:10px;overflow:hidden;}
+        .layout.sidebar-collapsed .student-card h2 span,.layout.sidebar-collapsed .student-mini,.layout.sidebar-collapsed .student-list .badge{display:none;}
+        .layout.sidebar-collapsed .student-list li{justify-content:center;width:44px;height:44px;padding:0;margin:0 auto 10px;border-radius:12px;}
+        .layout.sidebar-collapsed .student-list li:before{content:attr(data-initials);font-weight:900;color:var(--kendo-accent-dark);}
+        .dashboard-card{min-height:calc(100vh - 96px);}
+        .card h2{margin-top:0;font-size:1rem;color:var(--kendo-heading);display:flex;align-items:center;gap:8px;}
+        .student-list{list-style:none;margin:0;padding:0;}
+        .student-list li{padding:12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--kendo-border);margin-bottom:10px;transition:.18s;background:var(--kendo-surface);}
+        .student-list li:has(.student-choice){padding:0;}
+        .student-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:12px;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;}
+        .student-choice:focus-visible{outline:2px solid var(--kendo-accent-dark);outline-offset:2px;}
+        @media(min-width:1025px){
+            .layout.sidebar-collapsed .student-list li:has(.student-choice){position:relative;}
+            .layout.sidebar-collapsed .student-choice{position:absolute;inset:0;padding:0;}
+        }
+        .student-list li.active{background:#eef2ff;border-color:#c7d2fe;color:var(--kendo-accent-dark);box-shadow:0 6px 16px rgba(59,130,246,.15);}
+        .student-list li:hover{background:#f8fafc;}
+        .student-mini{display:grid;gap:3px;}
+        .student-mini small{color:var(--kendo-muted);font-weight:700;}
+        .portal-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:14px;margin-bottom:14px;}
+        .hero-card{border-radius:22px;padding:18px;background:linear-gradient(135deg,#0f172a,#1d4ed8);color:#fff;box-shadow:0 18px 44px rgba(29,78,216,.2);position:relative;overflow:hidden;}
+        .hero-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:999px;background:rgba(255,255,255,.1);right:-54px;top:-72px;}
+        .hero-card h2{color:#fff!important;margin:0;font-size:1.35rem;}
+        .hero-card p{margin:8px 0 0;color:rgba(255,255,255,.78);line-height:1.5;}
+        .quick-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+        .quick-stat{padding:14px;border-radius:18px;background:var(--kendo-surface);border:1px solid var(--kendo-border);box-shadow:0 10px 24px rgba(15,23,42,.06);}
+        .quick-stat span{display:flex;align-items:center;gap:7px;color:var(--kendo-muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;font-weight:900;}
+        .quick-stat strong{display:block;margin-top:6px;font-size:1.18rem;color:var(--kendo-heading);}
+        .dashboard-status{display:none;margin-bottom:12px;border-radius:14px;padding:10px 12px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;font-weight:800;align-items:center;justify-content:space-between;gap:10px;}
+        .dashboard-status.show{display:flex;}
+        .dashboard-status button{border:none;border-radius:999px;padding:7px 12px;background:#dc2626;color:#fff;font-weight:800;cursor:pointer;}
+        .parent-news-strip{display:none;overflow:hidden;margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;}
+        .parent-news-strip.show{display:block;}
+        .parent-news-track{display:inline-flex;align-items:center;gap:26px;white-space:nowrap;min-width:max-content;animation:parentNewsScroll 26s linear infinite;}
+        .parent-news-track span{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:800;}
+        .parent-news-track i{color:#2563eb;font-size:1rem;}
+        @keyframes parentNewsScroll{to{transform:translateX(-50%);}}
+        @media (prefers-reduced-motion: reduce){.parent-news-track{animation:none;white-space:normal;flex-wrap:wrap;}}
+        .quick-action-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border-radius:14px;background:var(--kendo-panel);border:1px solid var(--kendo-border);}
+        .quick-action-strip .quick-actions{display:flex;gap:8px;flex-wrap:wrap;}
+        .utility-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:10px;padding:8px 11px;font-weight:800;cursor:pointer;text-decoration:none;}
+        .notification-preview{flex:1;min-width:220px;color:#475569;font-size:.86rem;font-weight:700;}
+        .mobile-home-jumps{display:none;}
+        .mobile-panel-home-btn{display:none;}
+        .parent-search{position:relative;flex:1;min-width:260px;max-width:460px;}
+        .parent-search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.72);}
+        .parent-search input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;padding:10px 12px 10px 36px;font:inherit;}
+        .parent-search input::placeholder{color:rgba(255,255,255,.72);}
+        .search-results{display:none;margin-bottom:12px;border-radius:14px;background:var(--kendo-surface);border:1px solid var(--kendo-border);box-shadow:var(--kendo-shadow);overflow:hidden;}
+        .search-results.open{display:block;}
+        .search-result{width:100%;border:none;border-bottom:1px solid var(--kendo-border);background:transparent;color:var(--kendo-text);padding:11px 13px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:12px;}
+        .search-result:last-child{border-bottom:none;}
+        .search-result strong{color:var(--kendo-heading);}
+        .search-result span{color:var(--kendo-muted);font-size:.82rem;}
+        .child-switcher{border:1px solid #bfdbfe;border-radius:18px;background:linear-gradient(135deg,#f8fbff,#ecfeff);padding:12px;margin:0 0 12px;box-shadow:0 12px 26px rgba(37,99,235,.07);}
+        .child-switcher-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#0f172a;font-weight:950;}
+        .child-switcher-head span{display:inline-flex;align-items:center;gap:7px;}
+        .child-switcher-head strong{font-size:.76rem;color:#225cdb;background:#dbeafe;border-radius:999px;padding:4px 9px;}
+        .child-chip-row{display:flex;gap:10px;overflow-x:auto;padding:1px 2px 4px;scroll-snap-type:x proximity;}
+        .child-chip{border:1px solid #dbeafe;background:#fff;color:#0f172a;border-radius:16px;padding:9px 11px;display:flex;align-items:center;gap:10px;min-width:220px;text-align:left;cursor:pointer;scroll-snap-align:start;box-shadow:0 8px 18px rgba(15,23,42,.05);transition:.18s;}
+        .child-chip.active{border-color:#2563eb;background:linear-gradient(135deg,#eff6ff,#ecfeff);box-shadow:0 12px 26px rgba(37,99,235,.16);}
+        .child-chip-photo{width:44px;height:44px;border-radius:14px;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;overflow:hidden;font-weight:950;flex:0 0 auto;}
+        .child-chip-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+        .child-chip-text{min-width:0;display:grid;gap:2px;}
+        .child-chip-text b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .child-chip-text small{color:#64748b;font-weight:800;}
+        .today-snapshot-card{border:1px solid #dbeafe;border-radius:20px;background:linear-gradient(135deg,#ffffff,#f8fbff);padding:14px;margin:0 0 12px;box-shadow:0 14px 32px rgba(37,99,235,.08);}
+        .snapshot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+        .snapshot-head span{display:flex;align-items:center;gap:8px;color:#0f172a;font-weight:950;}
+        .snapshot-head strong{color:#64748b;font-size:.78rem;}
+        .snapshot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+        .snapshot-item{position:relative;overflow:hidden;border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:12px;min-height:94px;box-shadow:0 8px 20px rgba(15,23,42,.05);}
+        .snapshot-item:after{content:"";position:absolute;right:-24px;top:-28px;width:78px;height:78px;border-radius:999px;background:rgba(37,99,235,.08);}
+        .snapshot-item span{display:flex;align-items:center;gap:7px;color:#64748b;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:950;}
+        .snapshot-item strong{display:block;margin-top:9px;color:#0f172a;font-size:1.18rem;line-height:1.15;}
+        .snapshot-item small{display:block;margin-top:6px;color:#64748b;font-weight:800;}
+        .snapshot-item.attendance{border-left:4px solid #10b981;}
+        .snapshot-item.fee{border-left:4px solid #f59e0b;}
+        .snapshot-item.marks{border-left:4px solid #2563eb;}
+        .snapshot-item.homework{border-left:4px solid #8b5cf6;}
+        .smart-alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 12px;}
+        .smart-alert-card{border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 8px 20px rgba(15,23,42,.05);}
+        .smart-alert-card i{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:#eff6ff;color:#2563eb;font-size:1rem;}
+        .smart-alert-card b{display:block;color:#0f172a;font-size:.92rem;}
+        .smart-alert-card span{display:block;color:#64748b;font-size:.8rem;font-weight:800;margin-top:3px;line-height:1.35;}
+        .smart-alert-card.warn i{background:#fff7ed;color:#a75c05;}
+        .smart-alert-card.bad i{background:#fef2f2;color:#d32424;}
+        .smart-alert-card.good i{background:#ecfdf5;color:#048059;}
+        .security-note{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:#ecfdf5;color:#166534;border:1px solid #bbf7d0;font-weight:700;font-size:.82rem;margin-bottom:12px;}
+        .homework-day{border:1px solid #dbe4ee;border-radius:16px;margin-bottom:14px;overflow:hidden;background:#fff;}
+        .homework-day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;background:#eff6ff;color:#1e3a8a;font-weight:800;}
+        .homework-card{padding:14px;border-top:1px solid #e5e7eb;background:#fff;}
+        .homework-actions{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:12px;}
+        .homework-note{min-width:240px;flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;font:inherit;}
+        .homework-submit-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px;padding:10px;border:1px dashed #cbd5e1;border-radius:12px;background:var(--kendo-panel);}
+        .homework-submit-row label{font-weight:900;color:var(--kendo-heading);display:inline-flex;align-items:center;gap:6px;}
+        .homework-submit-row input{max-width:280px;color:var(--kendo-text);}
+        .attachment-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+        .attachment-pill{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 10px;font-size:.8rem;font-weight:800;}
+        .attachment-pill.submission{border-color:#bbf7d0;background:#ecfdf5;color:#15803d;}
+        .submission-label{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:900;color:#15803d;}
+        .tab-nav{display:flex;gap:10px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px;}
+        .tab-btn{background:#e2e8f0;border:1px solid #d0d7e2;border-radius:10px;padding:10px 14px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);}
+        .tab-btn i{font-size:1rem;}
+        .tab-btn.active{background:var(--kendo-accent);color:white;border-color:var(--kendo-accent-dark);box-shadow:0 6px 18px rgba(59,130,246,.25);}
+        .mobile-more-tab{display:none;}
+        .mobile-nav-sheet{display:none;}
+        .panel{display:none;} .panel.active{display:block;}
+        .dashboard-card[aria-busy="true"] .panel,
+        .dashboard-card[aria-busy="true"] .quick-stat strong { visibility: hidden; }
+        .dashboard-card[aria-busy="true"] .utility-row { pointer-events: none; }
+        .dashboard-card[aria-busy="true"] .portal-hero:after { content: "Loading selected child…"; }
+        .panel.is-loading{position:relative;min-height:160px;}
+        .panel.is-loading:after{content:"";position:absolute;inset:54px 0 auto;height:96px;border-radius:16px;background:linear-gradient(90deg,#eef2f7,#f8fafc,#eef2f7);background-size:200% 100%;animation:shimmer 1.2s infinite;}
+        .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px;flex-wrap:wrap;}
+        .panel-head .sub-title{margin:0;}
+        .panel-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+        .icon-btn{width:38px;height:38px;display:inline-grid;place-items:center;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;}
+        .table-wrap{width:100%;overflow:auto;border:1px solid var(--kendo-border);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);}
+        table{width:100%;border-collapse:collapse;min-width:520px;}
+        th,td{border:1px solid #e5e7eb;padding:10px;font-size:.9rem;text-align:left;}
+        th{background:#e7edf7;}
+        .badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:2px 8px;font-size:.75rem;border-radius:999px;}
+        .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
+        .info-card{background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0;font-size:.88rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+        .mobile-sensitive{grid-column:1/-1;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:10px;}
+        .mobile-sensitive summary{cursor:pointer;font-weight:900;color:#0f172a;}
+        .mobile-sensitive[open] summary{margin-bottom:10px;}
+        .sub-title{margin:6px 0 4px;font-weight:600;color:#1f2937;}
+        .section-title{margin-top:14px;font-size:.95rem;color:#0f172a;}
+        .summary-strip{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px;}
+        .summary-label{font-size:.88rem;color:#64748b;}
+        .action-btn{border:none;border-radius:10px;padding:8px 12px;background:linear-gradient(135deg,var(--kendo-accent),var(--kendo-accent-dark));color:#fff;cursor:pointer;font-weight:600;box-shadow:0 10px 22px rgba(59,130,246,.2);}
+        .action-btn.secondary{background:#e2e8f0;color:#1e293b;box-shadow:none;}
+        .action-btn:disabled{opacity:.6;cursor:not-allowed;}
+        .empty-state{padding:18px;color:#94a3b8;text-align:center;}
+        .pay-fee-btn{padding:6px 10px;font-size:.82rem;border-radius:8px;}
+        .fee-bulk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 8px;}
+        .fee-bulk-row label{display:inline-flex;align-items:center;gap:7px;color:var(--kendo-muted);font-weight:800;font-size:.86rem;}
+        .fee-due-badge{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:4px 9px;font-size:.74rem;font-weight:900;white-space:nowrap;}
+        .fee-due-badge.green{background:#dcfce7;color:#15803d;}
+        .fee-due-badge.amber{background:#fef3c7;color:#92400e;}
+        .fee-due-badge.red{background:#fee2e2;color:#b91c1c;}
+        .fee-due-badge.gray{background:#f1f5f9;color:#5f6e84;}
+        .fee-select-check{width:16px;height:16px;accent-color:var(--kendo-accent);}
+        .notif-badge{display:none;background:#d23c3c;color:#fff;border-radius:999px;padding:1px 7px;font-size:.68rem;font-weight:700;margin-left:6px;vertical-align:middle;line-height:1.4;}
+        .notification-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+        .notification-filters{display:flex;gap:8px;flex-wrap:wrap;}
+        .notification-filter-chip{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:7px 11px;font-weight:900;cursor:pointer;display:inline-flex;gap:6px;align-items:center;}
+        .notification-filter-chip.active{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8;}
+        .notification-filter-chip span{font-size:.72rem;background:#f1f5f9;color:#475569;border-radius:999px;padding:1px 6px;}
+        .notification-card{border:1px solid #e5e7eb;border-radius:14px;padding:14px;background:#fafafa;cursor:pointer;}
+        .notification-card.unread{border-color:#fca5a5;background:#fff7ed;}
+        .notification-source,.notification-category,.notification-new-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:900;}
+        .notification-source{background:#e0f2fe;color:#0369a1;}
+        .notification-category{background:#f1f5f9;color:#475569;}
+        .notification-new-badge{background:#d23c3c;color:#fff;}
+        .chart-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:14px;}
+        .chart-box p{margin:0 0 8px;font-size:.88rem;font-weight:600;color:#374151;}
+        .marks-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(240px,.9fr);gap:12px;margin-bottom:14px;}
+        .marks-summary-card{border-radius:18px;border:1px solid #bfdbfe;background:linear-gradient(135deg,#eff6ff,#ecfeff);padding:16px;box-shadow:0 14px 32px rgba(37,99,235,.1);}
+        .marks-summary-card span{display:block;color:#64748b;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;}
+        .marks-summary-card strong{display:block;margin-top:6px;color:#0f172a;font-size:2rem;line-height:1;}
+        .marks-summary-card small{display:block;margin-top:8px;color:#475569;font-weight:800;}
+        .marks-rank-badge{display:inline-flex;align-items:center;gap:7px;margin-top:11px;border:1px solid #93c5fd;background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:6px 10px;font-weight:950;font-size:.82rem;}
+        .marks-rank-badge span{display:inline;color:#1d4ed8;font-size:.82rem;text-transform:none;letter-spacing:0;}
+        .marks-notes{display:grid;gap:8px;}
+        .marks-note{display:flex;gap:8px;align-items:flex-start;border:1px solid #dbeafe;border-radius:14px;background:#fff;padding:10px;color:#334155;font-weight:800;font-size:.86rem;}
+        .marks-note i{color:#2563eb;font-size:1.05rem;margin-top:1px;}
+        .marks-summary-actions{margin-top:12px;}
+        .marks-summary-actions .action-btn{width:100%;justify-content:center;border-radius:14px;}
+        .marks-insight-card{border:1px solid #bae6fd;border-radius:18px;background:linear-gradient(135deg,#ecfeff,#eff6ff);padding:14px;margin:0 0 14px;box-shadow:0 12px 26px rgba(14,165,233,.08);}
+        .marks-insight-card[hidden]{display:none;}
+        .marks-insight-title{display:flex;align-items:center;gap:8px;color:#075985;font-weight:950;margin-bottom:6px;}
+        .marks-insight-title i{color:#2563eb;font-size:1.1rem;}
+        #marksInsightBody{color:#334155;font-weight:800;line-height:1.55;}
+        #marksInsightBody p{margin:0 0 6px;}
+        #marksInsightBody small{color:#64748b;font-weight:850;}
+        .marks-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px;}
+        .marks-kpi{border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:13px;box-shadow:0 8px 22px rgba(15,23,42,.05);}
+        .marks-kpi span{display:block;color:#64748b;font-size:.74rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;}
+        .marks-kpi strong{display:block;margin-top:5px;color:#0f172a;font-size:1.25rem;}
+        .marks-kpi.good strong{color:#15803d;}.marks-kpi.warn strong{color:#b45309;}.marks-kpi.bad strong{color:#dc2626;}
+        .marks-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px;}
+        .marks-chart-box{position:relative;min-height:280px;border:1px solid #dbeafe;border-radius:18px;background:linear-gradient(135deg,#ffffff,#f8fbff);padding:14px;box-shadow:0 14px 34px rgba(37,99,235,.08);overflow:hidden;}
+        .marks-chart-box:before{content:"";position:absolute;right:-42px;top:-52px;width:118px;height:118px;border-radius:999px;background:rgba(20,184,166,.12);pointer-events:none;}
+        .marks-chart-box--wide{grid-column:1/-1;min-height:270px;}
+        .marks-chart-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;}
+        .marks-chart-head span{display:flex;align-items:center;gap:8px;color:#0f172a;font-size:.93rem;font-weight:950;}
+        .marks-chart-head i{color:#2563eb;font-size:1.1rem;}
+        .marks-chart-head small{color:#64748b;font-size:.76rem;font-weight:850;text-align:right;}
+        .marks-chart-box canvas{position:relative;z-index:1;width:100%!important;height:210px!important;}
+        .marks-chart-box--wide canvas{height:205px!important;}
+        .marks-chart-empty{position:relative;z-index:1;margin-top:20px!important;padding:10px!important;}
+        .marks-export-card{position:fixed;left:-20000px;top:0;width:210mm;background:#fff;color:#0f172a;font-family:Inter,Arial,sans-serif;padding:12mm;box-sizing:border-box;}
+        .marks-export-card *{box-sizing:border-box;}
+        .marks-export-header{border:1px solid #bfdbfe;border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#eff6ff,#ecfeff);margin-bottom:12px;}
+        .marks-export-header h1{margin:4px 0 2px;font-size:24px;color:#1d4ed8;}
+        .marks-export-header p{margin:0;color:#475569;font-size:12px;font-weight:700;}
+        .marks-export-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+        .marks-export-kpi{border:1px solid #e2e8f0;border-radius:12px;padding:10px;background:#f8fafc;}
+        .marks-export-kpi span{display:block;font-size:10px;text-transform:uppercase;color:#64748b;font-weight:800;}
+        .marks-export-kpi strong{display:block;margin-top:4px;font-size:18px;color:#0f172a;}
+        .marks-export-section{border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:12px;background:#fff;}
+        .marks-export-section h2{margin:0 0 8px;font-size:15px;color:#0f172a;}
+        .marks-export-chart-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+        .marks-export-chart{border:1px solid #dbeafe;border-radius:14px;padding:10px;background:#f8fbff;}
+        .marks-export-chart img{width:100%;display:block;}
+        .marks-export-table{width:100%;border-collapse:collapse;font-size:11px;}
+        .marks-export-table th,.marks-export-table td{border:1px solid #e2e8f0;padding:7px;text-align:left;}
+        .marks-export-table th{background:#eaf2ff;color:#1e3a8a;font-size:10px;text-transform:uppercase;}
+        .marks-export-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+        .marks-export-list div{border:1px solid #e2e8f0;border-radius:10px;padding:8px;background:#f8fafc;font-size:11px;}
+        .marks-export-footer{margin-top:14px;text-align:center;color:#64748b;font-size:10px;}
+        .marks-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+        .marks-list-card{border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:14px;}
+        .marks-list-card h4{margin:0 0 10px;color:#0f172a;font-size:.95rem;display:flex;align-items:center;gap:8px;}
+        .marks-chip-list{display:grid;gap:8px;}
+        .marks-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;padding:9px 10px;color:#0f172a;font-weight:900;}
+        .marks-chip small{display:block;margin-top:2px;color:#64748b;font-weight:800;}
+        .marks-chip b{white-space:nowrap;}
+        .marks-chip.good b{color:#15803d;}.marks-chip.bad b{color:#dc2626;}
+        .marks-subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+        .marks-subject-card{border:1px solid #e2e8f0;border-radius:16px;background:#fff;padding:12px;box-shadow:0 8px 20px rgba(15,23,42,.04);}
+        .marks-subject-card summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;}
+        .marks-subject-card summary::-webkit-details-marker{display:none;}
+        .marks-subject-card strong{display:block;color:#0f172a;font-size:.95rem;}
+        .marks-subject-card summary small{display:block;margin-top:3px;color:#64748b;font-size:.76rem;font-weight:850;}
+        .marks-subject-card summary i{color:#2563eb;transition:transform .18s ease;}
+        .marks-subject-card[open] summary i{transform:rotate(180deg);}
+        .marks-subject-card .marks-row{display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:#475569;font-size:.82rem;font-weight:800;}
+        .marks-meter{position:relative;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:10px;}
+        .marks-meter span{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,#2563eb,#14b8a6);}
+        .marks-subject-card.below .marks-meter span{background:linear-gradient(90deg,#f97316,#ef4444);}
+        .marks-status-pill{display:inline-flex;margin-top:10px;border-radius:999px;padding:4px 9px;font-size:.72rem;font-weight:900;background:#dcfce7;color:#15803d;}
+        .marks-subject-card.below .marks-status-pill{background:#fef3c7;color:#92400e;}
+        .attendance-calendar-shell{border:1px solid var(--kendo-border);border-radius:14px;background:var(--kendo-panel);padding:12px;margin:10px 0 14px;}
+        .attendance-calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+        .attendance-calendar-toolbar select{padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font:inherit;}
+        .attendance-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--kendo-muted);font-weight:800;}
+        .attendance-legend span{display:inline-flex;align-items:center;gap:5px;}
+        .attendance-dot{width:10px;height:10px;border-radius:999px;display:inline-block;}
+        .attendance-dot.present{background:#16a34a;}.attendance-dot.absent{background:#dc2626;}.attendance-dot.holiday{background:#94a3b8;}
+        .attendance-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+        .attendance-weekday{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--kendo-muted);font-weight:900;text-align:center;padding:4px;}
+        .attendance-day{min-height:72px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;padding:7px;display:flex;flex-direction:column;gap:5px;color:#0f172a;}
+        .attendance-day.empty{background:transparent;border-color:transparent;}
+        .attendance-day.present{background:#ecfdf5;border-color:#bbf7d0;}
+        .attendance-day.absent{background:#fef2f2;border-color:#fecaca;}
+        .attendance-day.holiday{background:#f1f5f9;border-color:#e2e8f0;color:#5f6e84;}
+        .attendance-day-number{font-weight:900;font-size:.9rem;}
+        .attendance-day-status{font-size:.72rem;font-weight:900;}
+        .attendance-note-btn{margin-top:auto;border:none;border-radius:8px;background:#dc2626;color:#fff;padding:5px 7px;font-size:.72rem;font-weight:900;cursor:pointer;}
+        .attendance-note-btn.submitted{background:#15803d;}
+        .absence-note-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:210;align-items:center;justify-content:center;}
+        .absence-note-modal.open{display:flex;}
+        .absence-note-dialog{background:#fff;border-radius:16px;padding:22px;max-width:460px;width:92%;box-shadow:0 24px 64px rgba(0,0,0,.3);color:#0f172a;}
+        .absence-note-dialog textarea{width:100%;box-sizing:border-box;min-height:110px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font:inherit;resize:vertical;}
+        .absence-note-dialog select{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;margin:8px 0 10px;font:inherit;}
+        .transport-status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:900;background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;}
+        .transport-status.live{background:#ecfdf5;color:#15803d;border-color:#bbf7d0;}
+        .transport-status.delayed{background:#fffbeb;color:#92400e;border-color:#fde68a;}
+        .transport-status.offline{background:#f1f5f9;color:#475569;border-color:#cbd5e1;}
+        .transport-status.not-started{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;}
+        .route-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px;}
+        .route-card{border-radius:16px;border:1px solid #dbeafe;background:linear-gradient(180deg,#eff6ff,#ffffff);padding:14px;box-shadow:0 10px 24px rgba(15,23,42,.05);}
+        .route-card h4{margin:0 0 10px;color:#1e3a8a;font-size:.95rem;display:flex;align-items:center;gap:8px;}
+        .route-stop-list{display:grid;gap:8px;max-height:260px;overflow:auto;padding-right:4px;}
+        .route-stop{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;}
+        .route-stop.active{border-color:#3b82f6;background:#dbeafe;}
+        .route-stop-order{display:grid;place-items:center;width:26px;height:26px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-weight:900;font-size:.78rem;}
+        .transport-live-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);gap:12px;align-items:stretch;margin-bottom:14px;}
+        .transport-map-shell summary{display:none;}
+        .transport-map{position:relative;min-height:220px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#dbeafe,#f8fafc);border:1px solid #bfdbfe;}
+        .transport-map:before{content:"";position:absolute;left:12%;right:10%;top:48%;height:8px;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#06b6d4,#6366f1);box-shadow:0 14px 28px rgba(59,130,246,.18);}
+        .bus-pin{position:absolute;left:58%;top:39%;width:54px;height:54px;border-radius:18px;background:#0f172a;color:#fff;display:grid;place-items:center;box-shadow:0 18px 34px rgba(15,23,42,.28);font-size:1.4rem;}
+        .stop-dot{position:absolute;width:16px;height:16px;border-radius:999px;background:#fff;border:4px solid #3b82f6;box-shadow:0 8px 18px rgba(59,130,246,.2);}
+        .stop-dot.one{left:12%;top:45%;}.stop-dot.two{left:42%;top:45%;}.stop-dot.three{right:10%;top:45%;}
+        .map-caption{position:absolute;left:16px;right:16px;bottom:14px;background:rgba(255,255,255,.88);border:1px solid #dbeafe;border-radius:14px;padding:10px;font-weight:800;color:#0f172a;}
+        .transport-meta{display:grid;gap:10px;}
+        .transport-eta-card{border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:12px;}
+        .transport-eta-card b{display:flex;align-items:center;gap:7px;color:#1e3a8a;}
+        .transport-eta-card strong{display:block;margin-top:8px;font-size:1.45rem;color:#0f172a;}
+        .transport-eta-card small{display:block;margin-top:4px;color:#64748b;font-weight:800;}
+        .driver-call-link{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:#15803d;text-decoration:none;font-weight:900;}
+        .subject-compare{min-width:160px;}
+        .subject-compare-track{height:10px;border-radius:999px;background:#e2e8f0;position:relative;overflow:hidden;}
+        .subject-compare-fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:#3b82f6;}
+        .subject-compare.above .subject-compare-fill{background:#16a34a;}
+        .subject-compare.below .subject-compare-fill{background:#f97316;}
+        .subject-compare-avg{position:absolute;top:-3px;width:2px;height:16px;background:#0f172a;border-radius:999px;}
+        .subject-compare small{display:block;margin-top:4px;color:var(--kendo-muted);font-size:.72rem;font-weight:800;}
+        .ai-insight-card{border-top:1px solid #dbe4ee;background:var(--kendo-panel);}
+        .ai-insight-card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;cursor:pointer;font-weight:900;color:var(--kendo-heading);}
+        .ai-insight-card summary span{display:inline-flex;align-items:center;gap:7px;}
+        .ai-insight-body{padding:0 16px 14px;color:var(--kendo-text);font-weight:700;line-height:1.5;}
+        .ai-insight-body p{margin:0 0 6px;}
+        .ai-insight-body small{color:var(--kendo-muted);font-weight:800;}
+        .tracking-card{border-radius:18px;border:1px solid #bfdbfe;background:linear-gradient(180deg,#ffffff,#eff6ff);padding:14px;box-shadow:0 12px 26px rgba(37,99,235,.08);}
+        .tracking-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;}
+        .tracking-card h4{margin:0;color:#0f172a;font-size:.98rem;display:flex;align-items:center;gap:8px;}
+        .tracking-card p{margin:4px 0 0;color:#64748b;font-size:.82rem;line-height:1.35;}
+        .tracking-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+        .tracking-status-option{display:flex;align-items:center;gap:7px;border-radius:12px;border:1px solid #dbeafe;background:#fff;padding:8px 9px;color:#64748b;font-size:.76rem;font-weight:900;}
+        .tracking-status-option i{font-size:.9rem;}
+        .tracking-status-option.active{border-color:#3b82f6;color:#1d4ed8;background:#dbeafe;}
+        .tracking-status-option.live.active{border-color:#86efac;color:#15803d;background:#dcfce7;}
+        .tracking-status-option.delayed.active{border-color:#fcd34d;color:#92400e;background:#fef3c7;}
+        .tracking-status-option.offline.active{border-color:#cbd5e1;color:#475569;background:#f1f5f9;}
+        .tracking-status-option.not-started.active{border-color:#bfdbfe;color:#1d4ed8;background:#eff6ff;}
+        .pay-fee-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:200;align-items:center;justify-content:center;}
+        .pay-fee-modal.open{display:flex;}
+        .pay-fee-modal__dialog{background:#fff;border-radius:16px;padding:24px;max-width:420px;width:90%;box-shadow:0 24px 64px rgba(0,0,0,.3);}
+        .login-activity-list{display:grid;gap:8px;margin-bottom:14px;}
+        .login-activity-item{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;font-size:.86rem;}
+        .login-activity-item small{color:#64748b;}
+        .mobile-sheet-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.44);z-index:42;}
+        .mobile-sheet-backdrop.open{display:block;}
+        .mobile-nav-sheet{position:fixed;left:10px;right:10px;bottom:82px;z-index:43;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:14px;box-shadow:0 24px 70px rgba(15,23,42,.32);}
+        .mobile-nav-sheet.open{display:block;}
+        .mobile-nav-sheet__head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+        .mobile-nav-sheet__head strong{font-size:.98rem;color:#0f172a;}
+        .mobile-nav-sheet__head button{width:36px;height:36px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;}
+        .mobile-nav-list{display:grid;gap:8px;}
+        .mobile-nav-list button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;color:#0f172a;padding:13px 14px;font-weight:900;text-align:left;}
+        .mobile-nav-list button span{display:inline-flex;align-items:center;gap:10px;}
+        .mobile-nav-list button.active{border-color:#3b82f6;background:#dbeafe;color:#1d4ed8;}
+        .floating-action-dock{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:35;background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(15,23,42,.35);border-radius:18px;padding:10px;gap:10px;align-items:center;}
+        .floating-action-dock.show{display:flex;}
+        .floating-action-dock span{font-weight:900;font-size:.9rem;white-space:nowrap;}
+        .floating-action-dock button{border:none;border-radius:12px;background:#2563eb;color:#fff;padding:10px 14px;font-weight:900;cursor:pointer;}
+        .skeleton-card{min-height:72px;border-radius:14px;background:linear-gradient(90deg,#eef2f7,#f8fafc,#eef2f7);background-size:200% 100%;animation:shimmer 1.2s infinite;}
+        @keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+        body.theme-neo-tactile .chart-box,
+        body.theme-ember-graphite .chart-box,
+        body.theme-harvest-pulse .chart-box{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);}
+        body.theme-neo-tactile .chart-box p,
+        body.theme-ember-graphite .chart-box p,
+        body.theme-harvest-pulse .chart-box p{color:inherit;}
+        body.theme-neo-tactile .marks-chart-box,
+        body.theme-ember-graphite .marks-chart-box,
+        body.theme-harvest-pulse .marks-chart-box{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);}
+        body.theme-neo-tactile .marks-chart-head span,
+        body.theme-ember-graphite .marks-chart-head span,
+        body.theme-harvest-pulse .marks-chart-head span{color:inherit;}
+
+        body.theme-neo-tactile{
+            --kendo-surface: rgba(23, 34, 52, 0.82);
+            --kendo-border: rgba(124, 170, 219, 0.18);
+            --kendo-accent: #4f7cff;
+            --kendo-accent-dark: #86f6ff;
+            --kendo-bg: linear-gradient(135deg,#09111d 0%,#121a29 50%,#0c1625 100%);
+            color:#edf6ff;
+        }
+        body.theme-ember-graphite{
+            --kendo-surface: rgba(35, 31, 27, 0.9);
+            --kendo-border: rgba(242, 181, 96, 0.16);
+            --kendo-accent: #efab5d;
+            --kendo-accent-dark: #ffd089;
+            --kendo-bg: linear-gradient(135deg,#181614 0%,#24211d 100%);
+            color:#f8ead7;
+        }
+        body.theme-harvest-pulse{
+            --kendo-surface: rgba(33, 40, 40, 0.9);
+            --kendo-border: rgba(129, 210, 123, 0.16);
+            --kendo-accent: #ffb83f;
+            --kendo-accent-dark: #7be07b;
+            --kendo-bg: linear-gradient(135deg,#181d1d 0%,#232c2a 100%);
+            color:#eef6eb;
+        }
+        body.theme-aurora-bloom{
+            --kendo-surface: rgba(255, 255, 255, 0.68);
+            --kendo-border: rgba(193, 159, 255, 0.24);
+            --kendo-accent: #965efb;
+            --kendo-accent-dark: #ef8bc3;
+            --kendo-bg: linear-gradient(135deg,#c8afea 0%,#b18ae5 100%);
+            color:#50367c;
+        }
+        body.theme-arctic-breeze{
+            --kendo-surface: rgba(255, 255, 255, 0.72);
+            --kendo-border: rgba(61, 206, 232, 0.2);
+            --kendo-accent: #20cde4;
+            --kendo-accent-dark: #4ce8f2;
+            --kendo-bg: linear-gradient(135deg,#9fe9f1 0%,#c9f9fb 100%);
+            color:#175c70;
+        }
+
+        body.theme-neo-tactile .topbar,
+        body.theme-ember-graphite .topbar,
+        body.theme-harvest-pulse .topbar{
+            background: linear-gradient(90deg, rgba(20,26,36,.96), rgba(12,17,29,.88));
+        }
+
+        body.theme-aurora-bloom .topbar{
+            background: linear-gradient(90deg, rgba(155,107,255,.72), rgba(255,202,143,.58));
+            color:#fff;
+        }
+
+        body.theme-arctic-breeze .topbar{
+            background: linear-gradient(90deg, rgba(35,198,222,.8), rgba(108,236,244,.7));
+            color:#0f4c5c;
+        }
+
+        body.theme-neo-tactile .card,
+        body.theme-ember-graphite .card,
+        body.theme-harvest-pulse .card,
+        body.theme-aurora-bloom .card,
+        body.theme-arctic-breeze .card{
+            background: var(--kendo-surface);
+            border-color: var(--kendo-border);
+            backdrop-filter: blur(16px);
+        }
+
+        body.theme-neo-tactile .card h2,
+        body.theme-ember-graphite .card h2,
+        body.theme-harvest-pulse .card h2,
+        body.theme-aurora-bloom .card h2,
+        body.theme-arctic-breeze .card h2,
+        body.theme-neo-tactile .sub-title,
+        body.theme-ember-graphite .sub-title,
+        body.theme-harvest-pulse .sub-title,
+        body.theme-aurora-bloom .sub-title,
+        body.theme-arctic-breeze .sub-title,
+        body.theme-neo-tactile .section-title,
+        body.theme-ember-graphite .section-title,
+        body.theme-harvest-pulse .section-title,
+        body.theme-aurora-bloom .section-title,
+        body.theme-arctic-breeze .section-title{
+            color: inherit;
+        }
+
+        body.theme-neo-tactile .student-list li,
+        body.theme-ember-graphite .student-list li,
+        body.theme-harvest-pulse .student-list li{
+            background: rgba(255,255,255,.03);
+            color: inherit;
+        }
+
+        body.theme-aurora-bloom .student-list li,
+        body.theme-arctic-breeze .student-list li,
+        body.theme-aurora-bloom .info-card,
+        body.theme-arctic-breeze .info-card{
+            background: rgba(255,255,255,.68);
+        }
+
+        body.theme-neo-tactile th,
+        body.theme-ember-graphite th,
+        body.theme-harvest-pulse th{
+            background: rgba(255,255,255,.05);
+            color: inherit;
+        }
+
+        @media (max-width: 1024px){
+            .layout{grid-template-columns:1fr;grid-template-rows:auto;}
+            .layout.sidebar-collapsed{grid-template-columns:1fr;}
+            .layout.sidebar-collapsed .student-card{padding:14px;overflow:auto;}
+            .layout.sidebar-collapsed .student-card h2 span,.layout.sidebar-collapsed .student-mini,.layout.sidebar-collapsed .student-list .badge{display:initial;}
+            .layout.sidebar-collapsed .student-list li{width:auto;height:auto;justify-content:space-between;padding:12px;margin-bottom:10px;}
+            .layout.sidebar-collapsed .student-list li:before{content:none;}
+            .portal-hero{grid-template-columns:1fr;}
+            .card{padding:14px;}
+            .topbar h1{font-size:1.05rem;}
+        }
+        @media (max-width: 640px){
+            html{background:var(--kendo-bg);scroll-behavior:smooth;}
+            body{
+                overflow-x:hidden;
+                padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));
+                background:var(--kendo-bg);
+                -webkit-tap-highlight-color:transparent;
+            }
+            .topbar{
+                flex-wrap:wrap;
+                gap:10px;
+                padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;
+                align-items:flex-start;
+                border-radius:0 0 18px 18px;
+            }
+            .topbar h1{flex:1;text-align:left;font-size:1rem;line-height:40px;}
+            .mobile-tools-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;}
+            .topbar-tools{width:100%;display:none;grid-template-columns:1fr 1fr;gap:8px;padding-top:2px;}
+            .topbar-tools.is-open{display:grid;}
+            .parent-search{grid-column:1/-1;max-width:none;min-width:0;}
+            .parent-search input{min-height:46px;font-size:16px;border-radius:14px;}
+            .topbar-tools .quick-whatsapp-btn,.topbar-tools .print-btn{display:none;}
+            .topbar-tools .theme-select{grid-column:1 / -1;width:100%;min-height:46px;border-radius:14px;font-size:16px;}
+            .btn-flat{width:100%;min-height:44px;padding:10px;border-radius:14px;}
+            .layout{display:flex;flex-direction:column;margin:10px;gap:10px;}
+            .layout > .card{max-height:none!important;min-height:auto!important;padding:12px;border-radius:18px;}
+            .student-card{position:relative;top:auto;width:100%;overflow:visible;}
+            .student-card-head h2{font-size:.98rem;margin-bottom:8px;}
+            .sidebar-toggle-btn{display:none;}
+            .student-list{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+            .student-list li{flex:0 0 82%;min-width:230px;margin-bottom:0;padding:12px;scroll-snap-align:start;border-radius:16px;}
+            .student-list li.active{box-shadow:0 10px 26px rgba(59,130,246,.18);}
+            .dashboard-card{display:flex;flex-direction:column;gap:10px;}
+            body.parent-section-focused .topbar,
+            body.parent-section-focused .student-card,
+            body.parent-section-focused .portal-hero,
+            body.parent-section-focused .child-switcher,
+            body.parent-section-focused .today-snapshot-card,
+            body.parent-section-focused .smart-alerts,
+            body.parent-section-focused .parent-news-strip,
+            body.parent-section-focused .search-results,
+            body.parent-section-focused .quick-action-strip,
+            body.parent-section-focused .mobile-home-jumps,
+            body.parent-section-focused .security-note{
+                display:none!important;
+            }
+            body.parent-section-focused{
+                padding-top:0;
+                padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));
+            }
+            body.parent-section-focused .layout{gap:0;margin:8px;}
+            body.parent-section-focused .dashboard-card{
+                padding:10px;
+                border-radius:18px;
+                min-height:calc(100dvh - 104px)!important;
+            }
+            body.parent-section-focused .panel.active{
+                display:block;
+                min-height:calc(100dvh - 118px);
+                padding-bottom:12px;
+            }
+            body.parent-section-focused .panel.active > .panel-head{
+                position:sticky;
+                top:0;
+                z-index:12;
+                margin:-10px -10px 10px;
+                padding:12px;
+                border-radius:18px 18px 14px 14px;
+                background:rgba(248,250,252,.96);
+                border-bottom:1px solid #dbeafe;
+                backdrop-filter:blur(14px);
+            }
+            body.parent-section-focused .dashboard-status.show{margin-bottom:8px;}
+            .portal-hero{grid-template-columns:1fr;gap:10px;margin-bottom:0;}
+            .hero-card{border-radius:20px;padding:16px;min-height:112px;}
+            .hero-card h2{font-size:1.15rem;line-height:1.2;}
+            .hero-card p{font-size:.88rem;line-height:1.42;}
+            .quick-stats{grid-template-columns:1fr 1fr;gap:8px;}
+            .quick-stat{border-radius:16px;padding:11px;min-height:76px;}
+            .quick-stat span{font-size:.66rem;letter-spacing:.03em;}
+            .quick-stat strong{font-size:1rem;line-height:1.15;}
+            .dashboard-status.show{display:grid;grid-template-columns:1fr;align-items:start;}
+            .parent-news-strip{border-radius:16px;margin-bottom:0;}
+            .child-switcher,.today-snapshot-card{border-radius:18px;margin-bottom:0;padding:12px;}
+            .child-chip-row{padding-bottom:6px;}
+            .child-chip{min-width:78%;border-radius:18px;padding:10px;}
+            .snapshot-grid{grid-template-columns:1fr 1fr;gap:8px;}
+            .snapshot-item{border-radius:16px;min-height:86px;padding:11px;}
+            .snapshot-item strong{font-size:1rem;}
+            .smart-alerts{grid-template-columns:1fr;gap:8px;margin-bottom:0;}
+            .smart-alert-card{border-radius:16px;}
+            .security-note span{display:none;}
+            .security-note{display:inline-flex;margin-bottom:0;border-radius:999px;padding:8px 10px;width:max-content;}
+            .quick-action-strip{display:grid;gap:8px;margin-bottom:0;border-radius:16px;}
+            .quick-action-strip .quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+            .utility-btn{justify-content:center;min-height:44px;border-radius:14px;}
+            .mobile-home-jumps{
+                display:grid;
+                grid-template-columns:repeat(3,minmax(0,1fr));
+                gap:8px;
+                padding:10px;
+                border-radius:18px;
+                background:linear-gradient(135deg,#ffffff,#f8fbff);
+                border:1px solid #dbeafe;
+                box-shadow:0 12px 26px rgba(37,99,235,.07);
+            }
+            .mobile-home-jumps button{
+                min-height:62px;
+                border:1px solid #dbeafe;
+                border-radius:16px;
+                background:#fff;
+                color:#0f172a;
+                display:grid;
+                place-items:center;
+                gap:4px;
+                font-weight:900;
+                font-size:.72rem;
+                cursor:pointer;
+            }
+            .mobile-home-jumps i{font-size:1.25rem;color:#2563eb;}
+            .tab-nav{
+                position:fixed;
+                left:8px;
+                right:8px;
+                bottom:calc(8px + env(safe-area-inset-bottom,0px));
+                z-index:40;
+                background:rgba(15,23,42,.95);
+                padding:8px;
+                border-radius:20px;
+                box-shadow:0 18px 48px rgba(15,23,42,.35);
+                backdrop-filter:blur(14px);
+                display:grid;
+                grid-template-columns:repeat(6,minmax(0,1fr));
+                gap:3px;
+                margin:0;
+                overflow:visible;
+                border:1px solid rgba(255,255,255,.12);
+            }
+            .tab-btn{min-width:0;min-height:54px;padding:6px 2px;border-radius:14px;color:#cbd5e1;background:transparent;border-color:transparent;display:grid;place-items:center;gap:2px;font-size:.58rem;box-shadow:none;}
+            .tab-btn.active{background:rgba(59,130,246,.22);color:#fff;border-color:rgba(147,197,253,.34);}
+            .tab-btn span{max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+            .tab-btn i{font-size:1.2rem;}
+            .tab-btn.mobile-secondary{display:none;}
+            .mobile-more-tab{display:grid;}
+            .mobile-more-tab.active{background:rgba(59,130,246,.2);color:#fff;border-color:rgba(147,197,253,.32);}
+            .panel-head{display:grid;grid-template-columns:1fr;align-items:start;gap:8px;}
+            .mobile-panel-home-btn{
+                display:inline-flex;
+                align-items:center;
+                justify-content:center;
+                gap:7px;
+                width:max-content;
+                min-height:40px;
+                padding:8px 12px;
+                border:none;
+                border-radius:999px;
+                background:#0f172a;
+                color:#fff;
+                font-weight:900;
+                cursor:pointer;
+                box-shadow:0 10px 22px rgba(15,23,42,.16);
+            }
+            .panel-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+            .panel-tools .icon-btn,
+            .panel-tools .action-btn,
+            .panel-tools .action-btn.secondary{width:100%;min-height:44px;}
+            .summary-strip{display:grid;grid-template-columns:1fr;align-items:flex-start;}
+            .info-grid,.route-board,.tracking-status-grid{grid-template-columns:1fr!important;gap:9px;}
+            .info-card{border-radius:16px;padding:12px;font-size:.9rem;}
+            .info-card input,
+            .info-card select,
+            .info-card textarea,
+            .homework-note,
+            .homework-submit-row input,
+            .absence-note-dialog textarea,
+            .absence-note-dialog select{
+                min-height:46px;
+                font-size:16px;
+                border-radius:14px!important;
+            }
+            .transport-live-card{grid-template-columns:1fr;}
+            .marks-hero,.marks-chart-grid,.marks-section-grid{grid-template-columns:1fr;}
+            .marks-summary-card strong{font-size:1.65rem;}
+            .marks-chart-box,.marks-chart-box--wide{grid-column:auto;min-height:250px;padding:12px;border-radius:18px;}
+            .marks-chart-head{display:block;}
+            .marks-chart-head small{display:block;text-align:left;margin-top:4px;}
+            .marks-chart-box canvas,.marks-chart-box--wide canvas{height:205px!important;}
+            .marks-subject-grid{grid-template-columns:1fr;}
+            .transport-map-shell{border:1px solid #bfdbfe;border-radius:18px;background:#eff6ff;}
+            .transport-map-shell summary{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;font-weight:900;color:#1e3a8a;cursor:pointer;}
+            .transport-map-shell:not([open]) .transport-map{display:none;}
+            .transport-map{min-height:190px;border-radius:16px;}
+            .route-stop{grid-template-columns:30px 1fr;align-items:start;}
+            .route-stop span:last-child{grid-column:2;}
+            .homework-day{border-radius:18px;}
+            .homework-actions,
+            .homework-submit-row{display:grid;grid-template-columns:1fr;align-items:stretch;}
+            .homework-note{min-width:0;width:100%;box-sizing:border-box;}
+            .action-btn,.action-btn.secondary{width:100%;min-height:44px;border-radius:14px;}
+            .notification-toolbar,
+            .notification-filters{display:grid;grid-template-columns:1fr;gap:8px;}
+            .notification-filter-chip{justify-content:center;min-height:42px;border-radius:14px;}
+            .notification-card{border-radius:18px;padding:13px;}
+            .chart-box{border-radius:18px;padding:12px;}
+            .chart-box canvas{max-height:260px!important;}
+            .attendance-calendar-shell{border-radius:18px;padding:10px;}
+            .attendance-calendar{gap:4px;}
+            .attendance-day{min-height:58px;padding:6px;border-radius:12px;}
+            .attendance-day-status{font-size:.66rem;}
+            .attendance-note-btn{padding:7px;font-size:.68rem;}
+            .table-wrap{border:none;box-shadow:none;overflow:visible;}
+            table{min-width:0!important;}
+            table,thead,tbody,tr,td{display:block;width:100%;}
+            thead{display:none;}
+            tr{border:1px solid #e2e8f0;border-radius:16px;background:#fff;margin-bottom:10px;padding:8px;box-shadow:0 8px 18px rgba(15,23,42,.05);}
+            td{border:none!important;display:flex!important;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 4px!important;font-size:.86rem;white-space:normal!important;word-break:break-word;}
+            td:before{content:attr(data-label);color:#64748b;font-weight:900;min-width:96px;max-width:44%;flex:0 0 44%;}
+            td:empty{display:none!important;}
+            .pay-fee-btn{width:auto;min-width:96px;min-height:38px;}
+            .fee-bulk-row{display:grid;grid-template-columns:1fr;align-items:start;}
+            .pay-fee-modal,.absence-note-modal{align-items:flex-end;padding:0;}
+            .pay-fee-modal__dialog,.absence-note-dialog{width:100%;max-width:none;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;max-height:88dvh;overflow:auto;}
+            .mobile-nav-sheet{left:8px;right:8px;bottom:calc(88px + env(safe-area-inset-bottom,0px));border-radius:22px;max-height:64dvh;overflow:auto;}
+            .mobile-nav-list button{min-height:48px;border-radius:16px;}
+            .floating-action-dock{left:10px;right:10px;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:none;justify-content:space-between;border-radius:18px;}
+        }
+
+        @media (max-width: 390px){
+            .quick-stats{grid-template-columns:1fr;}
+            .quick-action-strip .quick-actions,
+            .mobile-home-jumps,
+            .panel-tools{grid-template-columns:1fr;}
+            .student-list li{flex-basis:90%;}
+            td{display:grid!important;grid-template-columns:1fr;gap:4px;}
+            td:before{max-width:none;min-width:0;flex:auto;}
+        }
+    </style>
+  <link rel="stylesheet" href="../mobile-ready.css">
+    <link rel="stylesheet" href="../common/button-colors.css">
+</head>
+<body>
+    <div class="topbar">
+        <h1>Parent Dashboard</h1>
+        <button class="mobile-tools-toggle" type="button" id="mobileToolsToggle" aria-label="Open dashboard tools"><i class="ph ph-list"></i></button>
+        <div class="topbar-tools">
+            <label class="parent-search" for="parentGlobalSearch">
+                <i class="ph ph-magnifying-glass"></i>
+                <input id="parentGlobalSearch" type="search" placeholder="Search fees, exams, notifications">
+            </label>
+            <select id="globalThemeSelect" class="theme-select">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+            <div class="erp-density-toggle" aria-label="Table density">
+                <button type="button" data-table-density-choice="comfortable">Comfort</button>
+                <button type="button" data-table-density-choice="compact">Compact</button>
+            </div>
+            <button class="btn-flat quick-whatsapp-btn" type="button" id="quickWhatsAppBtn"><i class="ph ph-whatsapp-logo"></i> WhatsApp Institute</button>
+            <button class="btn-flat" type="button" id="darkModeToggle" aria-label="Toggle dark mode"><i class="ph ph-moon"></i></button>
+            <button class="btn-flat print-btn" type="button" id="printDashboardBtn"><i class="ph ph-printer"></i> Print</button>
+            <button class="btn-flat" type="button" id="parentAccountBtn"><i class="ph ph-user-gear"></i> My Account</button>
+            <button class="btn-flat" type="button" data-logout>Logout</button>
+        </div>
+    </div>
+    <div class="layout">
+        <div class="card student-card">
+            <div class="student-card-head">
+                <h2><span>My Students</span></h2>
+                <button class="sidebar-toggle-btn" type="button" id="sidebarToggle" aria-label="Collapse student sidebar"><i class="ph ph-sidebar-simple"></i></button>
+            </div>
+            <ul id="studentList" class="student-list"></ul>
+        </div>
+
+        <div class="card dashboard-card">
+            <div id="dashboardStatus" class="dashboard-status"></div>
+            <div id="parentNewsStrip" class="parent-news-strip" aria-label="School announcements">
+                <div id="parentNewsTrack" class="parent-news-track"></div>
+            </div>
+            <div id="searchResults" class="search-results" aria-live="polite"></div>
+            <section class="child-switcher" aria-label="Linked children">
+                <div class="child-switcher-head">
+                    <span><i class="ph ph-student"></i> Children</span>
+                    <strong id="childSwitcherCount">0 linked</strong>
+                </div>
+                <div id="childSwitcher" class="child-chip-row"></div>
+            </section>
+            <div class="portal-hero">
+                <div class="hero-card">
+                    <h2 id="selectedStudentName">Select a student</h2>
+                    <p id="portalHeroText">Only children mapped to this parent account are visible here.</p>
+                </div>
+                <div class="quick-stats">
+                    <div class="quick-stat"><span><i class="ph ph-calendar-check"></i> Attendance</span><strong id="heroAttendance">--</strong></div>
+                    <div class="quick-stat"><span><i class="ph ph-exam"></i> Latest Exam</span><strong id="heroExam">--</strong></div>
+                    <div class="quick-stat"><span><i class="ph ph-wallet"></i> Fee Balance</span><strong id="heroFee">--</strong></div>
+                    <div class="quick-stat"><span><i class="ph ph-bus"></i> Transport</span><strong id="heroTransport">--</strong></div>
+                    <div class="quick-stat"><span><i class="ph ph-bell-ringing"></i> Unread</span><strong id="heroUnread">0</strong></div>
+                </div>
+            </div>
+            <section class="today-snapshot-card" aria-label="Today snapshot">
+                <div class="snapshot-head">
+                    <span><i class="ph ph-sun"></i> Today Snapshot</span>
+                    <strong id="snapshotDate">Today</strong>
+                </div>
+                <div class="snapshot-grid">
+                    <article class="snapshot-item attendance">
+                        <span><i class="ph ph-calendar-check"></i> Attendance</span>
+                        <strong id="snapshotAttendance">--</strong>
+                        <small id="snapshotAttendanceMeta">Waiting for data</small>
+                    </article>
+                    <article class="snapshot-item fee">
+                        <span><i class="ph ph-wallet"></i> Pending Fee</span>
+                        <strong id="snapshotFee">--</strong>
+                        <small id="snapshotFeeMeta">Current academic year</small>
+                    </article>
+                    <article class="snapshot-item marks">
+                        <span><i class="ph ph-chart-line-up"></i> Latest Marks</span>
+                        <strong id="snapshotMarks">--</strong>
+                        <small id="snapshotMarksMeta">Published exams</small>
+                    </article>
+                    <article class="snapshot-item homework">
+                        <span><i class="ph ph-notebook"></i> Homework / Notices</span>
+                        <strong id="snapshotHomework">--</strong>
+                        <small id="snapshotHomeworkMeta">Pending and unread</small>
+                    </article>
+                </div>
+            </section>
+            <section id="smartAlerts" class="smart-alerts" aria-label="Smart alerts"></section>
+            <div class="quick-action-strip">
+                <div class="notification-preview" id="notificationPreview">No unread notification preview yet.</div>
+                <div class="quick-actions">
+                    <button class="utility-btn" type="button" id="refreshCurrentPanel"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+                    <button class="utility-btn" type="button" id="latestReportBtn"><i class="ph ph-download-simple"></i> Report Card</button>
+                    <button class="utility-btn" type="button" id="mobilePayShortcut"><i class="ph ph-wallet"></i> Pay Fee</button>
+                    <button class="utility-btn" type="button" id="mobilePrintBtn"><i class="ph ph-printer"></i> Print</button>
+                </div>
+            </div>
+            <nav class="mobile-home-jumps" aria-label="Parent quick navigation">
+                <button type="button" data-mobile-jump="panelAttendance"><i class="ph ph-calendar-check"></i><span>Attendance</span></button>
+                <button type="button" data-mobile-jump="panelMarks"><i class="ph ph-chart-line-up"></i><span>Marks</span></button>
+                <button type="button" data-mobile-jump="panelFee"><i class="ph ph-wallet"></i><span>Fee</span></button>
+                <button type="button" data-mobile-jump="panelNotifications"><i class="ph ph-bell-ringing"></i><span>Notices</span></button>
+                <button type="button" data-mobile-jump="panelTransport"><i class="ph ph-bus"></i><span>Bus</span></button>
+                <button type="button" data-mobile-jump="panelAssignments"><i class="ph ph-notebook"></i><span>Homework</span></button>
+            </nav>
+            <div class="security-note"><i class="ph ph-lock-key"></i><span>Privacy guard active: every child profile, fee, marks, assignments, and notification request is checked against your parent-student mapping.</span></div>
+            <div class="tab-nav" id="tabNav"></div>
+
+            <div id="panelProfile" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title">Profile</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelProfile" aria-label="Refresh profile"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div class="info-grid" style="margin-bottom:12px;">
+                    <div class="info-card"><b>Student ID</b><br/><span id="p_stud_id"></span></div>
+                    <div class="info-card"><b>PEN</b><br/><span id="p_pen"></span></div>
+                    <div class="info-card"><b>APAAR Number</b><br/><span id="p_apaar"></span></div>
+                    <div class="info-card"><b>Course / Section</b><br/><span id="p_course"></span></div>
+                    <div class="info-card"><b>Mobile</b><br/><span id="p_mobile"></span></div>
+                    <div class="info-card"><b>Email</b><br/><span id="p_email"></span></div>
+                    <details class="mobile-sensitive">
+                        <summary>Identity details</summary>
+                        <div class="info-grid">
+                            <div class="info-card"><b>Student Aadhar</b><br/><span id="p_student_aadhar"></span></div>
+                            <div class="info-card"><b>Father Aadhar</b><br/><span id="p_father_aadhar"></span></div>
+                            <div class="info-card"><b>Mother Aadhar</b><br/><span id="p_mother_aadhar"></span></div>
+                        </div>
+                    </details>
+                    <div class="info-card" style="grid-column:1/-1;"><b>Address</b><br/><span id="p_address"></span></div>
+                </div>
+            </div>
+
+            <div id="panelAttendance" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title" style="margin:0;">Attendance</h3>
+                    <div class="panel-tools">
+                        <label style="font-size:.85rem;color:#64748b;">Academic Year</label>
+                        <select id="attendanceYearSelect" style="padding:6px 10px;border-radius:8px;border:1px solid #d1d5db;font-size:.85rem;"></select>
+                        <button class="icon-btn" type="button" data-refresh-panel="panelAttendance" aria-label="Refresh attendance"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div class="info-grid" style="margin-bottom:12px;">
+                    <div class="info-card"><b>Today</b><br/><span id="att_today_status">--</span></div>
+                    <div class="info-card"><b>Working Days</b><br/><span id="att_total_days">0</span></div>
+                    <div class="info-card"><b>Present Days</b><br/><span id="att_present_days">0</span></div>
+                    <div class="info-card"><b>Absent Days</b><br/><span id="att_absent_days">0</span></div>
+                    <div class="info-card"><b>Attendance %</b><br/><span id="att_percentage" style="font-size:1.15rem;font-weight:700;">0%</span></div>
+                </div>
+                <div class="chart-box">
+                    <p>Monthly Attendance %</p>
+                    <canvas id="attendanceBarChart" style="max-height:160px;"></canvas>
+                </div>
+                <h4 class="section-title">Monthly Calendar</h4>
+                <div class="attendance-calendar-shell">
+                    <div class="attendance-calendar-toolbar">
+                        <select id="attendanceMonthSelect" aria-label="Attendance month"></select>
+                        <div class="attendance-legend">
+                            <span><i class="attendance-dot present"></i> Present</span>
+                            <span><i class="attendance-dot absent"></i> Absent</span>
+                            <span><i class="attendance-dot holiday"></i> Not marked</span>
+                        </div>
+                    </div>
+                    <div id="attendanceCalendar" class="attendance-calendar"></div>
+                </div>
+                <h4 class="section-title">Absent Dates</h4>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Date</th><th>Month</th><th>Absent Periods</th><th>Status</th><th>Reason</th></tr></thead>
+                        <tbody id="attendanceAbsentDatesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="panelMarks" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title">Student Marks Analysis</h3>
+                    <div class="panel-tools">
+                        <button class="action-btn secondary" type="button" id="marksLatestReportBtn"><i class="ph ph-download-simple"></i> Report Card</button>
+                        <button class="action-btn secondary" type="button" id="marksAnalysisPdfBtn"><i class="ph ph-file-pdf"></i> Analysis PDF</button>
+                        <button class="icon-btn" type="button" data-refresh-panel="panelMarks" aria-label="Refresh marks"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div id="marksAnalysisContent">
+                    <p class="empty-state">Select a child to view marks analysis.</p>
+                </div>
+            </div>
+
+            <div id="panelExams" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title">Exams &amp; Marks</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelExams" aria-label="Refresh exams"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div id="sharedHallTicket" class="chart-box" hidden>
+                    <p id="sharedHallTicketExam"></p>
+                    <button id="openSharedHallTicket" class="action-btn" type="button" disabled>View Hall Ticket for selected student</button>
+                </div>
+                <div id="examChartsSection" style="display:none;margin-bottom:16px;">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
+                        <div class="chart-box">
+                            <p>Score Trend Across Exams</p>
+                            <canvas id="examTrendChart" style="max-height:170px;"></canvas>
+                        </div>
+                        <div class="chart-box">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+                                <p style="margin:0;">Subject Breakdown</p>
+                                <select id="examSubjectSelect" style="font-size:.8rem;padding:4px 8px;border-radius:6px;border:1px solid #d1d5db;max-width:150px;"></select>
+                            </div>
+                            <canvas id="examSubjectChart" style="max-height:150px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div id="examSummaryList"></div>
+            </div>
+
+            <div id="panelFee" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title">Fee Summary</h3>
+                    <div class="panel-tools">
+                        <button class="action-btn pay-fee-btn" type="button" id="panelPayFeeBtn"><i class="ph ph-wallet"></i> Pay Fee</button>
+                        <button class="icon-btn" type="button" data-refresh-panel="panelFee" aria-label="Refresh fee"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div class="summary-strip">
+                    <span class="summary-label">Academic Year: <b id="fee_academic_year">-</b></span>
+                </div>
+                <div class="info-grid">
+                    <div class="info-card"><b>Total Expected</b><br/><span id="fee_expected"></span></div>
+                    <div class="info-card"><b>Total Paid</b><br/><span id="fee_paid"></span></div>
+                    <div class="info-card"><b>Balance</b><br/><span id="fee_balance"></span></div>
+                    <div class="info-card"><b>Concession</b><br/><span id="fee_concession"></span></div>
+                </div>
+                <h4 class="section-title">Unpaid Fee Types</h4>
+                <div class="fee-bulk-row">
+                    <label><input class="fee-select-check" type="checkbox" id="selectAllPendingFees"> Select all pending fee heads</label>
+                    <button class="action-btn" type="button" id="bulkPayFeeBtn"><i class="ph ph-check-square"></i> Pay Selected</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Select</th><th>Fee Type</th><th>Total</th><th>Paid</th><th>Concession</th><th>Balance</th><th>Due</th><th>Action</th></tr></thead>
+                        <tbody id="unpaidFeeTable"></tbody>
+                    </table>
+                </div>
+                <h4 class="section-title">Fee Payment History</h4>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Date</th><th>Receipt</th><th>Type</th><th>Paid By</th><th>Amount</th><th>Download</th></tr></thead>
+                        <tbody id="feeTransactions"></tbody>
+                    </table>
+                </div>
+                <h4 class="section-title">Fee Breakdown</h4>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Type</th><th>Total</th><th>Paid</th><th>Concession</th><th>Balance</th></tr></thead>
+                        <tbody id="feeBreakdown"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="panelMeetings" class="panel"><div class="panel-head"><h3 class="sub-title">Parent–Teacher Meetings</h3></div><p>View shared meeting notes, submit feedback, acknowledge current notes and track agreed actions for the selected child.</p><div id="parent-meetings"></div></div>
+            <div id="panelAssignments" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title">Homework &amp; Goals</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelAssignments" aria-label="Refresh assignments"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+                    <label>Subject / title <input id="parent-homework-search" type="search" placeholder="Search homework" oninput="window.parentManager.renderHomeworkList()"></label>
+                    <label>Period <select id="parent-homework-period" onchange="window.parentManager.renderHomeworkList()"><option value="">All periods</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="year_goal">Year goals</option></select></label>
+                    <label>Status <select id="parent-homework-status" onchange="window.parentManager.renderHomeworkList()"><option value="">All work</option><option value="pending">To do</option><option value="submitted">Awaiting review</option><option value="needs_correction">Needs correction</option><option value="reviewed">Reviewed</option></select></label>
+                </div>
+                <div id="assignmentList">
+                    <p style="color: #999;">Loading assignments...</p>
+                </div>
+            </div>
+
+            <div id="panelTransport" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title" style="margin:0;">Transport</h3>
+                    <div class="panel-tools">
+                        <span id="transportStatus" class="transport-status"><i class="ph ph-bus"></i> Loading</span>
+                        <button class="icon-btn" type="button" data-refresh-panel="panelTransport" aria-label="Refresh transport"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div id="transportEmpty" class="empty-state" style="display:none;">Transport is not assigned for this student yet.</div>
+                <div id="transportContent" style="display:none;">
+                    <div class="transport-live-card">
+                        <details class="transport-map-shell" open>
+                            <summary>Live route map <i class="ph ph-caret-down"></i></summary>
+                            <div class="transport-map">
+                                <div class="stop-dot one"></div>
+                                <div class="stop-dot two"></div>
+                                <div class="stop-dot three"></div>
+                                <div class="bus-pin"><i class="ph ph-bus"></i></div>
+                                <div class="map-caption" id="transportMapCaption">Waiting for live bus location from driver app.</div>
+                            </div>
+                        </details>
+                        <div class="transport-meta">
+                            <div class="tracking-card">
+                                <div class="tracking-card-head">
+                                    <div>
+                                        <h4><i class="ph ph-navigation-arrow"></i> Live Tracking</h4>
+                                        <p id="trackingStatusText">Waiting for driver app.</p>
+                                    </div>
+                                    <span id="trackingStatusPill" class="transport-status not-started">Not Started</span>
+                                </div>
+                                <div class="tracking-status-grid" aria-label="Tracking status">
+                                    <span class="tracking-status-option live" data-tracking-status-option="live"><i class="ph ph-broadcast"></i> Live</span>
+                                    <span class="tracking-status-option delayed" data-tracking-status-option="delayed"><i class="ph ph-clock-countdown"></i> Delayed</span>
+                                    <span class="tracking-status-option offline" data-tracking-status-option="offline"><i class="ph ph-wifi-slash"></i> Offline</span>
+                                    <span class="tracking-status-option not-started" data-tracking-status-option="not-started"><i class="ph ph-play-circle"></i> Not Started</span>
+                                </div>
+                            </div>
+                            <div class="transport-eta-card">
+                                <b><i class="ph ph-clock-countdown"></i> Live ETA</b>
+                                <strong id="transportEtaValue">--</strong>
+                                <small id="transportEtaMeta">Refreshes every 60 seconds while this tab is open.</small>
+                            </div>
+                            <div class="info-card"><b>Bus</b><br><span id="transportBus">--</span></div>
+                            <div class="info-card"><b>Driver / Contact</b><br><span id="transportDriver">--</span></div>
+                            <div class="info-card"><b>Last Location</b><br><span id="transportLastSeen">--</span></div>
+                            <div class="info-card"><b>Speed</b><br><span id="transportSpeed">--</span></div>
+                        </div>
+                    </div>
+                    <div class="route-board">
+                        <section class="route-card">
+                            <h4><i class="ph ph-arrow-circle-up-right"></i> Pickup Route</h4>
+                            <div class="info-card" style="margin-bottom:10px;"><b id="pickupRouteLabel">--</b><br><span id="pickupStopLabel">--</span></div>
+                            <div id="pickupStops" class="route-stop-list"></div>
+                        </section>
+                        <section class="route-card">
+                            <h4><i class="ph ph-arrow-circle-down-right"></i> Drop Route</h4>
+                            <div class="info-card" style="margin-bottom:10px;"><b id="dropRouteLabel">--</b><br><span id="dropStopLabel">--</span></div>
+                            <div id="dropStops" class="route-stop-list"></div>
+                        </section>
+                    </div>
+                    <div class="security-note" style="margin-bottom:0;"><i class="ph ph-shield-check"></i><span id="transportPrivacyNote">Parents can view only the route linked to their mapped child.</span></div>
+                </div>
+            </div>
+
+            <div id="panelNotifications" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title"><i class="ph ph-megaphone" style="font-size: 1rem; margin-right: 8px;"></i> Institute Notifications</h3>
+                    <div class="panel-tools">
+                        <button class="action-btn secondary" type="button" id="markAllNotificationsRead"><i class="ph ph-checks"></i> Mark all read</button>
+                        <button class="icon-btn" type="button" data-refresh-panel="panelNotifications" aria-label="Refresh notifications"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div class="notification-toolbar" aria-label="Notification filters">
+                    <div class="notification-filters">
+                        <button class="notification-filter-chip active" type="button" data-notification-filter="all">All <span>0</span></button>
+                        <button class="notification-filter-chip" type="button" data-notification-filter="fees">Fees <span>0</span></button>
+                        <button class="notification-filter-chip" type="button" data-notification-filter="homework">Homework <span>0</span></button>
+                        <button class="notification-filter-chip" type="button" data-notification-filter="exams">Exams <span>0</span></button>
+                        <button class="notification-filter-chip" type="button" data-notification-filter="attendance">Attendance <span>0</span></button>
+                        <button class="notification-filter-chip" type="button" data-notification-filter="general">General <span>0</span></button>
+                    </div>
+                </div>
+                <div id="notificationsList" style="max-height: 500px; overflow-y: auto;">
+                    <p style="color: #999;">Loading notifications...</p>
+                </div>
+            </div>
+
+            <div id="panelRequests" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title"><i class="ph ph-handshake"></i> Requests</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelRequests" aria-label="Refresh requests"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div class="info-grid">
+                    <label class="info-card"><b>Type</b><br><select id="parentRequestType"><option>Teacher Meeting</option><option>Leave Request</option><option>Gate Pass</option><option>ID Card Request</option><option>Transfer Certificate</option><option>Document Correction</option><option>Transport Support</option><option>Hostel Support</option><option>General Grievance</option></select></label>
+                    <label class="info-card"><b>Preferred Date</b><br><input id="parentRequestDate" type="date" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card"><b>Priority</b><br><select id="parentRequestPriority"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></label>
+                    <label class="info-card" style="grid-column:1/-1;"><b>Subject</b><br><input id="parentRequestSubject" placeholder="Short subject" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card" style="grid-column:1/-1;"><b>Description</b><br><textarea id="parentRequestDescription" placeholder="Write details for the school" style="width:100%;box-sizing:border-box;margin-top:6px;min-height:80px;"></textarea></label>
+                </div>
+                <button class="action-btn" type="button" id="submitParentRequestBtn" style="margin:12px 0;">Submit Request</button>
+                <div class="table-wrap"><table><thead><tr><th>Date</th><th>Student</th><th>Type</th><th>Subject</th><th>Status</th><th>Note</th></tr></thead><tbody id="parentRequestsBody"></tbody></table></div>
+            </div>
+
+            <div id="panelDocuments" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title"><i class="ph ph-files"></i> Document Center</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelDocuments" aria-label="Refresh documents"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div class="info-grid">
+                    <label class="info-card"><b>Document Type</b><br><select id="parentDocumentType"><option>Aadhar</option><option>Birth Certificate</option><option>Address Proof</option><option>Medical Record</option><option>Previous TC</option><option>Other</option></select></label>
+                    <label class="info-card"><b>Document Name</b><br><input id="parentDocumentName" placeholder="File/document name" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card" style="grid-column:1/-1;"><b>File URL / Reference</b><br><input id="parentDocumentUrl" placeholder="Paste cloud file link or reference number" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                </div>
+                <button class="action-btn" type="button" id="submitParentDocumentBtn" style="margin:12px 0;">Submit Document</button>
+                <div class="table-wrap"><table><thead><tr><th>Date</th><th>Student</th><th>Type</th><th>Name</th><th>Status</th><th>Admin Note</th></tr></thead><tbody id="parentDocumentsBody"></tbody></table></div>
+            </div>
+
+            <div id="panelConsents" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title"><i class="ph ph-signature"></i> Consents</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelConsents" aria-label="Refresh consents"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div class="info-grid">
+                    <label class="info-card"><b>Consent Type</b><br><select id="parentConsentType"><option>Circular Acknowledgement</option><option>Trip Consent</option><option>Medical Consent</option><option>Data Consent</option><option>Policy Acceptance</option></select></label>
+                    <label class="info-card"><b>Status</b><br><select id="parentConsentStatus"><option value="accepted">Accept</option><option value="declined">Decline</option><option value="pending">Pending</option></select></label>
+                    <label class="info-card" style="grid-column:1/-1;"><b>Note</b><br><input id="parentConsentText" placeholder="Optional note" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                </div>
+                <button class="action-btn erp-action-save" type="button" id="submitParentConsentBtn" style="margin:12px 0;">Save Consent</button>
+                <div class="table-wrap"><table><thead><tr><th>Date</th><th>Student</th><th>Consent</th><th>Status</th><th>Signed</th></tr></thead><tbody id="parentConsentsBody"></tbody></table></div>
+            </div>
+
+            <div id="panelPreferences" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title"><i class="ph ph-sliders-horizontal"></i> Communication Preferences</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelPreferences" aria-label="Refresh preferences"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div class="info-grid" id="parentPreferencesGrid"></div>
+                <button class="action-btn erp-action-save" type="button" id="saveParentPreferencesBtn" style="margin-top:12px;">Save Preferences</button>
+            </div>
+
+            <div id="panelProfileRequests" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title"><i class="ph ph-identification-card"></i> Profile Change Requests</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelProfileRequests" aria-label="Refresh profile requests"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div class="info-grid">
+                    <label class="info-card"><b>First Name</b><br><input id="profileReqFirstName" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card"><b>Middle Name</b><br><input id="profileReqMiddleName" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card"><b>Last Name</b><br><input id="profileReqLastName" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card"><b>Email</b><br><input id="profileReqEmail" type="email" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card"><b>Mobile #1</b><br><input id="profileReqMobile1" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card"><b>Mobile #2</b><br><input id="profileReqMobile2" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card" style="grid-column:1/-1;"><b>Address</b><br><input id="profileReqAddress" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                    <label class="info-card" style="grid-column:1/-1;"><b>Reason</b><br><input id="profileReqReason" placeholder="Why should this profile be updated?" style="width:100%;box-sizing:border-box;margin-top:6px;"></label>
+                </div>
+                <button class="action-btn" type="button" id="submitProfileChangeRequestBtn" style="margin:12px 0;">Submit For Approval</button>
+                <div class="table-wrap"><table><thead><tr><th>Date</th><th>Requested Details</th><th>Status</th><th>Admin Note</th></tr></thead><tbody id="profileChangeRequestsBody"></tbody></table></div>
+            </div>
+
+            <div id="panelSessions" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title"><i class="ph ph-monitor"></i> Login Sessions</h3>
+                    <div class="panel-tools">
+                        <button class="action-btn secondary" type="button" id="revokeOtherSessionsBtn">Revoke Other Sessions</button>
+                        <button class="action-btn secondary" type="button" id="clearRememberedDevicesBtn">Clear Remembered Devices</button>
+                        <button class="icon-btn" type="button" data-refresh-panel="panelSessions" aria-label="Refresh sessions"><i class="ph ph-arrows-clockwise"></i></button>
+                    </div>
+                </div>
+                <div id="activeSessionsSummary" class="summary-strip"></div>
+                <div class="table-wrap"><table><thead><tr><th>Date</th><th>Method</th><th>IP</th><th>Device</th></tr></thead><tbody id="parentSessionsBody"></tbody></table></div>
+            </div>
+
+            <div id="panelAudit" class="panel">
+                <div class="panel-head">
+                    <h3 class="sub-title"><i class="ph ph-shield-check"></i> Access Log</h3>
+                    <div class="panel-tools"><button class="icon-btn" type="button" data-refresh-panel="panelAudit" aria-label="Refresh access log"><i class="ph ph-arrows-clockwise"></i></button></div>
+                </div>
+                <div class="table-wrap"><table><thead><tr><th>Date</th><th>Action</th><th>Student</th><th>Details</th></tr></thead><tbody id="parentAuditBody"></tbody></table></div>
+            </div>
+        </div>
+    </div>
+    <div id="floatingFeeDock" class="floating-action-dock">
+        <span id="floatingFeeText">Fee balance pending</span>
+        <button type="button" id="floatingFeeBtn">Pay Fee</button>
+    </div>
+    <div id="mobileNavBackdrop" class="mobile-sheet-backdrop"></div>
+    <div id="mobileNavSheet" class="mobile-nav-sheet" aria-hidden="true" inert>
+        <div class="mobile-nav-sheet__head">
+            <strong>All sections</strong>
+            <button type="button" id="mobileNavClose" aria-label="Close mobile navigation"><i class="ph ph-x"></i></button>
+        </div>
+        <div id="mobileNavList" class="mobile-nav-list"></div>
+    </div>
+    <div id="absenceNoteModal" class="absence-note-modal" aria-hidden="true">
+        <div class="absence-note-dialog">
+            <h3 style="margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px;"><i class="ph ph-note-pencil"></i> Absence Reason</h3>
+            <p id="absenceNoteDate" style="margin:0 0 10px;color:#64748b;font-weight:800;"></p>
+            <select id="absenceNoteType" aria-label="Note type">
+                <option value="leave_reason">Leave Reason</option>
+                <option value="medical_note">Medical Note</option>
+            </select>
+            <textarea id="absenceNoteText" placeholder="Write the reason or medical note"></textarea>
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;">
+                <button class="action-btn secondary" type="button" id="absenceNoteCancel">Cancel</button>
+                <button class="action-btn" type="button" id="absenceNoteSubmit">Submit</button>
+            </div>
+        </div>
+    </div>
+    <!-- Fee Payment Modal -->
+    <div id="payFeeModal" class="pay-fee-modal">
+        <div class="pay-fee-modal__dialog">
+            <h3 style="margin:0 0 16px;color:#0f172a;font-size:1.05rem;display:flex;align-items:center;gap:8px;">
+                <i class="ph ph-credit-card"></i> Fee Payment Request
+            </h3>
+            <div id="payFeeDetails"></div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px;">
+                <button id="payFeeCancel" style="padding:9px 16px;border-radius:10px;border:1px solid #d1d5db;background:#f1f5f9;cursor:pointer;font-size:.88rem;">Cancel</button>
+                <button id="payFeeWhatsApp" style="padding:9px 16px;border-radius:10px;background:#2563eb;color:white;border:none;cursor:pointer;font-weight:600;font-size:.88rem;display:flex;align-items:center;gap:6px;">
+                    <i class="ph ph-whatsapp-logo"></i> WhatsApp Institute
+                </button>
+                <button id="payFeeConfirm" style="padding:9px 16px;border-radius:10px;background:#059669;color:white;border:none;cursor:pointer;font-weight:600;font-size:.88rem;">Request Online</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="./ParentDashboard.js"></script>
+    <script type="module" src="../common/common.js"></script>
+    <script type="module" src="../common/table-tools.js"></script>
+</body>
+</html>
+
+

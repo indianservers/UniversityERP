@@ -1,0 +1,21 @@
+const {chromium}=require('C:/Users/Sai Satish/AppData/Local/npm-cache/_npx/420ff84f11983ee5/node_modules/playwright');
+const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
+try {const page=await browser.newPage();const errors=[];let restored=null;page.on('pageerror',e=>errors.push(e.message));
+await page.route('**/api/**',async route=>{const url=new URL(route.request().url());let body={status:'success'};const p=url.pathname;
+if(p.endsWith('/auth/verify')) body={username:'qa',role:'admin'};
+else if(p.endsWith('/transfer-certificate/meta')) body={courses:['X'],sections:{X:['A']},settings:{}};
+else if(p.endsWith('/admin/currentAcademicYear'))body={data:{AcademicYear:'2026-2027'}};
+else if(p.endsWith('/transfer-certificate/bulk-restore')){restored=route.request().postDataJSON();body={status:'success',message:'Restored 1 students'};}
+else if(p.endsWith('/transfer-certificate'))body={records:[{certificate_id:'TC1',stud_id:'S1',stud_name:'Left Student',admn_no:'A1',course:'X',section:'A',status:'issued',batch_id:'B1',is_duplicate:0}]};
+await route.fulfill({json:body});});
+await page.goto('http://127.0.0.1:5174/TransferCertificate.html');
+await page.locator('[data-tc-tab="issued"]').click();
+await page.locator('[data-restore-tc="TC1"]').check();
+page.on('dialog',async d=>{if(d.type()==='prompt')await d.accept(d.message().includes('Reason')?'Mistake':d.defaultValue());else await d.accept();});
+await page.locator('#tc-restore-selected').click();
+await page.waitForFunction(()=>!document.getElementById('tc-restore-selected').disabled);
+assert.deepEqual(restored,{certificate_ids:['TC1'],course:'X',section:'A',reason:'Mistake'});
+assert.equal(await page.locator('#tc-bulk-deactivate').isDisabled(),true);
+assert.deepEqual(errors,[]);console.log('TC retrieval and selected restoration browser check passed');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

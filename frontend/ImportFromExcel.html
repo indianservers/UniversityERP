@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Institute ERP - Import Students From Excel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./ImportFromExcel.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+</head>
+  <body>
+    <div id="app">
+      <header class="glass-header import-header">
+        <div>
+          <h1><i class="ph ph-file-xls section-title-icon"></i> Import Students From Excel</h1>
+          <p class="page-subtitle">Bulk student creation with exact header matching, validation preview, and the same save flow used by Add Student.</p>
+        </div>
+        <div class="header-actions">
+          <a href="index.html" class="erp-nav-chip"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+          <select class="theme-select" id="globalThemeSelect">
+            <option value="default">Neo Dark</option>
+            <option value="theme-light">Light Mode</option>
+            <option value="theme-ocean">Ocean Deep</option>
+            <option value="theme-neo-tactile">Neo Tactile</option>
+            <option value="theme-ember-graphite">Ember Graphite</option>
+            <option value="theme-harvest-pulse">Harvest Pulse</option>
+            <option value="theme-aurora-bloom">Aurora Bloom</option>
+            <option value="theme-arctic-breeze">Arctic Breeze</option>
+          </select>
+          <button id="btnBackToAddStudent" class="btn-outline"><i class="ph ph-user-plus"></i> Add Student</button>
+        </div>
+      </header>
+
+      <main class="dashboard-content max-w-1400 import-layout">
+        <section class="glass-panel import-panel intro-panel">
+          <div class="intro-copy">
+            <span class="eyebrow">Bulk Admission Workflow</span>
+            <h2>Upload `.xlsx`, preview every row, then import only when the sheet is clean.</h2>
+            <p>
+              Student import goes through the same backend creation logic as single-student admission, so
+              fee structure, academic history rows, and student photo handling stay aligned with the rest of ERP.
+            </p>
+          </div>
+          <div class="upload-actions">
+            <label class="file-drop" for="excelFileInput">
+              <i class="ph ph-upload-simple"></i>
+              <span id="selectedFileName">Choose Excel File (.xlsx)</span>
+            </label>
+            <input type="file" id="excelFileInput" accept=".xlsx" hidden>
+            <div class="button-row">
+              <button id="btnPreviewImport" class="btn-primary"><i class="ph ph-eye"></i> Preview Import</button>
+              <button id="btnImportStudents" class="btn-success" disabled><i class="ph ph-download-simple"></i> Import Valid Rows</button>
+              <button id="btnDownloadTemplate" class="btn-outline"><i class="ph ph-file-arrow-down"></i> Download Header Template</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-panel import-panel">
+          <div class="section-head">
+            <div>
+              <h3><i class="ph ph-list-checks"></i> Import Rules</h3>
+              <p>Headers must match exactly and in the same order.</p>
+            </div>
+          </div>
+          <div class="rules-grid">
+            <div class="rule-card">
+              <strong>Supported file</strong>
+              <span>Only `.xlsx` files are accepted.</span>
+            </div>
+            <div class="rule-card">
+              <strong>Header match</strong>
+              <span>Do not rename, remove, or reorder columns.</span>
+            </div>
+            <div class="rule-card">
+              <strong>Academic details</strong>
+              <span>`AcademicDetailsJson` must be a JSON array if you use it.</span>
+            </div>
+            <div class="rule-card">
+              <strong>Safe import</strong>
+              <span>Import stays disabled until the preview has zero row errors.</span>
+            </div>
+          </div>
+          <div class="headers-box">
+            <div class="headers-title">Exact Headers</div>
+            <pre id="headerPreview">Loading template headers...</pre>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card glass-panel">
+            <span>Total Rows</span>
+            <strong id="statTotalRows">0</strong>
+          </article>
+          <article class="stat-card glass-panel ok">
+            <span>Valid Rows</span>
+            <strong id="statValidRows">0</strong>
+          </article>
+          <article class="stat-card glass-panel error">
+            <span>Error Rows</span>
+            <strong id="statErrorRows">0</strong>
+          </article>
+          <article class="stat-card glass-panel accent">
+            <span>Ready To Import</span>
+            <strong id="statReadyState">No</strong>
+          </article>
+        </section>
+
+        <section class="glass-panel import-panel preview-panel">
+          <div class="section-head">
+            <div>
+              <h3><i class="ph ph-table"></i> Preview</h3>
+              <p id="previewMessage">Upload a file and generate preview to review rows.</p>
+            </div>
+            <span class="preview-badge" id="previewBadge">Awaiting Preview</span>
+          </div>
+          <div id="headerMismatchBox" class="alert-box hidden"></div>
+          <div class="table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>Row</th>
+                  <th>Status</th>
+                  <th>Class</th>
+                  <th>Section</th>
+                  <th>Student ID</th>
+                  <th>Admission No</th>
+                  <th>Name</th>
+                  <th>Father Name</th>
+                  <th>Mother Name</th>
+                  <th>Gender</th>
+                  <th>Student Aadhar</th>
+                  <th>Errors</th>
+                </tr>
+              </thead>
+              <tbody id="previewTableBody">
+                <tr class="empty-row">
+                  <td colspan="12">No preview generated yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="ImportFromExcel.js"></script>
+      <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

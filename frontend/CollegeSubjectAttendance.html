@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subject-wise Attendance</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-default-theme="theme-light" data-defer-offline-warmup="true" data-attendance-view="marking">
+<main class="college-attendance" id="college-subject-attendance">
+    <header class="ca-topbar">
+        <span class="ca-title-icon"><i class="ph ph-calendar-check" aria-hidden="true"></i></span>
+        <div><h1>Subject-wise Attendance</h1><p>Mark teaching sessions and review subject attendance and exam eligibility.</p></div>
+        <a class="ca-button secondary" id="teaching-link" href="./CollegeAcademics.html?view=teaching">Teaching schedule</a>
+        <a class="ca-button secondary" id="attendance-permissions-link" href="./CollegeFacultyAttendanceAccess.html" hidden>Faculty permissions</a>
+    </header>
+    <nav class="ca-tabs" aria-label="Attendance views">
+        <a href="./CollegeSubjectAttendance.html" data-tab="marking"><i class="ph ph-check-square-offset" aria-hidden="true"></i> Mark Attendance</a>
+        <a href="./CollegeSubjectAttendanceReport.html" data-tab="report"><i class="ph ph-chart-bar" aria-hidden="true"></i> Subject Attendance Report</a>
+    </nav>
+    <div id="attendance-status" role="status" aria-live="polite" hidden></div>
+    <section class="ca-panel">
+        <div class="ca-fields">
+            <label>Academic year<select id="academic-year"></select></label>
+            <label>Curriculum<select id="curriculum"></select></label>
+            <label>Semester / year<select id="term"></select></label>
+            <label>Subject<select id="subject"></select></label>
+            <label data-mode="marking">Session date<input id="session-date" type="date"></label>
+        </div>
+    </section>
+    <section>
+        <div class="ca-panel ca-session-picker">
+            <label>Teaching session<select id="session"></select></label>
+            <small id="session-hint"></small>
+        </div>
+        <form id="roster-form" class="ca-panel" hidden>
+            <div class="ca-card-heading"><h2>Student roster</h2><span class="ca-pill" id="session-state"></span></div>
+            <div id="roster-summary" class="ca-summary"></div>
+            <div class="ca-toolbar">
+                <label>Find student<input id="student-search" type="search" placeholder="Name or student ID"></label>
+                <label>Section<select id="roster-section"></select></label>
+                <div class="ca-actions">
+                    <button class="ca-button success" id="mark-present" type="button">Mark Shown Present</button>
+                    <button class="ca-button secondary" id="mark-filtered-absent" type="button">Mark Shown Absent</button>
+                </div>
+                <div class="ca-actions ca-save-actions">
+                    <button class="ca-button primary" id="save-attendance" type="submit" value="held">Save Attendance</button>
+                    <button class="ca-button secondary" id="cancel-session" type="submit" value="cancelled" formnovalidate>Cancel Session</button>
+                </div>
+            </div>
+            <p class="ca-roster-hint" id="roster-hint" aria-live="polite"></p>
+            <label id="correction-field" hidden>Correction reason<input name="reason" maxlength="255"></label>
+            <div class="ca-table-scroll" id="student-roster"></div>
+            <details id="session-audit"><summary>Attendance history</summary><ul></ul></details>
+        </form>
+    </section>
+</main>
+<script type="module" src="./CollegeSubjectAttendance.js"></script>
+</body>
+</html>

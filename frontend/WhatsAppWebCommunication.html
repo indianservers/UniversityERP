@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Web Style Communication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="WhatsAppWebCommunication.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+  <link rel="stylesheet" href="WhatsAppWebTheme.css">
+  <link rel="stylesheet" href="whatsapp-inbox.css">
+  <link rel="stylesheet" href="whatsapp-studio.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="wa-web">
+    <header class="wa-topbar erp-page-topbar">
+        <div class="wa-brand">
+            <div class="wa-brand-mark"><i class="ph ph-whatsapp-logo"></i></div>
+            <div class="wa-brand-copy">
+                <h1 id="wa-school-name">Institute ERP</h1>
+                <p class="studio-school-caption">School ERP · Communication Center</p>
+            </div>
+        </div>
+        <div class="studio-page-title"><i class="ph ph-whatsapp-logo"></i><div><strong>WhatsApp Style Communication</strong><p>Personalized updates for students &amp; parents</p></div></div>
+        <div class="wa-top-actions">
+            <a href="index.html" class="wa-home-link"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="wa-shell">
+        <aside class="wa-sidebar glass-card">
+            <section class="sidebar-block">
+                <div class="wa-mode-switch" role="group" aria-label="Communication mode"><button type="button" data-mode="chat" class="active">Chats</button><button type="button" data-mode="broadcast">Broadcasts</button></div>
+                <div class="block-head">
+                    <h2><i class="ph ph-funnel"></i> Chats</h2>
+                    <span class="pill" id="wa-current-year-pill">AY ---</span>
+                </div>
+                <div class="segmented-toggle" role="tablist" aria-label="Audience">
+                    <button type="button" class="seg-btn active" data-audience="students">Students</button>
+                    <button type="button" class="seg-btn" data-audience="parents">Parents</button>
+                    <button type="button" class="seg-btn" data-audience="faculty">Faculty</button>
+                </div>
+            </section>
+
+            <section class="sidebar-block">
+                <h3><i class="ph ph-graduation-cap"></i> Class Filter</h3>
+                <div class="field">
+                    <label for="wa-course">Class / Course</label>
+                    <select id="wa-course" class="add-input">
+                        <option value="">Select Course</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="wa-section">Section</label>
+                    <select id="wa-section" class="add-input" disabled>
+                        <option value="">Select Section</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="wa-search">Search</label>
+                    <input id="wa-search" class="add-input" type="search" placeholder="Search contacts, parents, mobile...">
+                </div>
+                <div class="sidebar-actions">
+                    <div class="wa-faculty-filters">
+                        <div class="field"><label for="wa-faculty-department">Department</label><select id="wa-faculty-department" class="add-input"><option value="">All departments</option></select></div>
+                        <div class="field"><label for="wa-faculty-designation">Designation</label><select id="wa-faculty-designation" class="add-input"><option value="">All designations</option></select></div>
+                    </div>
+                    <button id="wa-select-all" class="btn btn-secondary"><i class="ph ph-check-square"></i> Select All</button>
+                </div>
+                <div class="summary-strip">
+                    <div><span>Loaded</span><strong id="wa-loaded-count">0</strong></div>
+                    <div><span>Selected</span><strong id="wa-selected-count">0</strong></div>
+                    <div><span>Class</span><strong id="wa-class-label">---</strong></div>
+                </div>
+            </section>
+
+            <section class="sidebar-block">
+                <div class="block-head">
+                    <h3><i class="ph ph-users"></i> Contacts</h3>
+                    <span class="pill" id="wa-contact-mode-pill">Students</span>
+                </div>
+                <div id="wa-contacts" class="contact-list"></div>
+            </section>
+        </aside>
+
+        <section class="wa-workspace">
+            <article class="glass-card wa-thread-card">
+                <div class="thread-top">
+                    <div class="thread-avatar" id="wa-thread-avatar">WA</div>
+                    <div class="thread-copy">
+                        <p class="thread-kicker">Chat preview</p>
+                        <h2 id="wa-thread-title">Select a contact to start composing</h2>
+                        <p id="wa-thread-subtitle">Preview the active contact, tokens, and attachments.</p>
+                    </div>
+                    <div class="thread-meta">
+                        <span class="pill" id="wa-thread-channel">WhatsApp</span>
+                        <span class="pill" id="wa-thread-audience">Students</span>
+                    </div>
+                </div>
+                <div class="recipient-tray" id="wa-recipient-tray"></div>
+                <div class="channel-chip-row" id="wa-channel-chips"></div>
+                <nav class="wa-categories" aria-label="Message categories"></nav>
+                <div id="wa-campaign-controls"></div>
+                <div class="thread-preview" id="wa-thread-preview"></div>
+            </article>
+
+            <article class="glass-card wa-compose-card">
+                <div class="block-head">
+                    <div>
+                        <h3><i class="ph ph-paper-plane-tilt"></i> Message options</h3>
+                    </div>
+                    <div class="template-picker">
+                        <select id="wa-template-select" class="add-input"></select>
+                        <button id="wa-apply-template" class="btn btn-secondary"><i class="ph ph-magic-wand"></i> Apply</button>
+                    </div>
+                </div>
+
+                <details class="wa-options"><summary>Message options &amp; templates</summary><div class="field-grid">
+                    <div class="field">
+                        <label for="wa-subject">Subject</label>
+                        <input id="wa-subject" class="add-input" type="text" placeholder="Fee reminder / progress report / class notice">
+                    </div>
+                    <div class="field">
+                        <label for="wa-message-label">Delivery Matrix</label>
+                        <div class="mini-note" id="wa-message-label">Choose channels. Each queued row stays personal.</div>
+                    </div>
+                </div>
+
+                <div class="channel-selectors" id="wa-channel-selectors"></div>
+
+                </details><div class="field wa-message-field">
+                    <label for="wa-message">Message</label>
+                    <textarea id="wa-message" class="add-input wa-message" placeholder="Type a message"></textarea>
+                </div>
+
+                <details class="wa-extras"><summary>Attach files &amp; personalize</summary><div class="placeholder-bank" id="wa-placeholder-bank"></div>
+
+                <div class="attachment-toolbar">
+                    <div>
+                        <h4><i class="ph ph-paperclip"></i> Attachments</h4>
+                        <p class="helper-copy">Attach one PDF or image per message, up to 5 MB. Preview it before sending.</p>
+                    </div>
+                    <label class="btn btn-secondary file-button">
+                        <i class="ph ph-upload"></i> Add File
+                        <input id="wa-file-input" type="file" accept="application/pdf,image/*" multiple hidden>
+                    </label>
+                </div>
+
+                <div id="wa-attachment-list" class="attachment-list"></div></details>
+
+                <div class="compose-actions">
+                    <span id="wa-status" class="status-pill">Select contacts, write the message, then prepare the queue.</span>
+                    <button id="wa-open-queue" class="btn btn-secondary" type="button"><i class="ph ph-stack"></i> Open Queue</button>
+                    <button id="wa-send" class="btn btn-primary" type="button"><i class="ph ph-paper-plane-right"></i> Review recipients</button>
+                </div>
+            </article>
+
+            <details class="glass-card wa-tools"><summary>Student tools · Reports &amp; receipts</summary>
+                <div class="block-head compact-head">
+                    <div>
+                        <h3><i class="ph ph-stack"></i> Quick Tools</h3>
+                    </div>
+                    <div class="tool-tabs" id="wa-tool-tabs">
+                        <button type="button" class="tool-tab active" data-tool-tab="report">Report</button>
+                        <button type="button" class="tool-tab" data-tool-tab="receipt">Receipt</button>
+                        <button type="button" class="tool-tab" data-tool-tab="payload">Payload</button>
+                    </div>
+                </div>
+
+                <article class="tool-panel active" data-tool-panel="report">
+                    <div class="mini-panel-head">
+                        <span class="pill">Student specific</span>
+                        <span class="mini-chip"><i class="ph ph-printer"></i> Progress Report</span>
+                    </div>
+                    <div class="field-grid two-up">
+                        <div class="field">
+                            <label for="wa-report-student">Student</label>
+                            <select id="wa-report-student" class="add-input"></select>
+                        </div>
+                        <div class="field">
+                            <label for="wa-report-exam">Exam</label>
+                            <select id="wa-report-exam" class="add-input" multiple size="3"></select>
+                        </div>
+                    </div>
+                    <div class="sidebar-actions">
+                        <button id="wa-load-report-exams" class="btn btn-secondary erp-action-load" type="button"><i class="ph ph-magnifying-glass"></i> Load Exams</button>
+                        <button id="wa-build-report" class="btn btn-primary" type="button"><i class="ph ph-file-pdf"></i> Build</button>
+                    </div>
+                    <div id="wa-report-summary" class="data-summary"></div>
+                </article>
+
+                <article class="tool-panel" data-tool-panel="receipt">
+                    <div class="mini-panel-head">
+                        <span class="pill">Receipt specific</span>
+                        <span class="mini-chip"><i class="ph ph-receipt"></i> Fee Receipt</span>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="wa-fee-student">Student</label>
+                            <select id="wa-fee-student" class="add-input"></select>
+                        </div>
+                        <div class="field">
+                            <label for="wa-fee-receipt">Receipt No</label>
+                            <select id="wa-fee-receipt" class="add-input"></select>
+                        </div>
+                    </div>
+                    <div class="sidebar-actions">
+                        <button id="wa-load-fee-summary" class="btn btn-secondary erp-action-load" type="button"><i class="ph ph-wallet"></i> Load Summary</button>
+                        <button id="wa-build-receipt" class="btn btn-primary" type="button"><i class="ph ph-file-text"></i> Build</button>
+                    </div>
+                    <div id="wa-fee-summary" class="data-summary"></div>
+                </article>
+
+                <article class="tool-panel" data-tool-panel="payload">
+                    <div class="mini-panel-head">
+                        <span class="pill">Integration ready</span>
+                        <span class="mini-chip"><i class="ph ph-clipboard-text"></i> Payload Notes</span>
+                    </div>
+                    <div id="wa-payload-notes" class="data-summary"></div>
+                </article>
+            </details>
+        </section>
+    </main>
+
+    <dialog id="wa-review-dialog" aria-labelledby="wa-review-title"></dialog>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="WhatsAppWebCommunication.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

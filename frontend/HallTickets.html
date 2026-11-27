@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Institute ERP - Hall Tickets</title>
+<link href="common/common.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="vendor/js/html2pdf.bundle.min.js"></script>
+<style>
+        .erp-breadcrumbs {
+            display: none !important;
+        }
+        .hall-shell {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+        .hero {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-end;
+            padding: 18px 22px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.18), rgba(139,92,246,0.16));
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 18px 50px rgba(0,0,0,0.22);
+        }
+        .hero h1 { font-size: clamp(1.45rem, 2vw, 2rem); margin: 0 0 6px; }
+        .hero p { color: var(--text-muted); max-width: 760px; }
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(160px, 1fr));
+            gap: 14px;
+        }
+        .filters-grid .wide {
+            grid-column: span 2;
+        }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+        .badge {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.92rem;
+        }
+        .panel {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 16px 42px rgba(0,0,0,0.18);
+            overflow: hidden;
+        }
+        .panel-head {
+            padding: 18px 18px 14px;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .panel-head h2 { font-size: 1.05rem; margin: 0; }
+        .panel-body { padding: 18px; }
+        .stack { display: grid; gap: 14px; }
+        .mini-grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .field { display: grid; gap: 8px; }
+        .field label { font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+        .field textarea {
+            min-height: 88px;
+            resize: vertical;
+        }
+        .student-toolbar, .batch-toolbar, .preview-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .table-wrap {
+            overflow: auto;
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+        }
+        .schedule-toolbar,
+        .print-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(160px, 1fr));
+            gap: 12px;
+            align-items: end;
+            margin: 16px 0 12px;
+        }
+        .print-options {
+            grid-template-columns: minmax(160px, 1fr) repeat(3, auto);
+            margin: 0 0 14px;
+        }
+        .subject-grid input {
+            width: 100%;
+            min-width: 130px;
+        }
+        .schedule-time-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .schedule-time-pair input {
+            min-width: 92px;
+        }
+        .input-warning {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.18) !important;
+        }
+        .subject-grid th:first-child,
+        .subject-grid td:first-child {
+            width: 58px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            position: sticky;
+            top: 0;
+            background: rgba(15,23,42,0.92);
+            z-index: 1;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+        .batch-list {
+            display: grid;
+            gap: 10px;
+        }
+        .batch-item {
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+        .batch-item:hover, .batch-item.active {
+            border-color: rgba(59,130,246,0.45);
+            transform: translateY(-1px);
+        }
+        .ticket-card {
+            border-radius: 18px;
+            padding: 18px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 14px;
+        }
+        .print-ticket-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .hall-ticket-print {
+            background: #fff;
+            color: #111827;
+            border: 2px solid #111;
+            border-radius: 0;
+            padding: 10px 12px 12px;
+            display: grid;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: 0 10px 24px rgba(15,23,42,0.08);
+        }
+        body.ht-tickets-per-page-2 .hall-ticket-print {
+            min-height: 430px;
+        }
+        body.ht-tickets-per-page-3 .hall-ticket-print {
+            min-height: 295px;
+        }
+        .ht-print-head {
+            display: grid;
+            grid-template-columns: 96px minmax(0, 1fr) 104px;
+            gap: 14px;
+            align-items: start;
+        }
+        .ht-school-logo,
+        .ht-student-photo {
+            border: 1px solid #999;
+            background: #fff;
+            border-radius: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #111;
+            font-weight: 800;
+        }
+        .ht-school-logo {
+            width: 88px;
+            height: 76px;
+            font-size: 0.8rem;
+            text-align: center;
+            border: 0;
+            padding: 3px;
+            box-sizing: border-box;
+        }
+        .ht-school-logo:not(.has-image) {
+            border: 1px solid #999;
+            border-radius: 50%;
+            padding: 0;
+        }
+        .ht-student-photo {
+            width: 82px;
+            height: 96px;
+            justify-self: end;
+        }
+        .ht-student-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .ht-school-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .ht-school-copy h3 {
+            margin: 0;
+            color: #000;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .ht-school-copy p {
+            margin: 12px 0 0;
+            color: #111;
+            font-size: 0.92rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .ht-school-copy h4 {
+            color: #111;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 14px 0 0;
+            text-align: center;
+            text-decoration: underline;
+            text-transform: uppercase;
+        }
+        .ht-student-strip {
+            border: 2px solid #111;
+            display: grid;
+            grid-template-columns: 1.25fr 1.05fr 2.1fr;
+            gap: 8px 18px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+        .ht-student-strip div {
+            display: grid;
+            grid-template-columns: 80px minmax(0, 1fr);
+            align-items: center;
+            gap: 8px;
+        }
+        .ht-student-strip b {
+            color: #111;
+            font-weight: 500;
+        }
+        .ht-subject-print {
+            table-layout: fixed;
+            border: 2px solid #111;
+            color: #111;
+            background: #fff;
+        }
+        .ht-subject-print th,
+        .ht-subject-print td {
+            border: 2px solid #111;
+            padding: 8px 6px;
+            text-align: center;
+            vertical-align: middle;
+            color: #111;
+            background: #fff;
+            font-size: 0.86rem;
+            font-weight: 400;
+            position: static;
+            z-index: auto;
+        }
+        .ht-subject-print th {
+            width: 130px;
+            text-align: left;
+            padding-left: 14px;
+        }
+        .ht-subject-print tr:nth-child(2) td {
+            white-space: pre-line;
+        }
+        .ht-subject-print tr:last-child th,
+        .ht-subject-print tr:last-child td {
+            height: 28px;
+        }
+        .ht-instructions {
+            color: #111;
+            font-size: 0.82rem;
+            padding-left: 18px;
+        }
+        .ht-signatures {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            color: #111;
+            font-size: 0.86rem;
+            text-align: center;
+        }
+        .ht-signatures span {
+            border-top: none;
+            padding-top: 0;
+        }
+        .batch-subjects {
+            margin-top: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .compact-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .load-generated-grid {
+            display: grid;
+            grid-template-columns: minmax(260px, 1fr) auto auto;
+            gap: 10px;
+            align-items: end;
+            margin-top: 12px;
+        }
+        .ticket-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px dashed rgba(255,255,255,0.16);
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+        .ticket-title { font-size: 1.1rem; font-weight: 800; }
+        .ticket-meta { color: var(--text-muted); font-size: 0.92rem; }
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 16px;
+        }
+        .ticket-item strong, .stat strong { display: block; margin-bottom: 4px; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .stat {
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .muted { color: var(--text-muted); }
+        .split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 1180px) {
+            .hall-shell, .split, .workflow-grid { grid-template-columns: 1fr; }
+            .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .print-ticket-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            .hero { align-items: flex-start; flex-direction: column; }
+            .filters-grid, .mini-grid, .stats { grid-template-columns: 1fr; }
+            .load-generated-grid { grid-template-columns: 1fr; }
+            .schedule-toolbar, .print-options { grid-template-columns: 1fr; }
+            .filters-grid .wide { grid-column: auto; }
+            .ht-print-head { grid-template-columns: 1fr; }
+            .ht-student-photo { justify-self: start; }
+            .ht-student-strip, .ht-signatures { grid-template-columns: 1fr; }
+        }
+        @media print {
+            @page { size: A4 portrait; margin: 7mm; }
+            html, body { background: white !important; color: black; width: 100%; min-height: auto; }
+            .top-nav,
+            .no-print,
+            .batch-toolbar,
+            .preview-toolbar,
+            .student-toolbar,
+            .hero,
+            .left-col,
+            .panel:not(.print-panel),
+            .theme-fab-wrap,
+            .theme-fab-btn,
+            .theme-fab-panel,
+            .erp-back-to-top,
+            .erp-global-offline-sync--floating {
+                display: none !important;
+            }
+            .hall-shell { display: block; max-width: none; width: 100%; padding: 0; margin: 0; }
+            main.stack { display: block; }
+            .split { display: block; }
+            .panel { box-shadow: none; border: none; background: white; }
+            .panel-head, .ticket-card, #ht-batch-summary { display: none !important; }
+            .panel-body { padding: 0; }
+            .print-ticket-grid { display: block; width: 100%; }
+            .hall-ticket-print {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1.5px solid #111;
+                margin: 0 0 1.5mm;
+                padding: 2.8mm 3mm;
+                overflow: hidden;
+                gap: 1.8mm;
+            }
+            body.ht-tickets-per-page-2 .hall-ticket-print { height: 139mm; }
+            body.ht-tickets-per-page-3 .hall-ticket-print { height: 92.5mm; }
+            body.ht-tickets-per-page-2 .hall-ticket-print:nth-child(2n) { page-break-after: always; break-after: page; }
+            body.ht-tickets-per-page-3 .hall-ticket-print:nth-child(3n) { page-break-after: always; break-after: page; }
+            .hall-ticket-print:last-child { page-break-after: auto !important; break-after: auto !important; }
+            .ht-print-head { grid-template-columns: 24mm 1fr 23mm; gap: 3mm; align-items: start; }
+            .ht-school-logo { width: 22mm; height: 18mm; padding: 0.8mm; }
+            .ht-school-logo:not(.has-image) { padding: 0; }
+            .ht-student-photo { width: 20mm; height: 26mm; }
+            .ht-school-copy h3 { font-size: 12pt; line-height: 1.1; }
+            .ht-school-copy p { font-size: 6.5pt; line-height: 1.15; margin-top: 2.3mm; }
+            .ht-school-copy h4 { font-size: 7.5pt; line-height: 1.1; margin-top: 2.4mm; }
+            .ht-student-strip {
+                font-size: 6.8pt;
+                line-height: 1.15;
+                padding: 1.5mm 2mm;
+                gap: 1mm 4mm;
+                grid-template-columns: 1.2fr 0.95fr 2fr;
+            }
+            .ht-student-strip div { grid-template-columns: 17mm minmax(0, 1fr); gap: 1.5mm; }
+            .ht-subject-print { margin: 0; }
+            .ht-subject-print th, .ht-subject-print td {
+                font-size: 6.8pt;
+                line-height: 1.08;
+                padding: 1.4mm 1mm;
+                border-width: 1.3px;
+            }
+            .ht-subject-print th { width: 24mm; padding-left: 1.8mm; }
+            .ht-subject-print tr:last-child th,
+            .ht-subject-print tr:last-child td { height: 7mm; }
+            .ht-instructions {
+                font-size: 6.7pt;
+                line-height: 1.1;
+                padding-left: 3mm;
+            }
+            .ht-signatures {
+                font-size: 6.8pt;
+                line-height: 1.1;
+                gap: 12mm;
+                align-self: end;
+            }
+            body.ht-tickets-per-page-2 .ht-school-copy h3 { font-size: 14pt; }
+            body.ht-tickets-per-page-2 .ht-school-copy p { font-size: 8pt; margin-top: 4mm; }
+            body.ht-tickets-per-page-2 .ht-school-copy h4 { font-size: 8.5pt; margin-top: 3.5mm; }
+            body.ht-tickets-per-page-2 .ht-student-strip,
+            body.ht-tickets-per-page-2 .ht-subject-print th,
+            body.ht-tickets-per-page-2 .ht-subject-print td,
+            body.ht-tickets-per-page-2 .ht-instructions,
+            body.ht-tickets-per-page-2 .ht-signatures { font-size: 8pt; }
+            th { position: static; background: white; color: black; }
+        }
+    </style>
+<link href="mobile-ready.css" rel="stylesheet"/>
+<link href="HallTickets.css" rel="stylesheet"/> <link href="common/button-colors.css" rel="stylesheet"/>
+<link href="ui-batch-three.css" rel="stylesheet"/></head>
+<body class="ui-batch-three ui-halltickets">
+<section class="cw-school-strip erp-page-topbar no-print">
+<div class="cw-school-brand">
+<div class="cw-school-logo" id="cw-school-logo">IS</div>
+<div>
+<p>Indian Servers Private Limited</p>
+<h2 id="cw-school-name">Institute ERP</h2>
+<span id="cw-school-meta">Hall ticket generation</span>
+</div>
+</div>
+<div class="cw-school-actions">
+<a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+</div>
+</section>
+<section class="erp-page-purpose no-print">
+<div>
+<h1>Hall Tickets</h1>
+<p>Generate, customize, print, and distribute examination hall tickets.</p>
+</div>
+<div class="erp-page-purpose__actions"><a class="erp-nav-chip" href="MasteringExams.html"><i class="ph ph-arrow-left"></i> Back to Exams</a></div>
+</section>
+<div class="hall-shell"><details class="b3-ticket-summary no-print"><summary>Student and ticket totals</summary><div class="stats ht-metrics no-print">
+<div class="stat">
+<strong id="ht-student-count">0</strong>
+<span class="muted">Total students</span>
+</div>
+<div class="stat">
+<strong id="ht-selected-count">0</strong>
+<span class="muted">Selected students</span>
+</div>
+<div class="stat">
+<strong id="ht-ticket-count">0</strong>
+<span class="muted">Generated Tickets</span>
+</div>
+<div class="stat"><strong id="ht-metric-subjects">0</strong><span class="muted">Subjects scheduled</span></div><div class="stat"><strong id="ht-pending-count">0</strong><span class="muted">Pending tickets</span></div></div></details>
+<nav aria-label="Hall ticket workspace" class="ht-tabs no-print" role="tablist"><button aria-controls="pane-generate" aria-selected="true" data-open-tab="generate" id="tab-generate" role="tab"><i class="ph ph-ticket"></i>Generate Hall Tickets</button><button aria-controls="pane-history" aria-selected="false" data-open-tab="history" id="tab-history" role="tab"><i class="ph ph-clock-counter-clockwise"></i>Batches &amp; History</button><button aria-controls="pane-templates" aria-selected="false" data-open-tab="templates" id="tab-templates" role="tab"><i class="ph ph-squares-four"></i>Templates</button><button aria-controls="pane-settings" aria-selected="false" data-open-tab="settings" id="tab-settings" role="tab"><i class="ph ph-gear"></i>Settings</button></nav><section aria-labelledby="tab-generate" class="ht-pane" id="pane-generate" role="tabpanel"><div class="ht-editor"><div class="ht-controls"><aside class="panel left-col">
+<div class="panel-head">
+<h2>1  Select Criteria</h2>
+<button class="btn-outline no-print" id="btnReloadMeta" type="button">Refresh</button>
+</div>
+<div class="panel-body stack">
+<div class="filters-grid">
+<div class="field">
+<label for="ht-course">Course</label>
+<select id="ht-course"></select>
+</div>
+<div class="field">
+<label for="ht-section">Section</label>
+<select id="ht-section"></select>
+</div>
+<div class="field">
+<label for="ht-academic-year">Academic Year</label>
+<select id="ht-academic-year"></select>
+</div>
+<div class="field">
+<label for="ht-exam">Exam</label>
+<select id="ht-exam"></select>
+</div>
+<div class="field wide"><label for="ht-selection-mode">Students</label><select id="ht-selection-mode"><option value="all">All students</option><option value="selected">Selected students</option><option value="ids">Specific student IDs</option></select></div><div class="field wide" hidden="" id="ht-id-field">
+<label for="ht-student-filter">Student IDs (optional, comma separated)</label>
+<textarea id="ht-student-filter" placeholder="Comma or newline separated student IDs"></textarea>
+<small id="ht-id-errors" role="status"></small></div>
+</div>
+<div class="batch-toolbar no-print">
+<button class="btn-primary erp-action-load" id="btnLoadStudents" type="button">Load Students</button>
+</div>
+</div>
+</aside><section class="panel">
+<div class="panel-head">
+<h2>2  Generation Setup</h2>
+<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;">
+<button class="btn-outline" id="btnSelectAll" type="button">Select All</button>
+<button class="btn-outline" id="btnClearSelection" type="button">Clear</button>
+<button class="btn-primary" id="btnGenerate" type="button">Generate Hall Tickets</button>
+</div>
+</div>
+<div class="panel-body">
+<div class="mini-grid">
+<div class="field">
+<label for="ht-hall-ticket-prefix">Hall Ticket Prefix</label>
+<input id="ht-hall-ticket-prefix" type="text" value="HT"/>
+</div>
+<div class="field">
+<label for="ht-seat-start">Seat Start</label>
+<input id="ht-seat-start" min="1" type="number" value="1"/>
+</div>
+<div class="field">
+<label for="ht-exam-center">Exam Center</label>
+<input id="ht-exam-center" placeholder="Main Campus Hall" type="text"/>
+</div>
+</div>
+</div>
+</section></div><div class="ht-data"><section class="panel ht-schedule"><div class="panel-head"><h2><i class="ph ph-calendar-blank"></i> Subject Schedule</h2></div><div class="panel-body"><div class="table-wrap subject-grid">
+<table data-table-tools="off">
+<thead>
+<tr>
+<th>#</th>
+<th>Subject</th>
+<th>Date</th>
+<th>Timing</th>
+</tr>
+</thead>
+<tbody id="ht-subjects-body">
+<tr><td class="muted" colspan="4">Choose an exam to load subjects from database.</td></tr>
+</tbody>
+</table>
+</div><div class="muted" style="margin-top:8px;">
+<span id="ht-subject-count">0</span> subjects loaded from exam master.
+                        <span id="ht-schedule-health">No subjects loaded</span>
+</div><details class="ht-schedule-tools"><summary>Schedule tools · Common timing &amp; sequential dates</summary><div class="schedule-toolbar">
+<div class="field">
+<label for="ht-common-date">Common Subject Date</label>
+<input id="ht-common-date" type="date"/>
+</div>
+<div class="field">
+<label>Common Subject Time</label>
+<div class="schedule-time-pair">
+<input id="ht-common-time-from" type="time"/>
+<input id="ht-common-time-to" type="time"/>
+</div>
+</div>
+<button class="btn-outline" id="btnApplySchedule" type="button">Apply to All Subjects</button>
+</div><div class="compact-actions">
+<button class="btn-outline" id="btnSequentialDates" type="button">Sequential Dates</button>
+<button class="btn-outline" id="btnResetSubjects" type="button">Reload Subjects</button>
+<button class="btn-outline" id="btnClearSchedule" type="button">Clear Schedule</button>
+<label class="ht-check"><input checked="" id="ht-skip-sunday" type="checkbox"/> Skip Sundays</label><label class="ht-check"><input id="ht-skip-saturday" type="checkbox"/> Skip Saturdays</label><label>Gap <input aria-label="Days between exams" id="ht-date-gap" max="30" min="1" type="number" value="1"/></label></div></details></div></section><div class="panel">
+<div class="panel-head">
+<h2>Students in Batch</h2>
+<span class="muted" id="ht-student-hint">Load a course and section first</span>
+</div>
+<div class="panel-body">
+<div class="student-toolbar no-print">
+<button class="btn-outline" id="btnToggleAll" type="button">Toggle Checkboxes</button>
+<span class="muted">Use checkboxes or the ID list to pick students.</span>
+<input aria-label="Search students" id="ht-student-search" placeholder="Search name, ID, or guardian" type="search"/><button class="btn-outline" id="ht-select-visible">Select visible</button></div>
+<div class="table-wrap">
+<table data-table-tools="off">
+<thead>
+<tr>
+<th style="width:44px;"></th>
+<th>Stud ID</th>
+<th>Name</th>
+<th>Course</th>
+<th>Section</th>
+<th>Father Name</th>
+<th>Ticket status</th>
+</tr>
+</thead>
+<tbody id="ht-students-body">
+<tr><td class="muted" colspan="7">No students loaded yet.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div></div></div><aside class="ht-preview"><div class="panel print-panel">
+<div class="panel-head">
+<h2>Hall Ticket Preview</h2>
+<div class="preview-toolbar no-print">
+<input id="ht-ticket-search" placeholder="Search tickets" type="search"/>
+<select id="ht-export-scope" aria-label="Export scope"><option value="batch">Entire batch</option><option value="current">Current ticket</option><option value="selected">Selected students</option></select><select aria-label="Tickets per page" id="ht-tickets-per-page">
+<option value="1">A4 · Full page</option><option value="3">A4 · Three tickets</option>
+<option value="2">A4 · Two tickets</option>
+</select>
+<button class="btn-outline" id="btnPrintPreview" type="button">Print</button>
+<button class="btn-outline erp-action-save" id="btnSavePdf" type="button">Save PDF</button>
+<button class="btn-outline" id="btnExportCsv" type="button">CSV</button>
+<button class="btn-primary" id="btnShareWhatsApp" type="button">WhatsApp</button>
+</div>
+</div>
+<div class="panel-body"><div class="ht-live-controls no-print"><button aria-label="Previous student" class="btn-outline" id="ht-prev">‹</button><span id="ht-preview-position" role="status">No student selected</span><button aria-label="Next student" class="btn-outline" id="ht-next">›</button><button aria-label="Expand preview" class="btn-outline" id="ht-expand">⛶</button></div><div class="no-print" id="ht-live-preview" data-table-tools="off" data-grid-headers="off"></div>
+<div class="print-ticket-grid" data-skip-empty-state="true" data-table-tools="off" id="ht-print-tickets" data-grid-headers="off"></div>
+</div>
+</div></aside></section><section aria-labelledby="tab-history" class="ht-pane" hidden="" id="pane-history" role="tabpanel"><div class="ht-history-count">
+<strong id="ht-batch-count">0</strong>
+<span class="muted">Saved Batches</span>
+</div><section class="split">
+<div class="panel">
+<div class="panel-head">
+<h2><i class="ph ph-folder"></i> Recent Batches</h2>
+<div class="preview-toolbar no-print" style="margin-bottom:0;">
+<input id="ht-batch-search" placeholder="Search batches" type="search"/>
+<span class="muted" id="ht-batches-hint">Latest generated batches</span>
+</div>
+</div>
+<div class="panel-body">
+<div class="batch-list" id="ht-batches"></div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-head">
+<h2><i class="ph ph-list-checks"></i> Tickets in Batch</h2>
+<span class="muted" id="ht-ticket-hint">Select a batch to inspect tickets</span>
+</div>
+<div class="panel-body">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Seat</th>
+<th>Hall Ticket No</th>
+<th>Student</th>
+<th>Course</th>
+<th>Section</th>
+<th>Father</th>
+</tr>
+</thead>
+<tbody id="ht-tickets-body">
+<tr><td class="muted" colspan="6">No batch loaded.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section><div class="load-generated-grid">
+<div class="field">
+<label for="ht-saved-batch-select">Previously Generated Hall Tickets</label>
+<select id="ht-saved-batch-select">
+<option value="">Load batches to choose</option>
+</select>
+</div>
+<button class="btn-primary erp-action-load" id="btnLoadSelectedBatch" type="button">Load Selected</button>
+<button class="btn-outline erp-action-load" id="btnLoadLatestBatch" type="button">Load Latest</button>
+</div><button class="btn-outline erp-action-load" id="btnLoadBatches" type="button">Load Batches</button><div class="stats" id="ht-batch-summary" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 16px;">
+<div class="stat"><strong id="ht-summary-batch">--</strong><span class="muted">Batch</span></div>
+<div class="stat"><strong id="ht-summary-exam">--</strong><span class="muted">Exam</span></div>
+<div class="stat"><strong id="ht-summary-course">--</strong><span class="muted">Course</span></div>
+</div><div class="ticket-card" id="ht-batch-card">
+<div class="ticket-head">
+<div>
+<div class="ticket-title">No batch selected</div>
+<div class="ticket-meta">Generate tickets or choose a batch from the list.</div>
+</div>
+</div>
+<div class="muted">Ticket preview will appear here.</div>
+</div></section><section aria-labelledby="tab-templates" class="ht-pane" hidden="" id="pane-templates" role="tabpanel"><div class="panel"><div class="panel-head"><h2>Hall Ticket Templates</h2></div><div class="panel-body ht-template-grid"><button aria-pressed="true" class="ht-template" data-template="classic"><div class="ht-template-art classic"><span>INSTITUTION</span><b>HALL TICKET</b><hr/><hr/><hr/><hr/></div><strong>Classic Academic</strong><span>Original academic print layout</span></button><button aria-pressed="false" class="ht-template" data-template="modern"><div class="ht-template-art modern"><span>INSTITUTION</span><b>HALL TICKET</b><hr/><hr/><hr/><hr/></div><strong>Modern Professional</strong><span>Blue accents and a subject-wise timetable</span></button><button aria-pressed="false" class="ht-template" data-template="compact"><div class="ht-template-art compact"><span>INSTITUTION</span><b>HALL TICKET</b><hr/><hr/><hr/><hr/></div><strong>Compact Print</strong><span>Efficient spacing for bulk printing</span></button></div></div><div class="panel ht-studio-library"><div class="panel-head"><h2>Designed in Certificate Templates Maker</h2><a class="btn-primary" href="CertificateTemplates.html?document=hall-ticket&amp;new=1" target="_blank" rel="noopener">Design a Hall Ticket ↗</a><button class="btn-outline" id="ht-refresh-designs" type="button">Refresh designs</button></div><div class="panel-body"><p class="muted">Your current templates above stay unchanged. Save an active Hall Ticket design in the maker to use it here.</p><div id="ht-studio-designs" class="ht-template-grid" aria-live="polite"></div></div></div></section><section aria-labelledby="tab-settings" class="ht-pane" hidden="" id="pane-settings" role="tabpanel"><div class="panel"><div class="panel-head"><h2>Examination defaults &amp; content</h2></div><div class="panel-body stack" id="ht-settings-fields"><div class="field">
+<label for="ht-exam-date">Exam Date</label>
+<input id="ht-exam-date" type="date"/>
+</div><div class="field">
+<label for="ht-exam-time">Exam Time</label>
+<input id="ht-exam-time" placeholder="09:30 AM - 12:30 PM" type="text"/>
+</div><div class="field">
+<label for="ht-overwrite">Regenerate Existing Tickets (retain history)</label>
+<select id="ht-overwrite">
+<option value="false">No</option>
+<option value="true">Yes</option>
+</select>
+</div><div class="field" style="margin-top:14px;">
+<label for="ht-instructions">Instructions</label>
+<textarea id="ht-instructions" placeholder="One instruction per line"></textarea>
+</div><div class="ht-content-options"><label class="ht-check"><input checked="" id="ht-show-photo" type="checkbox"/> Student photo</label><label class="ht-check"><input checked="" id="ht-show-instructions" type="checkbox"/> Instructions</label><label class="ht-check"><input checked="" id="ht-show-signatures" type="checkbox"/> Signatures</label><label class="ht-check"><input checked="" id="ht-show-qr" type="checkbox"/> QR code</label></div><p class="muted">Numbering and centre are configured in Generate Hall Tickets. Print density is available beside the preview. Settings apply to this session; historical data is preserved.</p></div></div></section><div hidden=""><span id="ht-school-name"></span><span id="ht-current-year"></span><span id="ht-active-course"></span></div></div>
+<script src="common/common.js" type="module"></script>
+<script src="HallTickets.js" type="module"></script>
+<script src="common/table-tools.js" type="module"></script>
+<script src="ui-batch-three.mjs" type="module"></script></body>
+</html>

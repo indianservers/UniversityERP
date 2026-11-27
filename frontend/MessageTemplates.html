@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Message Templates</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        body { margin: 0; background: linear-gradient(180deg, #fbfcff 0%, #eff6ff 100%); font-family: 'Inter', sans-serif; color: #0f172a; }
+        .shell { max-width: 1280px; margin: 0 auto; padding: 28px 20px 56px; }
+        .topbar, .hero, .workspace, .chips { display: grid; gap: 20px; }
+        .topbar { grid-template-columns: 1fr auto; align-items: center; margin-bottom: 22px; }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .brand-badge { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(124,58,237,.14), rgba(37,99,235,.16)); color: #6d28d9; font-size: 1.55rem; }
+        .brand h1 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+        .brand p { margin: 4px 0 0; color: #64748b; }
+        .nav-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; text-decoration: none; color: #0f172a; background: rgba(255,255,255,.82); border: 1px solid rgba(148,163,184,.22); }
+        .hero { grid-template-columns: 1.08fr .92fr; margin-bottom: 24px; }
+        .panel, .card { background: #fff; border: 1px solid rgba(148,163,184,.22); border-radius: 24px; box-shadow: 0 22px 60px rgba(15,23,42,.08); }
+        .card { padding: 28px; }
+        .card h2 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 2rem; }
+        .card p { margin: 12px 0 0; color: #475569; line-height: 1.65; }
+        .hero-points { padding: 24px; display: grid; gap: 12px; }
+        .point { padding: 14px 16px; border-radius: 16px; background: #faf7ff; border: 1px solid rgba(124,58,237,.10); }
+        .point strong { display: block; margin-bottom: 4px; color: #6d28d9; }
+        .workspace { grid-template-columns: 340px 1fr; align-items: start; }
+        .panel { padding: 22px; }
+        .panel h3 { margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 1.22rem; }
+        .list-tools, .form-actions, .preview-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+        .list-tools { margin-bottom: 14px; }
+        .btn { border: none; border-radius: 14px; padding: 11px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, #6d28d9, #2563eb); color: #fff; }
+        .btn-secondary { background: #e2e8f0; color: #0f172a; }
+        .btn-danger { background: #fee2e2; color: #b91c1c; }
+        .template-list { display: grid; gap: 10px; max-height: 760px; overflow: auto; padding-right: 4px; }
+        .template-item { border: 1px solid rgba(148,163,184,.18); border-radius: 18px; padding: 15px; background: #fff; cursor: pointer; transition: .22s ease; }
+        .template-item:hover, .template-item.active { border-color: rgba(109,40,217,.28); background: #f5f3ff; transform: translateY(-1px); }
+        .template-item h4 { margin: 0 0 6px; font-family: 'Outfit', sans-serif; font-size: 1rem; }
+        .template-item p { margin: 0; color: #64748b; font-size: .88rem; }
+        .meta-line { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .mini-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: #f5f3ff; color: #6d28d9; font-size: .78rem; font-weight: 700; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .form-group { display: grid; gap: 6px; }
+        .form-group label { font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; font-weight: 700; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; box-sizing: border-box; border: 1px solid rgba(148,163,184,.22); border-radius: 14px; padding: 12px 14px; font: inherit; background: #fff; }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .editor-text { min-height: 240px !important; }
+        .wide { grid-column: 1 / -1; }
+        .chips { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 16px 0; }
+        .placeholder-chip { border: 1px dashed rgba(109,40,217,.26); border-radius: 16px; background: #faf7ff; padding: 12px 14px; text-align: left; color: #0f172a; cursor: pointer; font-weight: 700; }
+        .placeholder-chip small { display: block; margin-top: 4px; color: #64748b; font-weight: 500; }
+        .toggle-card { display: inline-flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(148,163,184,.18); background: #faf7ff; }
+        .status { min-height: 20px; margin-top: 14px; color: #475569; }
+        .preview-wrap { display: grid; gap: 16px; margin-top: 26px; }
+        .preview-meta { color: #64748b; font-size: .88rem; }
+        .preview-stack { display: grid; gap: 14px; }
+        .preview-card { border-radius: 22px; border: 1px solid rgba(109,40,217,.14); background: radial-gradient(circle at top right, rgba(109,40,217,.08), transparent 24%), #fff; padding: 20px; }
+        .preview-card h4 { margin: 0 0 8px; font-family: 'Outfit', sans-serif; }
+        .preview-card p { margin: 0; color: #475569; line-height: 1.7; white-space: pre-wrap; }
+        @media (max-width: 1080px) { .hero, .workspace, .topbar, .form-grid { grid-template-columns: 1fr; } }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-badge"><i class="ph ph-chat-circle-text"></i></div>
+                <div>
+                    <h1>Message Templates</h1>
+                    <p>Maintain reusable WhatsApp, SMS, and email content blocks with dynamic placeholders for real student and parent communication.</p>
+                </div>
+            </div>
+            <a class="nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+
+        <section class="hero">
+            <div class="card">
+                <h2>Shared Communication Template Bank</h2>
+                <p>Prepare future-ready templates for reminders, attendance alerts, fee follow-ups, welcome notes, report-release messages, and custom school communication. Each template stays in the database so multiple modules can reuse the same approved wording.</p>
+            </div>
+            <div class="panel hero-points">
+                <div class="point"><strong>One Template, Many Channels</strong>Keep a multichannel version or channel-specific message variants for SMS, WhatsApp, and email.</div>
+                <div class="point"><strong>Placeholder Friendly</strong>Use student, parent, fee, and school placeholders and preview the final text before use.</div>
+                <div class="point"><strong>Future Automation Ready</strong>These templates are ready for later integration with reminders, bulk communication, and workflow triggers.</div>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <aside class="panel">
+                <h3>Saved Templates</h3>
+                <div class="list-tools">
+                    <button type="button" class="btn btn-primary" id="message-new-btn"><i class="ph ph-plus-circle"></i> New Template</button>
+                    <button type="button" class="btn btn-secondary" id="message-refresh-btn"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+                </div>
+                <div id="message-template-list" class="template-list"></div>
+            </aside>
+
+            <div class="panel">
+                <h3>Message Template Editor</h3>
+                <form id="message-template-form">
+                    <div class="form-grid">
+                        <div class="form-group"><label for="message-template-name">Template Name</label><input id="message-template-name" type="text" placeholder="Fee Reminder Soft Tone / Attendance Notice / Progress Report Release"></div>
+                        <div class="form-group"><label for="message-channel-type">Channel Type</label><select id="message-channel-type"><option value="multichannel">Multichannel</option><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="email">Email</option></select></div>
+                        <div class="form-group wide"><label for="message-subject-line">Subject / Heading</label><input id="message-subject-line" type="text" placeholder="Fee update for {{name}} / Progress report available / Attendance reminder"></div>
+                        <div class="form-group wide"><label>Placeholder Library</label><div id="message-placeholder-chips" class="chips"></div></div>
+                        <div class="form-group wide"><label for="message-body-text">Body Text</label><textarea id="message-body-text" class="editor-text" placeholder="Dear Parent, this is a gentle reminder that {{name}} from {{course}}-{{section}} has a pending fee amount of {{fee_due_amount}}."></textarea></div>
+                        <div class="form-group wide"><label for="message-placeholders-text">Extra Notes / Placeholder Notes</label><textarea id="message-placeholders-text" placeholder="Optional notes for approvers, tone guidance, or extra placeholder documentation."></textarea></div>
+                        <div class="form-group wide"><label for="message-notes">Internal Notes</label><textarea id="message-notes" placeholder="Internal notes about when to use this message, approval rules, or staff guidance."></textarea></div>
+                        <div class="form-group wide"><label>Template Status</label><label class="toggle-card"><input id="message-is-active" type="checkbox" checked> <span>Keep this template active for future messaging flows</span></label></div>
+                    </div>
+                    <div class="form-actions" style="margin-top:18px;">
+                        <button type="submit" class="btn btn-primary erp-action-save"><i class="ph ph-floppy-disk"></i> Save Template</button>
+                        <button type="button" class="btn btn-secondary" id="message-reset-btn"><i class="ph ph-eraser"></i> Reset Form</button>
+                        <button type="button" class="btn btn-danger" id="message-delete-btn"><i class="ph ph-trash"></i> Delete Template</button>
+                    </div>
+                    <div id="message-status" class="status"></div>
+                </form>
+
+                <div class="preview-wrap">
+                    <div class="preview-meta"><span id="message-preview-template-meta">No template selected yet</span></div>
+                    <div class="preview-stack">
+                        <div class="preview-card"><h4 id="message-preview-subject">Message subject preview</h4><p id="message-preview-body">Message body preview will appear here.</p></div>
+                        <div class="preview-card"><h4>Rendered Placeholder Snapshot</h4><p id="message-preview-summary">A quick summary of how this message will read once placeholders are replaced.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="MessageTemplates.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

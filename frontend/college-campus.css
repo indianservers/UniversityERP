@@ -1,0 +1,154 @@
+/* College-only styling shared by the portal and onboarding entry points. */
+body.campus-page {
+    --campus-ink:#10213b;--campus-muted:#546780;--campus-line:#dbe5f0;--campus-blue:#2552df;--campus-night:#10234b;--campus-wash:#f4f7fb;
+    margin:0; min-height:100vh; color:var(--campus-ink); background:var(--campus-wash); font:15px/1.55 Inter,system-ui,sans-serif;
+}
+.campus-page *, .campus-page *::before, .campus-page *::after {box-sizing:border-box}
+.campus-page [hidden] {display:none!important}
+.campus-page a {color:var(--campus-blue);text-underline-offset:3px}
+.campus-page :is(button,a,input,select,textarea):focus-visible {outline:3px solid #6b8bff;outline-offset:3px}
+.campus-nav,.campus-shell,.campus-footer {width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.campus-nav {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}
+.campus-brand {display:flex;align-items:center;gap:12px;color:var(--campus-ink)!important;text-decoration:none}
+.campus-brand strong,.campus-brand small {display:block}
+.campus-brand strong {font-size:17px}
+.campus-brand small {color:var(--campus-muted);font-size:12px}
+.campus-mark {width:41px;height:41px;flex:0 0 41px;display:grid;place-items:center;border-radius:12px;background:var(--campus-blue);color:white;font-size:23px}
+.campus-secondary,.campus-primary {appearance:none;display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:40px;padding:8px 14px;border-radius:9px;border:1px solid var(--campus-line);color:var(--campus-ink)!important;background:#fff;font:650 13px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.campus-primary {background:var(--campus-blue);border-color:var(--campus-blue);color:#fff!important}
+.campus-secondary:hover {background:#eff4fc}
+.campus-primary:hover {background:#1b43c0;border-color:#1b43c0}
+.campus-secondary:disabled,.campus-primary:disabled {opacity:.52;cursor:not-allowed}
+.campus-hero {background:var(--campus-night);color:white;border-radius:18px;overflow:hidden}
+.campus-eyebrow {font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.portal-hero {display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:38px 34px;min-height:218px;background-image:linear-gradient(90deg,#101f43 10%,#142650e6 52%,#12244770),url('/assets/college/campus.webp');background-size:cover;background-position:center}
+.campus-page .portal-hero h1,.campus-page .portal-hero p {color:#fff}
+.portal-hero h1 {font-size:clamp(29px,4.2vw,47px);letter-spacing:-.045em;line-height:1.08;margin:0 0 12px}
+.portal-hero p:not(.campus-eyebrow) {font-size:15px;max-width:52ch;margin:0}
+.portal-hero-links {display:flex;gap:8px;flex-wrap:wrap}
+.portal-hero-links a {display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #ffffff7a;border-radius:8px;background:#122447aa;color:white;text-decoration:none;font-size:12px;font-weight:700}
+.portal-hero-links a:hover {background:#163579}
+.campus-status:empty {display:none}
+.campus-status:not(:empty),.campus-empty {padding:14px 17px;background:#edf3ff;border:1px solid #dce6fc;border-radius:10px;color:#324f89}
+.campus-status[data-state=error] {background:#fff3f3;border-color:#f1d5d8;color:#8c2b39}
+.portal-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.portal-metric {display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;background:white;padding:17px;border:1px solid var(--campus-line);border-radius:13px}
+.portal-metric i {width:42px;height:42px;display:grid;place-items:center;grid-row:span 2;border-radius:10px;background:#e9efff;color:#2552df;font-size:22px}
+.portal-metric:nth-child(2) i {background:#e6f7f2;color:#0b7758}
+.portal-metric:nth-child(3) i {background:#fff0df;color:#a6530b}
+.portal-metric span {font-size:12px;color:var(--campus-muted)}
+.portal-metric strong {font-size:clamp(20px,2vw,25px);line-height:1.2}
+.campus-panel {padding:21px;background:white;border:1px solid var(--campus-line);border-radius:15px;margin:16px 0;min-width:0}
+.campus-panel-head {display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.campus-panel-head h2,.campus-panel-head p {margin:0}
+.campus-panel-head h2 {font-size:20px;letter-spacing:-.025em}
+.campus-panel-head p {color:var(--campus-muted);font-size:13px}
+.campus-panel-icon {display:grid;place-items:center;border-radius:10px;width:40px;height:40px;background:#e9f0ff;color:#2451d3;flex:0 0 40px;font-size:20px}
+.campus-panel-icon.campus-amber {color:#8b450f;background:#fff0df}
+.portal-notice-list,.portal-enrolments {list-style:none;padding:0;margin:0}
+.portal-notice-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:10px}
+.portal-notice {background:#f9fbff;border:1px solid var(--campus-line);border-radius:10px;padding:13px}
+.portal-notice-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.portal-notice small,.portal-cell small {font-size:12px;color:var(--campus-muted)}
+.portal-notice p {margin:5px 0 0;color:#495e7b;font-size:13px}
+.campus-badge {display:inline-flex;padding:3px 7px;border-radius:6px;background:#e9f0ff;color:#244ba7;font-size:11px;font-weight:750;text-transform:capitalize}
+.campus-badge-good {background:#e5f5ed;color:#176947}
+.campus-badge-warning {background:#fff0df;color:#8c470e}
+.portal-filters {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.portal-filters label {display:grid;gap:5px;min-width:0;font-weight:650;font-size:12px}
+.portal-filters :is(input,select) {width:100%;min-width:0;height:40px;padding:7px 11px;color:var(--campus-ink);background:#fff;border:1px solid #cbd8e9;border-radius:8px;font:14px Inter,system-ui,sans-serif}
+.portal-input-icon {position:relative}
+.portal-input-icon i {position:absolute;top:12px;left:11px;color:#61728d;font-size:16px;pointer-events:none}
+.portal-input-icon input {padding-left:34px}
+.portal-table {overflow:auto;border:1px solid var(--campus-line);border-radius:10px}
+.portal-table-head,.portal-table-row {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,.75fr) minmax(0,.7fr);gap:14px;min-width:650px;padding:11px 13px}
+.portal-table-head {color:#344e7b;background:#eef3fd;font-size:12px;font-weight:750}
+.portal-table-row {border-top:1px solid #e8eef6}
+.portal-table-row:nth-child(even) {background:#fbfcfe}
+.portal-cell strong,.portal-cell small {display:block;overflow-wrap:anywhere}
+.portal-cell strong {font-size:13px}
+.portal-pagination {display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px;color:var(--campus-muted);font-size:13px}
+.campus-footer {margin-top:20px;padding:16px 0 25px;border-top:1px solid var(--campus-line);color:var(--campus-muted);font-size:12px}
+.campus-portal .ca-table-scroll {width:100%;overflow:auto}
+.campus-portal .kpi-card {border:1px solid var(--campus-line);border-radius:8px;background:#f5f8fe}
+@media(max-width:720px) {
+    .campus-nav,.campus-shell,.campus-footer {width:calc(100% - 28px)}
+    .portal-hero {min-height:0;padding:24px 18px;display:grid;gap:14px}
+    .portal-metrics {gap:7px}
+    .portal-metric {display:flex;align-items:flex-start;flex-direction:column;gap:5px;padding:10px}
+    .portal-metric i {width:34px;height:34px;font-size:17px}
+    .campus-panel {padding:13px}
+    .portal-filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .portal-filters .portal-search {grid-column:1/-1}
+}
+.application-layout {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.application-form.campus-panel {margin:0;padding:25px}
+.application-hero {position:relative;min-height:420px;display:flex;align-items:flex-end;padding:32px;background-image:linear-gradient(0deg,#101f43 3%,#132752cb 50%,#13275216 100%),url('/assets/college/campus.webp');background-size:cover;background-position:center}
+.application-hero h1 {font-size:clamp(34px,4vw,54px);letter-spacing:-.045em;line-height:1.08;margin:0 0 13px;color:#fff}
+.application-hero p:not(.campus-eyebrow) {max-width:36ch;margin:0;color:#eef4ff}
+.application-steps {background:white;border:1px solid var(--campus-line);border-radius:14px;padding:17px 19px;margin-top:15px}
+.application-steps h2 {font-size:16px;margin:0 0 11px}
+.application-steps>div {display:flex;align-items:center;gap:10px;margin:10px 0}
+.application-steps i {display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:8px;background:#e9f0ff;color:#2552df;font-size:19px}
+.application-steps strong,.application-steps small {display:block}
+.application-steps small,.application-note {color:var(--campus-muted);font-size:12px}
+.application-progress {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 20px;padding:7px;list-style:none;background:#f1f5fc;border:1px solid #e4ebf7;border-radius:12px}
+.application-progress button {width:100%;min-height:38px;display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 4px;border-radius:8px;border:1px solid transparent;background:transparent;color:#425674;font:700 12px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.application-progress b {width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#e3ebfa;font-size:11px}
+.application-progress button[aria-current=step] {background:#fff;color:#2552df;border-color:#dbe5fa}
+.application-progress button[aria-current=step] b {background:#2552df;color:#fff}
+.application-progress button:disabled {opacity:.66;cursor:default}
+.application-progress button[data-complete] b {background:#dff4ed;color:#11644e}
+.application-stage h3 {font-size:17px;letter-spacing:-.015em;margin:0 0 11px}
+.application-stage h3:focus {outline:none}
+.application-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.application-wide {grid-column:1/-1}
+.application-fields label:not(.application-module),.status-card label:not(.check) {display:grid;gap:5px;font-size:12px;font-weight:700;min-width:0}
+.application-fields label span {display:inline;color:var(--campus-muted);font-weight:500}
+.application-fields :is(input:not([type=checkbox]),select,textarea),.status-card :is(input:not([type=checkbox]),select,textarea) {min-width:0;width:100%;padding:9px 11px;border:1px solid #cbd8e9;border-radius:8px;background:#fff;color:var(--campus-ink);font:14px/1.4 Inter,system-ui,sans-serif}
+.application-fields :is(input:not([type=checkbox]),select),.status-card :is(input:not([type=checkbox]),select) {min-height:42px}
+.application-fields fieldset,.status-card fieldset {margin:0;min-width:0;border:1px solid var(--campus-line);border-radius:10px;padding:9px 12px 12px}
+.application-fields legend,.status-card legend {font-size:12px;font-weight:750;padding:0 4px}
+#requestedModules {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#requestedModules p {margin:0;grid-column:1/-1;color:var(--campus-muted)}
+.application-module {padding:7px;border:1px solid #e2eaf6;border-radius:7px;background:#f8fbff}
+.application-module,.application-consents .check,.status-card .check {display:flex;align-items:flex-start;gap:7px;font-size:12px;cursor:pointer}
+.campus-onboarding input[type=checkbox] {margin:2px 0 0;flex:none;width:15px;height:15px;accent-color:var(--campus-blue)}
+.application-consents {display:grid;gap:8px;margin:14px 0}
+.application-form-actions {display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--campus-line);margin-top:16px;padding-top:13px}
+.application-honeypot {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.campus-status[data-state=success] {background:#e9f8f0;border-color:#c8ecda;color:#176347}
+@media(max-width:850px) {
+    .application-layout {grid-template-columns:minmax(0,1fr);gap:12px}
+    .application-hero {min-height:230px;padding:21px}
+    .application-steps {display:none}
+    .application-form.campus-panel {padding:16px}
+}
+@media(max-width:440px) {
+    .application-fields,#requestedModules {grid-template-columns:minmax(0,1fr)}
+    .application-progress button {gap:4px}
+    .application-progress b {width:19px;height:19px}
+}
+.application-private {display:flex;gap:6px;align-items:center;color:#38516f;background:#eaf0fc;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700}
+.status-card.campus-panel {margin:0;padding:25px}
+.status-card #message {color:var(--campus-muted);overflow-wrap:anywhere}
+.status-card :is(form,#recovery) {display:grid;gap:12px;margin-top:12px}
+.status-card button {appearance:none;display:inline-flex;justify-content:center;min-height:40px;padding:8px 15px;border:1px solid var(--campus-blue);border-radius:8px;background:var(--campus-blue);color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+.status-card button:disabled {opacity:.55;cursor:wait}
+.status-card fieldset {display:grid;gap:7px}
+.status-help {border-top:1px solid var(--campus-line);padding-top:13px;color:var(--campus-muted);font-size:12px;margin-bottom:0}
+.status-timeline {display:grid;gap:8px;margin:16px 0;padding:0;list-style:none}
+.status-timeline li {display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--campus-line);border-radius:9px;color:#4b5e78;font-weight:650;font-size:13px}
+.status-timeline li span {width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#ebf0fa;font-size:11px}
+.status-timeline li[aria-current=step] {background:#edf3ff;border-color:#c9dafa;color:#284ba4}
+.status-timeline li[data-complete] span {color:#166b52;background:#ddf4ea}
+.terms-layout {max-width:860px}
+.terms-document {padding:clamp(20px,4vw,44px)}
+.terms-document h1 {font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;line-height:1.12;margin:0}
+.terms-lead {color:var(--campus-muted)}
+.terms-document nav {display:flex;gap:13px;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--campus-line);font-size:13px;font-weight:650}
+.terms-document section {scroll-margin-top:16px}
+.terms-document section h2 {font-size:18px;margin:23px 0 7px}
+.terms-document section p {color:#415772;margin:0}
+/* The role-specific overview already includes the student’s cumulative metrics. */
+.campus-portal #portal-grade-statement > .ca-kpis {display:none}

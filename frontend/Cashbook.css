@@ -1,0 +1,894 @@
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, .18), transparent 34%),
+        linear-gradient(135deg, #f7fee7, #eef6ff 46%, #fff7ed);
+    color: #10233a;
+}
+
+.cashbook-top {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.cashbook-top p,
+.cashbook-top h1,
+.cashbook-top span {
+    margin: 0;
+}
+
+.cashbook-top p {
+    color: #0f766e;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-weight: 900;
+    font-size: .78rem;
+}
+
+.cashbook-top h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.cashbook-top span {
+    color: #52647a;
+    font-weight: 600;
+}
+
+.cashbook-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 22px 28px;
+    display: grid;
+    gap: 18px;
+}
+
+.cashbook-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid #bbf7d0;
+    border-radius: 999px;
+    color: #047857;
+    background: #ecfdf5;
+    font-size: .76rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.cashbook-live i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 4px #d1fae5;
+}
+
+.cashbook-live small {
+    color: #64748b;
+    font-weight: 700;
+    text-transform: none;
+}
+
+.cashbook-card {
+    background: rgba(255, 255, 255, .86);
+    border: 1px solid rgba(148, 163, 184, .28);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 22px 55px rgba(15, 23, 42, .1);
+}
+
+.cashbook-card h2,
+.cashbook-card p {
+    margin: 0;
+}
+
+.cashbook-card h2 {
+    margin: 0 0 14px;
+}
+
+.cashbook-card-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.cashbook-card-title p {
+    color: #64748b;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.cashbook-chip,
+.cashbook-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .72rem;
+}
+
+.cashbook-chip {
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+}
+
+.cashbook-type.income {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.cashbook-type.expense {
+    color: #be123c;
+    background: #ffe4e6;
+}
+
+.cashbook-form,
+.cashbook-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.cashbook-form label,
+.cashbook-filters input,
+.cashbook-filters select {
+    display: grid;
+    gap: 6px;
+    font-weight: 800;
+    color: #334155;
+}
+
+.cashbook-form input,
+.cashbook-form select,
+.cashbook-form textarea,
+.cashbook-filters input,
+.cashbook-filters select {
+    border: 1px solid #d8e2ef;
+    border-radius: 14px;
+    padding: 11px 12px;
+    background: #fff;
+    color: #0f172a;
+}
+
+.span-all {
+    grid-column: 1 / -1;
+}
+
+.entry-card .btn {
+    margin-top: 14px;
+}
+
+.cashbook-form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.cashbook-type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.cashbook-type-toggle button {
+    padding: 13px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    color: #475569;
+    background: #fff;
+    font-size: .95rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.cashbook-type-toggle button.income.active { color: #047857; border-color: #10b981; background: #ecfdf5; }
+.cashbook-type-toggle button.expense.active { color: #be123c; border-color: #fb7185; background: #fff1f2; }
+
+.cashbook-form-actions .btn {
+    margin-top: 0;
+}
+
+.cashbook-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.cashbook-head > div:first-child {
+    min-width: 240px;
+}
+
+.cashbook-head p {
+    color: #64748b;
+    font-weight: 600;
+    margin: 4px 0 0;
+}
+
+.cashbook-quick-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.cashbook-quick-filters button,
+.cashbook-row-actions button {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #334155;
+    min-height: 36px;
+    padding: 0 10px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.cashbook-quick-filters button:hover,
+.cashbook-row-actions button:hover {
+    border-color: #10b981;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.cashbook-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.cashbook-kpis article {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 16px;
+    background: linear-gradient(135deg, #ffffff, #f1f5f9);
+    border: 1px solid #e2e8f0;
+}
+
+.cashbook-kpis article::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    content: "";
+    background: #94a3b8;
+}
+
+.cashbook-kpis article.opening::before { background: #7c3aed; }
+.cashbook-kpis article.today-in::before { background: #10b981; }
+.cashbook-kpis article.today-out::before { background: #fb7185; }
+.cashbook-kpis article.today-net::before { background: #0ea5e9; }
+
+.cashbook-kpis span {
+    display: block;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .78rem;
+    font-weight: 900;
+}
+
+.cashbook-kpis strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.7rem;
+}
+
+.cashbook-breakdowns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cashbook-breakdowns section {
+    border: 1px solid #d8e2ef;
+    border-radius: 18px;
+    padding: 14px;
+    background: rgba(255, 255, 255, .72);
+}
+
+.cashbook-breakdowns h3 {
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #334155;
+    font-size: .95rem;
+}
+
+.cashbook-mini-list {
+    display: grid;
+    gap: 8px;
+    max-height: 220px;
+    overflow: auto;
+}
+
+.cashbook-mini-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.cashbook-mini-row strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cashbook-mini-row span {
+    font-weight: 900;
+}
+
+.cashbook-mini-row small {
+    grid-column: 1 / -1;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.cashbook-empty {
+    margin: 0;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.cashbook-table-wrap {
+    overflow: auto;
+    border-radius: 18px;
+    border: 1px solid #d8e2ef;
+}
+
+.cashbook-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 980px;
+    background: #fff;
+}
+
+.cashbook-table th,
+.cashbook-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.cashbook-table th {
+    background: #f8fafc;
+    color: #475569;
+    text-transform: uppercase;
+    font-size: .76rem;
+    letter-spacing: .08em;
+}
+
+.cashbook-row-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.cashbook-row-actions button {
+    min-width: 34px;
+    width: 34px;
+    padding: 0;
+}
+
+.cashbook-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.cashbook-detail-grid div {
+    border: 1px solid #d8e2ef;
+    border-radius: 14px;
+    background: #fff;
+    padding: 12px;
+}
+
+.cashbook-detail-grid span {
+    display: block;
+    color: #64748b;
+    font-size: .76rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 900;
+}
+
+.cashbook-detail-grid strong {
+    display: block;
+    margin-top: 5px;
+    color: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.cashbook-print-sheet { display: none; }
+
+@media print {
+    body > *:not(.cashbook-print-sheet) { display: none !important; }
+    .cashbook-print-sheet { display: block !important; padding: 10mm; color: #111827; background: #fff; font-family: Arial, sans-serif; }
+    .cashbook-print-head { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 2px solid #0f766e; }
+    .cashbook-print-head h1, .cashbook-print-head p { margin: 0; }
+    .cashbook-print-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+    .cashbook-print-summary div { padding: 10px; border: 1px solid #cbd5e1; }
+    .cashbook-print-summary span { display: block; color: #64748b; font-size: 10px; }
+    .cashbook-print-summary strong { display: block; margin-top: 4px; }
+    .cashbook-print-table { width: 100%; border-collapse: collapse; }
+    .cashbook-print-table th, .cashbook-print-table td { padding: 7px; border: 1px solid #cbd5e1; text-align: left; font-size: 11px; }
+    .cashbook-print-table th { background: #f1f5f9; }
+    .cashbook-print-sign { display: flex; justify-content: space-between; margin-top: 45px; }
+}
+
+@media (max-width: 760px) {
+    .cashbook-card-title,
+    .cashbook-top,
+    .cashbook-head {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cashbook-kpis,
+    .cashbook-breakdowns {
+        grid-template-columns: 1fr;
+    }
+}
+/* Cashbook workspace: scoped overrides preserve shared ERP navigation. */
+body {
+    background:#f4f7ff;
+    color:#13203b;
+    font-family:Inter,system-ui,sans-serif}
+.cashbook-shell {
+    max-width:none!important;
+    padding:20px 26px;
+    gap:16px}
+.cashbook-shell * {
+    box-sizing:border-box}
+.cashbook-shell [hidden],.cashbook-shell .hidden {
+    display:none!important}
+.cb-toolbar {
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    align-items:center}
+.cb-toolbar h1 {
+    font-size:27px;
+    letter-spacing:-.7px;
+    margin:5px 0}
+.cb-toolbar p,.cb-help {
+    color:#687793;
+    font-size:13px;
+    line-height:1.6;
+    margin:6px 0 14px}
+.cb-eyebrow {
+    font-size:10px;
+    letter-spacing:1.6px;
+    color:#647b9f;
+    font-weight:700}
+.cb-actions {
+    display:flex;
+    gap:8px;
+    align-items:center;
+    flex-wrap:wrap}
+.cashbook-shell button {
+    cursor:pointer;
+    font:inherit;
+    font-size:13px;
+    font-weight:650;
+    border:1px solid #d5def0;
+    border-radius:8px;
+    padding:9px 13px;
+    background:#f4f7ff;
+    color:#23416e}
+.cashbook-shell button:disabled {
+    opacity:.5;
+    cursor:default}
+.cashbook-shell button:focus-visible,.cashbook-shell input:focus-visible,.cashbook-shell select:focus-visible {
+    outline:3px solid #a5c8ff;
+    outline-offset:2px}
+.cashbook-shell .btn-primary {
+    background:#075bff;
+    color:white;
+    border-color:#075bff;
+    box-shadow:0 4px 9px #075bff25}
+.cashbook-kpis {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    margin:0;
+    gap:14px}
+.cashbook-kpis article {
+    padding:18px 20px;
+    background:linear-gradient(135deg,#fff,#f4f6ff);
+    border-radius:14px;
+    box-shadow:0 3px 7px #23376b0b}
+.cashbook-kpis article:before {
+    background:#1665ff;
+    width:3px}
+.cashbook-kpis span {
+    text-transform:none;
+    letter-spacing:0;
+    font-size:12px;
+    color:#516079}
+.cashbook-kpis strong {
+    font-size:25px;
+    color:#111c39}
+.cashbook-head {
+    padding:12px 16px;
+    background:white;
+    border:1px solid #dce4f3;
+    border-radius:12px;
+    gap:12px}
+.cashbook-head h2 {
+    font-size:14px;
+    margin:0}
+.cashbook-head p {
+    display:none}
+.cashbook-head>div:first-child {
+    min-width:100px}
+.cashbook-filters {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px}
+.cashbook-filters input,.cashbook-filters select {
+    font-size:12px;
+    padding:8px;
+    border-radius:7px;
+    width:140px}
+.cashbook-filters #cb-search {
+    width:205px}
+.cb-tabs {
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    border-bottom:1px solid #dbe3f1;
+    padding-bottom:8px}
+.cb-tabs button {
+    min-width:130px;
+    border:0;
+    white-space:nowrap}
+.cb-tabs button[aria-selected=true] {
+    background:#075bff;
+    color:white;
+    box-shadow:0 4px 8px #075bff20}
+.cb-panel {
+    min-width:0}
+.cb-entry-layout {
+    display:grid;
+    grid-template-columns:minmax(0,2.2fr) minmax(280px,1fr);
+    gap:18px;
+    align-items:start}
+.cashbook-card {
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    border:1px solid #dce4f3;
+    box-shadow:0 4px 10px #1c36680b;
+    min-width:0}
+.cashbook-card h2 {
+    font-size:18px;
+    margin:0 0 12px}
+.cashbook-card-title p {
+    font-size:12px;
+    font-weight:400}
+.cashbook-form {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px 12px}
+.cashbook-form label {
+    font-size:12px;
+    font-weight:650}
+.cashbook-form input,.cashbook-form select,.cashbook-form textarea {
+    min-width:0;
+    width:100%;
+    padding:9px 10px;
+    border-radius:7px;
+    font:inherit;
+    background:#fcfdff}
+.cashbook-form textarea {
+    height:65px}
+.cashbook-type-toggle {
+    display:flex;
+    gap:0;
+    margin-bottom:20px}
+.cashbook-type-toggle button {
+    flex:1;
+    border-width:1px;
+    font-size:13px;
+    padding:9px}
+.cashbook-type-toggle button.income.active {
+    background:#e9fbf0}
+.cashbook-form-actions {
+    margin-top:18px}
+.cb-summary h3 {
+    font-size:14px;
+    margin:20px 0 8px}
+.cb-summary-row {
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:11px 0;
+    border-bottom:1px solid #edf0f7;
+    font-size:13px}
+.cb-donut {
+    --receipt:0%;
+    width:155px;
+    height:155px;
+    border-radius:50%;
+    background:conic-gradient(#16b979 0 var(--receipt),#fb7185 var(--receipt) 100%);
+    margin:22px auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:relative}
+.cb-donut:before {
+    content:'';
+    position:absolute;
+    inset:12px;
+    border-radius:50%;
+    background:white}
+.cb-donut strong,.cb-donut span {
+    position:relative;
+    font-size:17px}
+.cb-donut span {
+    font-size:11px;
+    color:#64748b;
+    margin-top:4px}
+.cashbook-table-wrap {
+    border-radius:9px;
+    margin-top:14px;
+    max-height:540px}
+.cashbook-table {
+    font-size:12px}
+.cashbook-table th {
+    position:sticky;
+    top:0;
+    background:#edf3ff;
+    font-size:10px;
+    letter-spacing:.2px;
+    z-index:1;
+    resize:horizontal;
+    overflow:auto}
+.cashbook-table td {
+    padding:12px 10px}
+.cashbook-table tr:nth-child(even) {
+    background:#f8faff}
+.cashbook-type {
+    font-size:10px;
+    letter-spacing:0;
+    text-transform:capitalize;
+    min-height:22px}
+.cashbook-row-actions button {
+    padding:0}
+.cb-pagination {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px;
+    margin-top:14px}
+.cashbook-breakdowns {
+    margin-top:18px}
+.cashbook-breakdowns section {
+    background:white}
+.cb-trend-row {
+    display:grid;
+    grid-template-columns:90px 1fr 240px;
+    gap:16px;
+    align-items:center;
+    font-size:12px;
+    margin:12px 0}
+.cb-bars {
+    display:grid;
+    gap:3px}
+.cb-bars div {
+    height:9px;
+    min-width:1px;
+    border-radius:3px}
+.cb-approval {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    border-bottom:1px solid #e5eaf4;
+    padding:15px 0}
+.cb-approval>div {
+    flex:1}
+.cb-approval p {
+    font-size:12px;
+    margin:5px 0}
+.cashbook-shell .ops {
+    max-width:none;
+    margin:0;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 4px 10px #1c36680b}
+.ops-result {
+    background:#f7f9ff!important}
+.detail-card {
+    position:fixed;
+    right:0;
+    top:0;
+    bottom:0;
+    width:min(560px,100vw);
+    z-index:1100;
+    overflow:auto;
+    border-radius:16px 0 0 16px;
+    box-shadow:-12px 0 70px #13203b35}
+.cashbook-detail-grid {
+    grid-template-columns:1fr 1fr}
+.cashbook-detail-grid strong {
+    font-size:13px}
+.cashbook-detail-grid span {
+    font-size:10px}
+.cashbook-live {
+    font-size:11px}
+
+@media(max-width:1100px) {
+    .cb-toolbar {
+    align-items:flex-start;
+    flex-direction:column}
+.cashbook-form {
+    grid-template-columns:repeat(3,minmax(0,1fr))}
+.cashbook-kpis strong {
+    font-size:21px}
+.cashbook-head {
+    align-items:flex-start}
+.cb-entry-layout {
+    grid-template-columns:minmax(0,1fr) 280px}
+}
+
+@media(max-width:800px) {
+    .cashbook-shell {
+    padding:14px}
+.cb-entry-layout {
+    grid-template-columns:minmax(0,1fr)}
+.cashbook-kpis {
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+.cashbook-kpis article:last-child {
+    grid-column:1/-1}
+.cashbook-form {
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+.cashbook-breakdowns {
+    grid-template-columns:1fr}
+.cb-trend-row {
+    grid-template-columns:80px 1fr}
+.cb-trend-row>span:last-child {
+    grid-column:1/-1}
+.cb-approval {
+    flex-wrap:wrap}
+.cb-approval>div {
+    flex-basis:100%}
+.cashbook-head {
+    flex-direction:column}
+.cashbook-filters {
+    width:100%}
+.cashbook-filters input,.cashbook-filters select {
+    flex:1;
+    min-width:125px}
+.cashbook-card {
+    padding:16px}
+}
+
+@media(max-width:440px) {
+    .cashbook-form {
+    grid-template-columns:1fr}
+.cb-tabs button {
+    min-width:110px}
+.cb-toolbar h1 {
+    font-size:24px}
+.cashbook-detail-grid {
+    grid-template-columns:1fr}
+.cb-pagination {
+    gap:6px}
+}
+
+body>.erp-page-purpose {
+    display:none!important}
+.cashbook-shell {
+    padding-top:12px!important}
+.cashbook-shell .cashbook-filters {
+    display:flex!important;
+    flex:1;
+    justify-content:flex-end}
+.cashbook-shell .cashbook-filters input,.cashbook-shell .cashbook-filters select {
+    width:140px!important;
+    flex:0 1 140px!important;
+    min-height:35px!important;
+    height:35px!important;
+    margin:0!important}
+.cashbook-shell .cashbook-filters #cb-search {
+    width:190px!important;
+    flex-basis:190px!important}
+.cashbook-shell .cashbook-head {
+    align-items:center!important}
+.cashbook-shell .cashbook-form input,.cashbook-shell .cashbook-form select {
+    min-height:35px!important;
+    height:35px!important;
+    margin:0!important}
+.cashbook-shell .cashbook-form input[type=file] {
+    height:auto!important}
+.cashbook-shell .cashbook-form textarea {
+    min-height:58px!important;
+    height:58px!important;
+    margin:0!important}
+.cashbook-shell .cashbook-card-title p {
+    margin:0!important}
+.cashbook-shell .cashbook-kpis article {
+    padding:14px 18px}
+.cashbook-shell .cashbook-kpis strong {
+    margin-top:6px}
+.cashbook-shell .cashbook-card-title {
+    margin-bottom:12px}
+.cashbook-shell .cb-donut {
+    margin:16px auto;
+    width:135px;
+    height:135px}
+.cashbook-shell .cb-summary-row {
+    padding:9px 0}
+.cashbook-shell .cashbook-type-toggle {
+    margin-bottom:14px}
+.cashbook-shell .cb-summary .cb-help {
+    margin-bottom:0}
+.cashbook-shell .cashbook-form {
+    gap:11px}
+.cashbook-shell .cashbook-form-actions {
+    margin-top:12px}
+
+@media(max-width:800px) {
+    .cashbook-shell .cashbook-filters {
+    justify-content:flex-start}
+.cashbook-shell .cashbook-filters input,.cashbook-shell .cashbook-filters select {
+    flex:1 1 125px!important}
+.cashbook-head>div:first-child {
+    display:none}
+}
+
+.cb-recent {
+    grid-column:1/-1}
+.cb-recent-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    text-align:left;
+    margin-top:7px;
+    background:#fafcff!important;
+    border-color:#edf1f8!important}
+.cb-recent-row small {
+    display:block;
+    font-size:11px;
+    color:#6c7b94;
+    margin-top:4px}
+
+.cb-bill-preview {
+    width:min(950px,94vw);
+    height:85vh;
+    border:1px solid #d5def0;
+    border-radius:14px;
+    padding:15px}
+.cb-bill-preview iframe,.cb-bill-preview img {
+    display:block;
+    width:100%;
+    height:90%;
+    border:0;
+    object-fit:contain;
+    margin-top:10px}
+.cb-bill-preview::backdrop {
+    background:#172b4d66}

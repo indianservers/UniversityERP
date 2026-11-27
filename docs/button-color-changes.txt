@@ -1,0 +1,189 @@
+Checked 138 source HTML pages; changed 124 buttons across 56 pages.
+Save = green; Load = blue. Static buttons plus JavaScript-generated buttons on pages using common/common.js.
+
+frontend/addStudent.html
+  Save Student to Database -> green
+frontend/Administration.html
+  Save Institute Profile -> green
+frontend/AdmissionsPipeline.html
+  Save Lead -> green
+  Save Follow-up -> green
+frontend/AssignmentTracker.html
+  Save reminder settings -> green
+frontend/AttendanceAbsenteesShare.html
+  Save Template -> green
+frontend/Cashbook.html
+  Save Entry -> green
+  Load -> blue
+frontend/CertificateTemplates.html
+  Save template -> green
+  Load class & preview -> blue
+  Load more students -> blue
+frontend/ClassAttendance.html
+  Save Month -> green
+frontend/ClasswiseView.html
+  Load Students -> blue
+frontend/CompanyAdmin.html
+  Save & Connect -> green
+  Save Tenant -> green
+  Load Health -> blue
+frontend/FaceAttendanceSyncSettings.html
+  Save Token -> green
+frontend/FaceAttendanceViewer.html
+  Load Records -> blue
+  Save Stage -> green
+  Save Faculty Batch -> green
+  Save Student Batch -> green
+  Save Payroll Batch -> green
+  Save Correction -> green
+  Save Shift / Payroll Rule -> green
+frontend/FacultyAttendance.html
+  Save Daily -> green
+  Save Periods -> green
+  Load -> blue
+  Save Month Wise -> green
+  Load -> blue
+  Load Face Logs -> blue
+  Load Summary -> blue
+  Load Late Register -> blue
+frontend/FacultyDocumentVault.html
+  Load Documents -> blue
+frontend/FacultyHRM.html
+  Save HR Setup -> green
+  Load Summary -> blue
+frontend/FacultyHRMProfile360.html
+  Load Profile 360 -> blue
+frontend/FacultyHRMSetup.html
+  Save Leave -> green
+  Save Component -> green
+  Save Formula -> green
+frontend/FacultyLeaves.html
+  Save Leave Type -> green
+  Save Special Leave -> green
+  Save Holiday -> green
+frontend/FacultyManagement.html
+  Save Profile -> green
+  Save Family -> green
+  Save Health -> green
+  Save & Next -> green
+  Save -> green
+  Save Ready Rows -> green
+frontend/FacultyPayroll.html
+  Load Snapshot -> blue
+  Save Status -> green
+  Load Register -> blue
+  Save Adjustment -> green
+frontend/FeeAuditLog.html
+  Load Logs -> blue
+frontend/FeeMastering.html
+  Load Transactions -> blue
+  Load Student Fees -> blue
+  Load Concessions-Class -> blue
+  Load Concessions All-Class -> blue
+frontend/FeePayment.html
+  Save PDF -> green
+frontend/GoogleDriveDocuments.html
+  Save storage settings -> green
+  Save binding -> green
+frontend/GrievanceManagement.html
+  Save Ticket -> green
+  Save Filter -> green
+  Load Archived -> blue
+  Save Quick Ticket -> green
+frontend/HallTickets.html
+  Load Students -> blue
+  Save PDF -> green
+  Load Selected -> blue
+  Load Latest -> blue
+  Load Batches -> blue
+frontend/HomePage3.html
+  Save -> green
+frontend/HostelManagement.html
+  Save Hostel Profile -> green
+  Save room configuration -> green
+  Save Attendance -> green
+  Save roll call -> green
+  Save Menu -> green
+  Save Visitor -> green
+  Save Item -> green
+frontend/LessonsPlan.html
+  Save Lesson Plan -> green
+frontend/LibraryManagement.html
+  Save policy -> green
+  Save title -> green
+  Save rack -> green
+  Save copy -> green
+frontend/MasteringExams.html
+  Save Default -> green
+  Save as Template -> green
+  Save Configuration -> green
+frontend/MasteringGrades.html
+  Save Grade Rule -> green
+frontend/MasteringMarks.html
+  Load Marksheet -> blue
+  Save Changes -> green
+frontend/MegaCommunication.html
+  Load Recipients -> blue
+frontend/MessageTemplates.html
+  Save Template -> green
+frontend/parent/ParentDashboard.html
+  Save Consent -> green
+  Save Preferences -> green
+frontend/PaymentGatewaySetup.html
+  Save Payment Setup -> green
+frontend/ProjectGovernance.html
+  Save Toggle -> green
+  Save Visibility -> green
+frontend/SchoolEventPlannerManage.html
+  Save Event -> green
+  Save Task -> green
+frontend/SetUpSchoolDetails.html
+  Save Institute Details -> green
+frontend/SmsApiSetup.html
+  Save SMS Setup -> green
+frontend/SmsBridgeConsole.html
+  Load History -> blue
+frontend/Statistics.html
+  Save Layout -> green
+frontend/StudentAttendance.html
+  Save Institute Default -> green
+  Load Day -> blue
+  Save Attendance -> green
+  Load Monthly Attendance -> blue
+  Save Monthly Present Days -> green
+frontend/StudentDetailedView.html
+  Save Health Profile -> green
+frontend/StudentSupport.html
+  Save record -> green
+frontend/TelegramBotConnector.html
+  Save Connector -> green
+frontend/TimetableBuilder.html
+  Save Generated Timetable -> green
+frontend/TimetableBuilder2.html
+  Save Generated Timetable -> green
+frontend/TransferCertificate.html
+  Save / Issue TC -> green
+  Load -> blue
+  Load -> blue
+  Save Settings -> green
+  Save / Issue TC -> green
+frontend/TransportManagement.html
+  Save Stop -> green
+  Save Bus -> green
+frontend/Usage.html
+  Save pack -> green
+frontend/UserManagement.html
+  Save Access -> green
+frontend/VisitorManagement.html
+  Save Visitor -> green
+frontend/WhatsAppApiSetup.html
+  Save WhatsApp Setup -> green
+frontend/WhatsAppWebCommunication.html
+  Load Exams -> blue
+  Load Summary -> blue
+
+Dynamic button support
+  frontend/common/button-colors.js: watches inserted buttons, label changes and class replacements.
+  frontend/common/common.js: installs the shared behavior and stylesheet.
+  Save / Saving = green; Load / Loading = blue; other labels retain their page styling.
+  scripts/test-button-colors.cjs: Chromium regression checks for dynamic rendering and preserved behavior.

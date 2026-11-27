@@ -1,0 +1,305 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="MegaCommunication.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+    <link rel="stylesheet" href="priority-workspaces.css">
+    <link rel="stylesheet" href="communication-workspace.css">
+</head>
+<body class="ui-workspace ui-communication">
+    <a class="ui-skip" href="#mega-tabs">Skip to message builder</a>
+    <div class="mega-ambient"></div>
+    <header class="top-nav mega-topnav">
+        <div class="erp-page-brand"><strong data-school-name>School workspace</strong><span class="communication-context">Communications</span></div>
+        <div class="actions">
+            <select aria-label="Workspace theme" class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+            <button id="mega-refresh-btn" class="nav-link nav-link-button"><i class="ph ph-arrows-clockwise"></i> Refresh</button>
+            <a href="index.html" class="nav-link"><i class="ph ph-house"></i> Home</a>
+            <a href="MessageTemplates.html" class="nav-link"><i class="ph ph-chat-circle-text"></i> Templates</a>
+        </div>
+    </header>
+
+    <main class="mega-shell">
+        <section class="mega-hero glass-card">
+            <div class="hero-copy">
+                <span class="hero-tag">School communication desk</span>
+                <h1>Prepare the right message.</h1>
+                <p>Choose a workflow, review who will receive it, and prepare your message before adding it to the queue.</p>
+                <div class="hero-meta">
+                    <span class="meta-pill"><i class="ph ph-calendar-blank"></i> <strong id="mega-current-year">---</strong></span>
+                    <span class="meta-pill"><i class="ph ph-users-three"></i> <strong id="mega-student-count">0</strong> students</span>
+                    <span class="meta-pill"><i class="ph ph-user-circle"></i> <strong id="mega-parent-count">0</strong> parents</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="communication-notice" id="mega-data-warning" role="status" aria-live="polite" hidden><p>Some information couldn’t be loaded. Refresh counts and channel settings before adding your message to the queue.</p><button type="button" class="btn btn-secondary" id="mega-retry-data">Retry loading</button></div>
+        <section class="mega-workspace primary">
+            <article class="glass-card campaign-card">
+                <div class="panel-head">
+                    <div>
+                        <h3><i class="ph ph-paper-plane-tilt"></i> Campaign Builder</h3>
+                        <p>1. Choose a workflow and audience. 2. Load recipients. 3. Review your message.</p>
+                    </div>
+                </div>
+
+                <div class="mega-tabs" id="mega-tabs" role="tablist" aria-label="Communication workflows">
+                    <button class="mega-tab active" type="button" data-campaign="absentees" role="tab" aria-selected="true">
+                        <i class="ph ph-student"></i> Attendance
+                    </button>
+                    <button class="mega-tab" type="button" data-campaign="fee_reminders" role="tab" aria-selected="false">
+                        <i class="ph ph-currency-inr"></i> Fee
+                    </button>
+                    <button class="mega-tab" type="button" data-campaign="exam_results" role="tab" aria-selected="false">
+                        <i class="ph ph-exam"></i> Exams
+                    </button>
+                    <button class="mega-tab" type="button" data-campaign="greetings" role="tab" aria-selected="false">
+                        <i class="ph ph-confetti"></i> Greetings
+                    </button>
+                    <button hidden class="mega-tab" type="button" data-campaign="college_daily_absence" role="tab" aria-selected="false">
+                        <i class="ph ph-calendar-x"></i> Daily Absences
+                    </button>
+                    <button hidden class="mega-tab" type="button" data-campaign="college_subject_attendance" role="tab" aria-selected="false">
+                        <i class="ph ph-list-checks"></i> Subject-wise Attendance
+                    </button>
+                    <button hidden class="mega-tab" type="button" data-campaign="college_marks" role="tab" aria-selected="false">
+                        <i class="ph ph-exam"></i> Published Marks
+                    </button>
+                </div>
+
+                <section class="tab-intelligence" data-campaign-panel="college_daily_absence">
+                    <h3>Daily Absences</h3>
+                    <p>Notify parents about missed periods on the selected date.</p>
+                </section>
+                <section class="tab-intelligence" data-campaign-panel="college_subject_attendance">
+                    <h3>Subject-wise Attendance</h3>
+                    <p>Share attendance by subject through the selected date.</p>
+                </section>
+                <section class="tab-intelligence" data-campaign-panel="college_marks">
+                    <h3>Published Marks</h3>
+                    <p>Share published subject marks for the selected exam.</p>
+                </section>
+                <section class="tab-intelligence active" data-campaign-panel="absentees">
+                    <div class="tab-copy">
+                        <h4>Attendance Alerts</h4>
+                        <p>Choose a date and class to review students who were absent.</p>
+                    </div>
+                    <div class="tab-meta">
+                        <span class="meta-chip"><i class="ph ph-calendar-blank"></i> AY <strong class="js-tab-year">---</strong></span>
+                        <span class="meta-chip"><i class="ph ph-database"></i> Source: attendance + student master</span>
+                    </div>
+                </section>
+
+                <section class="tab-intelligence" data-campaign-panel="fee_reminders">
+                    <div class="tab-copy">
+                        <h4>Fee Reminder Campaigns</h4>
+                        <p>Review outstanding balances before preparing a fee reminder.</p>
+                    </div>
+                    <div class="tab-meta">
+                        <span class="meta-chip"><i class="ph ph-calendar-blank"></i> AY <strong class="js-tab-year">---</strong></span>
+                        <span class="meta-chip"><i class="ph ph-wallet"></i> Source: fee structure + transactions + concessions</span>
+                    </div>
+                </section>
+
+                <section class="tab-intelligence" data-campaign-panel="exam_results">
+                    <div class="tab-copy">
+                        <h4>Exam Result Messaging</h4>
+                        <p>Select an exam and class to prepare a result update.</p>
+                    </div>
+                    <div class="tab-meta">
+                        <span class="meta-chip"><i class="ph ph-calendar-blank"></i> AY <strong class="js-tab-year">---</strong></span>
+                        <span class="meta-chip"><i class="ph ph-chart-bar"></i> Source: exams + marks</span>
+                    </div>
+                </section>
+
+                <section class="tab-intelligence" data-campaign-panel="greetings">
+                    <div class="tab-copy">
+                        <h4>Greetings and Birthday Wishes</h4>
+                        <p>Choose a birthday or general greeting for your selected audience.</p>
+                    </div>
+                    <div class="tab-meta">
+                        <span class="meta-chip"><i class="ph ph-calendar-blank"></i> AY <strong class="js-tab-year">---</strong></span>
+                        <span class="meta-chip"><i class="ph ph-gift"></i> Source: student master + DOB</span>
+                    </div>
+                </section>
+
+                <div class="form-grid">
+                    <input id="mega-campaign-type" type="hidden" value="absentees">
+                    <div class="field">
+                        <label for="mega-audience">Send To</label>
+                        <select id="mega-audience" class="add-input">
+                            <option value="parent">Parents</option>
+                            <option value="student">Students</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="mega-channel">Channel</label>
+                        <span id="mega-live-phone" role="status">Checking SMS phone…</span>
+                        <select id="mega-channel" class="add-input">
+                            <option value="portal">Portal Notification</option>
+                            <option value="sms">SMS</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="mega-course">Class</label>
+                        <select id="mega-course" class="add-input"><option value="">All Classes</option></select>
+                    </div>
+                    <div class="field">
+                        <label for="mega-section">Section</label>
+                        <input id="mega-section" class="add-input" type="text" placeholder="Optional section">
+                    </div>
+                    <div class="field">
+                        <label for="mega-on-date">Date</label>
+                        <input id="mega-on-date" class="add-input" type="date">
+                    </div>
+                    <div class="field">
+                        <label>Academic Year</label>
+                        <div id="mega-academic-year-display" class="field-value">---</div>
+                        <input id="mega-academic-year" type="hidden">
+                    </div>
+                    <div class="field conditional" data-campaign="exam_results">
+                        <label for="mega-exam-name">Exam Name</label>
+                        <select id="mega-exam-name" class="add-input">
+                            <option value="">Select Exam</option>
+                        </select>
+                    </div>
+                    <div class="field conditional" data-campaign="college_subject_attendance" style="display:none">
+                        <label for="mega-college-from">From date (optional)</label>
+                        <input id="mega-college-from" class="add-input" type="date">
+                    </div>
+                    <div id="mega-college-student-field" class="field" hidden>
+                        <label for="mega-college-student">Student ID (optional)</label>
+                        <input id="mega-college-student" class="add-input" type="text" maxlength="45">
+                    </div>
+                    <div class="field conditional" data-campaign="college_marks" style="display:none">
+                        <label for="mega-college-exam">Published exam name</label>
+                        <input id="mega-college-exam" class="add-input" type="text" maxlength="100" placeholder="Enter the exam name as published">
+                    </div>
+                    <div class="field conditional" data-campaign="greetings">
+                        <label for="mega-greeting-kind">Greeting Type</label>
+                        <select id="mega-greeting-kind" class="add-input">
+                            <option value="birthday">Birthday</option>
+                            <option value="general">General Greeting</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="toolbar-row">
+                    <button id="mega-load-preview-btn" class="btn btn-primary erp-action-load"><i class="ph ph-database"></i> Load Recipients</button>
+                    <button id="mega-select-all-btn" class="btn btn-secondary"><i class="ph ph-check-square"></i> Select All</button>
+                    <button id="mega-clear-selection-btn" class="btn btn-secondary"><i class="ph ph-square"></i> Clear Selection</button>
+                    <button id="mega-queue-btn" class="btn btn-primary"><i class="ph ph-stack-plus"></i> Add To Queue</button>
+                    <a href="MessageQueue.html" class="btn btn-secondary"><i class="ph ph-stack"></i> Open Message Queue</a>
+                    <span id="mega-selection-note" role="status" aria-live="polite" class="status-inline">No recipients loaded yet.</span>
+                </div>
+
+                <div class="compose-grid">
+                    <div class="field">
+                        <label for="mega-message-subject">Heading / Subject</label>
+                        <input id="mega-message-subject" class="add-input" type="text" placeholder="Attendance Notice / Fee Reminder / Exam Result">
+                    </div>
+                    <div class="field full">
+                        <label for="mega-message-body">Message Body</label>
+                        <textarea id="mega-message-body" class="add-input mega-textarea" placeholder="Dear Parent, {{name}} was absent on {{issue_date}}."></textarea>
+                    </div>
+                </div>
+
+                <div class="panel-head compact-head">
+                    <div>
+                        <h3><i class="ph ph-users"></i> Recipient Preview</h3>
+                        <p>Review the people selected for this message before adding it to the queue.</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-grid">
+                        <thead>
+                            <tr>
+                                <th><input id="mega-master-checkbox" type="checkbox" aria-label="Select all recipients"></th>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Recipients / Mobile</th>
+                                <th>Info</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mega-recipient-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="toolbar-row">
+                    <span id="mega-send-status" role="status" aria-live="polite" class="status-inline">Queue operations now live in the dedicated Message Queue page.</span>
+                </div>
+            </article>
+
+            <article class="glass-card side-card">
+<details class="readiness"><summary>Channel readiness &amp; recent activity</summary><div class="hero-grid">
+                <article class="hero-stat"><span>SMS Ready</span><strong id="mega-sms-state">No</strong><small>gateway status</small></article>
+                <article class="hero-stat"><span>WhatsApp Ready</span><strong id="mega-wa-state">No</strong><small>business channel</small></article>
+                <article class="hero-stat"><span>Templates</span><strong id="mega-template-count">0</strong><small>saved message blocks</small></article>
+                <article class="hero-stat"><span>Recent Notices</span><strong id="mega-notification-count">0</strong><small>parent notifications</small></article>
+            </div></details>
+                <div class="panel-head">
+                    <div>
+                        <h3><i class="ph ph-chart-bar"></i> Delivery receipts</h3>
+                        <p>Recent channel outcomes from the shared communication queue.</p>
+                    </div>
+                </div>
+                <div id="mega-receipt-summary" class="channel-grid" role="status" aria-live="polite"><p>Loading delivery receipts…</p></div>
+                <div class="panel-head">
+                    <div>
+                        <h3><i class="ph ph-lightning"></i> Quick Templates</h3>
+                        <p>Start from a saved message and tailor it to your audience.</p>
+                    </div>
+                </div>
+                <div class="template-picker">
+                    <select aria-label="Choose a message template" id="mega-template-select" class="add-input"></select>
+                    <button id="mega-apply-template-btn" class="btn btn-secondary"><i class="ph ph-magic-wand"></i> Insert</button>
+                </div>
+
+                <div class="panel-head">
+                    <div>
+                        <h3><i class="ph ph-placeholder"></i> Placeholder Bank</h3>
+                        <p>Insert a field that will be personalized for each recipient.</p>
+                    </div>
+                </div>
+                <div id="mega-placeholder-grid" class="placeholder-grid"></div>
+
+                <div class="panel-head">
+                    <div>
+                        <h3><i class="ph ph-broadcast"></i> Channel Readiness</h3>
+                        <p>See which delivery channels are available.</p>
+                    </div>
+                </div>
+                <div id="mega-channel-grid" class="channel-grid"></div>
+            </article>
+        </section>
+    </main>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="MegaCommunication.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

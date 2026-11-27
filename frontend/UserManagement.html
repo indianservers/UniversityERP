@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management</title>
+    <script src="vendor/icons/phosphor/index.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css" />
+    <link rel="stylesheet" href="Administration.css" />
+    <style>
+        :root {
+            --um-bg:#f5f7fb;
+            --um-panel:#ffffff;
+            --um-text:#172033;
+            --um-muted:#64748b;
+            --um-line:#dbe3ef;
+            --um-blue:#2563eb;
+            --um-green:#0f9f6e;
+            --um-red:#dc2626;
+        }
+        body {
+            margin:0;
+            min-height:100vh;
+            font-family:'Inter',sans-serif;
+            color:var(--um-text);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(37,99,235,.14), transparent 28%),
+                radial-gradient(circle at 92% 4%, rgba(15,159,110,.12), transparent 24%),
+                var(--um-bg);
+        }
+        .um-shell { width:min(1240px,calc(100% - 28px)); margin:0 auto; padding:18px 0 44px; }
+        .um-topbar {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:14px;
+            padding:16px;
+            margin-bottom:18px;
+            border:1px solid rgba(219,227,239,.9);
+            border-radius:14px;
+            background:rgba(255,255,255,.86);
+            box-shadow:0 16px 40px rgba(15,23,42,.08);
+            backdrop-filter:blur(14px);
+        }
+        .um-brand { display:flex; align-items:center; gap:13px; min-width:0; }
+        .um-brand-icon {
+            width:52px;
+            height:52px;
+            border-radius:14px;
+            display:grid;
+            place-items:center;
+            color:#fff;
+            background:linear-gradient(135deg,#172033,#2563eb);
+            font-size:1.55rem;
+            flex:0 0 auto;
+        }
+        .um-brand h1 { margin:0; font-family:'Outfit',sans-serif; font-size:clamp(1.35rem,2.5vw,2rem); letter-spacing:0; line-height:1.05; }
+        .um-brand p { margin:5px 0 0; color:var(--um-muted); font-size:.9rem; }
+        .um-actions { display:flex; gap:9px; flex-wrap:wrap; justify-content:flex-end; }
+        .um-nav-btn, .btn-kendo, .btn-outline-kendo {
+            min-height:38px;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:7px;
+            border-radius:8px;
+            padding:8px 12px;
+            font:inherit;
+            font-size:.84rem;
+            font-weight:800;
+            text-decoration:none;
+            cursor:pointer;
+            transition:.16s ease;
+        }
+        .um-nav-btn { border:1px solid var(--um-line); background:#fff; color:var(--um-text); }
+        .um-nav-btn:hover, .btn-outline-kendo:hover { transform:translateY(-1px); box-shadow:0 10px 24px rgba(15,23,42,.08); }
+        .um-nav-btn.danger { border-color:rgba(220,38,38,.18); color:#b91c1c; }
+        .card-kendo {
+            border:1px solid rgba(219,227,239,.94);
+            border-radius:14px;
+            background:rgba(255,255,255,.94);
+            box-shadow:0 14px 34px rgba(15,23,42,.07);
+            padding:18px;
+            margin-bottom:16px;
+        }
+        .card-head {
+            font-weight:800;
+            margin-bottom:14px;
+            color:var(--um-text);
+            display:flex;
+            justify-content:space-between;
+            gap:12px;
+            align-items:center;
+            font-family:'Outfit',sans-serif;
+            font-size:1.04rem;
+        }
+        .card-head i { color:var(--um-blue); }
+        .form-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-items:start; }
+        .form-group { min-width:0; align-self:start; }
+        .form-group label { display:block; margin-bottom:6px; color:#334155; font-size:.78rem; font-weight:800; }
+        .add-input {
+            width:100%;
+            height:46px !important;
+            min-height:46px !important;
+            max-height:46px !important;
+            border:1px solid var(--um-line);
+            border-radius:9px;
+            padding:10px 12px;
+            background:#fff;
+            color:var(--um-text);
+            font:inherit;
+            font-size:0.95rem;
+            line-height:1.2;
+            outline:none;
+            display:block;
+            box-shadow:none;
+            resize:none;
+        }
+        select.add-input {
+            appearance:auto;
+            -webkit-appearance:auto;
+            padding-right:12px;
+        }
+        .form-group .erp-search-wrap {
+            height:46px !important;
+            min-height:46px !important;
+            max-height:46px !important;
+        }
+        .form-group .erp-search-wrap .add-input {
+            height:46px !important;
+            min-height:46px !important;
+            max-height:46px !important;
+        }
+        .add-input:focus { border-color:rgba(37,99,235,.42); box-shadow:0 0 0 4px rgba(37,99,235,.1); }
+        .form-actions { margin-top:14px; display:flex; justify-content:flex-end; }
+        .table-shell { overflow:auto; border:1px solid var(--um-line); border-radius:12px; background:#fff; }
+        .k-grid { width:100%; border-collapse:separate; border-spacing:0; background:white; min-width:860px; }
+        .k-grid th, .k-grid td { border-bottom:1px solid #e5e7eb; padding:11px 12px; font-size:0.88rem; vertical-align:middle; }
+        .k-grid th { background:#f8fafc; color:#334155; text-align:left; font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; }
+        .k-grid tbody tr:hover td { background:#f8fbff; }
+        .k-grid tbody tr:last-child td { border-bottom:0; }
+        .btn-kendo { border:1px solid var(--um-blue); color:white; background:var(--um-blue); }
+        .btn-kendo:hover { background:#1d4ed8; transform:translateY(-1px); box-shadow:0 12px 26px rgba(37,99,235,.2); }
+        .btn-outline-kendo { background:white; border:1px solid rgba(37,99,235,.3); color:#1d4ed8; }
+        .btn-outline-kendo.danger { border-color:rgba(220,38,38,.3); color:#b91c1c; }
+        .btn-kendo:disabled, .btn-outline-kendo:disabled { opacity:0.55; cursor:not-allowed; }
+        #users-table tr.is-selected td { background:#eff6ff; }
+        .access-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+        .access-actions { display:flex; gap:8px; flex-wrap:wrap; }
+        .access-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:12px; margin-top:14px; }
+        .access-module { border:1px solid #e5e7eb; border-radius:12px; background:#f9fafb; overflow:hidden; }
+        .access-module-head { display:flex; justify-content:space-between; gap:10px; padding:13px; border-bottom:1px solid #e5e7eb; background:linear-gradient(180deg,#fff,#f8fafc); }
+        .access-module h3 { margin:0; font-family:'Outfit',sans-serif; font-size:1rem; color:#111827; }
+        .access-module p { margin:3px 0 0; font-size:0.78rem; color:#6b7280; }
+        .access-module-toggle, .access-page { display:flex; align-items:center; gap:8px; cursor:pointer; }
+        .access-module-toggle { font-size:0.8rem; color:#374151; }
+        .access-page-list { display:flex; flex-direction:column; }
+        .access-page { padding:10px 12px; border-bottom:1px solid #edf2f7; background:#fff; }
+        .access-page:hover { background:#f8fbff; }
+        .access-page:last-child { border-bottom:0; }
+        .access-page-icon { width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; color:#2563eb; background:#eff6ff; border-radius:8px; flex:0 0 auto; }
+        .access-page strong { display:block; font-size:0.86rem; color:#111827; }
+        .access-page small { display:block; color:#6b7280; font-size:0.72rem; margin-top:2px; }
+        .session-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border-radius:999px; background:#ecfdf5; color:#047857; font-size:.78rem; font-weight:800; }
+        .session-device { max-width:340px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#475569; }
+        @media (max-width:760px) {
+            .um-topbar { align-items:flex-start; flex-direction:column; }
+            .um-actions, .um-nav-btn { width:100%; }
+            .form-row { grid-template-columns:1fr; }
+            .form-actions { justify-content:stretch; }
+            .form-actions .btn-kendo { width:100%; }
+        }
+    </style>
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+<link href="priority-workspaces.css" rel="stylesheet"/><link href="ui-batch-three.css" rel="stylesheet"/></head>
+<body class="ui-batch-three ui-users ui-workspace">
+    <div class="um-shell">
+<header class="um-topbar erp-page-topbar">
+<div class="um-brand erp-page-brand"><strong data-school-name="">School workspace</strong></div>
+            <nav class="um-actions" aria-label="User management actions">
+                <a href="index.html" class="um-nav-btn"><i class="ph ph-house"></i> Home</a>
+                <a href="Administration.html" class="um-nav-btn"><i class="ph ph-gear"></i> Settings</a>
+<button class="um-nav-btn danger" data-logout="" type="button"><i class="ph ph-sign-out"></i> Logout</button>
+            </nav>
+        </header>
+<main><section class="b3-intro"><h1>User management</h1><p>Manage school accounts, roles, page access, and active sessions.</p></section>
+        <section class="card-kendo">
+            <div class="card-head">
+                <span><i class="ph ph-user-plus"></i> Create User</span>
+<span aria-live="polite" id="user-create-feedback" role="status" style="font-weight:600;"></span>
+            </div>
+            <div class="form-row">
+<div class="form-group"><label for="user-username">Username</label><input class="add-input" id="user-username" placeholder="Username" type="text"/></div>
+<div class="form-group"><label for="user-password">Password</label><input class="add-input" id="user-password" placeholder="Password" type="password"/></div>
+<div class="form-group"><label for="user-role">User Type</label>
+                    <select id="user-role" class="add-input">
+                        <option value="admin">Admin</option>
+<option selected="" value="staff">Staff</option>
+                        <option value="cashier">Cashier</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="examsmanager">Exam Manager</option>
+                        <option value="librarian">Librarian</option>
+                        <option value="warden">Hostel Warden</option>
+                        <option value="college_student">College Student</option>
+                        <option value="college_hod">College HOD</option>
+                        <optgroup id="coe-roles" label="College examinations" hidden disabled>
+                            <option value="coe">Controller of Examinations</option>
+                            <option value="coe_scanner">Scanning Staff</option>
+                            <option value="coe_evaluator">Faculty Evaluator</option>
+                            <option value="coe_faculty_marks">Faculty Marks Entry</option>
+                            <option value="coe_operator">Marks Entry Operator</option>
+                            <option value="coe_reviewer">Examination Reviewer</option>
+                        </optgroup>
+                        <option value="parent">Parent</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-kendo" onclick="userManager.createUser()"><i class="ph ph-plus-circle"></i> Create User</button>
+            </div>
+        </section>
+        <section class="card-kendo">
+            <div class="card-head">
+                <span><i class="ph ph-address-book"></i> Existing Users</span>
+                <button class="btn-outline-kendo" onclick="userManager.fetchUsers()"><i class="ph ph-arrow-clockwise"></i> Refresh</button>
+            </div>
+            <div class="table-shell">
+                <table class="k-grid" id="users-table">
+                    <thead><tr><th>Username</th><th>User Type</th><th>Status</th><th>Access</th><th>Sessions</th><th>Created</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="card-kendo">
+            <div class="card-head">
+                <span><i class="ph ph-devices"></i> Active Sessions</span>
+                <button class="btn-outline-kendo" onclick="userManager.fetchSessions()"><i class="ph ph-arrow-clockwise"></i> Refresh</button>
+            </div>
+            <div class="table-shell">
+                <table class="k-grid" id="sessions-table">
+                    <thead><tr><th>User</th><th>Session</th><th>IP</th><th>Device</th><th>Last Seen</th><th>Expires</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="card-kendo">
+            <div class="access-toolbar">
+                <div>
+                    <div class="card-head" style="margin-bottom:2px;">
+                        <span><i class="ph ph-shield-check"></i> Page Access</span>
+                    </div>
+                    <strong id="selected-user-name">No user selected</strong>
+                    <div id="selected-user-note" style="color:#6b7280;font-size:0.86rem;margin-top:3px;">Select a user from the table to assign page access.</div>
+                </div>
+                <div class="access-actions">
+                    <button class="btn-outline-kendo" onclick="userManager.selectAllPages()"><i class="ph ph-check-square"></i> Select All</button>
+                    <button class="btn-outline-kendo" onclick="userManager.clearPages()"><i class="ph ph-square"></i> Clear</button>
+<button class="btn-kendo erp-action-save" disabled="" id="save-access-btn" onclick="userManager.saveAccess()"><i class="ph ph-floppy-disk"></i> Save Access</button>
+                </div>
+            </div>
+            <div class="access-grid" id="page-access-grid"></div>
+        </section>
+    </main>
+    </div>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="UserManagement.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+<script src="ui-batch-three.mjs" type="module"></script></body>
+</html>

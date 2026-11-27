@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Reset Center</title>
+  <script src="vendor/icons/phosphor/index.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common/common.css">
+  <style>
+    :root {
+      --arc-bg: #f5f7fb;
+      --arc-panel: #ffffff;
+      --arc-text: #172033;
+      --arc-muted: #64748b;
+      --arc-line: #dbe3ef;
+      --arc-shadow: 0 16px 38px rgba(15, 23, 42, .08);
+      --arc-red: #dc2626;
+      --arc-amber: #d97706;
+      --arc-blue: #2563eb;
+      --arc-green: #059669;
+      --arc-violet: #7c3aed;
+      --arc-cyan: #0891b2;
+      --arc-slate: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--arc-text);
+      background:
+        radial-gradient(circle at 14% 10%, rgba(220, 38, 38, .13), transparent 32%),
+        radial-gradient(circle at 92% 6%, rgba(37, 99, 235, .14), transparent 30%),
+        linear-gradient(180deg, #fff, transparent 260px),
+        var(--arc-bg);
+    }
+
+    .arc-shell {
+      width: min(1440px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 18px 0 44px;
+    }
+
+    .arc-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--arc-line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--arc-shadow);
+    }
+
+    .arc-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .arc-title-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #991b1b, #2563eb);
+      color: #fff;
+      font-size: 1.55rem;
+      flex: 0 0 auto;
+    }
+
+    .arc-title h1 {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.38rem, 2.4vw, 2rem);
+      letter-spacing: 0;
+    }
+
+    .arc-title p {
+      margin: 5px 0 0;
+      color: var(--arc-muted);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .arc-actions {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .arc-btn {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--arc-line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--arc-text);
+      font: inherit;
+      font-weight: 850;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .arc-btn.primary { background: var(--arc-blue); border-color: var(--arc-blue); color: #fff; }
+    .arc-btn.danger { background: var(--arc-red); border-color: var(--arc-red); color: #fff; }
+    .arc-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    .arc-warning {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      margin: 14px 0;
+      padding: 14px;
+      border: 1px solid rgba(220, 38, 38, .24);
+      border-left: 5px solid var(--arc-red);
+      border-radius: 10px;
+      background: #fff7f7;
+      color: #7f1d1d;
+      font-weight: 760;
+    }
+
+    .arc-warning i { font-size: 1.45rem; }
+    .arc-warning strong { display: block; margin-bottom: 4px; }
+
+    .arc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .arc-category {
+      margin-bottom: 14px;
+    }
+
+    .arc-category h2 {
+      margin: 0 0 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+
+    .arc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .reset-card {
+      --accent: var(--arc-slate);
+      padding: 14px;
+      border: 1px solid var(--arc-line);
+      border-top: 5px solid var(--accent);
+      border-radius: 8px;
+      background: var(--arc-panel);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, .06);
+    }
+
+    .reset-card.red { --accent: var(--arc-red); }
+    .reset-card.amber, .reset-card.orange { --accent: var(--arc-amber); }
+    .reset-card.blue, .reset-card.sky, .reset-card.indigo { --accent: var(--arc-blue); }
+    .reset-card.green, .reset-card.lime, .reset-card.teal { --accent: var(--arc-green); }
+    .reset-card.violet, .reset-card.purple, .reset-card.pink { --accent: var(--arc-violet); }
+    .reset-card.cyan { --accent: var(--arc-cyan); }
+    .reset-card.brown, .reset-card.slate, .reset-card.gray { --accent: var(--arc-slate); }
+
+    .reset-card header {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .reset-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, #fff);
+      font-size: 1.25rem;
+      flex: 0 0 auto;
+    }
+
+    .reset-card h3 {
+      margin: 0;
+      font-size: .98rem;
+      letter-spacing: 0;
+    }
+
+    .reset-card p {
+      min-height: 58px;
+      margin: 8px 0 12px;
+      color: var(--arc-muted);
+      font-size: .88rem;
+      line-height: 1.42;
+      font-weight: 650;
+    }
+
+    .reset-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .reset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: .75rem;
+      font-weight: 850;
+    }
+
+    .reset-card footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .reset-card .arc-btn.execute {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .arc-side {
+      position: sticky;
+      top: 12px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .arc-panel {
+      border: 1px solid var(--arc-line);
+      border-radius: 8px;
+      background: var(--arc-panel);
+      box-shadow: var(--arc-shadow);
+      overflow: hidden;
+    }
+
+    .arc-panel h2 {
+      margin: 0;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--arc-line);
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .arc-panel-body {
+      padding: 12px;
+    }
+
+    .preview-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .preview-kpi {
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .preview-kpi span {
+      display: block;
+      color: var(--arc-muted);
+      font-size: .72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .preview-kpi strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.35rem;
+      color: var(--arc-blue);
+    }
+
+    .table-list, .audit-list {
+      display: grid;
+      gap: 7px;
+      max-height: 380px;
+      overflow: auto;
+    }
+
+    .table-row, .audit-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 9px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: .82rem;
+      font-weight: 750;
+    }
+
+    .table-row.missing {
+      opacity: .62;
+      background: #f8fafc;
+    }
+
+    .table-row strong, .audit-row strong { min-width: 0; overflow-wrap: anywhere; }
+    .table-row span, .audit-row span { color: var(--arc-muted); font-weight: 900; }
+
+    dialog {
+      width: min(620px, calc(100% - 24px));
+      border: 0;
+      border-radius: 10px;
+      padding: 0;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, .28);
+    }
+
+    dialog::backdrop { background: rgba(15, 23, 42, .48); }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--arc-line);
+    }
+
+    .modal-head h2 { margin: 0; font-size: 1.1rem; }
+    .modal-body { padding: 16px; display: grid; gap: 12px; }
+    .modal-body label { display: grid; gap: 6px; font-size: .86rem; font-weight: 850; color: #334155; }
+    .modal-body input[type="text"] { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font: inherit; }
+    .modal-body code { padding: 3px 6px; border-radius: 6px; background: #f1f5f9; color: #991b1b; }
+    .check-row { display: flex; gap: 8px; align-items: flex-start; line-height: 1.35; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 0 16px 16px; }
+
+    .arc-status {
+      min-height: 20px;
+      margin: 12px 0 0;
+      color: var(--arc-muted);
+      font-weight: 850;
+    }
+
+    @media (max-width: 1050px) {
+      .arc-layout { grid-template-columns: 1fr; }
+      .arc-side { position: static; }
+    }
+
+    @media (max-width: 720px) {
+      .arc-topbar { align-items: flex-start; flex-direction: column; }
+      .arc-actions { justify-content: flex-start; }
+      .reset-card footer { grid-template-columns: 1fr; }
+      .arc-warning { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="arc-shell">
+    <section class="arc-topbar">
+      <div class="arc-title">
+        <div class="arc-title-icon"><i class="ph ph-warning-octagon"></i></div>
+        <div>
+          <h1>Admin Reset Center</h1>
+          <p>Admin-only destructive maintenance actions with preview counts and typed confirmations.</p>
+        </div>
+      </div>
+      <div class="arc-actions">
+        <a class="arc-btn" href="ApplicationLogs.html"><i class="ph ph-activity"></i> Health & Logs</a>
+        <a class="arc-btn" href="DataTransfer.html#secure-bundles"><i class="ph ph-database"></i> Backups</a>
+        <a class="arc-btn" href="index.html"><i class="ph ph-house"></i> Dashboard</a>
+      </div>
+    </section>
+
+    <section class="arc-warning">
+      <i class="ph ph-shield-warning"></i>
+      <div>
+        <strong>Reset actions permanently delete live database rows.</strong>
+        Reset Students removes linked records from attendance, exams, marks, fee rows, hostel, transport, parents, certificates, and related student modules so deleted students do not remain visible elsewhere.
+      </div>
+    </section>
+
+    <div class="arc-status" id="status">Loading reset actions...</div>
+
+    <section class="arc-layout">
+      <div id="actionsRoot"></div>
+      <aside class="arc-side">
+        <section class="arc-panel">
+          <h2><i class="ph ph-eye"></i> Preview</h2>
+          <div class="arc-panel-body" id="previewPanel">
+            <div class="preview-summary">
+              <div class="preview-kpi"><span>Tables</span><strong>0</strong></div>
+              <div class="preview-kpi"><span>Rows</span><strong>0</strong></div>
+            </div>
+            <div class="table-list"><div class="table-row"><strong>Select an action to preview.</strong><span>-</span></div></div>
+          </div>
+        </section>
+        <section class="arc-panel">
+          <h2><i class="ph ph-clock-counter-clockwise"></i> Recent Resets</h2>
+          <div class="arc-panel-body">
+            <div class="audit-list" id="auditList"></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <div class="modal-head">
+        <h2 id="confirmTitle">Confirm Reset</h2>
+        <button class="arc-btn" value="cancel" type="submit"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmImpact"></p>
+        <label>
+          Type confirmation phrase
+          <input id="confirmPhrase" type="text" autocomplete="off">
+        </label>
+        <div>Required phrase: <code id="requiredPhrase"></code></div>
+        <label class="check-row">
+          <input id="finalConfirm" type="checkbox">
+          <span>I understand this will delete rows from live database tables and affect other modules immediately.</span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="arc-btn" value="cancel" type="submit">Cancel</button>
+        <button class="arc-btn danger" id="runResetBtn" value="default" type="button"><i class="ph ph-trash"></i> Run Reset</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="common/common.js"></script>
+  <script type="module" src="AdminResetCenter.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+.wa-web.wa-inbox-active .wa-shell {display:none!important;}
+.wa-web .wa-live-inbox {position:absolute;inset:58px 0 0;display:grid;grid-template-columns:340px minmax(0,1fr);background:#efeae2;color:#111b21;}
+.wa-web .wa-live-inbox[hidden] {display:none;}
+.wa-web .wi-sidebar {display:flex;flex-direction:column;background:#fff;border-right:1px solid #d1d7db;min-height:0;}
+.wa-web .wi-sidebar>header {display:flex;align-items:center;justify-content:space-between;padding:20px 18px 12px;}
+.wa-web .wi-sidebar h2 {font-size:21px;margin:0;}
+.wa-web #wi-total {color:#667781;font-size:12px;margin:7px 0 0;}
+.wa-web .wi-search {display:grid;gap:6px;padding:8px 18px;color:#667781;font-size:11px;}
+.wa-web .wi-search input,.wa-web .wi-link-dialog input {border:1px solid #d1d7db;border-radius:8px;background:#f0f2f5;padding:10px;font:13px Segoe UI,sans-serif;color:#111b21;width:100%;}
+.wa-web .wi-toolbar {display:flex;gap:8px;padding:8px 18px;}
+.wa-web .wi-toolbar button,.wa-web .wi-sidebar button#wi-close {border:0;border-radius:18px;padding:7px 12px;background:#f0f2f5;color:#54656f;cursor:pointer;}
+.wa-web .wi-toolbar button.active {background:#d9fdd3;color:#006b58;}
+.wa-web .wi-notice {font-size:11px;color:#667781;padding:10px 18px;margin:0;background:#f7faf8;line-height:1.5;}
+.wa-web #wi-sample {margin:8px 18px;padding:9px;border:1px solid #d1d7db;border-radius:8px;background:white;color:#008069;cursor:pointer;}
+.wa-web #wi-scope {font-size:12px;padding:8px 18px;color:#006b58;}
+.wa-web #wi-list {flex:1;overflow:auto;min-height:0;}
+.wa-web .wi-contact {position:relative;display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid #edf0f2;background:#fff;padding:16px;width:100%;text-align:left;cursor:pointer;}
+.wa-web .wi-contact:hover {background:#f5f6f6;}
+.wa-web .wi-contact.active {background:#e9f5ef;box-shadow:inset 3px 0 #008069;}
+.wa-web .wi-avatar {display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#dfe5e7;color:#54656f;font-size:13px;font-weight:600;}
+.wa-web .wi-contact-copy {display:grid;gap:5px;min-width:0;flex:1;}
+.wa-web .wi-contact-copy strong {font-size:14px;color:#111b21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wa-web .wi-contact-copy>span,.wa-web .wi-contact-copy small {font-size:11px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wa-web .wi-unread-badge {display:inline-flex;align-items:center;justify-content:center;background:#008069;color:#fff;border-radius:20px;min-width:20px;padding:3px 6px;font-size:11px;}
+.wa-web .wi-unread-badge[hidden] {display:none;}
+.wa-web .wi-local-label {position:absolute;right:14px;bottom:4px;font-size:9px;color:#8e6518;}
+.wa-web .wi-thread {display:flex;flex-direction:column;min-height:0;min-width:0;}
+.wa-web #wi-header {display:flex;align-items:center;gap:12px;padding:12px 20px;background:#f0f2f5;min-height:68px;flex-shrink:0;}
+.wa-web #wi-header h2 {font-size:16px;font-weight:600;margin:0;}
+.wa-web #wi-header p {font-size:12px;color:#667781;margin:5px 0 0;}
+.wa-web #wi-header>button {margin-left:auto;}
+.wa-web #wi-header button,.wa-web #wi-students button,.wa-web #wi-older,.wa-web .wi-media,.wa-web .wi-link-dialog button {border:1px solid #d1d7db;border-radius:7px;background:#fff;color:#008069;padding:7px 10px;font-size:12px;cursor:pointer;}
+.wa-web #wi-students {display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px;background:white;}
+.wa-web #wi-students:empty {display:none;}
+.wa-web #wi-students span {font-size:11px;color:#667781;}
+.wa-web #wi-older {align-self:center;margin:8px;}
+.wa-web #wi-messages {flex:1;min-height:0;overflow:auto;padding:20px 6%;display:flex;flex-direction:column;gap:12px;background-image:radial-gradient(#c9c2b6 .65px,transparent .65px);background-size:22px 22px;}
+.wa-web .wi-bubble {max-width:85%;border-radius:8px;background:white;align-self:flex-start;padding:10px 13px;box-shadow:0 1px 2px #0002;overflow-wrap:anywhere;}
+.wa-web .wi-bubble.outgoing {background:#d9fdd3;align-self:flex-end;}
+.wa-web .wi-bubble header {font-size:11px;font-weight:600;color:#008069;}
+.wa-web .wi-bubble p {white-space:pre-wrap;font-size:14px;line-height:1.5;margin:6px 0;}
+.wa-web .wi-bubble footer {display:flex;align-items:center;gap:8px;font-size:10px;color:#667781;margin-top:8px;}
+.wa-web .wi-bubble footer button {border:0;background:transparent;color:#008069;font-size:11px;cursor:pointer;}
+.wa-web .wi-error {display:block;margin-top:6px;font-size:11px;color:#a43f23;}
+.wa-web .wi-empty {margin:auto;padding:28px;color:#667781;text-align:center;font-size:13px;line-height:1.6;}
+.wa-web #wi-compose {padding:10px 18px 8px;background:#f0f2f5;flex-shrink:0;}
+.wa-web .wi-composer {display:flex;align-items:center;gap:10px;}
+.wa-web .wi-composer textarea {flex:1;min-width:0;height:52px;max-height:160px;resize:vertical;border:1px solid transparent;border-radius:9px;background:white;color:#111b21;font:14px Segoe UI,sans-serif;padding:12px;}
+.wa-web .wi-composer textarea:focus {outline:2px solid #008069;}
+.wa-web .wi-attach {font-size:27px;cursor:pointer;color:#54656f;padding:5px;}
+.wa-web #wi-send {border:0;border-radius:24px;padding:12px 16px;background:#008069;color:#fff;font-size:12px;cursor:pointer;}
+.wa-web #wi-send:disabled {opacity:.45;cursor:not-allowed;}
+.wa-web #wi-status {font-size:11px;color:#667781;margin:7px 0 0;line-height:1.4;}
+.wa-web #wi-quote,.wa-web #wi-file-preview {font-size:12px;background:#e3eee7;padding:9px;border-radius:7px;margin-bottom:8px;}
+.wa-web #wi-quote button,.wa-web #wi-file-preview button {border:0;color:#008069;background:transparent;cursor:pointer;}
+.wa-web .wi-student-inbox-link {margin-left:auto;max-width:180px;font-size:11px;color:#008069;background:#fff;border:1px solid #cbded7;border-radius:16px;padding:8px 10px;cursor:pointer;}
+.wa-web .wi-link-dialog {width:min(540px,92vw);}
+.wa-web .wi-link-dialog p {color:#667781;font-size:13px;line-height:1.5;}
+.wa-web .wi-link-dialog label {display:grid;gap:5px;font-size:12px;}
+.wa-web .wi-link-dialog select {width:100%;margin:10px 0;border:1px solid #d1d7db;border-radius:7px;background:white;color:#111b21;padding:8px;}
+.wa-web .wi-link-dialog>div {display:flex;justify-content:flex-end;gap:10px;}
+@media(max-width:950px){.wa-web .wa-live-inbox{grid-template-columns:280px minmax(0,1fr);}.wa-web #wi-header{padding:10px;}.wa-web #wi-header>button{font-size:10px;}}
+@media(max-width:650px){.wa-web .wa-live-inbox{position:relative;inset:auto;display:flex;flex-direction:column;min-height:calc(100dvh - 58px);}.wa-web .wi-sidebar{max-height:340px;flex-shrink:0;}.wa-web .wi-thread{height:65dvh;min-height:480px;}.wa-web #wi-header h2{font-size:14px;}.wa-web #wi-send{padding:12px;font-size:11px;}.wa-web .wi-bubble{max-width:95%;}}
+
+.wa-web .wi-bubble footer {display:flex!important;}
+.wa-web .wi-bubble blockquote {margin:6px 0;border-left:3px solid #008069;background:#0080690b;padding:7px 10px;font-size:12px;color:#54656f;}
+.wa-web.wa-inbox-active .erp-compact-index__toggle {display:none!important;}
+.wa-web .wi-student-chip {display:inline-flex;align-items:center;gap:2px;}
+.wa-web .wi-student-chip button:last-child {padding:6px;font-size:15px;color:#667781;}
+
+@media(max-width:650px){body.wa-web.wa-inbox-active{position:relative!important;inset:auto!important;height:auto!important;min-height:100dvh;overflow:auto!important;}}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Attendance Intelligence</title>
+    <link rel="stylesheet" href="common/common.css" />
+    <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css" />
+    <link rel="stylesheet" href="vendor/css/ag-grid.css" />
+    <link rel="stylesheet" href="vendor/css/ag-theme-quartz.css" />
+    <link rel="stylesheet" href="AttendanceIntelligence.css" />
+    <script src="vendor/js/chart.umd.js"></script>
+  </head>
+  <body data-default-theme="theme-light" data-skip-global-chrome="true">
+    <a class="skip" href="#main">Skip to attendance intelligence</a>
+    <aside class="rail">
+      <a href="index.html" aria-label="Home"
+        ><i class="ph ph-graduation-cap"></i
+      ></a>
+      <nav id="rail-nav"></nav>
+    </aside>
+    <div class="page">
+      <header>
+        <div class="cw-school-brand">
+          <div data-school-logo>IS</div>
+          <div>
+            <strong data-school-name>Institute ERP</strong
+            ><small>Indian Servers Private Limited</small>
+          </div>
+        </div>
+        <span>Academic Intelligence Suite</span>
+        <div class="header-actions">
+          <button id="theme" aria-label="Toggle dark theme">
+            <i class="ph ph-moon"></i></button
+          ><a href="AttendanceAnalysis.html"
+            >Attendance workspace <i class="ph ph-arrow-up-right"></i
+          ></a>
+        </div>
+      </header>
+      <main id="main">
+        <section class="hero">
+          <div class="chip"><i class="ph ph-cpu"></i></div>
+          <div>
+            <small>ACADEMIC INTELLIGENCE</small>
+            <h1>Attendance Intelligence</h1>
+            <p>
+              Attendance trends, student risk detection and actionable insights
+            </p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <i class="ph ph-chart-line-up"></i
+            ><i class="ph ph-graduation-cap"></i>
+          </div>
+        </section>
+        <form id="filters">
+          <label
+            >Attendance source<select name="mode">
+              <option value="period_wise">Period-wise attendance</option>
+              <option value="month_wise">Day totals · monthly register</option>
+            </select></label
+          ><label
+            >Academic year<select name="academic_year" required></select></label
+          ><label
+            >Class / Course<select name="course">
+              <option value="">All classes</option>
+            </select></label
+          ><label
+            >Section<select name="section">
+              <option value="">All sections</option>
+            </select></label
+          ><label
+            >Month<select name="month">
+              <option value="">Whole session</option>
+            </select></label
+          ><button class="primary" type="submit">Apply</button
+          ><button type="button" id="reset">Reset</button
+          ><button type="button" id="refresh" aria-label="Refresh">
+            <i class="ph ph-arrows-clockwise"></i>
+          </button>
+          <details class="advanced-filters">
+            <summary><i class="ph ph-sliders-horizontal"></i> More</summary>
+            <div>
+              <label>From<input type="date" name="from_date" /></label
+              ><label>Through<input type="date" name="to_date" /></label>
+              <p>Monthly day totals require whole-month boundaries.</p>
+              <button type="button" id="save-filters">Save filters</button
+              ><button type="button" id="load-filters">Load saved</button>
+            </div>
+          </details>
+          <label class="export-format"
+            ><span class="sr-only">Export format</span
+            ><select id="export-format">
+              <option value="csv">CSV</option>
+              <option value="xlsx">Excel</option>
+            </select></label
+          ><button type="button" id="export">
+            <i class="ph ph-download-simple"></i> Export</button
+          ><button type="button" id="administration" hidden>
+            <i class="ph ph-gear"></i> Manage
+          </button>
+        </form>
+        <nav id="tabs" role="tablist" aria-label="Attendance views"></nav>
+        <div class="scope">
+          <span id="scope">Loading attendance configuration…</span
+          ><button id="policy">Calculation policy</button>
+        </div>
+        <div id="status" role="status" aria-live="polite"></div>
+        <section id="kpis" class="kpis"></section>
+        <section id="view" role="tabpanel" tabindex="0"></section>
+        <footer>
+          Powered by Indian Servers Private Limited · Audited, evidence-based
+          attendance intelligence
+        </footer>
+      </main>
+    </div>
+    <dialog id="detail">
+      <button id="close" aria-label="Close details">✕</button>
+      <div id="detail-content"></div>
+    </dialog>
+    <script type="module" src="AttendanceIntelligence.js"></script>
+  </body>
+</html>

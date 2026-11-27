@@ -1,0 +1,75 @@
+{
+  "tenants": [
+    {
+      "tenant_id": "school_alpha_main",
+      "school_code": "ALPHA",
+      "branch_code": "MAIN",
+      "display_name": "School Alpha - Main Branch",
+      "hostnames": [
+        "alpha.example.edu",
+        "www.alpha.example.edu"
+      ],
+      "database_name": "existing_school_alpha_main",
+      "database_url": "",
+      "master_database_name": "",
+      "db_host": "127.0.0.1",
+      "db_port": 3306,
+      "db_user_env": "SCHOOL_ALPHA_DB_USER",
+      "db_password_env": "SCHOOL_ALPHA_DB_PASSWORD",
+      "branding": {
+        "title": "School Alpha ERP",
+        "logo": "",
+        "theme": "default",
+        "company_footer": "Indian Servers Pvt Ltd"
+      },
+      "enabled_modules": [
+        "fees",
+        "students",
+        "attendance",
+        "exams"
+      ],
+      "status": "active",
+      "created_at": "2026-06-12T00:00:00+00:00",
+      "updated_at": "2026-06-12T00:00:00+00:00",
+      "settings": {
+        "seed_example": true,
+        "facial_attendance_sync_token_sha256": "replace-with-generated-token-sha256"
+      }
+    },
+    {
+      "tenant_id": "school_beta_branch_1",
+      "school_code": "BETA",
+      "branch_code": "BRANCH_1",
+      "display_name": "School Beta - Branch 1",
+      "hostnames": [
+        "branch1.beta.example.edu"
+      ],
+      "database_name": "existing_school_beta_branch_1",
+      "database_url": "",
+      "master_database_name": "optional_existing_master_database",
+      "db_host": "127.0.0.1",
+      "db_port": 3306,
+      "db_user_env": "SCHOOL_BETA_B1_DB_USER",
+      "db_password_env": "SCHOOL_BETA_B1_DB_PASSWORD",
+      "branding": {
+        "title": "School Beta ERP",
+        "logo": "",
+        "theme": "default",
+        "company_footer": "Indian Servers Pvt Ltd"
+      },
+      "enabled_modules": [
+        "fees",
+        "students",
+        "attendance",
+        "exams"
+      ],
+      "status": "active",
+      "created_at": "2026-06-12T00:00:00+00:00",
+      "updated_at": "2026-06-12T00:00:00+00:00",
+      "settings": {
+        "seed_example": true,
+        "facial_attendance_sync_token_sha256": "replace-with-generated-token-sha256"
+      }
+    }
+  ]
+}

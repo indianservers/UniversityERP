@@ -1,0 +1,51 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
+const {chromium, devices} = require(process.env.PLAYWRIGHT_MODULE || 'C:/Users/Sai Satish/AppData/Local/npm-cache/_npx/420ff84f11983ee5/node_modules/playwright');
+const base = 'http://127.0.0.1:5218', fid = 'QA-WIZ-' + Date.now();
+const out = path.resolve('artifacts/faculty-lifecycle');fs.mkdirSync(out,{recursive:true});
+const guard = mode => execFileSync(path.resolve('.venv/Scripts/python.exe'),['scripts/faculty-e2e-data.py',mode,fid],{encoding:'utf8'});
+const checks=[],errors=[];
+(async()=>{
+ let browser,guarded=false;
+ try{
+  console.log(guard('begin').trim());guarded=true;browser=await chromium.launch();
+  const ctx=await browser.newContext({viewport:{width:1440,height:1000}});
+  const password=JSON.parse(fs.readFileSync('artifacts/ten-school-qa/manifest.json')).password;
+  const call=async(method,route,data,status=200)=>{const r=await ctx.request[method](base+'/api/faculty-hrm'+route,data?{data}:{});assert.equal(r.status(),status,route+': '+await r.text());return r.json();};
+  assert((await ctx.request.post(base+'/api/auth/login',{data:{username:'qa_admin',password}})).ok());
+  const payload={faculty_id:fid,first_name:'Wizard '+fid,last_name:'Acceptance',active:true,department:'QA Lifecycle',designation:'Teacher',mobile_no:'988'+fid.slice(-7),email:fid.toLowerCase()+'@example.invalid',teaching_nonteaching:'Teaching',education_background:[{qualify_exam:'MSc Mathematics',year_of_passing:'2020'}],publications:[{title:'Lifecycle QA Research',publication_type:'Journal Article'}],academic_data:{skills:[{name:'Data analysis',level:'Expert'}],credentials:[{name:'Teaching license'}],emergency_contacts:[{name:'QA Contact',mobile:'9000000000'}]}};
+  await call('post','/manage',payload);const before=(await call('get','/manage/'+fid)).profile;
+  const configure=async page=>{page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await page.addLocatorHandler(page.locator('#daily-backup-reminder[open]'),async()=>page.getByRole('button',{name:'Remind me next login',exact:true}).click());};
+  await ctx.addInitScript(()=>{localStorage.setItem('erp_offline_sync_enabled','false');localStorage.setItem('erp_important_pages_preloaded_at',String(Date.now()));});
+  const p=await ctx.newPage();await configure(p);await p.goto(base+'/FacultyManagement.html?faculty_id='+fid,{waitUntil:'domcontentloaded'});await p.locator('[data-lifecycle="status"]').waitFor();
+  await p.click('[data-lifecycle="status"]');await p.locator('.ac-lifecycle[open]').waitFor();
+  await p.fill('#ac-status-reason','   ');await p.locator('#ac-status-form [type=submit]').click();assert.match(await p.locator('.ac-lifecycle [role=alert]').innerText(),/Enter a reason/);assert.equal((await call('get','/manage/'+fid)).profile.active,true);
+  await p.fill('#ac-status-reason','Appointment ended for QA');
+  const ack=p.waitForResponse(r=>r.url().endsWith('/status')&&r.request().method()==='PUT');await p.locator('#ac-status-form [type=submit]').click();assert((await ack).ok());await p.waitForFunction(()=>!document.querySelector('.ac-lifecycle').open);await p.waitForFunction(()=>document.querySelector('[data-lifecycle=status]')?.textContent.includes('Reactivate'));
+  let current=(await call('get','/manage/'+fid)).profile;assert.equal(current.active,false);
+  for(const key of ['academic_data','education_background','publications','email','mobile_no'])assert.deepEqual(current[key],before[key],key+' preserved');
+  await call('put','/manage/'+fid+'/status',{active:true,reason:'Stale change',expected_revision:before._revision},409);
+  await p.selectOption('#ac-status','inactive');assert.equal(await p.locator('.ac-person').count(),1);await p.click('[data-lifecycle=status]');await p.locator('#ac-status-history').getByText('Appointment ended for QA',{exact:true}).waitFor();await p.fill('#ac-status-reason','Returned to faculty duty');await p.locator('#ac-status-form [type=submit]').click();await p.waitForFunction(()=>!document.querySelector('.ac-lifecycle').open);await p.selectOption('#ac-status','all');await p.waitForFunction(()=>document.querySelector('[data-lifecycle=status]')?.textContent.includes('Mark inactive'));
+  const history=(await call('get','/manage/'+fid+'/status-history')).history;assert.equal(history.length,2);assert.equal(history[0].NextActive,1);assert.equal(history[0].ChangedBy,'qa_admin');
+  console.log('PASS: status changes, reasons, history, stale edit rejection and full profile preservation');checks.push('Inactive/reactivate through the real browser with required reasons, persisted actor/timestamps, correct filters and preserved academic/contact data');
+  await p.click('[data-lifecycle=archive]');await p.fill('#ac-archive-id','WRONG-ID');await p.locator('#ac-archive-form [type=submit]').click();assert.match(await p.locator('.ac-lifecycle [role=alert]').innerText(),/does not match/);
+  await p.fill('#ac-archive-id',fid);await p.locator('#ac-archive-form [type=submit]').click();await p.waitForFunction(()=>!document.querySelector('.ac-lifecycle').open);await call('get','/manage/'+fid,undefined,404);
+  const list=await call('get','/manage/archives?search='+fid+'&limit=1&offset=0');assert.equal(list.total,1);assert.equal(list.archives.length,1);assert(!('Payload_JSON' in list.archives[0]));await call('get','/manage/archives?limit=0',undefined,422);
+  const clean=await browser.newContext({viewport:{width:390,height:844},storageState:{cookies:(await ctx.storageState()).cookies,origins:[]}});await clean.addInitScript(()=>localStorage.setItem('erp_offline_sync_enabled','false'));
+  const mobile=await clean.newPage();await configure(mobile);await mobile.goto(base+'/FacultyManagement.html',{waitUntil:'domcontentloaded'});await mobile.locator('[data-lifecycle=archives]').waitFor();await mobile.click('[data-lifecycle=archives]');await mobile.fill('#ac-archive-search',fid);await mobile.locator('#ac-archive-search-form [type=submit]').click();await mobile.getByRole('button',{name:'Restore '+fid,exact:true}).waitFor();assert.match(await mobile.locator('#ac-archive-count').innerText(),/1 archived/);
+  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await mobile.screenshot({path:path.join(out,'mobile-archives.png'),fullPage:true});
+  await mobile.getByRole('button',{name:'Restore '+fid,exact:true}).click();await mobile.waitForFunction(()=>!document.querySelector('.ac-lifecycle').open);await mobile.waitForFunction(id=>document.querySelector('.ac-identity')?.textContent.includes(id),fid);
+  const restored=(await call('get','/manage/'+fid)).profile;for(const key of ['academic_data','education_background','publications','email','mobile_no','active'])assert.deepEqual(restored[key],before[key]);assert.equal((await call('get','/manage/'+fid+'/status-history')).history.length,2);
+  await call('post','/manage/restore/'+list.archives[0].Archive_ID,{},409);assert.equal((await call('get','/manage/archives?search='+fid)).total,0);
+  checks.push('Archive confirmation, searchable paginated archives, restore from a fresh mobile browser, complete linked record/history recovery and duplicate restore protection');
+  await mobile.click('[data-lifecycle=status]');await mobile.locator('#ac-status-history').getByText('Returned to faculty duty',{exact:true}).waitFor();await mobile.screenshot({path:path.join(out,'mobile-status-history.png'),fullPage:true});assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await mobile.locator('[data-close]').click();
+  await p.reload({waitUntil:'domcontentloaded'});await p.locator('[data-lifecycle=archives]').waitFor();await p.click('[data-lifecycle=archives]');await p.fill('#ac-archive-search','NO-MATCH-'+fid);await p.locator('#ac-archive-search-form [type=submit]').click();await p.locator('#ac-archive-list').getByText('No archived faculty match your search.').waitFor();
+  await p.route('**/api/faculty-hrm/manage/archives?*',r=>r.fulfill({status:503,contentType:'application/json',body:'{"detail":"QA forced archive read failure"}'}));await p.locator('#ac-archive-search-form [type=submit]').click();await p.locator('#ac-archive-count').getByText('Archives unavailable. Search again to retry.',{exact:true}).waitFor();await p.unroute('**/api/faculty-hrm/manage/archives?*');await p.locator('#ac-archive-search-form [type=submit]').click();await p.locator('#ac-archive-list').getByText('No archived faculty match your search.').waitFor();await p.screenshot({path:path.join(out,'desktop-archives.png'),fullPage:true});
+  const anon=await browser.newContext();assert([401,403].includes((await anon.request.get(base+'/api/faculty-hrm/manage/archives')).status()));assert([401,403].includes((await anon.request.put(base+'/api/faculty-hrm/manage/'+fid+'/status',{data:{active:false,reason:'Unauthorized',expected_revision:restored._revision}})).status()));await anon.close();
+  checks.push('Desktop/mobile dialogs, empty state, recoverable read failure, and anonymous access rejection');assert.deepEqual(errors,[]);
+  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({passed:true,checks,errors,databaseBacked:true},null,2));console.log(JSON.stringify({passed:true,checks},null,2));
+ }catch(error){fs.writeFileSync(path.join(out,'failure.json'),JSON.stringify({error:String(error),checks,errors},null,2));throw error;}
+ finally{try{if(guarded)console.log(guard('end').trim());}finally{if(browser)await browser.close();}}
+})().catch(e=>{console.error(e);process.exitCode=1;});

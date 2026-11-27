@@ -1,0 +1,57 @@
+/* Snow login: foregrounds belong to the light form surface, not the dark school panel. */
+/* Keep school branding on an opaque surface when the page uses the light theme. */
+.school-panel {
+  background:#101a30;
+  color:#f8fafc;
+  border-right-color:#334155;
+}
+.school-panel .campus-bg.has-image::after {
+  background:linear-gradient(135deg,rgba(6,9,16,.92),rgba(15,23,42,.88));
+}
+.school-panel .school-name {
+  background:none;
+  color:#f8fafc;
+  -webkit-text-fill-color:#f8fafc;
+  animation:none;
+}
+.school-panel :is(.school-motto,.school-address,.contact-item,.stat-lbl) { color:#cbd5e1; }
+.school-panel :is(.school-address,.contact-item) i { color:#a5b4fc; }
+.school-panel .ay-badge { color:#e0e7ff; background:#253356; border-color:#6575a5; }
+.school-panel .announcement-ticker { color:#e0e7ff; background:#17243e; }
+body:not(.high-contrast) { --bg:#f8fafc; --text:#172033; --muted:#52627a; background:#f8fafc; }
+body:not(.high-contrast) .form-panel { background:linear-gradient(145deg,#fff,#f3f6ff); color:#172033; }
+body:not(.high-contrast) #clockTime { color:#3730a3; }
+body:not(.high-contrast) #clockDate { color:#475569; }
+body:not(.high-contrast) .logo-box { background:linear-gradient(90deg,#4338ca,#7928b8,#036984); -webkit-background-clip:text; background-clip:text; }
+body:not(.high-contrast) .ver-badge { color:#075985; background:#e0f2fe; border-color:#7dd3fc; }
+body:not(.high-contrast) .school-pill { color:#3730a3; background:#eef2ff; border-color:#c7d2fe; }
+body:not(.high-contrast) .greeting-text { background:none; color:#3730a3; -webkit-text-fill-color:#3730a3; }
+body:not(.high-contrast) .greeting-cursor { background:#4338ca; }
+body:not(.high-contrast) .l-tab { color:#475569!important; background:#f1f5f9!important; }
+body:not(.high-contrast) .l-tab.active { color:#3730a3!important; background:#e0e7ff!important; border-color:#a5b4fc!important; }
+body:not(.high-contrast) .service-status strong { color:inherit; }
+body:not(.high-contrast) .service-status--checking { color:#3730a3; background:#eef2ff; border-color:#a5b4fc; }
+body:not(.high-contrast) .service-status--success { color:#166534; background:#ecfdf5; border-color:#86d4a0; }
+body:not(.high-contrast) .service-status--error { color:#991b1b; background:#fef2f2; border-color:#fca5a5; }
+body:not(.high-contrast) .form-panel .f-group input { background:#fff!important; color:#172033!important; -webkit-text-fill-color:#172033!important; border-color:#cbd5e1!important; }
+body:not(.high-contrast) .f-group label { color:#475569!important; }
+body:not(.high-contrast) .f-group.focused label { color:#3730a3!important; }
+body:not(.high-contrast) .f-group.valid .f-icon,
+body:not(.high-contrast) .f-check { color:#047857; }
+body:not(.high-contrast) .tog-label { color:#475569; }
+body:not(.high-contrast) .tog-sw { background:#cbd5e1; border-color:#94a3b8; }
+body:not(.high-contrast) .eye-btn,
+body:not(.high-contrast) .a11y-btn { color:#475569!important; }
+body:not(.high-contrast) .system-badge.online { color:#166534; background:#dcfce7; border-color:#86d4a0; }
+body:not(.high-contrast) .system-badge.checking { color:#854d0e; background:#fef9c3; }
+body:not(.high-contrast) .system-badge.offline { color:#991b1b; background:#fee2e2; }
+body:not(.high-contrast) .sec-line, body:not(.high-contrast) .pw-hint { color:#475569; }
+body:not(.high-contrast) .pw-hint a { color:#4338ca; }
+body:not(.high-contrast) .qr-box { color:#3730a3; }
+body:not(.high-contrast) .qr-box p { color:#475569; }
+body:not(.high-contrast) .caps-warn { color:#854d0e; background:#fef9c3; }
+body:not(.high-contrast) .error-msg { color:#991b1b; background:#fef2f2; }
+body.high-contrast .form-panel { color:#fff; background:#070b16; }
+body.high-contrast .form-panel #clockDate,
+body.high-contrast .form-panel .sec-line,
+body.high-contrast .form-panel .tog-label { color:#dbeafe; }

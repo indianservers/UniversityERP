@@ -1,0 +1,94 @@
+/*
+  ERP Icon Asset Library
+  Small reusable image utilities for module headers, buttons, cards, and
+  empty states. Icons live in /assets/visual-library/icons.
+*/
+
+:root {
+  --erp-icon-size-xs: 18px;
+  --erp-icon-size-sm: 24px;
+  --erp-icon-size-md: 32px;
+  --erp-icon-size-lg: 44px;
+  --erp-icon-surface: rgba(255, 255, 255, 0.08);
+  --erp-icon-border: rgba(255, 255, 255, 0.14);
+  --erp-icon-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+}
+
+.erp-icon {
+  width: var(--erp-icon-size-sm);
+  height: var(--erp-icon-size-sm);
+  display: inline-block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.erp-icon--xs {
+  width: var(--erp-icon-size-xs);
+  height: var(--erp-icon-size-xs);
+}
+
+.erp-icon--md {
+  width: var(--erp-icon-size-md);
+  height: var(--erp-icon-size-md);
+}
+
+.erp-icon--lg {
+  width: var(--erp-icon-size-lg);
+  height: var(--erp-icon-size-lg);
+}
+
+.erp-icon-badge {
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  border: 1px solid var(--erp-icon-border);
+  background: var(--erp-icon-surface);
+  box-shadow: var(--erp-icon-shadow);
+}
+
+.erp-icon-badge .erp-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.erp-icon-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.erp-module-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.erp-module-title .erp-icon-badge {
+  width: 38px;
+  height: 38px;
+}
+
+.erp-module-title__text {
+  min-width: 0;
+}
+
+.erp-empty-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  border: 1px solid var(--erp-icon-border);
+  background: var(--erp-icon-surface);
+}
+
+.erp-empty-icon .erp-icon {
+  width: 34px;
+  height: 34px;
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+  <title>Application status · Indian Servers</title>
+  <link rel="stylesheet" href="./vendor/icons/phosphor/regular/style.css">
+  <link rel="stylesheet" href="./college-campus.css">
+</head>
+<body class="campus-page campus-onboarding">
+  <header class="campus-nav">
+    <a class="campus-brand" href="CollegeSignup.html"><span class="campus-mark"><i class="ph ph-buildings" aria-hidden="true"></i></span><div><strong>Indian Servers</strong><small>Campus applications</small></div></a>
+    <span class="application-private"><i class="ph ph-lock-key" aria-hidden="true"></i> Private access</span>
+  </header>
+  <main class="campus-shell application-layout status-layout">
+    <aside class="application-aside">
+      <div class="campus-hero application-hero">
+        <div class="application-hero-content"><p class="campus-eyebrow"><i class="ph ph-compass" aria-hidden="true"></i> Application status</p><h1>Track your campus application.</h1><p>See where it stands and take your next step.</p></div>
+      </div>
+      <section class="application-steps" aria-labelledby="status-security"><h2 id="status-security">Keep your access link private</h2>
+        <div><i class="ph ph-shield-check" aria-hidden="true"></i><span><strong>Use the latest email link.</strong><small>It grants access to your application. Please don’t forward or share it.</small></span></div>
+      </section>
+    </aside>
+    <section class="campus-panel status-card" aria-labelledby="application-heading" aria-busy="true">
+      <div class="campus-panel-head"><span class="campus-panel-icon"><i class="ph ph-clipboard-text" aria-hidden="true"></i></span><div><h2 id="application-heading">Checking your private link</h2><p>Campus application</p></div></div>
+      <p id="message" role="status" aria-live="polite">This should only take a moment.</p>
+      <ol id="status-timeline" class="status-timeline" aria-label="Application progress" hidden>
+        <li><span>1</span> Application received</li><li><span>2</span> Application review</li><li><span>3</span> Workspace access</li>
+      </ol>
+      <section id="content" aria-label="Application details and next steps"></section>
+      <div id="recovery" hidden></div>
+      <p class="status-help">Need help? <a href="mailto:saisatish@indianservers.com">Contact the Indian Servers team</a>. Please don’t include your password or private link.</p>
+    </section>
+  </main>
+  <footer class="campus-footer">Indian Servers Private Limited · <a href="SignupTerms.html">Application terms &amp; privacy</a></footer>
+  <script type="module" src="./SignupStatus.js"></script>
+</body>
+</html>

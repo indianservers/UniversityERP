@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Institute ERP - Fees Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./vendor/css/ag-grid.css">
+    <link rel="stylesheet" href="./vendor/css/ag-theme-alpine.css">
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./FeeReports.css">
+    <script src="./vendor/js/ag-grid-community.min.js"></script>
+    <script src="./vendor/js/xlsx.full.min.js"></script>
+    <script src="./vendor/js/jspdf.umd.min.js"></script>
+    <script src="./vendor/js/jspdf.plugin.autotable.min.js"></script>
+    <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="report-view-mobile.css">
+    <link rel="stylesheet" href="fee-reports-reference.css">
+    <script src="./vendor/icons/phosphor/index.js"></script>
+</head>
+
+<body class="fee-reports-reference">
+    <div id="app">
+        <header class="glass-header">
+            <div class="fee-brand">
+                <div class="fee-brand-logo" id="feeSchoolLogo">IS</div>
+                <div>
+                    <span id="feeSchoolName">Institute ERP</span>
+                    <h1>Fee Reports</h1>
+                </div>
+            </div>
+            <div class="fr-header-end">
+                <div class="fr-clock" id="frClock" aria-hidden="true"></div>
+                <a class="btn-outline back-chip" href="index.html">
+                    <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+
+            <nav class="fr-reference-breadcrumb"><a href="index.html">⌂ Home</a><span>›</span><a href="FeePayment.html">Fees</a><span>›</span><strong>Fee Reports</strong></nav>
+            <section class="fr-reference-hero"><div class="fr-hero-icon"><i class="ph ph-chart-bar"></i></div><div><h1>Fee Reports</h1><p>Comprehensive fee collection, pending dues, and concession reports.</p></div><img src="assets/fee-reports-hero.svg" alt="" aria-hidden="true"></section>
+            <nav class="fr-module-nav" aria-label="Fee module navigation">
+                <div class="fr-module-nav-inner">
+                    <a href="FeeReports.html" class="fr-nav-tab is-current">
+                        <i class="ph ph-chart-bar" aria-hidden="true"></i>
+                        <span>Fee Reports</span>
+                    </a>
+                </div>
+            </nav>
+
+            <section class="fr-report-tabs glass-panel" aria-label="Fee report modes">
+                <button type="button" class="fr-report-tab fr-overview-tab" id="frOverviewTab"><i class="ph ph-clipboard-text"></i><span>Fee Reports</span></button>
+                <button type="button" class="fr-report-tab is-active" data-report-tab="filters">
+                    <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>
+                    <span>Report Filters</span>
+                </button>
+                <button type="button" class="fr-report-tab" data-report-tab="receipt">
+                    <i class="ph ph-receipt" aria-hidden="true"></i>
+                    <span>Receipt Search</span>
+                </button>
+                <button type="button" class="fr-report-tab" data-report-tab="collection">
+                    <i class="ph ph-calendar-check" aria-hidden="true"></i>
+                    <span>Collection Dates</span>
+                </button>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls glass-panel" id="filterPanel" data-report-panel="filters">
+                <button class="filter-panel-toggle" id="filterPanelToggle" type="button" aria-label="Toggle filter panel" aria-expanded="true" aria-controls="filterPanelBody">
+                    <span>
+                        <strong>Filter Configuration</strong>
+                        <small>Class, date, payment, concession, and balance filters</small>
+                    </span>
+                    <i class="ph ph-caret-up" id="filterPanelIcon" aria-hidden="true"></i>
+                </button>
+                <div class="filter-panel-body" id="filterPanelBody">
+                <div class="filter-grid">
+                    <div class="input-group">
+                        <label for="academicYear">Academic Year</label>
+                        <select id="academicYear"></select>
+                    </div>
+                    <div class="input-group">
+                        <label for="course">Class / Course</label>
+                        <select id="course"></select>
+                    </div>
+                    <div class="input-group">
+                        <label for="section">Section</label>
+                        <select id="section"></select>
+                    </div>
+                    <div class="input-group">
+                        <label for="feeType">Fee Type</label>
+                        <select id="feeType"></select>
+                    </div>
+                    <div class="input-group">
+                        <label>
+                            <input type="checkbox" id="useCourseFilter" checked>
+                            Query by Course
+                        </label>
+                        <small style="display:block; opacity:0.75; margin-top:0.35rem;">Uncheck to run institute-wide.</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="conditionField">Condition Base</label>
+                        <select id="conditionField">
+                            <option value="paid">Paid Amount</option>
+                            <option value="unpaid">Unpaid Amount</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="condition">Condition</label>
+                        <select id="condition">
+                            <option value="ALL" selected>ALL</option>
+                            <option value="Exactly">Exactly</option>
+                            <option value="Greater Than">Greater Than</option>
+                            <option value="Less Than">Less Than</option>
+                            <option value="In Between">In Between</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="amountMin">Amount (Min/Exact)</label>
+                        <input type="number" id="amountMin" value="0">
+                    </div>
+                    <div class="input-group" id="maxAmountGroup" style="display: none;">
+                        <label for="amountMax">Amount (Max)</label>
+                        <input type="number" id="amountMax" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="seatTypeFilter">Seat Type</label>
+                        <select id="seatTypeFilter">
+                            <option value="ALL" selected>ALL</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Concession">Concession</option>
+                            <option value="Management">Management</option>
+                            <option value="Hostel">Hostel</option>
+                            <option value="Transport">Transport</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="paymentModeFilter">Payment Mode</label>
+                        <select id="paymentModeFilter">
+                            <option value="ALL" selected>ALL</option>
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Bank">Bank</option>
+                            <option value="Card">Card</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="concessionFilter">Concession</label>
+                        <select id="concessionFilter">
+                            <option value="ALL" selected>ALL</option>
+                            <option value="applied">Applied</option>
+                            <option value="not_applied">Not Applied</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="inline-check">
+                            <input type="checkbox" id="transportOnly">
+                            Transport Fee Only
+                        </label>
+                    </div>
+                    <div class="input-group">
+                        <label for="balanceMin">Balance Min</label>
+                        <input type="number" id="balanceMin" placeholder="Any">
+                    </div>
+                    <div class="input-group">
+                        <label for="balanceMax">Balance Max</label>
+                        <input type="number" id="balanceMax" placeholder="Any">
+                    </div>
+                </div>
+
+                <hr class="divider" />
+
+                <div class="scope-controls">
+                    <div class="control-box">
+                        <h3>Report Scope</h3>
+                        <label><input type="radio" name="scope" value="Course" checked> List By Course</label>
+                        <label><input type="radio" name="scope" value="Section"> List By Section</label>
+                        <label><input type="radio" name="scope" value="Institute"> Whole Institute</label>
+                    </div>
+                    <div class="control-box">
+                        <h3>Report Type</h3>
+                        <label><input type="radio" name="reportType" value="Standard" checked> Standard Filter</label>
+                        <label><input type="radio" name="reportType" value="AllFees1"> ALL FEES-1</label>
+                        <label><input type="radio" name="reportType" value="AllFeesTotal"> ALL FEES Total</label>
+                        <label><input type="radio" name="reportType" value="AllInOneRow"> ALL In 1 Row</label>
+                    </div>
+                </div>
+
+                <div id="errorBox" class="error-msg" style="display: none;"></div>
+                </div>
+            </section>
+
+            <section class="collection-date-panel glass-panel hidden" id="collectionDatePanel" data-report-panel="collection">
+                <div class="receipt-lookup-copy">
+                    <span class="fr-kicker">Collection Date Report</span>
+                    <h2>Show transactions by date</h2>
+                    <p>Load all fee transactions collected between the selected dates for the current academic year.</p>
+                </div>
+                <div class="collection-date-controls date-range-row" id="dateRangeRow">
+                    <input type="checkbox" id="enableDateFilter" checked hidden>
+                    <div class="input-group">
+                        <label for="fromDate">From Date</label>
+                        <input type="date" id="fromDate">
+                    </div>
+                    <div class="input-group">
+                        <label for="toDate">To Date</label>
+                        <input type="date" id="toDate">
+                    </div>
+                </div>
+            </section>
+
+            <section class="receipt-lookup-panel glass-panel hidden" id="receiptLookupPanel" data-report-panel="receipt">
+                <div class="receipt-lookup-copy">
+                    <span class="fr-kicker">Receipt Lookup</span>
+                    <h2>Search by receipt number</h2>
+                    <p>Find a receipt across the selected academic year and show the result in the same report grid.</p>
+                </div>
+                <div class="receipt-lookup-controls">
+                    <div class="input-group">
+                        <label for="receiptSearch">Receipt Number</label>
+                        <div class="receipt-search-row">
+                            <input type="search" id="receiptSearch" placeholder="Enter receipt no">
+                            <button type="button" id="btnReceiptSearch" class="btn-mini-search">
+                                <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                                <span>Search</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="fr-filter-chips" id="frFilterChips" aria-live="polite"></div>
+
+            <div class="actions report-generate-actions" aria-label="Generate fee report action">
+                <button id="btnLoadDetails" class="btn-primary">
+                    <i class="ph ph-chart-bar" aria-hidden="true"></i>
+                    <span class="fr-btn-label">Generate Report</span>
+                    <span class="fr-filter-badge" id="frFilterBadge" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <!-- Stats Section -->
+            <section class="stats-row">
+                <div class="stat-card glass-panel orange-glow">
+                    <div class="stat-card-top">
+                        <span class="stat-kicker">Total Students</span>
+                        <i class="ph-fill ph-student stat-icon" aria-hidden="true"></i>
+                    </div>
+                    <p id="statStudents" class="stat-value">0</p>
+                </div>
+                <div class="stat-card glass-panel green-glow">
+                    <div class="stat-card-top">
+                        <span class="stat-kicker">Total Paid</span>
+                        <i class="ph-fill ph-coins stat-icon" aria-hidden="true"></i>
+                    </div>
+                    <p id="statPaid" class="stat-value">0.00</p>
+                </div>
+                <div class="stat-card glass-panel red-glow">
+                    <div class="stat-card-top">
+                        <span class="stat-kicker">Outstanding</span>
+                        <i class="ph-fill ph-warning-circle stat-icon" aria-hidden="true"></i>
+                    </div>
+                    <p id="statUnpaid" class="stat-value">0.00</p>
+                </div>
+                <div class="stat-card glass-panel blue-rate-glow">
+                    <div class="stat-card-top">
+                        <span class="stat-kicker">Collection Rate</span>
+                        <i class="ph-fill ph-chart-pie stat-icon" aria-hidden="true"></i>
+                    </div>
+                    <p id="statRate" class="stat-value">—</p>
+                    <div class="fr-rate-track" aria-hidden="true">
+                        <div class="fr-rate-fill" id="frRateFill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid Section -->
+            <section class="grid-section glass-panel">
+                <div class="grid-header">
+                    <div class="fr-grid-title">
+                        <span class="fr-kicker">Report Data</span>
+                        <h2 id="gridTitle">Report Data Grid</h2>
+                        <p id="gridReportSummary" class="fr-grid-summary">Select filters and generate a report.</p>
+                        <div id="gridReportExplain" class="fr-grid-explain" aria-live="polite"></div>
+                        <p id="gridReportIntent" class="fr-grid-intent">The grid will explain the selected scope, amount base, and report layout here.</p>
+                        <div id="reportIntelligencePanel" class="fr-intelligence-panel hidden" aria-live="polite">
+                            <div class="fr-intel-card fr-intel-card-warning" id="dataQualityCard">
+                                <span class="fr-intel-kicker">Data Quality Alerts</span>
+                                <strong id="dataQualityTitle">No reminder blockers found</strong>
+                                <p id="dataQualityText">Load a report to check parent contact and class mapping readiness.</p>
+                            </div>
+                            <div class="fr-intel-card fr-intel-card-cashier hidden" id="cashierClosingCard">
+                                <span class="fr-intel-kicker">Daily Cashier Closing</span>
+                                <strong id="cashierClosingTitle">Collection summary unavailable</strong>
+                                <p id="cashierClosingText">Open Collection Dates and load today&apos;s records.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <div class="fr-drop-wrap" id="exportDropWrap">
+                            <button class="btn-outline fr-drop-trigger" id="btnExportDrop" type="button" aria-haspopup="true" aria-expanded="false">
+                                <i class="ph ph-export" aria-hidden="true"></i>
+                                <span>Export</span>
+                                <i class="ph ph-caret-down fr-caret" aria-hidden="true"></i>
+                            </button>
+                            <div class="fr-drop-menu" id="exportDropMenu" role="menu">
+                                <button class="btn-outline fr-drop-item" id="btnPrint" type="button" role="menuitem">
+                                    <i class="ph ph-printer" aria-hidden="true"></i><span>Print</span>
+                                </button>
+                                <button class="btn-outline fr-drop-item" id="btnExportExcel" type="button" role="menuitem">
+                                    <i class="ph ph-microsoft-excel-logo" aria-hidden="true"></i><span>Excel</span>
+                                </button>
+                                <button class="btn-outline fr-drop-item" id="btnExportPdf" type="button" role="menuitem">
+                                    <i class="ph ph-file-pdf" aria-hidden="true"></i><span>PDF</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="fr-drop-wrap" id="notifyDropWrap">
+                            <button class="btn-outline btn-remind fr-drop-trigger" id="btnNotifyDrop" type="button" aria-haspopup="true" aria-expanded="false">
+                                <i class="ph ph-bell-ringing" aria-hidden="true"></i>
+                                <span>Notify</span>
+                                <i class="ph ph-caret-down fr-caret" aria-hidden="true"></i>
+                            </button>
+                            <div class="fr-drop-menu" id="notifyDropMenu" role="menu">
+                                <button class="btn-outline btn-remind fr-drop-item" id="btnRemindSms" type="button" role="menuitem">
+                                    <i class="ph ph-chat-teardrop-dots" aria-hidden="true"></i><span>SMS</span>
+                                </button>
+                                <button class="btn-outline btn-remind fr-drop-item" id="btnRemindWhatsapp" type="button" role="menuitem">
+                                    <i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span>WhatsApp</span>
+                                </button>
+                                <button class="btn-outline btn-remind fr-drop-item" id="btnRemindEmail" type="button" role="menuitem">
+                                    <i class="ph ph-envelope-simple" aria-hidden="true"></i><span>Email</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="myGrid" class="ag-theme-alpine-dark fee-report-grid"></div>
+            </section>
+            <section class="fr-reference-quick glass-panel"><h2><i class="ph ph-lightning"></i> Quick Actions</h2><p>Frequently used reporting tools.</p><div>
+<button type="button" data-quick-action="btnPrint"><i class="ph ph-printer"></i><span><strong>Print Report</strong><small>Take a printout of this report</small></span></button>
+<button type="button" data-quick-action="btnExportExcel"><i class="ph ph-microsoft-excel-logo"></i><span><strong>Export to Excel</strong><small>Download in Excel format</small></span></button>
+<button type="button" data-quick-action="btnExportPdf"><i class="ph ph-file-pdf"></i><span><strong>Export to PDF</strong><small>Download in PDF format</small></span></button>
+<button type="button" id="frViewDues"><i class="ph ph-currency-inr"></i><span><strong>View Dues Report</strong><small>Check pending fee details</small></span></button>
+</div></section>
+        </main>
+    </div>
+
+    <div class="theme-fab-wrap">
+        <button class="theme-fab-btn" id="themeFabToggle" type="button" aria-label="Theme settings">
+            <i class="ph ph-paint-brush-broad" aria-hidden="true"></i>
+        </button>
+        <div class="theme-fab-panel hidden" id="themeFabPanel">
+            <label for="globalThemeSelect">Theme</label>
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+    <script type="module" src="./common/common.js"></script>
+    <script type="module" src="./FeeReports.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+
+</html>

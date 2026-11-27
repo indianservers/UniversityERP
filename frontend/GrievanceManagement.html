@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- MOD 1: Descriptive meta description for SEO and assistive tools -->
+    <meta name="description" content="Grievance & Complaint Management — track, assign, and resolve student and parent complaints with full audit trail and escalation support.">
+    <!-- MOD 45: Theme color for mobile browser chrome -->
+    <meta name="theme-color" content="#4f46e5">
+    <title>Grievance & Complaint Management</title>
+    <!-- MOD 2: Favicon link -->
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="CampusOperations.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="mobile-ready.css">
+    <style>
+        /* MOD 3 — skip link */
+        .skip-link { position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+        .skip-link:focus { position: static; width: auto; height: auto; padding: 8px 16px; background: #4f46e5; color: #fff; border-radius: 4px; z-index: 9999; }
+        /* MOD 4 — noscript banner */
+        .ops-noscript-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 12px 20px; text-align: center; font-weight: 600; }
+        /* MOD 11 — urgent metric accent */
+        .ops-metric--urgent strong { color: #dc2626; }
+        /* MOD 14 — required star */
+        .ops-required-star { color: #dc2626; margin-right: 2px; }
+        /* MOD 24 — required note */
+        .ops-required-note { font-size: 12px; color: var(--color-muted, #6b7280); margin: 4px 0 12px; }
+        /* MOD 22 — field hint text */
+        .ops-hint { display: block; font-size: 11px; color: var(--color-muted, #9ca3af); margin-top: 3px; }
+        /* MOD 26+29 — step list in sidebar */
+        .ops-steps { list-style: none; padding: 0; margin: 12px 0 0; counter-reset: step-counter; }
+        .ops-step { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--color-border, #e5e7eb); }
+        .ops-step:last-child { border-bottom: none; }
+        .ops-step-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--color-surface, #f3f4f6); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+        .ops-step h4 { margin: 0 0 2px; font-size: 13px; font-weight: 600; }
+        .ops-step p { margin: 0; font-size: 12px; color: var(--color-muted, #6b7280); }
+        /* MOD 29 — details/summary */
+        .ops-details-summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 10px 0; list-style: none; display: flex; align-items: center; gap: 6px; user-select: none; }
+        .ops-details-summary::-webkit-details-marker { display: none; }
+        details { border-bottom: 1px solid var(--color-border, #e5e7eb); padding-bottom: 4px; margin-bottom: 4px; }
+        details[open] .ops-details-summary::before { content: "▾"; }
+        details:not([open]) .ops-details-summary::before { content: "▸"; }
+        /* MOD 30 — count badge */
+        .ops-count-badge { display: inline-flex; align-items: center; justify-content: center; background: var(--color-primary, #4f46e5); color: #fff; border-radius: 12px; font-size: 11px; font-weight: 700; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+        /* MOD 43 — footer */
+        .ops-footer { text-align: center; padding: 16px; font-size: 12px; color: var(--color-muted, #9ca3af); border-top: 1px solid var(--color-border, #e5e7eb); margin-top: 24px; }
+        /* MOD 35 — screen reader only */
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        /* MOD 49 — danger button */
+        .btn-danger { background: #fef2f2; color: #d32424; border: 1px solid #fca5a5; }
+        .btn-danger:hover { background: #fee2e2; }
+        .grievance-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+            padding: 8px;
+            border: 1px solid rgba(148, 163, 184, .24);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .72);
+            box-shadow: 0 18px 44px rgba(15, 23, 42, .08);
+        }
+        .grievance-tab {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            padding: 9px 13px;
+            background: transparent;
+            color: #475569;
+            font: inherit;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .grievance-tab.is-active {
+            border-color: rgba(37, 99, 235, .22);
+            background: linear-gradient(180deg, #fff, #eff6ff);
+            color: #1d4ed8;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, .12);
+        }
+        .grievance-tab-panel {
+            display: none;
+        }
+        .grievance-tab-panel.is-active {
+            display: block;
+        }
+        .grievance-tab-panel .ops-sidebar-card {
+            max-width: 980px;
+        }
+        .grievance-action-strip,
+        .grievance-bulk-row,
+        .grievance-report-grid,
+        .grievance-overview-grid {
+            display: grid;
+            gap: 12px;
+        }
+        .grievance-action-strip {
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            margin: 0 0 16px;
+        }
+        .grievance-overview-grid,
+        .grievance-report-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+        .grievance-mini-card {
+            padding: 14px;
+            border: 1px solid rgba(148, 163, 184, .24);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .86);
+        }
+        .grievance-mini-card span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+        .grievance-mini-card strong {
+            display: block;
+            margin-top: 6px;
+            color: #0f172a;
+            font-size: 1.55rem;
+        }
+        .grievance-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .grievance-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid rgba(148, 163, 184, .22);
+            border-radius: 12px;
+            background: #fff;
+        }
+        .grievance-bulk-row {
+            grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) auto;
+            align-items: end;
+            margin: 12px 0;
+        }
+        .grievance-drawer,
+        .grievance-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            display: none;
+            background: rgba(15, 23, 42, .48);
+        }
+        .grievance-drawer.is-open,
+        .grievance-modal.is-open {
+            display: grid;
+        }
+        .grievance-drawer {
+            justify-items: end;
+        }
+        .grievance-drawer-card,
+        .grievance-modal-card {
+            width: min(720px, 96vw);
+            max-height: 100dvh;
+            overflow: auto;
+            background: #fff;
+            box-shadow: 0 28px 80px rgba(15, 23, 42, .28);
+        }
+        .grievance-drawer-card {
+            padding: 20px;
+        }
+        .grievance-modal {
+            place-items: center;
+            padding: 20px;
+        }
+        .grievance-modal-card {
+            border-radius: 18px;
+            padding: 18px;
+        }
+        .grievance-drawer-head,
+        .grievance-modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .grievance-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .grievance-detail-grid div {
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+        .grievance-detail-grid span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .grievance-detail-grid strong,
+        .grievance-detail-grid p {
+            margin: 4px 0 0;
+            color: #0f172a;
+        }
+        .grievance-template-box {
+            border: 1px dashed #bfdbfe;
+            border-radius: 12px;
+            padding: 12px;
+            background: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 700;
+            white-space: pre-wrap;
+        }
+        @media (max-width: 720px) {
+            .grievance-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+            .grievance-tab {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+            .grievance-bulk-row,
+            .grievance-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <p style="padding:16px"><a href="StudentSupport.html">Parent Meetings &amp; Student Support</a></p>
+    <!-- MOD 3: Skip to main content for keyboard and screen reader users -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- MOD 4: Noscript fallback -->
+    <noscript>
+        <div class="ops-noscript-banner">
+            JavaScript is required to use Grievance Management. Please enable JavaScript in your browser.
+        </div>
+    </noscript>
+
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Student care workflow workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <!-- MOD 5: id="main-content" as skip link target -->
+    <main class="ops-shell" id="main-content">
+        <!-- MOD 6: role="region" + aria-labelledby for landmark navigation -->
+        <section class="ops-hero" role="region" aria-labelledby="grievance-hero-heading">
+            <div>
+                <p class="ops-eyebrow">Student Care Workflow</p>
+                <!-- MOD 7: id on h1 for aria-labelledby -->
+                <h1 id="grievance-hero-heading">Handle grievances with clear ownership, status, and closure notes</h1>
+                <p class="ops-copy">This ticket board is built for school complaints from students and parents, with assignment, priority, and notification-aware updates.</p>
+            </div>
+            <!-- MOD 8: aria-live polite for screen reader metric announcements -->
+            <div class="ops-hero-grid" role="status" aria-live="polite" aria-label="Grievance summary statistics">
+                <article class="ops-metric"><span>Total Tickets</span><strong id="grievance-total">0</strong></article>
+                <article class="ops-metric"><span>Open</span><strong id="grievance-open">0</strong></article>
+                <!-- MOD 9: New "In Progress" metric card -->
+                <article class="ops-metric"><span>In Progress</span><strong id="grievance-inprogress">0</strong></article>
+                <article class="ops-metric"><span>Resolved</span><strong id="grievance-resolved">0</strong></article>
+                <!-- MOD 10: New "Closed" metric card -->
+                <article class="ops-metric"><span>Closed</span><strong id="grievance-closed">0</strong></article>
+                <!-- MOD 11: ops-metric--urgent for visual urgency accent -->
+                <article class="ops-metric ops-metric--urgent"><span><i class="ph ph-fire" aria-hidden="true"></i> Urgent</span><strong id="grievance-urgent">0</strong></article>
+            </div>
+        </section>
+
+        <nav class="grievance-tabs" aria-label="Grievance workspace tabs">
+            <button class="grievance-tab is-active" type="button" data-grievance-tab="overview" aria-selected="true">
+                <i class="ph ph-gauge" aria-hidden="true"></i> Overview
+            </button>
+            <button class="grievance-tab" type="button" data-grievance-tab="entry" aria-selected="false">
+                <i class="ph ph-note-pencil" aria-hidden="true"></i> Ticket Entry
+            </button>
+            <button class="grievance-tab" type="button" data-grievance-tab="register" aria-selected="false">
+                <i class="ph ph-list-checks" aria-hidden="true"></i> Ticket Register
+            </button>
+            <button class="grievance-tab" type="button" data-grievance-tab="workflow" aria-selected="false">
+                <i class="ph ph-flow-arrow" aria-hidden="true"></i> Workflow Guide
+            </button>
+            <button class="grievance-tab" type="button" data-grievance-tab="reports" aria-selected="false">
+                <i class="ph ph-chart-bar" aria-hidden="true"></i> Reports
+            </button>
+            <button class="grievance-tab" type="button" data-grievance-tab="archived" aria-selected="false">
+                <i class="ph ph-archive" aria-hidden="true"></i> Archived
+            </button>
+        </nav>
+
+        <section class="grievance-tab-panel is-active" id="grievance-tab-overview">
+            <div class="grievance-action-strip">
+                <button class="btn btn-primary" id="grievance-add-ticket-btn" type="button"><i class="ph ph-plus-circle" aria-hidden="true"></i> Add Ticket</button>
+                <button class="btn btn-secondary" id="grievance-open-register-btn" type="button"><i class="ph ph-list-checks" aria-hidden="true"></i> View Register</button>
+                <button class="btn btn-secondary" id="grievance-open-reports-btn" type="button"><i class="ph ph-chart-bar" aria-hidden="true"></i> Reports</button>
+            </div>
+            <section class="ops-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-pulse" aria-hidden="true"></i> Grievance Control Desk</h3>
+                        <p>Quick health view of active, urgent, overdue, and closed grievance work.</p>
+                    </div>
+                </div>
+                <div class="grievance-overview-grid">
+                    <article class="grievance-mini-card"><span>Active</span><strong id="grievance-active-kpi">0</strong></article>
+                    <article class="grievance-mini-card"><span>Overdue SLA</span><strong id="grievance-overdue-kpi">0</strong></article>
+                    <article class="grievance-mini-card"><span>Escalated</span><strong id="grievance-escalated-kpi">0</strong></article>
+                    <article class="grievance-mini-card"><span>Closure Rate</span><strong id="grievance-closure-rate-kpi">0%</strong></article>
+                </div>
+                <div class="grievance-list" id="grievance-recent-list"></div>
+            </section>
+        </section>
+
+        <section class="grievance-tab-panel" id="grievance-tab-entry">
+            <article class="ops-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-note-pencil" aria-hidden="true"></i> Ticket Entry</h3>
+                        <p>Create or update a grievance ticket for a student or parent concern.</p>
+                    </div>
+                    <!-- MOD 12: aria-live + role="status" on form status pill -->
+                    <span class="ops-pill" id="grievance-form-status" aria-live="polite" role="status">New ticket</span>
+                </div>
+                <div class="ops-form-grid">
+                    <div class="ops-field"><label for="grievance-course">Class</label><select id="grievance-course" class="ops-select"><option value="">Select Class</option></select></div>
+                    <div class="ops-field"><label for="grievance-section">Section</label><select id="grievance-section" class="ops-select" disabled><option value="">Select Section</option></select></div>
+                    <div class="ops-field span-2"><label for="grievance-student">Student</label><select id="grievance-student" class="ops-select" disabled><option value="">Optional Student Link</option></select></div>
+                    <!-- MOD 17: autocomplete="off" on personal/sensitive fields -->
+                    <div class="ops-field"><label for="grievance-parent-username">Parent Username</label><input id="grievance-parent-username" class="ops-input" type="text" placeholder="Optional parent login" autocomplete="off"></div>
+                    <div class="ops-field"><label for="grievance-complainant-type">From</label><select id="grievance-complainant-type" class="ops-select"><option value="student">Student</option><option value="parent">Parent</option><option value="staff">Staff</option></select></div>
+                    <div class="ops-field span-2"><label for="grievance-complainant-name">Complainant Name</label><input id="grievance-complainant-name" class="ops-input" type="text" placeholder="Student / parent / staff name" autocomplete="off"></div>
+                    <!-- MOD 23: aria-describedby + hint on category -->
+                    <div class="ops-field">
+                        <label for="grievance-category">Category</label>
+                        <select id="grievance-category" class="ops-select" aria-describedby="grievance-category-hint">
+                            <option value="">Select Category</option>
+                            <option value="bullying">Bullying</option>
+                            <option value="discipline">Discipline</option>
+                            <option value="hostel">Hostel</option>
+                            <option value="transport">Transport</option>
+                            <option value="fees">Fees</option>
+                            <option value="academic">Academic</option>
+                            <option value="safety">Safety</option>
+                            <option value="facilities">Facilities</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <small id="grievance-category-hint" class="ops-hint">Choose the closest matching complaint type.</small>
+                    </div>
+                    <div class="ops-field"><label for="grievance-sub-category">Sub Category</label><input id="grievance-sub-category" class="ops-input" type="text" placeholder="Bus route / hostel room / subject"></div>
+                    <div class="ops-field"><label for="grievance-department">Department</label><select id="grievance-department" class="ops-select"><option value="">Select Department</option><option value="academics">Academics</option><option value="administration">Administration</option><option value="transport">Transport</option><option value="hostel">Hostel</option><option value="fees">Fees</option><option value="facilities">Facilities</option><option value="safety">Safety</option></select></div>
+                    <div class="ops-field"><label for="grievance-priority">Priority</label><select id="grievance-priority" class="ops-select"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select></div>
+                    <div class="ops-field"><label for="grievance-status">Status</label><select id="grievance-status" class="ops-select"><option value="open">Open</option><option value="in_progress">In Progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></div>
+                    <div class="ops-field"><label for="grievance-assigned-to">Assigned To</label><select id="grievance-assigned-to" class="ops-select"><option value="">Unassigned</option></select></div>
+                    <!-- MOD 18: Date Filed input -->
+                    <div class="ops-field"><label for="grievance-date-filed">Date Filed</label><input id="grievance-date-filed" class="ops-input" type="date" aria-label="Date the complaint was filed"></div>
+                    <!-- MOD 19: Expected Resolution Date -->
+                    <div class="ops-field"><label for="grievance-due-date">Resolve By</label><input id="grievance-due-date" class="ops-input" type="date" aria-label="Expected resolution date"></div>
+                    <!-- MOD 20: Source Channel select -->
+                    <div class="ops-field"><label for="grievance-source-channel">Source Channel</label><select id="grievance-source-channel" class="ops-select"><option value="admin_console">Admin Console</option><option value="parent_app">Parent App</option><option value="email">Email</option><option value="walk_in">Walk-in</option><option value="phone">Phone</option></select></div>
+                    <div class="ops-field"><label for="grievance-follow-up-date">Follow-up Date</label><input id="grievance-follow-up-date" class="ops-input" type="date"></div>
+                    <div class="ops-field"><label for="grievance-escalation-level">Escalation Level</label><select id="grievance-escalation-level" class="ops-select"><option value="">None</option><option value="class_teacher">Class Teacher</option><option value="hod">HOD</option><option value="principal">Principal</option><option value="management">Management</option></select></div>
+                    <div class="ops-field"><label for="grievance-closure-reason">Closure / Invalid Reason</label><select id="grievance-closure-reason" class="ops-select"><option value="">Not applicable</option><option value="resolved">Resolved</option><option value="duplicate">Duplicate</option><option value="invalid">Invalid complaint</option><option value="withdrawn">Withdrawn by complainant</option><option value="no_response">No response</option></select></div>
+                    <div class="ops-field"><label for="grievance-template-select">Parent Template</label><select id="grievance-template-select" class="ops-select"><option value="">Select Template</option><option value="received">Complaint received</option><option value="progress">Action in progress</option><option value="resolved">Resolution shared</option><option value="meeting">Meeting requested</option></select></div>
+                    <!-- MOD 13+14+15: required, aria-required, * marker, maxlength on title -->
+                    <div class="ops-field span-4">
+                        <label for="grievance-title"><span aria-hidden="true" class="ops-required-star">*</span>Title</label>
+                        <input id="grievance-title" class="ops-input" type="text" placeholder="Short ticket title" required aria-required="true" maxlength="120" data-testid="grievance-title-input">
+                    </div>
+                    <!-- MOD 16+22: maxlength + character counter hint on description -->
+                    <div class="ops-field span-4">
+                        <label for="grievance-description">Complaint Details</label>
+                        <textarea id="grievance-description" class="ops-textarea" placeholder="Describe what happened, where, and what support is needed" maxlength="2000" aria-describedby="grievance-description-hint"></textarea>
+                        <small id="grievance-description-hint" class="ops-hint"><span id="grievance-description-count">0</span> / 2000 characters</small>
+                    </div>
+                    <div class="ops-field span-4"><label for="grievance-resolution-notes">Resolution Notes</label><textarea id="grievance-resolution-notes" class="ops-textarea" placeholder="Action taken, follow-up, and closure notes" maxlength="2000"></textarea></div>
+                    <div class="ops-field span-4"><label for="grievance-internal-notes">Internal Notes</label><textarea id="grievance-internal-notes" class="ops-textarea" placeholder="Private staff notes, escalation notes, and handover context" maxlength="2000"></textarea></div>
+                    <div class="ops-field span-4"><label>Template Preview</label><div class="grievance-template-box" id="grievance-template-preview">Select a template to preview parent communication text.</div></div>
+                    <!-- MOD 21: File attachment for supporting documents -->
+                    <div class="ops-field span-4">
+                        <label for="grievance-attachment">Supporting Document <small class="ops-hint" style="display:inline">(Optional &mdash; PDF, JPG, PNG, max 5 MB)</small></label>
+                        <input id="grievance-attachment" class="ops-input" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-label="Attach a supporting document">
+                    </div>
+                </div>
+                <!-- MOD 24: Required fields note -->
+                <p class="ops-required-note"><span aria-hidden="true" class="ops-required-star">*</span> Required field</p>
+                <div class="ops-actions">
+                    <!-- MOD 25: explicit type="button" on save to prevent accidental form submit -->
+                    <button class="btn btn-primary erp-action-save" id="grievance-save-btn" type="button" data-testid="grievance-save-btn"><i class="ph ph-floppy-disk" aria-hidden="true"></i> Save Ticket</button>
+                    <button class="btn btn-secondary" id="grievance-reset-btn" type="button" data-testid="grievance-reset-btn"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i> Reset</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="grievance-tab-panel" id="grievance-tab-workflow">
+            <article class="ops-sidebar-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-bell-ringing" aria-hidden="true"></i> Workflow Notes</h3>
+                        <p>Tickets create a clear trail for admin follow-up and can feed the notification flow.</p>
+                    </div>
+                </div>
+                <!-- MOD 29: Collapsible details/summary wrappers -->
+                <!-- MOD 26: Icon-enhanced numbered step list -->
+                <details open>
+                    <summary class="ops-details-summary">Ticket Status Flow</summary>
+                    <ol class="ops-steps">
+                        <li class="ops-step">
+                            <span class="ops-step-icon"><i class="ph ph-envelope-open" aria-hidden="true"></i></span>
+                            <div><h4>Open</h4><p>Complaint is received and awaiting review or assignment.</p></div>
+                        </li>
+                        <li class="ops-step">
+                            <span class="ops-step-icon"><i class="ph ph-spinner-gap" aria-hidden="true"></i></span>
+                            <div><h4>In Progress</h4><p>A staff member is actively handling the issue.</p></div>
+                        </li>
+                        <li class="ops-step">
+                            <span class="ops-step-icon"><i class="ph ph-check-circle" aria-hidden="true"></i></span>
+                            <div><h4>Resolved</h4><p>Action is completed and the outcome is documented.</p></div>
+                        </li>
+                        <li class="ops-step">
+                            <span class="ops-step-icon"><i class="ph ph-lock-simple" aria-hidden="true"></i></span>
+                            <div><h4>Closed</h4><p>Ticket is finished with no further follow-up pending.</p></div>
+                        </li>
+                    </ol>
+                </details>
+                <!-- MOD 27: Priority Guide section -->
+                <details>
+                    <summary class="ops-details-summary">Priority Guide</summary>
+                    <div class="ops-list">
+                        <div class="ops-list-item"><h4><i class="ph ph-thermometer-simple" aria-hidden="true"></i> Low</h4><p>General feedback or minor inconvenience. Resolve within 14 days.</p></div>
+                        <div class="ops-list-item"><h4><i class="ph ph-thermometer" aria-hidden="true"></i> Medium</h4><p>Requires attention and a documented response. Resolve within 7 days.</p></div>
+                        <div class="ops-list-item"><h4><i class="ph ph-thermometer-hot" aria-hidden="true"></i> High</h4><p>Significant impact on student well-being. Resolve within 3 days.</p></div>
+                        <div class="ops-list-item"><h4><i class="ph ph-fire" aria-hidden="true"></i> Critical</h4><p>Immediate safety or safeguarding risk. Escalate and act within 24 hours.</p></div>
+                    </div>
+                </details>
+                <!-- MOD 28: Escalation Policy section -->
+                <details>
+                    <summary class="ops-details-summary">Escalation Policy</summary>
+                    <div class="ops-list">
+                        <div class="ops-list-item"><h4><i class="ph ph-clock-countdown" aria-hidden="true"></i> Auto-Escalate</h4><p>Tickets unresolved beyond their priority deadline are flagged to the Principal and upgraded to High.</p></div>
+                        <div class="ops-list-item"><h4><i class="ph ph-user-switch" aria-hidden="true"></i> Re-Assign</h4><p>If assigned staff does not update the ticket within 48 hours, a supervisor is notified.</p></div>
+                        <div class="ops-list-item"><h4><i class="ph ph-megaphone" aria-hidden="true"></i> Notify Parent</h4><p>Resolution notes are shared with the linked parent account on ticket closure.</p></div>
+                    </div>
+                </details>
+            </article>
+        </section>
+
+        <section class="ops-card grievance-tab-panel" id="grievance-tab-register">
+            <div class="ops-card-head">
+                <div>
+                    <!-- MOD 30: Ticket count badge next to heading -->
+                    <h3><i class="ph ph-list-checks" aria-hidden="true"></i> Ticket Register <span class="ops-count-badge" id="grievance-count-badge" aria-label="Loaded ticket count">0</span></h3>
+                    <p>Filter and reopen any existing complaint ticket.</p>
+                </div>
+                <div class="ops-filter-row">
+                    <input id="grievance-search" class="ops-input" type="text" placeholder="Search title / student / complainant" data-testid="grievance-search" aria-label="Search tickets">
+                    <input id="grievance-filter-student" class="ops-input" type="text" placeholder="Student ID / name" aria-label="Filter by student">
+                    <!-- MOD 31: From date filter -->
+                    <input id="grievance-filter-date-from" class="ops-input" type="date" aria-label="Filter from date" title="Tickets filed on or after this date">
+                    <!-- MOD 32: To date filter -->
+                    <input id="grievance-filter-date-to" class="ops-input" type="date" aria-label="Filter to date" title="Tickets filed on or before this date">
+                    <select id="grievance-filter-type" class="ops-select" aria-label="Filter by complainant type"><option value="">All From</option><option value="student">Student</option><option value="parent">Parent</option><option value="staff">Staff</option></select>
+                    <select id="grievance-filter-status" class="ops-select" aria-label="Filter by status"><option value="">All Status</option><option value="open">Open</option><option value="in_progress">In Progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select>
+                    <select id="grievance-filter-priority" class="ops-select" aria-label="Filter by priority"><option value="">All Priority</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option></select>
+                    <select id="grievance-filter-category" class="ops-select" aria-label="Filter by category"><option value="">All Categories</option><option value="bullying">Bullying</option><option value="discipline">Discipline</option><option value="hostel">Hostel</option><option value="transport">Transport</option><option value="fees">Fees</option><option value="academic">Academic</option><option value="safety">Safety</option><option value="facilities">Facilities</option><option value="other">Other</option></select>
+                    <select id="grievance-filter-department" class="ops-select" aria-label="Filter by department"><option value="">All Departments</option><option value="academics">Academics</option><option value="administration">Administration</option><option value="transport">Transport</option><option value="hostel">Hostel</option><option value="fees">Fees</option><option value="facilities">Facilities</option><option value="safety">Safety</option></select>
+                    <select id="grievance-saved-filter" class="ops-select" aria-label="Saved filters"><option value="">Saved Filter</option></select>
+                    <button class="btn btn-secondary erp-action-save" id="grievance-save-filter-btn" type="button" title="Save current filter"><i class="ph ph-bookmark-simple" aria-hidden="true"></i> Save Filter</button>
+                    <!-- MOD 33: Clear all filters button -->
+                    <button class="btn btn-secondary" id="grievance-clear-filters-btn" type="button" title="Clear all filters"><i class="ph ph-x-circle" aria-hidden="true"></i> Clear</button>
+                    <!-- MOD 34: Export CSV button -->
+                    <button class="btn btn-secondary" id="grievance-export-btn" type="button" title="Export visible tickets to CSV"><i class="ph ph-download-simple" aria-hidden="true"></i> Export CSV</button>
+                    <button class="btn btn-secondary" id="grievance-export-pdf-btn" type="button" title="Print or save report as PDF"><i class="ph ph-file-pdf" aria-hidden="true"></i> Export PDF</button>
+                    <button class="btn btn-secondary" id="grievance-refresh-btn" type="button"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="grievance-bulk-row">
+                <select id="grievance-bulk-status" class="ops-select" aria-label="Bulk status">
+                    <option value="">Bulk status update</option>
+                    <option value="open">Open</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                    <option value="archived">Archive</option>
+                </select>
+                <select id="grievance-bulk-assigned-to" class="ops-select" aria-label="Bulk assignment"><option value="">Bulk assign to</option></select>
+                <button class="btn btn-secondary" id="grievance-apply-bulk-btn" type="button"><i class="ph ph-checks" aria-hidden="true"></i> Apply to Visible</button>
+            </div>
+            <!-- MOD 35: aria-live region for table status announcements -->
+            <div id="grievance-table-status" class="sr-only" aria-live="polite" role="status"></div>
+            <div class="ops-table-wrap">
+                <table class="ops-table">
+                    <!-- MOD 36: caption for screen reader context -->
+                    <caption class="sr-only">Grievance and complaint tickets — filter and manage school complaints</caption>
+                    <thead>
+                        <tr>
+                            <!-- MOD 37+38: scope="col" on all ths + new Ticket # column -->
+                            <th scope="col">#</th>
+                            <th scope="col">Ticket</th>
+                            <!-- MOD 39: Complainant as dedicated column -->
+                            <th scope="col">Complainant</th>
+                            <th scope="col">Category</th>
+                            <!-- MOD 40: Priority as dedicated column -->
+                            <th scope="col">Priority</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Assigned</th>
+                            <!-- MOD 41: Created date column -->
+                            <th scope="col">Created</th>
+                            <th scope="col">Updated</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <!-- MOD 42: colspan updated to 10 in JS renderTickets -->
+                    <tbody id="grievance-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="grievance-tab-panel" id="grievance-tab-reports">
+            <section class="ops-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-chart-bar" aria-hidden="true"></i> Grievance Reports</h3>
+                        <p>Category, priority, department, closure, and staff workload insights from the loaded records.</p>
+                    </div>
+                    <button class="btn btn-secondary" id="grievance-print-report-btn" type="button"><i class="ph ph-printer" aria-hidden="true"></i> Print Report</button>
+                </div>
+                <div class="grievance-report-grid" id="grievance-report-grid"></div>
+            </section>
+        </section>
+
+        <section class="grievance-tab-panel" id="grievance-tab-archived">
+            <section class="ops-card">
+                <div class="ops-card-head">
+                    <div>
+                        <h3><i class="ph ph-archive" aria-hidden="true"></i> Archived Cases</h3>
+                        <p>Restore archived grievances or permanently delete old records.</p>
+                    </div>
+                    <button class="btn btn-secondary erp-action-load" id="grievance-load-archived-btn" type="button"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Load Archived</button>
+                </div>
+                <div class="ops-table-wrap">
+                    <table class="ops-table">
+                        <thead><tr><th>#</th><th>Ticket</th><th>Category</th><th>Archived</th><th>Actions</th></tr></thead>
+                        <tbody id="grievance-archived-body"><tr><td colspan="5" class="ops-empty">Load archived grievances.</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+
+        <!-- MOD 43: Footer with auto year (year set by JS) -->
+        <footer class="ops-footer" role="contentinfo">
+            <p>Grievance &amp; Complaint Management &mdash; AI School ERP &copy; <span id="footer-year"></span> Indian Servers Private Limited</p>
+        </footer>
+    </main>
+
+    <aside class="grievance-drawer" id="grievance-view-drawer" aria-hidden="true">
+        <div class="grievance-drawer-card" role="dialog" aria-modal="true" aria-labelledby="grievance-drawer-title">
+            <div class="grievance-drawer-head">
+                <div>
+                    <h2 id="grievance-drawer-title">Ticket Details</h2>
+                    <p class="ops-subtle" id="grievance-drawer-subtitle">Read-only grievance information</p>
+                </div>
+                <button class="btn btn-secondary" id="grievance-drawer-close" type="button" aria-label="Close ticket details"><i class="ph ph-x" aria-hidden="true"></i></button>
+            </div>
+            <div class="grievance-detail-grid" id="grievance-detail-grid"></div>
+        </div>
+    </aside>
+
+    <div class="grievance-modal" id="grievance-quick-modal" aria-hidden="true">
+        <div class="grievance-modal-card" role="dialog" aria-modal="true" aria-labelledby="grievance-quick-title">
+            <div class="grievance-modal-head">
+                <div>
+                    <h2 id="grievance-quick-title">Quick Grievance</h2>
+                    <p class="ops-subtle">Capture a new complaint quickly, then enrich it from Ticket Entry.</p>
+                </div>
+                <button class="btn btn-secondary" id="grievance-quick-close" type="button" aria-label="Close quick grievance"><i class="ph ph-x" aria-hidden="true"></i></button>
+            </div>
+            <div class="ops-form-grid">
+                <div class="ops-field span-2"><label for="grievance-quick-title-input">Title</label><input id="grievance-quick-title-input" class="ops-input" type="text" maxlength="120"></div>
+                <div class="ops-field"><label for="grievance-quick-category">Category</label><select id="grievance-quick-category" class="ops-select"><option value="">Select Category</option><option value="bullying">Bullying</option><option value="discipline">Discipline</option><option value="transport">Transport</option><option value="fees">Fees</option><option value="academic">Academic</option><option value="safety">Safety</option><option value="other">Other</option></select></div>
+                <div class="ops-field"><label for="grievance-quick-priority">Priority</label><select id="grievance-quick-priority" class="ops-select"><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option><option value="low">Low</option></select></div>
+                <div class="ops-field span-2"><label for="grievance-quick-description">Details</label><textarea id="grievance-quick-description" class="ops-textarea" rows="4"></textarea></div>
+            </div>
+            <div class="ops-actions">
+                <button class="btn btn-primary erp-action-save" id="grievance-quick-save" type="button"><i class="ph ph-floppy-disk" aria-hidden="true"></i> Save Quick Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOD 44: data-testid attributes added inline on key elements above -->
+    <script type="module" src="common/common.js?v=20260529-grievance-tabs"></script>
+    <script type="module" src="GrievanceManagement.js?v=20260529-tabs"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

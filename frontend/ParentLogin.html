@@ -1,0 +1,20 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to Parent Login</title>
+    <script>
+        (function () {
+            const target = `./parent/ParentLogin.html${window.location.search || ''}${window.location.hash || ''}`;
+            window.location.replace(target);
+        })();
+    </script>
+  <link rel="stylesheet" href="mobile-ready.css">
+</head>
+<body>
+    <p>Redirecting to Parent Login...</p>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

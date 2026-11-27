@@ -1,0 +1,237 @@
+body.college-academics {
+    --ca-ink: #101c34;
+    --ca-muted: #536582;
+    --ca-border: #dce5f2;
+    --ca-surface: #fff;
+    --ca-blue: #1750df;
+    --ca-blue-soft: #edf3ff;
+    background: #f5f8fd;
+    color: var(--ca-ink);
+    color-scheme: light;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+.ca-shell { width: min(1580px, calc(100% - 40px)); margin: 20px auto 48px; }
+.ca-shell [hidden] { display: none !important; }
+.ca-workspace { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 22px; align-items: start; }
+.ca-content { min-width: 0; }
+.ca-rail { position: sticky; top: 12px; padding: 14px; background: #102142; color: #fff; border-radius: 18px; }
+.ca-brand { display: flex; align-items: center; gap: 10px; padding: 7px 3px 16px; border-bottom: 1px solid #ffffff26; }
+.ca-brand-icon { width: 38px; height: 38px; border-radius: 11px; background: #355dc9; display: grid; place-items: center; flex: none; font-size: 23px; }
+.ca-brand strong, .ca-brand span:not(.ca-brand-icon) { display: block; }
+.ca-brand strong { font-size: 15px; }
+.ca-brand span:not(.ca-brand-icon) { color: #bdccea; font-size: 11px; margin-top: 2px; }
+.ca-nav { display: flex; flex-direction: column; gap: 3px; padding-top: 10px; }
+.ca-nav-label { font-size: 10px; color: #a6b9dc; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; padding: 12px 8px 3px; }
+.ca-nav :is(a,button) { display: flex; align-items: center; gap: 8px; color: #e0e9fb; padding: 9px 8px; text-align: left; border-radius: 9px; font: 600 12px Inter,"Segoe UI",sans-serif; text-decoration: none; background: transparent; border: 1px solid transparent; cursor: pointer; }
+.ca-nav :is(a,button) i { font-size: 17px; flex: none; }
+.ca-nav :is(a,button):hover { background: #253d67; color: #fff; }
+.ca-nav :is(button,a)[aria-current="page"] { color: #fff; background: #2856ba; border-color: #5178d0; }
+.ca-toolbar, .ca-card, .ca-view > details, .ca-view > form, #student-academics, .ca-empty-card {
+    background: var(--ca-surface); border: 1px solid var(--ca-border); border-radius: 14px; padding: 16px; margin-bottom: 16px;
+}
+.ca-toolbar, #student-lookup, .ca-table-head, .ca-card-heading, .ca-view-heading { display: flex; gap: 13px; align-items: center; flex-wrap: wrap; }
+.ca-toolbar { align-items: end; }
+.ca-table-head, .ca-card-heading, .ca-view-heading { justify-content: space-between; }
+.ca-toolbar label, .ca-shell label { display: inline-grid; gap: 5px; font-size: 12px; color: #304462; font-weight: 650; min-width: 0; }
+.ca-student-lookup { align-items: end; margin: 0; }
+.ca-lookup-control { display: flex; align-items: center; position: relative; gap: 7px; }
+.ca-lookup-control i { position: absolute; left: 11px; font-size: 15px; color: #73839f; pointer-events: none; }
+.ca-lookup-control input { padding-left: 33px !important; }
+.ca-toolbar .ca-active-year { min-width: 125px; }
+.ca-student-chip { display: inline-flex; align-items: center; gap: 6px; align-self: end; margin-left: auto; padding: 4px 7px 4px 10px; background: var(--ca-blue-soft); border-radius: 10px; font-size: 13px; color: #214ca2; }
+.ca-student-chip button { padding: 3px 5px; line-height: 1; min-height: 28px; }
+.ca-shell :is(input:not([type=checkbox]), select, textarea) {
+    padding: 8px 10px; min-height: 36px; max-width: 100%; border: 1px solid #c9d5e9; border-radius: 8px; background: #fff; color: #142542; font-size: 13px; box-sizing: border-box;
+}
+.ca-shell :is(input,select,textarea,button,a):focus-visible { outline: 3px solid #789cf5; outline-offset: 2px; }
+.ca-shell select { max-width: min(450px, 100%); }
+.ca-shell textarea { width: min(620px, 68vw); font-family: Consolas, monospace; }
+.ca-shell label:has(input[type=checkbox]) { display: inline-flex; align-items: center; align-self: center; gap: 6px; }
+.ca-shell :is(button,.ca-link-btn):not(.ca-nav button) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 12px; border: 1px solid #cbd7ee; border-radius: 8px; background: #f4f7fd; color: #24447a; font: 650 12px Inter,"Segoe UI",sans-serif; text-decoration: none; cursor: pointer; }
+.ca-shell :is(button,.ca-link-btn):not(.ca-nav button):hover { background: #e8effd; }
+.ca-shell button.ca-primary:not(.ca-nav button) { background: var(--ca-blue); color: #fff; border-color: var(--ca-blue); }
+.ca-shell button.ca-primary:hover:not(:disabled) { background: #123eb0; }
+.ca-shell button:disabled { cursor: not-allowed; opacity: .55; }
+.ca-status:empty { display: none; }
+.ca-status { padding: 10px 14px; margin: 0 0 12px; border: 1px solid #d4e1ff; border-left: 3px solid var(--ca-blue); background: #edf3ff; border-radius: 8px; color: #183e84; }
+.ca-overline { margin: 0 0 5px; letter-spacing: .09em; font-size: 10px; text-transform: uppercase; font-weight: 750; color: #2458ad; }
+.ca-campus-hero { position: relative; border-radius: 18px; padding: 36px clamp(19px, 4vw, 47px); margin-bottom: 18px; color: #fff; overflow: hidden; background: #142a52; background-image: linear-gradient(90deg, #102142 10%, #102142dc 46%, #10214227 100%), url('/assets/college/campus.webp'); background-position: center; background-size: cover; }
+.ca-campus-hero > div { max-width: 470px; }
+.ca-campus-hero .ca-overline { color: #c3d6ff; }
+.ca-campus-hero h1 { margin: 3px 0 8px; font-size: clamp(24px,4vw,43px); color: #fff; line-height: 1.05; letter-spacing: -.045em; }
+.ca-campus-hero p:not(.ca-overline) { color: #e0ebff; margin: 0; line-height: 1.5; font-size: 14px; }
+.ca-hero-actions { display: flex; gap: 8px; margin-top: 19px; flex-wrap: wrap; }
+.ca-shell .ca-hero-actions :is(button,.ca-link-btn) { background: #263e66; color: #fff; border-color: #ffffff45; }
+.ca-shell .ca-hero-actions :is(button,.ca-link-btn):hover { background: #3a5684; }
+.ca-shell .ca-hero-actions .ca-hero-primary { background: #fff; color: #1645a7; }
+.ca-view-heading { margin: 4px 0 13px; }
+.ca-view-heading h1 { font-size: clamp(21px,3.4vw,31px); letter-spacing: -.035em; margin: 0 0 4px; color: var(--ca-ink); }
+.ca-view-heading p:not(.ca-overline), .ca-card-heading p, .ca-table-head p { margin: 0; color: var(--ca-muted); font-size: 13px; }
+.ca-card-heading { margin-bottom: 12px; }
+.ca-card-heading h2, .ca-table-head :is(h2,h3) { margin: 0 0 2px; font-size: 16px; color: #162e5a; }
+.ca-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(200px, 1fr); gap: 14px; }
+.ca-dashboard-actions { display: grid; gap: 7px; }
+.ca-shell .ca-dashboard-actions :is(button,.ca-link-btn) { justify-content: flex-start; text-align: left; display: grid; grid-template-columns: 24px minmax(0,1fr) 15px; padding: 10px; }
+.ca-dashboard-actions strong, .ca-dashboard-actions small { display: block; }
+.ca-dashboard-actions small { color: var(--ca-muted); margin-top: 2px; font-weight: 500; }
+.ca-dashboard-actions i { font-size: 19px; }
+.ca-view details > summary { color: #183877; font-size: 15px; font-weight: 750; cursor: pointer; padding: 6px 0; }
+.ca-view .ca-tool { border: 1px solid var(--ca-border); background: #f8faff; border-radius: 10px; margin: 10px 0; padding: 7px 13px; }
+.ca-view .ca-tool > summary { font-size: 13px; }
+.ca-view fieldset { min-width: 0; display: flex; flex-wrap: wrap; align-items: end; gap: 10px 12px; margin: 12px 0; border: 1px solid var(--ca-border); border-radius: 10px; background: #fcfdff; padding: 12px; }
+.ca-view legend { font-size: 12px; font-weight: 750; color: #244580; padding: 0 6px; }
+.ca-view fieldset > p, .ca-view fieldset > div { flex-basis: 100%; margin: 0; font-size: 13px; }
+.ca-table-box, #exam-student-results { border: 1px solid var(--ca-border); border-radius: 12px; overflow: hidden; margin: 13px 0; background: #fff; }
+.ca-table-head { background: #f6f9ff; padding: 10px 13px; border-bottom: 1px solid var(--ca-border); }
+.ca-table-scroll { overflow: auto; max-height: 430px; }
+.ca-table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: 13px; }
+.ca-table th, .ca-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #e5ecf5; }
+.ca-table th { position: sticky; top: 0; z-index: 1; color: #214279; background: #edf3ff; font-size: 12px; }
+.ca-table tbody tr:nth-child(even) { background: #f9fbff; }
+.ca-table tbody tr:hover { background: #f1f6ff; }
+#eligibility-results .ca-table th, #eligibility-results .ca-table td { padding: 8px; }
+#eligibility-results .ca-table :is(th,td):is(:nth-child(2),:nth-child(9)) { white-space: normal; overflow-wrap: anywhere; }
+#eligibility-results .ca-table td:nth-child(2) { min-width: 175px; }
+#eligibility-results .ca-table td:nth-child(9) { min-width: 82px; }
+.ca-kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(128px,1fr)); gap: 9px; margin: 12px 0; }
+.ca-kpis .kpi-card { display: grid; gap: 3px; background: #fff; border: 1px solid var(--ca-border); border-radius: 12px; padding: 11px 13px; }
+.ca-kpis .value { font-size: 22px; font-weight: 750; color: #19418b; }
+.ca-kpis .label { font-size: 12px; color: var(--ca-muted); }
+.ca-pill { display: inline-block; border-radius: 99px; padding: 3px 8px; background: #edf2ff; color: #204d9c; font-size: 11px; font-weight: 700; }
+.ca-pill[data-tone="positive"] { background: #e3f5ea; color: #176339; }
+.ca-pill[data-tone="negative"] { background: #ffebee; color: #a4253c; }
+.ca-pill[data-tone="warning"] { background: #fff2db; color: #764800; }
+.ca-student-head h3 { font-size: 19px; }
+#exam-student-results > :not(.ca-student-head) { margin: 12px 14px; }
+.ca-term h4, .ca-term p { margin: 8px 0; }
+.ca-term .ca-table-scroll { max-height: none; }
+.ca-empty { padding: 13px; color: var(--ca-muted); margin: 0; font-size: 13px; }
+.ca-empty-card { text-align: center; background: #f8faff; color: var(--ca-muted); }
+.ca-empty-card i { font-size: 24px; color: #2b5cae; }
+.ca-empty-card h2 { font-size: 17px; margin: 6px 0; color: var(--ca-ink); }
+.ca-empty-card p { font-size: 13px; margin: 0; }
+#exam-mark-fields, #exam-internal-fields, .ca-roster-actions, .ca-table-filters { display: flex; gap: 9px; flex-wrap: wrap; align-items: end; }
+#exam-mark-fields[hidden] { display: none; }
+#exam-mark-fields label, #exam-internal-fields label { background: #eef3ff; padding: 8px; border-radius: 8px; }
+.ca-shell[data-current-view="exams"] #exam-attempt-workspace,
+.ca-shell[data-current-view="exams"] #exam-attempt-choice,
+.ca-shell[data-current-view="exams"] label:has(> #exam-attempt-choice),
+.ca-shell[data-current-view="marks"] #exam-statement,
+.ca-shell[data-current-view="marks"] #exam-print-statement,
+.ca-shell[data-current-view="marks"] .ca-exam-student-toolbar,
+.ca-shell[data-current-view="marks"] .ca-exam-direct-actions,
+.ca-shell[data-current-view="marks"] #exam-transition,
+.ca-shell[data-current-view="marks"] #exam-receipt,
+.ca-shell[data-current-view="marks"] #exam-seating,
+.ca-shell[data-current-view="marks"] #exam-hall-ticket,
+.ca-shell[data-current-view="results"] #exam-internals { display: none !important; }
+@media (max-width: 1000px) {
+    .ca-workspace { grid-template-columns: 177px minmax(0,1fr); gap: 12px; }
+    .ca-rail { padding: 9px; }
+    .ca-dashboard-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 720px) {
+    .ca-shell { width: calc(100% - 24px); }
+    .ca-workspace { display: block; }
+    .ca-rail { position: static; margin-bottom: 14px; }
+    .ca-brand { padding-block: 6px; }
+    .ca-nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .ca-nav-label { display: none; }
+    .ca-toolbar, .ca-view > details, .ca-view > form, #student-academics { padding: 10px; }
+    .ca-view fieldset { align-items: stretch; }
+    .ca-table-head label { width: 100%; }
+    .ca-lookup-control input { min-width: 0; }
+    .ca-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* College Mastering Exams borrows the school's visual structure without changing school pages. */
+.ca-shell #ca-exam-registration-tools .ca-me-toolbar {
+    grid-template-columns: minmax(200px, 1fr) auto auto;
+    gap: 14px;
+}
+.ca-shell #ca-exam-registration-tools .ca-me-toolbar .filter-group { gap: 9px; min-width: 0; }
+.ca-shell #ca-exam-registration-tools .ca-me-toolbar .filter-group select { width: 100%; }
+.ca-shell #ca-exam-registration-tools .ca-me-grid { grid-template-columns: minmax(255px, .72fr) minmax(0, 1.28fr); }
+.ca-shell #ca-exam-registration-tools .card-header { justify-content: space-between; gap: 9px; padding-inline: 14px; }
+.ca-shell #ca-exam-registration-tools .card-header h3 { font-size: 17px; }
+.ca-shell #ca-exam-registration-tools .me-summary-item {
+    grid-template-columns: 40px minmax(0,1fr);
+    column-gap: 10px;
+    padding-inline: 12px;
+}
+.ca-shell #ca-exam-registration-tools .me-summary-item .me-summary-icon { width: 36px; height: 36px; font-size: 22px; }
+.ca-shell #ca-exam-registration-tools .me-summary-item strong { font-size: clamp(16px, 2vw, 21px); overflow-wrap: anywhere; }
+.ca-shell #ca-exam-registration-tools .ca-me-list-tools { width: 100%; gap: 6px; }
+.ca-shell #ca-exam-registration-tools .ca-me-list-tools input { flex: 1; min-width: 0; }
+.ca-shell #ca-exam-registration-tools .ca-me-list-tools button { padding-inline: 10px; }
+.ca-shell #ca-exam-registration-tools .ca-me-regulation { width: 100%; margin-bottom: 8px; }
+.ca-shell #ca-exam-registration-tools .ca-me-regulation select { width: 100%; }
+.ca-shell #ca-exam-registration-tools .selectable-list { list-style: none; padding: 1px 3px; max-height: 320px; overflow: auto; margin: 0; }
+.ca-shell #ca-exam-registration-tools .selectable-list li { padding: 0; display: block; }
+.ca-shell #ca-exam-registration-tools .selectable-list .empty-state { padding: 10px 12px; color: #56698d; }
+.ca-shell #ca-exam-registration-tools .selectable-list .ca-me-exam-button {
+    width: 100%;
+    padding: 8px 9px;
+    border: 0;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 16px;
+    text-align: left;
+    background: transparent !important;
+    color: inherit;
+    box-shadow: none;
+}
+.ca-shell #ca-exam-registration-tools .ca-me-exam-button span { display: grid; }
+.ca-shell #ca-exam-registration-tools .ca-me-exam-button small { font-size: 11px; font-weight: 500; color: #50678c; }
+.ca-shell #ca-exam-registration-tools .selectable-list .selected :is(strong,small,i) {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+.ca-me-exam-context { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ca-me-exam-context > div { border: 1px solid #d4e1f6; background: #f4f8ff; border-radius: 9px; padding: 8px 10px; display: grid; gap: 2px; }
+.ca-me-exam-context span { font-size: 11px; color: #4d6385; }
+.ca-me-exam-context strong { font-size: 13px; overflow-wrap: anywhere; }
+.ca-shell #ca-exam-registration-tools #exam-assessment fieldset { display: grid; align-items: start; }
+.ca-shell #ca-exam-registration-tools #exam-assessment fieldset > label:first-child { margin-block: 2px 5px; }
+.ca-shell #ca-exam-registration-tools #exam-assessment select[name="offering_id"] { width: 100%; max-width: none; }
+.ca-shell #ca-exam-registration-tools #exam-assessment :is(input,select,textarea) { min-width: 0; }
+.ca-shell #ca-exam-registration-tools #exam-assessment button { justify-self: start; }
+.ca-shell #ca-exam-registration-tools .ca-me-create fieldset { display: grid; align-items: stretch; }
+.ca-shell #ca-exam-registration-tools .ca-me-create :is(input,select) { width: 100%; }
+.ca-shell[data-current-view="grades"] #exam-student-results { display: none !important; }
+@media (max-width: 1100px) {
+    .ca-shell #ca-exam-registration-tools .ca-me-toolbar { grid-template-columns: minmax(0,1fr) auto; }
+    .ca-shell #ca-exam-registration-tools .ca-me-toolbar .filter-group:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 850px) {
+    .ca-shell #ca-exam-registration-tools .ca-me-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 560px) {
+    .ca-shell #ca-exam-registration-tools .ca-me-toolbar { grid-template-columns: minmax(0, 1fr); }
+    .ca-shell #ca-exam-registration-tools .ca-me-toolbar .filter-group:last-child { border: 0; padding: 0; }
+    .ca-me-exam-context { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+.ca-shell .mastering-exams-page .ca-me-toolbar .filter-group > label { display: block; min-width: max-content; }
+.ca-shell .mastering-exams-page .ca-me-toolbar .filter-group:first-child > select { flex: 1; min-width: 0; max-width: none; }
+.ca-shell .ca-subject-setup .ca-me-toolbar { grid-template-columns: minmax(200px,1fr) auto auto; }
+.ca-shell .ca-subject-setup .ca-me-toolbar .filter-group { gap: 9px; min-width: 0; }
+.ca-shell .ca-subject-setup .ca-subject-grid { grid-template-columns: minmax(0, 1.35fr) minmax(245px, .65fr); }
+.ca-shell .ca-subject-setup .card-header { justify-content: space-between; padding-inline: 14px; }
+.ca-shell .ca-subject-setup .card-header h3 { font-size: 17px; }
+.ca-shell .ca-subject-setup [data-resource="subjects"] fieldset { display: grid; align-items: stretch; }
+.ca-shell .ca-subject-setup [data-resource="subjects"] :is(select,input) { width: 100%; }
+.ca-shell .ca-subject-setup .ca-table { white-space: normal; }
+.ca-shell .ca-subject-setup .ca-table td:first-child { white-space: nowrap; }
+.ca-shell .ca-subject-setup .ca-view-heading h1 i { color: #164df4; }
+@media (max-width: 1050px) {
+    .ca-shell .ca-subject-setup .ca-subject-grid { grid-template-columns: minmax(0,1fr); }
+    .ca-shell .ca-subject-setup .ca-me-toolbar { grid-template-columns: minmax(0,1fr) auto; }
+    .ca-shell .ca-subject-setup .ca-me-toolbar .filter-group:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+    .ca-shell .ca-subject-setup .ca-me-toolbar { grid-template-columns: minmax(0,1fr); }
+    .ca-shell .mastering-exams-page .ca-me-toolbar .filter-group { display: grid; align-items: stretch; }
+    .ca-shell .ca-subject-setup .ca-me-toolbar .filter-group:last-child { border: 0; padding: 0; }
+}
+.ca-shell .ca-subject-setup .ca-table th:first-child { width: 84px !important; min-width: 84px; }
+.ca-shell .ca-subject-setup .ca-table td:first-child::before { content: none; }

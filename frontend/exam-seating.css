@@ -1,0 +1,55 @@
+.seating-page { margin: 0; background: #f4f6fa; color: #172742; font-family: Inter, system-ui, sans-serif; }
+.seating { max-width: 1180px; margin: auto; padding: 34px 24px 72px; }
+.seating-header { padding: 30px; background: #16284c; color: #fff; border-radius: 16px; }
+.seating-header a { color: #c8dcff; }
+.seating h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 14px 0 4px; }
+.seating h2, .seating h3, .seating p { margin: 0 0 12px; }
+.seating-header p { margin: 0; color: #e0e9fa; }
+.seating-tabs, .seating-actions, .seating-checks, .seating-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.seating-tabs { margin: 20px 0; border-bottom: 1px solid #d6ddeb; padding-bottom: 10px; }
+.seating-toolbar { justify-content: space-between; margin-bottom: 10px; }
+.seating-toolbar h2, .seating-toolbar h3 { margin: 0; }
+.seating-card, .seating fieldset { background: #fff; border: 1px solid #d6ddeb; border-radius: 12px; padding: 18px; margin: 0 0 14px; min-width: 0; }
+.seating-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 12px; margin: 0 0 12px; align-items: end; }
+.seating label { display: grid; gap: 6px; font-size: .91rem; font-weight: 600; min-width: 0; }
+.seating small { font-weight: normal; }
+.seating input:not([type=checkbox]), .seating select, .seating textarea, .seating button { font: inherit; border: 1px solid #a9b7cd; border-radius: 8px; background: #fff; color: inherit; padding: 9px 11px; min-width: 0; }
+.seating button { cursor: pointer; font-weight: 650; }
+.seating button:disabled { opacity: .55; cursor: default; }
+.seating button.primary, .seating-tabs [aria-current] { background: #1d53b4; border-color: #1d53b4; color: #fff; }
+.seating-checks { gap: 9px 18px; margin: 7px 0 12px; }
+.seating-checks label { display: inline-flex; align-items: center; }
+.seating summary { cursor: pointer; font-weight: 650; margin-bottom: 12px; }
+.seating-row { padding: 12px 0; border-top: 1px solid #e3e8f1; }
+.seating-status { position: sticky; bottom: 0; background: #172742; color: white; padding: 12px max(24px, calc((100vw - 1132px) / 2)); z-index: 3; }
+.seating-status:empty, .seating [hidden] { display: none; }
+.seating-status[data-error] { background: #8d282c; }
+.seating-bench-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 14px; }
+.seating-bench { background: #edf2fa; border: 1px solid #d6ddeb; border-radius: 8px; padding: 10px; min-width: 160px; }
+.seating-bench p { margin: 4px 0; }
+.seating-alert { color: #8d282c; }
+.seating-table { width: 100%; border-collapse: collapse; }
+.seating-table th, .seating-table td { padding: 7px; border-bottom: 1px solid #d6ddeb; text-align: left; overflow-wrap: anywhere; }
+@media print {
+    .seating-page { background: white; }
+    .seating { padding: 0; }
+    .seating-header a, .seating-header p, .seating-tabs, #session-form, #roster-details, #plan-tools button, .seating-status, #plan form { display: none !important; }
+    .seating-header { padding: 0; background: white; color: black; }
+    .seating-bench { break-inside: avoid; }
+}
+
+/* College profile treatment. Shared school seating keeps its original layout. */
+.college-seating .seating { max-width: 1440px; padding-top: 22px; }
+.college-seating .seating-header {
+    display: grid; align-content: end; min-height: 204px; padding: clamp(19px, 4vw, 43px);
+    background: linear-gradient(95deg,#102142 6%,#102142e8 40%,#10214245),url('/assets/college/campus.webp') center / cover;
+    border: 1px solid #203a66;
+}
+.college-seating .seating-header a { width: fit-content; text-decoration: none; font-weight: 650; }
+.college-seating .seating-header h1 { color: #fff; }
+.college-seating .seating-tabs { border: 1px solid #d6ddeb; background: #fff; padding: 10px; border-radius: 12px; }
+.college-seating .seating-tabs button { border-color: #d6ddeb; }
+.college-seating .seating-tabs button[aria-current] { border-color: #1d53b4; }
+.college-seating .seating-toolbar > button { color: #164892; border-color: #c6d8f1; }
+.college-seating .seating .primary { background: #204da0; border-color: #204da0; }
+@media print { .college-seating .seating-header { background: white; color: #172742; min-height: auto; } }

@@ -1,0 +1,108 @@
+/* Offline ERP font pack. Use this instead of Google Fonts CDN. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/inter/files/inter-latin-300-normal.woff2") format("woff2"),
+       url("../fonts/inter/files/inter-latin-300-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/inter/files/inter-latin-400-normal.woff2") format("woff2"),
+       url("../fonts/inter/files/inter-latin-400-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/inter/files/inter-latin-500-normal.woff2") format("woff2"),
+       url("../fonts/inter/files/inter-latin-500-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/inter/files/inter-latin-600-normal.woff2") format("woff2"),
+       url("../fonts/inter/files/inter-latin-600-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/inter/files/inter-latin-700-normal.woff2") format("woff2"),
+       url("../fonts/inter/files/inter-latin-700-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/inter/files/inter-latin-800-normal.woff2") format("woff2"),
+       url("../fonts/inter/files/inter-latin-800-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/outfit/files/outfit-latin-300-normal.woff2") format("woff2"),
+       url("../fonts/outfit/files/outfit-latin-300-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/outfit/files/outfit-latin-400-normal.woff2") format("woff2"),
+       url("../fonts/outfit/files/outfit-latin-400-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/outfit/files/outfit-latin-500-normal.woff2") format("woff2"),
+       url("../fonts/outfit/files/outfit-latin-500-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/outfit/files/outfit-latin-600-normal.woff2") format("woff2"),
+       url("../fonts/outfit/files/outfit-latin-600-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/outfit/files/outfit-latin-700-normal.woff2") format("woff2"),
+       url("../fonts/outfit/files/outfit-latin-700-normal.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/outfit/files/outfit-latin-800-normal.woff2") format("woff2"),
+       url("../fonts/outfit/files/outfit-latin-800-normal.woff") format("woff");
+}

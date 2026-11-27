@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Attendance</title>
+    <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="common/attendance-local-fonts.css">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="FacultyHRM.css">
+    <link rel="stylesheet" href="mobile-ready.css">
+    <style>
+        .faculty-attendance-page {
+            --daily: #2563eb;
+            --period: #d97706;
+            --monthly: #059669;
+            --face: #0891b2;
+            --bio: #dc2626;
+            --present: #16a34a;
+            --absent: #dc2626;
+            --half: #d97706;
+            --leave: #7c3aed;
+            --holiday: #64748b;
+            --soft-panel: rgba(255, 255, 255, 0.08);
+            --soft-line: rgba(255, 255, 255, 0.14);
+        }
+
+        .attendance-progress {
+            display: grid;
+            gap: 8px;
+            margin: 0 0 16px;
+            padding: 12px 14px;
+            border: 1px solid rgba(14, 165, 233, 0.32);
+            border-radius: 8px;
+            background: rgba(8, 47, 73, 0.72);
+        }
+
+        .attendance-progress[hidden] { display: none !important; }
+
+        .attendance-progress-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #e0f2fe;
+        }
+
+        .attendance-progress-track {
+            height: 9px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .attendance-progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #22c55e, #38bdf8, #f59e0b);
+            transition: width 180ms ease;
+        }
+
+        .attendance-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .attendance-kpi {
+            position: relative;
+            min-height: 116px;
+            overflow: hidden;
+            border-left: 5px solid var(--daily);
+        }
+
+        .attendance-kpi::before {
+            content: "";
+            position: absolute;
+            inset: auto 14px 12px auto;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--kpi-color, var(--daily)) 28%, transparent);
+        }
+
+        .attendance-kpi[data-tone="present"] { --kpi-color: var(--present); border-left-color: var(--present); }
+        .attendance-kpi[data-tone="absent"] { --kpi-color: var(--absent); border-left-color: var(--absent); }
+        .attendance-kpi[data-tone="face"] { --kpi-color: var(--face); border-left-color: var(--face); }
+        .attendance-kpi[data-tone="late"] { --kpi-color: var(--bio); border-left-color: var(--bio); }
+        .attendance-kpi[data-tone="review"] { --kpi-color: var(--period); border-left-color: var(--period); }
+        .attendance-kpi[data-tone="total"] { --kpi-color: var(--daily); border-left-color: var(--daily); }
+
+        .attendance-kpi h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+        }
+
+        .attendance-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 16px;
+        }
+
+        .attendance-chip,
+        .attendance-status-pill,
+        .attendance-date-chip,
+        .attendance-device-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            border: 1px solid var(--soft-line);
+            border-radius: 999px;
+            padding: 5px 9px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+        }
+
+        .attendance-date-chip {
+            background: #dbeafe !important;
+            color: #1e3a8a !important;
+            -webkit-text-fill-color: #1e3a8a !important;
+            border-color: rgba(37, 99, 235, 0.34) !important;
+        }
+
+        .attendance-chip.present,
+        .attendance-status-pill.present { background: #dcfce7 !important; color: #166534 !important; -webkit-text-fill-color: #166534 !important; border-color: rgba(34, 197, 94, 0.42) !important; }
+        .attendance-chip.absent,
+        .attendance-status-pill.absent { background: #fee2e2 !important; color: #991b1b !important; -webkit-text-fill-color: #991b1b !important; border-color: rgba(248, 113, 113, 0.46) !important; }
+        .attendance-chip.half-day,
+        .attendance-status-pill.half-day { background: #fef3c7 !important; color: #92400e !important; -webkit-text-fill-color: #92400e !important; border-color: rgba(245, 158, 11, 0.48) !important; }
+        .attendance-chip.leave,
+        .attendance-status-pill.on-leave { background: #ede9fe !important; color: #5b21b6 !important; -webkit-text-fill-color: #5b21b6 !important; border-color: rgba(167, 139, 250, 0.46) !important; }
+        .attendance-chip.holiday,
+        .attendance-status-pill.holiday { background: #e2e8f0 !important; color: #334155 !important; -webkit-text-fill-color: #334155 !important; border-color: rgba(100, 116, 139, 0.4) !important; }
+        .attendance-status-pill.on-duty,
+        .attendance-status-pill.work-from-home,
+        .attendance-chip.face-scan { background: #cffafe !important; color: #155e75 !important; -webkit-text-fill-color: #155e75 !important; border-color: rgba(8, 145, 178, 0.42) !important; }
+        .attendance-chip.needs-review { background: #ffedd5 !important; color: #9a3412 !important; -webkit-text-fill-color: #9a3412 !important; border-color: rgba(245, 158, 11, 0.46) !important; }
+
+        .faculty-attendance-page .attendance-legend span,
+        .faculty-attendance-page .attendance-status-pill,
+        .faculty-attendance-page .attendance-chip,
+        .faculty-attendance-page .attendance-date-chip,
+        .faculty-attendance-page .attendance-device-chip {
+            opacity: 1 !important;
+            text-shadow: none !important;
+            background-clip: border-box !important;
+            -webkit-background-clip: border-box !important;
+        }
+
+        .faculty-attendance-page .faculty-tab-link {
+            border-top: 3px solid transparent;
+        }
+
+        .faculty-attendance-page .faculty-tab-link[data-tab="daily"].active { border-top-color: var(--daily); box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.35); }
+        .faculty-attendance-page .faculty-tab-link[data-tab="period"].active { border-top-color: var(--period); box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.35); }
+        .faculty-attendance-page .faculty-tab-link[data-tab="monthly"].active { border-top-color: var(--monthly); box-shadow: inset 0 0 0 1px rgba(5, 150, 105, 0.35); }
+        .faculty-attendance-page .faculty-tab-link[data-tab="face"].active { border-top-color: var(--face); box-shadow: inset 0 0 0 1px rgba(8, 145, 178, 0.35); }
+        .faculty-attendance-page .faculty-tab-link[data-tab="biometric"].active { border-top-color: var(--bio); box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.35); }
+
+        .faculty-attendance-page .faculty-tab-content {
+            border-top: 4px solid rgba(37, 99, 235, 0.55);
+        }
+
+        .faculty-attendance-page .faculty-tab-content[data-panel="period"] { border-top-color: rgba(217, 119, 6, 0.7); }
+        .faculty-attendance-page .faculty-tab-content[data-panel="monthly"] { border-top-color: rgba(5, 150, 105, 0.7); }
+        .faculty-attendance-page .faculty-tab-content[data-panel="face"] { border-top-color: rgba(8, 145, 178, 0.75); }
+        .faculty-attendance-page .faculty-tab-content[data-panel="biometric"] { border-top-color: rgba(220, 38, 38, 0.72); }
+
+        .faculty-attendance-page .faculty-table-wrap {
+            position: relative;
+            box-shadow: inset 12px 0 18px -18px rgba(255,255,255,0.7), inset -12px 0 18px -18px rgba(255,255,255,0.7);
+        }
+
+        .faculty-attendance-page .faculty-table th {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+        }
+
+        .faculty-attendance-page .faculty-table tbody tr.row-present td { background: rgba(22, 163, 74, 0.055); }
+        .faculty-attendance-page .faculty-table tbody tr.row-absent td { background: rgba(220, 38, 38, 0.075); }
+        .faculty-attendance-page .faculty-table tbody tr.row-leave td { background: rgba(124, 58, 237, 0.07); }
+        .faculty-attendance-page .faculty-table tbody tr.row-face td { box-shadow: inset 3px 0 0 rgba(8, 145, 178, 0.72); }
+        .faculty-attendance-page .faculty-table tbody tr.row-conflict td { box-shadow: inset 3px 0 0 rgba(245, 158, 11, 0.86); }
+
+        .attendance-id,
+        .attendance-time {
+            font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .attendance-tag {
+            display: inline-flex;
+            margin-top: 4px;
+            color: #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .late-ok { color: #86efac; font-weight: 900; }
+        .late-warn { color: #fde68a; font-weight: 900; }
+        .late-danger { color: #fecaca; font-weight: 900; }
+        .confidence-high { color: #86efac; font-weight: 900; }
+        .confidence-medium { color: #fde68a; font-weight: 900; }
+        .confidence-low { color: #fecaca; font-weight: 900; }
+
+        .attendance-select {
+            margin-top: 6px;
+            border-width: 2px;
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        .attendance-select option {
+            color: #0f172a;
+            background: #ffffff;
+        }
+
+        .attendance-select.status-present { border-color: rgba(34, 197, 94, 0.72); background: rgba(22, 163, 74, 0.12); }
+        .attendance-select.status-absent { border-color: rgba(248, 113, 113, 0.72); background: rgba(220, 38, 38, 0.12); }
+        .attendance-select.status-half-day { border-color: rgba(245, 158, 11, 0.78); background: rgba(217, 119, 6, 0.12); }
+        .attendance-select.status-on-leave { border-color: rgba(167, 139, 250, 0.78); background: rgba(124, 58, 237, 0.12); }
+        .attendance-select.status-holiday { border-color: rgba(148, 163, 184, 0.78); background: rgba(100, 116, 139, 0.12); }
+
+        .face-report-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 0 14px;
+        }
+
+        .face-report-btn {
+            min-height: 38px;
+            padding: 9px 12px;
+        }
+
+        .face-report-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, #2563eb, #0891b2);
+            border-color: transparent;
+        }
+
+        .status-cell-present { background: rgba(22, 163, 74, 0.08); }
+        .status-cell-absent { background: rgba(220, 38, 38, 0.09); }
+        .status-cell-half-day { background: rgba(217, 119, 6, 0.1); }
+        .status-cell-on-leave { background: rgba(124, 58, 237, 0.1); }
+        .status-cell-holiday { background: rgba(100, 116, 139, 0.12); }
+
+        .monthly-heat {
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .monthly-heat.high { background: rgba(22, 163, 74, 0.1); }
+        .monthly-heat.mid { background: rgba(245, 158, 11, 0.12); }
+        .monthly-heat.low { background: rgba(220, 38, 38, 0.12); }
+
+        .attendance-review-panel {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .attendance-review-card {
+            border: 1px solid var(--soft-line);
+            border-radius: 8px;
+            padding: 12px;
+            background: var(--soft-panel);
+        }
+
+        .attendance-skeleton td {
+            height: 42px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+            background-size: 220% 100%;
+            animation: attendance-shimmer 1.15s linear infinite;
+        }
+
+        @keyframes attendance-shimmer {
+            from { background-position: 220% 0; }
+            to { background-position: -220% 0; }
+        }
+
+        @media (max-width: 1100px) {
+            .attendance-kpi-grid,
+            .attendance-review-panel {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .attendance-kpi-grid,
+            .attendance-review-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .faculty-nav,
+            .faculty-top-actions,
+            .faculty-tabs-header,
+            .faculty-toolbar,
+            .theme-fab-wrap,
+            .attendance-progress,
+            .faculty-button {
+                display: none !important;
+            }
+
+            .faculty-tab-content {
+                display: block !important;
+            }
+        }
+    </style>
+<style>.faculty-attendance-page table th.erp-resizable-heading{position:sticky!important;top:0;z-index:4}.faculty-attendance-page button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}</style><link rel="stylesheet" href="faculty-attendance-usability.css">    <link rel="stylesheet" href="common/button-colors.css">
+    <link rel="stylesheet" href="FacultyAttendance.css">
+</head>
+<body class="dark-theme faculty-hrm-body faculty-attendance-page">
+    <main class="faculty-shell">
+        <div class="faculty-topbar">
+            <div class="faculty-brand">
+                <h1>Faculty Attendance</h1>
+                <p>Dedicated attendance workspace for teachers and staff: daily, period-wise, month-wise, face sync, and biometric late records.</p>
+            </div>
+            <div class="faculty-top-actions">
+                <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-arrow-left"></i> HRM Overview</a>
+                <a class="faculty-chip" href="FaceAttendanceSyncSettings.html"><i class="ph ph-gear-six"></i> Android Sync Settings</a>
+            </div>
+        </div>
+
+        <nav class="attendance-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="FacultyHRM.html">HRM</a><span>/</span><strong>Faculty Attendance</strong></nav>
+        <div class="faculty-nav">
+            <a class="faculty-chip" href="FacultyHRM.html"><i class="ph ph-squares-four"></i> Faculty HRM</a>
+            <a class="faculty-chip" href="FacultyHRMSetup.html"><i class="ph ph-sliders-horizontal"></i> HRM Setup</a>
+            <a class="faculty-chip" href="FacultyManagement.html"><i class="ph ph-identification-card"></i> Faculty Management</a>
+            <a class="faculty-chip" href="FacultyProfile360.html"><i class="ph ph-user-focus"></i> Profile 360</a>
+            <a class="faculty-chip" href="FacultyDocumentVault.html"><i class="ph ph-folder-lock"></i> Document Vault</a>
+            <a class="faculty-chip active" href="FacultyAttendance.html"><i class="ph ph-user-list"></i> Faculty Attendance</a>
+            <a class="faculty-chip" href="FacultyLeaves.html"><i class="ph ph-file-text"></i> Faculty Leaves</a>
+            <a class="faculty-chip" href="FacultyPayroll.html"><i class="ph ph-wallet"></i> Faculty Payroll</a>
+        </div>
+
+        <section class="attendance-kpi-grid" aria-label="Faculty attendance dashboard">
+            <div class="faculty-kpi attendance-kpi" data-tone="total"><p>Total Faculty</p><h3 id="att-kpi-total">—</h3><small>In current attendance register</small></div>
+            <div class="faculty-kpi attendance-kpi" data-tone="present"><p>Present</p><h3 id="att-kpi-present">—</h3><small>Confirmed statuses · filtered register</small></div>
+            <div class="faculty-kpi attendance-kpi" data-tone="absent"><p>Absent</p><h3 id="att-kpi-absent">—</h3><small>Needs follow-up</small></div>
+            <div class="faculty-kpi attendance-kpi" data-tone="face"><p>Face Coverage</p><h3 id="att-kpi-face">—</h3><small id="att-kpi-face-note">Android scan coverage</small></div>
+            <div class="faculty-kpi attendance-kpi" data-tone="late"><p>Late</p><h3 id="att-kpi-late">—</h3><small>Configured shift + grace</small></div>
+            <div class="faculty-kpi attendance-kpi" data-tone="review"><p>Needs Review</p><h3 id="att-kpi-review">—</h3><small>Leave / scan conflicts</small></div>
+        </section>
+
+        <section class="attendance-intelligence" aria-label="Attendance intelligence">
+ <article><h3><i class="ph ph-chart-line-up"></i> Attendance trend</h3><div id="attendance-trend"></div><div id="attendance-completeness"><p>Load a daily register to view completeness.</p></div><small>Historical trend uses configured working days.</small></article>
+ <article><h3><i class="ph ph-chart-donut"></i> Selected day’s attendance</h3><div id="attendance-distribution"></div><small>Denominator: filtered faculty. Late is an overlapping flag, not a separate status.</small></article>
+ <article><h3><i class="ph ph-lightning"></i> Recent activity</h3><ul id="attendance-evidence"><li>Loading recorded evidence…</li></ul><small>Recorded submissions, corrections and schedule changes.</small></article>
+ </section>
+ <section class="faculty-table-card faculty-attendance-workspace">
+            <div class="attendance-progress" id="attendance-progress" role="status" aria-live="polite" hidden>
+                <div class="attendance-progress-meta">
+                    <span id="attendance-progress-label">Loading faculty attendance</span>
+                    <span id="attendance-progress-percent">0%</span>
+                </div>
+                <div class="attendance-progress-track" aria-hidden="true"><div class="attendance-progress-fill" id="attendance-progress-fill"></div></div>
+            </div>
+
+            <div class="faculty-tabs-header" role="tablist" aria-label="Faculty attendance tabs">
+                <button class="faculty-tab-link active" type="button" data-tab="daily"><i class="ph ph-calendar-check"></i> Daily <small id="tab-count-daily">0</small></button>
+                <button class="faculty-tab-link" type="button" data-tab="period"><i class="ph ph-clock"></i> Period Wise <small id="tab-count-period">0</small></button>
+                <button class="faculty-tab-link" type="button" data-tab="monthly"><i class="ph ph-calendar-dots"></i> Month Wise <small id="tab-count-monthly">0</small></button>
+                <button class="faculty-tab-link" type="button" data-tab="face"><i class="ph ph-scan-smiley"></i> Face Attendance <small id="tab-count-face">0</small></button>
+                <button class="faculty-tab-link" type="button" data-tab="biometric"><i class="ph ph-fingerprint"></i> Biometric & Late <small id="tab-count-bio">0</small></button>
+            </div>
+
+            <div class="attendance-legend">
+                <span class="attendance-date-chip" id="att-date-chip"><i class="ph ph-calendar"></i> Today</span>
+                <span class="attendance-chip present">Present</span>
+                <span class="attendance-chip absent">Absent</span>
+                <span class="attendance-chip half-day">Half Day</span>
+                <span class="attendance-chip leave">Leave</span>
+                <span class="attendance-chip holiday">Holiday</span>
+                <span class="attendance-chip face-scan">Face Scan</span>
+                <span class="attendance-chip needs-review">Needs Review</span>
+            </div>
+
+            <section class="faculty-tab-content active" data-panel="daily">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Daily Attendance</h3>
+                        <p>Mark daily status and review biometric punches plus Android facial attendance scans.</p>
+                    </div>
+                    <div class="faculty-inline-actions">
+                        <button class="faculty-button secondary" id="daily-refresh-btn"><i class="ph ph-arrow-clockwise"></i> Refresh</button>
+                        <button class="faculty-button secondary" id="daily-export-btn"><i class="ph ph-file-csv"></i> CSV</button>
+                        <button class="faculty-button secondary" id="daily-print-btn"><i class="ph ph-printer"></i> Print</button>
+                        <button class="faculty-button secondary" id="apply-face-visible-btn"><i class="ph ph-scan-smiley"></i> Apply Face Scans</button>
+                        <button class="faculty-button primary erp-action-save" id="save-faculty-attendance-btn"><i class="ph ph-floppy-disk"></i> Save Daily</button>
+                    </div>
+                </div>
+                <div class="faculty-toolbar">
+                    <div class="faculty-field">
+                        <label for="fa-date">Attendance Date</label>
+                        <input id="fa-date" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fa-search">Search Faculty</label>
+                        <input id="fa-search" class="faculty-input" type="text" placeholder="ID, name, department, designation">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fa-default-status">Bulk Status</label>
+                        <select id="fa-default-status" class="faculty-select"></select>
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary" id="fa-reset-btn"><i class="ph ph-funnel-x"></i> Reset</button>
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary" id="fa-apply-all-btn"><i class="ph ph-selection-all"></i> Apply To Visible Rows</button>
+                    </div>
+                </div>
+                <div class="attendance-review-panel" id="daily-review-panel"></div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead>
+                            <tr>
+                                <th><input id="attendance-select-page" type="checkbox" aria-label="Select this page"></th>
+                                <th data-sort="Facultyid">ID</th>
+                                <th data-sort="FullName">Name</th>
+                                <th data-sort="department">Department</th>
+                                <th data-sort="Designation">Designation</th>
+                                <th>First Punch</th>
+                                <th>Last Punch</th>
+                                <th>Face First</th>
+                                <th>Face Last</th>
+                                <th>Face Device</th>
+                                <th>Late Min.</th>
+                                <th data-sort="attendance_status">Status</th>
+                                <th data-sort="attendance_source">Source</th>
+                                <th>Remarks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fa-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="faculty-tab-content" data-panel="period">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Period Wise Attendance</h3>
+                        <p>Mark faculty attendance period by period. A fully marked register derives daily presence; saved records require correction approval. Unmarked sessions never imply presence.</p>
+                    </div>
+                    <div class="faculty-inline-actions">
+                        <button class="faculty-button secondary" id="period-export-btn"><i class="ph ph-file-csv"></i> CSV</button>
+                        <button class="faculty-button primary erp-action-save" id="period-save-btn"><i class="ph ph-floppy-disk"></i> Save Periods</button>
+                    </div>
+                </div>
+                <div class="faculty-toolbar">
+                    <div class="faculty-field">
+                        <label for="period-date">Attendance Date</label>
+                        <input id="period-date" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="period-count">Periods</label>
+                        <input id="period-count" class="faculty-input" type="number" min="1" max="12" value="8">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="period-search">Search Faculty</label>
+                        <input id="period-search" class="faculty-input" type="text" placeholder="ID, name, department">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="period-bulk-status">Bulk Status</label>
+                        <select id="period-bulk-status" class="faculty-select"></select>
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary" id="period-apply-btn"><i class="ph ph-selection-all"></i> Apply To Visible Cells</button>
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary erp-action-load" id="period-load-btn"><i class="ph ph-arrow-clockwise"></i> Load</button>
+                    </div>
+                </div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table faculty-attendance-wide-table">
+                        <thead id="period-head"></thead>
+                        <tbody id="period-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="faculty-tab-content" data-panel="monthly">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Month Wise Attendance</h3>
+                        <p>Enter direct present days month by month for faculty attendance registers.</p>
+                    </div>
+                    <div class="faculty-inline-actions">
+                        <button class="faculty-button secondary" id="monthly-export-btn"><i class="ph ph-file-csv"></i> CSV</button>
+                        <button class="faculty-button primary erp-action-save" id="monthly-save-btn"><i class="ph ph-floppy-disk"></i> Save Month Wise</button>
+                    </div>
+                </div>
+                <div class="faculty-toolbar">
+                    <div class="faculty-field">
+                        <label for="monthly-academic-year">Academic Year</label>
+                        <input id="monthly-academic-year" class="faculty-input" type="text" placeholder="2026-2027">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="monthly-start-month">Starting Month</label>
+                        <select id="monthly-start-month" class="faculty-select">
+                            <option value="1">January</option>
+                            <option value="4">April</option>
+                            <option value="6" selected>June</option>
+                            <option value="7">July</option>
+                        </select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="monthly-search">Search Faculty</label>
+                        <input id="monthly-search" class="faculty-input" type="text" placeholder="ID, name, department">
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary" id="monthly-copy-working-btn"><i class="ph ph-copy"></i> Copy Working Days</button>
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary erp-action-load" id="monthly-load-btn"><i class="ph ph-arrow-clockwise"></i> Load</button>
+                    </div>
+                </div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table faculty-attendance-wide-table">
+                        <thead id="monthly-head"></thead>
+                        <tbody id="monthly-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="faculty-tab-content" data-panel="face">
+                <p class="attendance-analysis-note">Face scan pairing and thresholds are analysis estimates. Official daily statuses and lateness use saved attendance and effective faculty schedules in Daily / Biometric &amp; Late.</p>
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Face Attendance</h3>
+                        <p>Read teacher and staff face attendance synced from Android devices using ERP IDs. Android sends ID, date, time, device, and confidence; ERP resolves the person.</p>
+                    </div>
+                    <div class="faculty-inline-actions">
+                        <span class="attendance-chip face-scan"><i class="ph ph-shield-check"></i> Faculty Only</span>
+                        <button class="faculty-button secondary" id="face-export-btn"><i class="ph ph-file-csv"></i> CSV</button>
+                        <a class="faculty-button secondary" href="FaceAttendanceSyncSettings.html"><i class="ph ph-gear-six"></i> Sync Settings</a>
+                        <a class="faculty-button secondary" href="FaceAttendanceViewer.html"><i class="ph ph-arrow-square-out"></i> Full Face Viewer</a>
+                    </div>
+                </div>
+                <div class="faculty-toolbar">
+                    <div class="faculty-field">
+                        <label for="face-date-from">From Date</label>
+                        <input id="face-date-from" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="face-date-to">To Date</label>
+                        <input id="face-date-to" class="faculty-input" type="date">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="face-person-type">Person Type</label>
+                        <select id="face-person-type" class="faculty-select">
+                            <option value="">Teachers + Staff</option>
+                            <option value="teacher">Teachers</option>
+                            <option value="staff">Staff</option>
+                        </select>
+                    </div>
+                    <div class="faculty-field">
+                        <label for="face-id-search">ERP ID</label>
+                        <input id="face-id-search" class="faculty-input" type="text" placeholder="Faculty / staff ID">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="face-grace-time">Analysis only · Grace Time</label>
+                        <input id="face-grace-time" class="faculty-input" type="time" value="09:15">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="face-expected-out">Analysis only · Expected Out</label>
+                        <input id="face-expected-out" class="faculty-input" type="time" value="16:00">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="face-required-hours">Analysis only · Required Hours</label>
+                        <input id="face-required-hours" class="faculty-input" type="number" min="0" max="24" step="0.25" value="7.5">
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary erp-action-load" id="face-load-btn"><i class="ph ph-arrow-clockwise"></i> Load Face Logs</button>
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button primary" id="face-apply-btn"><i class="ph ph-check-circle"></i> Apply To Daily</button>
+                    </div>
+                </div>
+                <div class="attendance-review-panel" id="face-review-panel"></div>
+                <div class="face-report-bar" aria-label="Face attendance reports">
+                    <button class="faculty-button secondary face-report-btn active" type="button" data-report="summary">In/Out Summary</button>
+                    <button class="faculty-button secondary face-report-btn" type="button" data-report="logs">All Logs</button>
+                    <button class="faculty-button secondary face-report-btn" type="button" data-report="missing-out">Missing Out</button>
+                    <button class="faculty-button secondary face-report-btn" type="button" data-report="late-early">Late / Early</button>
+                    <button class="faculty-button secondary face-report-btn" type="button" data-report="low-hours">Low Hours</button>
+                    <button class="faculty-button secondary face-report-btn" type="button" data-report="device">Device Wise</button>
+                    <button class="faculty-button secondary face-report-btn" type="button" data-report="exceptions">Exceptions</button>
+                </div>
+                <div class="faculty-table-wrap">
+                    <table class="faculty-table">
+                        <thead id="face-report-head"></thead>
+                        <tbody id="face-report-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="faculty-tab-content" data-panel="biometric">
+                <div class="faculty-section-head">
+                    <div>
+                        <h3>Biometric Late Register</h3>
+                        <p>Late register generated from biometric first-punch logs with grace-time calculation.</p>
+                    </div>
+                </div>
+                <div class="faculty-toolbar">
+                    <div class="faculty-field">
+                        <label for="fa-month">Summary Month</label>
+                        <input id="fa-month" class="faculty-input" type="month">
+                    </div>
+                    <div class="faculty-field">
+                        <label for="fa-late-month">Late Register Month</label>
+                        <input id="fa-late-month" class="faculty-input" type="month">
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary erp-action-load" id="summary-load-btn"><i class="ph ph-chart-bar"></i> Load Summary</button>
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary erp-action-load" id="late-load-btn"><i class="ph ph-arrow-clockwise"></i> Load Late Register</button>
+                    </div>
+                    <div class="faculty-field" style="align-self:end;">
+                        <button class="faculty-button secondary" id="biometric-export-btn"><i class="ph ph-file-csv"></i> CSV</button>
+                    </div>
+                </div>
+                <div class="faculty-grid two">
+                    <div class="faculty-table-card">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Month Summary</h3>
+                                <p>Faculty-wise working days, present equivalent days, leave days, and percentage.</p>
+                            </div>
+                        </div>
+                        <div class="faculty-table-wrap">
+                            <table class="faculty-table">
+                                <thead>
+                                    <tr>
+                                        <th>Faculty</th>
+                                        <th>Working</th>
+                                        <th>Present Eq.</th>
+                                        <th>Leave</th>
+                                        <th>%</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fa-summary-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="faculty-table-card">
+                        <div class="faculty-section-head">
+                            <div>
+                                <h3>Late Coming Register</h3>
+                                <p>First punch, last punch, grace time, and late severity.</p>
+                            </div>
+                        </div>
+                        <div class="faculty-table-wrap">
+                            <table class="faculty-table">
+                                <thead>
+                                    <tr><th>Date</th><th>Faculty</th><th>First Punch</th><th>Last Punch</th><th>Grace</th><th>Late Min.</th><th>Severity</th><th>Exceptions</th><th>Actions</th></tr>
+                                </thead>
+                                <tbody id="fa-late-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <div class="theme-fab-wrap">
+        <button class="theme-fab-btn" id="themeFabToggle" type="button" aria-label="Theme settings">
+            <span>Theme</span>
+        </button>
+        <div class="theme-fab-panel hidden" id="themeFabPanel">
+            <label for="globalThemeSelect">Theme</label>
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="FacultyAttendance.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>

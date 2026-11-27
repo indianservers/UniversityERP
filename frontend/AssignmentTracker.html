@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework &amp; Learning Goals</title>
+    <link rel="stylesheet" href="vendor/css/offline-fonts.css">
+    <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css">
+    <link rel="stylesheet" href="common/common.css" />
+    <style>
+        body { background: #f4f7fb; }
+        .page { max-width: 1500px; margin: 0 auto; padding: 18px; }
+        .page-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+        .page-head h1 { margin:0; color:#1f2937; }
+        .page-head p { margin:6px 0 0; color:#6b7280; max-width:860px; }
+        .nav-actions { display:flex; gap:10px; flex-wrap:wrap; }
+        .panel { background:#fff; border:1px solid #dbe4ee; border-radius:14px; padding:16px; box-shadow:0 10px 30px rgba(15,23,42,.05); margin-bottom:16px; }
+        .panel h2 { margin:0 0 12px; color:#1f2937; font-size:1.1rem; }
+        .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+        .field { display:grid; gap:6px; }
+        .field label { font-size:.9rem; font-weight:600; color:#334155; }
+        .field input, .field select, .field textarea {
+            width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; color:#111827;
+        }
+        .field textarea { min-height:96px; resize:vertical; }
+        .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+        .btn-primary, .btn-secondary, .btn-danger {
+            border:none; border-radius:10px; padding:10px 14px; cursor:pointer; font-weight:600;
+        }
+        .btn-primary { background:#2563eb; color:#fff; }
+        .btn-secondary { background:#e2e8f0; color:#1e293b; }
+        .btn-danger { background:#dc2626; color:#fff; }
+        .hint { color:#64748b; font-size:.88rem; margin-top:8px; }
+        .list-box { min-height:140px; }
+        .assignment-sections { display:grid; gap:16px; }
+        .table-wrap { overflow-x:hidden; overflow-y:auto; border:1px solid #dbe4ee; border-radius:12px; }
+        table { width:100%; border-collapse:collapse; table-layout:fixed; }
+        th, td { border-bottom:1px solid #e5e7eb; padding:10px 12px; text-align:left; vertical-align:top; overflow-wrap:anywhere; word-break:break-word; }
+        th { background:#eff6ff; color:#1e3a8a; position:sticky; top:0; }
+        .status-badge { display:inline-block; padding:5px 10px; border-radius:999px; font-size:.8rem; font-weight:700; text-transform:capitalize; }
+        .status-assigned { background:#dbeafe; color:#1d4ed8; }
+        .status-pending { background:#fef3c7; color:#b45309; }
+        .status-processing { background:#e0f2fe; color:#0369a1; }
+        .status-completed { background:#dcfce7; color:#15803d; }
+        .status-reviewed { background:#ede9fe; color:#6d28d9; }
+        .status-on_hold { background:#fee2e2; color:#b91c1c; }
+        .mini-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+        .mini-actions button { padding:8px 10px; }
+        .compact-select, .compact-input { width:100%; min-width:0; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; }
+        .muted { color:#64748b; font-size:.9rem; }
+        .attachment-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+        .attachment-pill { display:inline-flex; align-items:center; gap:6px; border:1px solid #bfdbfe; background:#eff6ff; color:#1d4ed8; border-radius:999px; padding:5px 10px; font-size:.82rem; font-weight:700; text-decoration:none; }
+        #classwise-table th:nth-child(1), #classwise-table td:nth-child(1) { width:11%; }
+        #classwise-table th:nth-child(2), #classwise-table td:nth-child(2) { width:12%; }
+        #classwise-table th:nth-child(3), #classwise-table td:nth-child(3) { width:29%; }
+        #classwise-table th:nth-child(4), #classwise-table td:nth-child(4) { width:10%; }
+        #classwise-table th:nth-child(5), #classwise-table td:nth-child(5) { width:11%; }
+        #classwise-table th:nth-child(6), #classwise-table td:nth-child(6) { width:10%; }
+        #classwise-table th:nth-child(7), #classwise-table td:nth-child(7) { width:10%; }
+        #classwise-table th:nth-child(8), #classwise-table td:nth-child(8) { width:7%; }
+        #studentwise-table th:nth-child(1), #studentwise-table td:nth-child(1) { width:16%; }
+        #studentwise-table th:nth-child(2), #studentwise-table td:nth-child(2) { width:34%; }
+        #studentwise-table th:nth-child(3), #studentwise-table td:nth-child(3) { width:12%; }
+        #studentwise-table th:nth-child(4), #studentwise-table td:nth-child(4) { width:14%; }
+        #studentwise-table th:nth-child(5), #studentwise-table td:nth-child(5) { width:17%; }
+        #studentwise-table th:nth-child(6), #studentwise-table td:nth-child(6) { width:7%; }
+        @media (max-width: 900px) {
+            .page { padding:12px; }
+            th, td { padding:8px; font-size:.86rem; }
+            .status-badge { padding:4px 7px; font-size:.72rem; }
+            .mini-actions button,
+            .btn-primary,
+            .btn-secondary,
+            .btn-danger { width:100%; }
+        }
+    [hidden] { display: none !important; }
+        .status-submitted {background:#e0e7ff;color:#3730a3} .status-needs_correction {background:#fee2e2;color:#991b1b}
+        .toolbar button[aria-pressed="true"] {background:#1d4ed8;color:white}
+        #homework-summary {padding:16px;border-radius:12px;background:#eef2ff;color:#1e3a8a}
+        </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body>
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Homework and subject goals</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <div class="page">
+        <section class="erp-page-purpose">
+            <div>
+                <h1>Homework &amp; Learning Goals</h1>
+                <p>Plan daily, weekly and monthly work, review submissions, and track yearly subject goals.</p>
+            </div>
+            <div class="erp-page-purpose__actions">
+                <a href="UserManagement.html" class="erp-nav-chip"><i class="ph ph-users"></i> Users</a>
+            </div>
+        </section>
+
+        <nav class="toolbar" aria-label="Homework sections">
+            <button class="btn-secondary" disabled data-tab="homework">Homework</button>
+            <button class="btn-secondary" disabled data-tab="planner">Planner</button>
+            <button class="btn-secondary" disabled data-tab="submissions">Submissions</button>
+            <button class="btn-secondary" disabled data-tab="goals">Year Goals</button>
+        </nav>
+        <p id="homework-summary" role="status"></p>
+        <section class="panel" id="reminder-settings" hidden>
+            <details><summary style="cursor:pointer;font-weight:700">Automatic homework reminders</summary>
+                <p>Parent inbox reminders for work due tomorrow, due today, and overdue work. Submitted, reviewed, completed, and on-hold work is excluded. Each parent receives at most one reminder per task per day.</p>
+                <div class="grid">
+                    <div class="field"><label for="reminders-enabled">Automatic reminders</label><select id="reminders-enabled"><option value="1">Enabled</option><option value="0">Disabled</option></select></div>
+                    <div class="field"><label for="reminders-time">Send after</label><input id="reminders-time" type="time" value="08:00"></div>
+                    <div class="field"><label for="reminders-timezone">School timezone</label><input id="reminders-timezone" value="Asia/Kolkata" placeholder="Asia/Kolkata"></div>
+                </div>
+                <p>Runs automatically every minute while the backend is running. Parent homework-alert preferences and quiet hours are respected. Quiet-hour reminders are deferred until the next eligible check. Delivery is through the parent notification inbox.</p>
+                <button class="btn-secondary erp-action-save" id="save-reminders">Save reminder settings</button>
+                <p id="reminder-status" role="status"></p>
+            </details>
+        </section>
+        <section class="panel" id="teacher-permissions" hidden>
+            <details><summary style="cursor:pointer;font-weight:700">Teacher class and subject permissions</summary>
+            <p>Assign an existing faculty login to a class and subject for the current academic year.</p>
+            <div class="grid">
+                <div class="field"><label for="scope-username">Faculty username</label><input id="scope-username"></div>
+                <div class="field"><label for="scope-course">Class</label><select id="scope-course"></select></div>
+                <div class="field"><label for="scope-section">Section</label><select id="scope-section"></select></div>
+                <div class="field"><label for="scope-subject">Subject</label><input id="scope-subject"></div>
+            </div>
+            <button class="btn-secondary" id="save-scope">Assign permission</button><div id="scope-list"></div></details>
+        </section>
+        <section class="panel" id="create-panel">
+            <h2>Create Homework / Learning Goal</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="assignment-date">Assignment Date</label>
+                    <input id="assignment-date" type="date">
+                </div>
+                <div class="field">
+                    <label for="assignment-subject">Subject</label>
+                    <input id="assignment-subject" type="text" placeholder="Mathematics" list="homework-subjects"><datalist id="homework-subjects"></datalist>
+                </div>
+                <div class="field">
+                    <label for="assignment-title">Title / Heading</label>
+                    <input id="assignment-title" type="text" placeholder="Optional custom title">
+                </div>
+                <div class="field">
+                    <label for="assignment-course">Course / Class</label>
+                    <select id="assignment-course"></select>
+                </div>
+                <div class="field">
+                    <label for="assignment-section">Section</label>
+                    <select id="assignment-section"></select>
+                </div>
+                <div class="field">
+                    <label for="assignment-due-date">Due Date</label>
+                    <input id="assignment-due-date" type="date">
+                </div>
+                <div class="field">
+                    <label for="assignment-work-type">Work Type</label>
+                    <select id="assignment-work-type">
+                        <option value="homework">Homework</option>
+                        <option value="assignment">Assignment</option>
+                        <option value="project">Project</option>
+                        <option value="classwork">Classwork</option>
+                        <option value="teaching_plan">Teaching plan</option>
+                        <option value="daily_note">Daily note</option>
+                        <option value="practice">Practice</option>
+                    </select>
+                </div>
+                <div class="field"><label for="assignment-period">Plan period</label><select id="assignment-period"><option value="daily">Daily task</option><option value="weekly">Weekly task</option><option value="monthly">Monthly task</option><option value="year_goal">Year goal</option></select></div>
+                <div class="field"><label for="assignment-repeat">Repeat</label><select id="assignment-repeat"><option value="none">Once</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select></div>
+                <div class="field"><label for="assignment-repeat-until">Repeat until</label><input id="assignment-repeat-until" type="date"><span class="hint">Repeating tasks are published now through this date, up to one year.</span></div>
+                <div class="field"><label for="assignment-goal">Related year goal</label><select id="assignment-goal"><option value="">No linked goal</option></select></div>
+                <div class="field">
+                    <label for="assignment-status">Starting Status</label>
+                    <select id="assignment-status"></select>
+                </div>
+            </div>
+            <div class="field" style="margin-top:12px;">
+                <label for="assignment-homework">Homework / Work Given</label>
+                <textarea id="assignment-homework" placeholder="Write the homework or assignment given to the class"></textarea>
+            </div>
+            <div class="field" style="margin-top:12px;">
+                <label for="assignment-classwork">Daywise classwork / Submission Details</label>
+                <textarea id="assignment-classwork" placeholder="Notebook work, worksheet details, submission mode, or classroom activity"></textarea>
+            </div>
+            <div class="field" style="margin-top:12px;"><label for="assignment-teaching-plan">Daywise teaching plan (shared with parents)</label><textarea id="assignment-teaching-plan" maxlength="8000" placeholder="Learning objectives, topics and planned activities for the selected assignment date"></textarea></div>
+            <div class="field" style="margin-top:12px;">
+                <label for="assignment-description">Teacher Notes</label>
+                <textarea id="assignment-description" placeholder="Extra instructions for faculty/admin use"></textarea>
+            </div>
+            <div class="field" style="margin-top:12px;">
+                <label for="assignment-student-notes">Daywise note for parents / students</label>
+                <textarea id="assignment-student-notes" placeholder="Short note that should also be visible in the parents app"></textarea>
+            </div>
+            <div class="field" style="margin-top:12px;">
+                <label for="assignment-attachments">Attachments for Parents</label>
+                <input id="assignment-attachments" type="file" multiple accept="image/*,.pdf,.txt">
+                <div class="hint">Optional: attach up to 5 images, PDFs, or text files. Max 2.5 MB each. Parents can open/download these from the parent dashboard.</div>
+                <div id="assignment-attachment-preview" class="attachment-list"></div>
+            </div>
+            <div class="field" style="margin-top:12px;">
+                <label for="assignment-targets">Additional classes / sections</label>
+                <select id="assignment-targets" multiple class="list-box"></select>
+                <div class="hint">Optional: publish the same work to these classes too. Student selection below is for a single class only.</div>
+                <label for="assignment-students">Student Scope</label>
+                <select id="assignment-students" class="list-box" multiple></select>
+                <div class="hint">Leave all students unselected to assign the work to the full class. Select one or more students only if this assignment is targeted.</div>
+            </div>
+            <div class="toolbar">
+                <button class="btn-primary" id="create-assignment-btn">Publish Homework / Goal</button>
+                <button class="btn-secondary" id="refresh-all-btn">Refresh Data</button>
+            </div>
+        </section>
+
+        <div class="assignment-sections">
+            <section class="panel" id="classwise-panel">
+                <h2 id="list-heading">Classwise Homework</h2>
+                <div class="grid">
+                    <div class="field">
+                        <label for="filter-course">Course / Class</label>
+                        <select id="filter-course"></select>
+                    </div>
+                    <div class="field">
+                        <label for="filter-section">Section</label>
+                        <select id="filter-section"></select>
+                    </div>
+                    <div class="field">
+                        <label for="filter-status">Status</label>
+                        <select id="filter-status"></select>
+                    </div>
+                </div>
+                <div class="grid" style="margin-top:12px">
+                    <div class="field"><label for="filter-subject">Subject</label><input id="filter-subject" placeholder="All subjects"></div>
+                    <div class="field"><label for="filter-period">Period</label><select id="filter-period"><option value="">All periods</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="year_goal">Year goal</option></select></div>
+                    <div class="field"><label for="filter-from">Assigned from</label><input id="filter-from" type="date"></div>
+                    <div class="field"><label for="filter-to">Assigned to</label><input id="filter-to" type="date"></div>
+                    <div class="field"><label for="filter-overdue">Due status</label><select id="filter-overdue"><option value="">All work</option><option value="overdue">Overdue</option><option value="today">Due today</option></select></div>
+                </div>
+                <div class="toolbar">
+                    <button class="btn-secondary" id="apply-filters-btn">Apply Filters</button>
+                </div>
+                <div class="table-wrap" style="margin-top:12px;">
+                    <table id="classwise-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Work Given</th>
+                                <th>Class</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Created By</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel" id="submissions-panel">
+                <h2>Submissions &amp; Student Progress</h2>
+                <p id="review-count" role="status"></p>
+                <div class="grid">
+                    <div class="field"><label for="review-status">Review status</label><select id="review-status"><option value="">All statuses</option><option value="submitted">Awaiting review</option><option value="needs_correction">Needs correction</option><option value="reviewed">Reviewed</option><option value="assigned">Assigned</option><option value="processing">In progress</option></select></div>
+                    <div class="field"><label for="review-search">Student / assignment search</label><input id="review-search" type="search" placeholder="Student name, ID, subject or task"></div>
+                    <div class="field"><label for="review-assignment">Assignment</label><select id="review-assignment"><option value="">All assignments</option></select></div>
+                </div>
+                <div class="hint">Use "View Students" from the classwise list to narrow this table to one assignment, then update each student's completion status and remarks.</div>
+                <div class="table-wrap" style="margin-top:12px;">
+                    <table id="studentwise-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Assignment</th>
+                                <th>Class</th>
+                                <th>Status</th>
+                                <th>Remarks</th>
+                                <th>Update</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="AssignmentTracker.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP 2.4.16 - Database Repair</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <style>
+        :root {
+            --bg: #07131f;
+            --panel: rgba(8, 20, 33, 0.84);
+            --panel-border: rgba(148, 163, 184, 0.18);
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #f97316;
+            --accent-2: #14b8a6;
+            --danger: #f87171;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(249, 115, 22, 0.18), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(20, 184, 166, 0.16), transparent 28%),
+                linear-gradient(135deg, #020617 0%, #0f172a 48%, #0b1120 100%);
+            padding: 28px;
+        }
+        .shell {
+            width: min(1180px, 100%);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 24px;
+        }
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 28px;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 30px 80px rgba(2, 6, 23, 0.48);
+        }
+        .intro, .form-card { padding: 34px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(249, 115, 22, 0.12);
+            color: #fed7aa;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+        h1 {
+            margin: 18px 0 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.1rem, 4vw, 3.4rem);
+            line-height: 0.98;
+            letter-spacing: -0.04em;
+        }
+        p, li { color: var(--muted); line-height: 1.7; }
+        .feature-list {
+            margin: 28px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 14px;
+        }
+        .feature-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: #cbd5e1;
+        }
+        .feature-list i { color: #fdba74; font-size: 1.15rem; margin-top: 2px; }
+        .section-title {
+            margin: 0 0 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.45rem;
+            letter-spacing: -0.02em;
+        }
+        .subtle { margin: 0 0 22px; color: var(--muted); }
+        form { display: grid; gap: 20px; }
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .field-group { display: grid; gap: 8px; }
+        .field-group.full { grid-column: 1 / -1; }
+        .field-help { color: #94a3b8; font-size: 0.82rem; line-height: 1.45; }
+        .checkbox-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.24);
+            color: #e2e8f0;
+            font-weight: 800;
+        }
+        .checkbox-line input {
+            width: 18px;
+            height: 18px;
+            accent-color: #2563eb;
+        }
+        label {
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+        input {
+            width: 100%;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.86);
+            color: white;
+            padding: 14px 15px;
+            font-size: 0.96rem;
+            outline: none;
+        }
+        input:focus { border-color: rgba(249, 115, 22, 0.75); }
+        .status-box {
+            min-height: 70px;
+            border-radius: 16px;
+            padding: 14px 16px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            color: #cbd5e1;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .status-box.error { border-color: rgba(248, 113, 113, 0.3); color: #fecaca; }
+        .status-box.success { border-color: rgba(20, 184, 166, 0.35); color: #99f6e4; }
+        .status-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: inherit; }
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .health-card {
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .health-card span {
+            display: block;
+            color: #94a3b8;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 800;
+        }
+        .health-card strong {
+            display: block;
+            margin-top: 4px;
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+        .health-card.good { border-color: rgba(20, 184, 166, 0.35); background: rgba(20, 184, 166, 0.08); }
+        .health-card.bad { border-color: rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.08); }
+        .status-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .status-actions a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 13px;
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            background: linear-gradient(90deg, #2563eb, #14b8a6);
+            font-weight: 800;
+        }
+        .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-primary, .btn-secondary, .btn-ghost {
+            border: none;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent), #fb7185);
+            color: white;
+            min-width: 180px;
+            box-shadow: 0 18px 40px rgba(249, 115, 22, 0.18);
+        }
+        .btn-secondary {
+            background: rgba(148, 163, 184, 0.12);
+            color: var(--text);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px dashed rgba(148, 163, 184, 0.28);
+        }
+        .btn-primary:hover, .btn-secondary:hover, .btn-ghost:hover { transform: translateY(-1px); }
+        .btn-primary:disabled, .btn-secondary:disabled, .btn-ghost:disabled { opacity: 0.6; cursor: wait; transform: none; }
+        .log-box {
+            margin-top: 16px;
+            background: rgba(2, 6, 23, 0.42);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            border-radius: 18px;
+            padding: 18px;
+            max-height: 420px;
+            overflow: auto;
+        }
+        .log-item {
+            padding: 12px 12px 12px 14px;
+            border-left: 3px solid rgba(249, 115, 22, 0.7);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .log-stage { font-weight: 700; color: #fed7aa; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; }
+        .log-item.good { border-left-color: #14b8a6; }
+        .log-item.good .log-stage { color: #99f6e4; }
+        .log-item.warn { border-left-color: #f59e0b; }
+        .log-item.warn .log-stage { color: #fde68a; }
+        .log-item.bad { border-left-color: #f87171; }
+        .log-item.bad .log-stage { color: #fecaca; }
+        .log-message { margin-top: 4px; color: #e2e8f0; }
+        .log-meta { margin-top: 6px; font-size: 0.84rem; color: var(--muted); }
+        .footer-note { margin-top: 14px; color: var(--muted); font-size: 0.84rem; }
+        @media (max-width: 920px) {
+            .shell { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            body { padding: 18px; }
+            .intro, .form-card { padding: 22px; }
+            .field-grid { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+</head>
+<body>
+    <div class="shell">
+        <section class="panel intro">
+            <span class="badge"><i class="ph ph-toolbox"></i> Database repair mode</span>
+            <h1>Repair missing ERP tables safely</h1>
+            <p>
+                Use this page when a deployed database is missing tables or columns after migration.
+                It will reconnect with your MySQL credentials, add only missing schema objects, and
+                show a verification report after the repair step.
+            </p>
+            <ul class="feature-list">
+                <li><i class="ph ph-check-circle"></i><span>Adds missing tables from the schema snapshot without deleting existing rows.</span></li>
+                <li><i class="ph ph-check-circle"></i><span>Adds only missing columns from the column snapshot and does not remove existing columns.</span></li>
+                <li><i class="ph ph-check-circle"></i><span>Ensures compatibility tables like stats, notifications, profiles, attendance, finance helpers, face sync, SMS bridge, and communication settings.</span></li>
+                <li><i class="ph ph-check-circle"></i><span>Does not drop tables, truncate data, or clear records during repair.</span></li>
+                <li><i class="ph ph-check-circle"></i><span>Returns a structured log so you can confirm what was fixed.</span></li>
+            </ul>
+            <div class="footer-note">
+                Safe repair mode: missing tables are created, missing columns are added, and existing data remains untouched.
+            </div>
+        </section>
+
+        <section class="panel form-card">
+            <h2 class="section-title">Repair database</h2>
+            <p class="subtle">Enter the database server details, target database name, and credentials. Repair mode only adds missed tables and missed columns, including newer facial-attendance, SMS Bridge, and communication setup tables.</p>
+            <form id="reinstallForm">
+                <div class="field-grid">
+                    <div class="field-group">
+                        <label for="db_host">Database Host</label>
+                        <input type="text" id="db_host" value="127.0.0.1" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="db_port">Database Port</label>
+                        <input type="number" id="db_port" value="3306" min="1" max="65535" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="db_name">Database Name</label>
+                        <input type="text" id="db_name" value="management_software" required>
+                        <small class="field-help">Actual institute data DB.</small>
+                    </div>
+                    <div class="field-group">
+                        <label for="master_db_name">Master Database Name</label>
+                        <input type="text" id="master_db_name" value="erp_master" required>
+                        <small class="field-help">Registry DB that stores school_code -> institute DB mapping.</small>
+                    </div>
+                    <div class="field-group">
+                        <label for="school_code">Institute Code</label>
+                        <input type="text" id="school_code" value="DEMO" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="school_name">Institute Name</label>
+                        <input type="text" id="school_name" placeholder="Registered institute name" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="db_user">Database User</label>
+                        <input type="text" id="db_user" value="root" required>
+                    </div>
+                    <div class="field-group full">
+                        <label for="db_password">Database Password</label>
+                        <input type="password" id="db_password" placeholder="Database password" required>
+                    </div>
+                    <div class="field-group full">
+                        <label for="maintenance_key">Maintenance Key</label>
+                        <input type="password" id="maintenance_key" placeholder="Only needed when repairing from a public domain">
+                        <small class="field-help">Leave blank when opening this page on the server through localhost. For remote repair, set backend <code>SETUP_MAINTENANCE_KEY</code> and enter the same value here.</small>
+                    </div>
+                    <div class="field-group full">
+                        <label class="checkbox-line">
+                            <input type="checkbox" id="repair_master" checked>
+                            Repair master registry also
+                        </label>
+                        <small class="field-help">Recommended. This creates/repairs <code>erp_master</code>, ensures <code>erp_schools</code>, and registers this institute DB without deleting data.</small>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-secondary" id="verifyBtn">Verify Only</button>
+                    <button type="submit" class="btn-primary" id="repairBtn">Repair Tables</button>
+                    <button type="button" class="btn-ghost" id="installBtn">Go to Install</button>
+                </div>
+            </form>
+
+            <div id="repairStatus" class="status-box" style="margin-top:18px;">
+                Ready to verify database structure.
+            </div>
+
+            <div class="log-box" id="repairLogs">
+                <div class="log-item">
+                    <div class="log-stage">Waiting</div>
+                    <div class="log-message">No repair has been run yet.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="Reinstall.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

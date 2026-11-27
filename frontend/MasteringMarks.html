@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Institute ERP - Mastering Marks</title>
+    <!-- AG-Grid -->
+    <link rel="stylesheet" href="./vendor/css/ag-grid.css" />
+    <link rel="stylesheet" href="./vendor/css/ag-theme-quartz.css" />
+    <script src="./vendor/js/ag-grid-community.min.js"></script>
+    <script src="./vendor/js/xlsx.full.min.js"></script>
+
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="ExamsMarks.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body.exam-master-page {
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --input-bg: #ffffff;
+            --input-color: #0f172a;
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 28%),
+                linear-gradient(135deg, #f8fbff 0%, #edf4ff 52%, #ffffff 100%) !important;
+            color: #0f172a !important;
+        }
+
+        body.exam-master-page .top-nav,
+        body.exam-master-page .admin-container,
+        body.exam-master-page .admin-content,
+        body.exam-master-page .pane-header,
+        body.exam-master-page .flat-card,
+        body.exam-master-page .filter-bar,
+        body.exam-master-page .grid-body-container,
+        body.exam-master-page .action-bar {
+            color: #0f172a !important;
+        }
+
+        body.exam-master-page .top-nav {
+            background: rgba(255,255,255,0.96) !important;
+            border-bottom: 1px solid #dbeafe !important;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08) !important;
+        }
+
+        body.exam-master-page h1,
+        body.exam-master-page h2,
+        body.exam-master-page h3,
+        body.exam-master-page h4,
+        body.exam-master-page label,
+        body.exam-master-page .logo-area h2,
+        body.exam-master-page .pane-header h2 {
+            color: #0f172a !important;
+            -webkit-text-fill-color: #0f172a !important;
+            text-shadow: none !important;
+        }
+
+        body.exam-master-page p,
+        body.exam-master-page .pane-header p,
+        body.exam-master-page #mm-current-year-note {
+            color: #475569 !important;
+            -webkit-text-fill-color: #475569 !important;
+        }
+
+        body.exam-master-page .flat-card {
+            background: rgba(255,255,255,0.96) !important;
+            border: 1px solid #bfdbfe !important;
+            box-shadow: 0 18px 46px rgba(15,23,42,0.08) !important;
+        }
+
+        body.exam-master-page select,
+        body.exam-master-page input:not([type="radio"]):not([type="checkbox"]) {
+            color: #0f172a !important;
+            -webkit-text-fill-color: #0f172a !important;
+            background: #ffffff !important;
+            border: 1px solid #94a3b8 !important;
+            border-radius: 12px !important;
+            font-weight: 800 !important;
+            opacity: 1 !important;
+        }
+
+        body.exam-master-page select option {
+            color: #0f172a !important;
+            background: #ffffff !important;
+        }
+
+        body.exam-master-page .nav-link {
+            color: #1e293b !important;
+            -webkit-text-fill-color: #1e293b !important;
+            background: #f8fafc !important;
+            border: 1px solid #dbeafe !important;
+            font-weight: 800 !important;
+        }
+
+        body.exam-master-page .erp-nav-chip,
+        body.exam-master-page .erp-auto-backlink {
+            color: #1e293b !important;
+            -webkit-text-fill-color: #1e293b !important;
+            background: #ffffff !important;
+            border: 1px solid #bfdbfe !important;
+            font-weight: 900 !important;
+        }
+
+        body.exam-master-page .btn,
+        body.exam-master-page button.btn {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            font-weight: 900 !important;
+        }
+
+        body.exam-master-page .ag-theme-quartz-dark {
+            --ag-background-color: #ffffff;
+            --ag-foreground-color: #0f172a;
+            --ag-data-color: #0f172a;
+            --ag-odd-row-background-color: #f8fafc;
+            --ag-row-hover-color: #e0f2fe;
+            --ag-border-color: #cbd5e1;
+            --ag-secondary-border-color: #dbeafe;
+            --ag-header-background-color: #1e3a8a;
+            --ag-header-foreground-color: #ffffff;
+            --ag-input-text-color: #0f172a;
+            --ag-input-background-color: #ffffff;
+            --ag-range-selection-border-color: #2563eb;
+        }
+
+        body.exam-master-page #mm-grid .ag-cell {
+            color: #0f172a !important;
+            -webkit-text-fill-color: #0f172a !important;
+            background-color: transparent;
+            font-weight: 800;
+        }
+
+        body.exam-master-page #mm-grid .ag-cell.mm-mark-cell {
+            color: #111827 !important;
+            -webkit-text-fill-color: #111827 !important;
+            background-color: #ffffff !important;
+        }
+
+        body.exam-master-page #mm-grid .ag-cell.mm-mark-cell.mm-low-mark {
+            color: #b91c1c !important;
+            -webkit-text-fill-color: #b91c1c !important;
+            background-color: #fff1f2 !important;
+            font-weight: 900;
+        }
+
+        body.exam-master-page #mm-grid .ag-cell.mm-mark-cell.mm-absent-mark {
+            color: #b45309 !important;
+            -webkit-text-fill-color: #b45309 !important;
+            background-color: #fffbeb !important;
+            font-weight: 900;
+        }
+
+        body.exam-master-page #mm-grid .ag-cell.mm-summary-cell {
+            color: #f8fafc !important;
+            -webkit-text-fill-color: #f8fafc !important;
+            background-color: #111827 !important;
+        }
+
+        body.exam-master-page #mm-grid .ag-cell.mm-result-pass {
+            color: #22c55e !important;
+            -webkit-text-fill-color: #22c55e !important;
+        }
+
+        body.exam-master-page #mm-grid .ag-cell.mm-result-fail {
+            color: #fb7185 !important;
+            -webkit-text-fill-color: #fb7185 !important;
+        }
+
+        .mm-progress-panel {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 1px solid #bfdbfe;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .mm-progress-panel.hidden {
+            display: none;
+        }
+
+        .mm-progress-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: #1e293b;
+            font-weight: 900;
+        }
+
+        .mm-progress-top span {
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .mm-progress-track {
+            height: 12px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #dbeafe;
+        }
+
+        .mm-progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #2563eb, #06b6d4);
+            transition: width 180ms ease;
+        }
+
+        .mm-progress-detail {
+            color: #475569;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="assessment-ui.css">
+    <link rel="stylesheet" href="mastering-marks-reference.css">
+    <link rel="stylesheet" href="marks-workspace.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body class="exam-master-page assessment-ui" data-defer-offline-warmup="true">
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Marks entry workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="erp-page-purpose">
+        <div class="assessment-purpose-copy"><span class="assessment-purpose-icon" aria-hidden="true"><i class="ph ph-note-pencil"></i></span><div>
+            <h1>Student Marks Entry</h1>
+            <p>Enter and review exam scores through the editable marks grid.</p>
+        </div></div>
+        <div class="erp-page-purpose__actions">
+            <a href="MasteringExams.html" class="erp-nav-chip"><i class="ph ph-exam"></i> Setup</a>
+            <a href="StudentPerformance.html" class="erp-nav-chip"><i class="ph ph-user-focus"></i> Performance</a>
+            <a href="ClasswiseAnalysis.html" class="erp-nav-chip"><i class="ph ph-chart-line-up"></i> Class Analysis</a>
+        </div>
+    </section>
+
+    <div class="admin-container" style="padding: 20px;">
+        <main class="admin-content active" id="mastering-marks" style="width:100%; display: flex; flex-direction: column; height: calc(100vh - 120px);">
+            <nav class="mm-breadcrumb erp-breadcrumbs"><a href="index.html">⌂ &nbsp; Home</a> &nbsp; / &nbsp; Exams &nbsp; / &nbsp; <b>Mastering Marks</b></nav><div class="mm-context"><h3>◎ &nbsp; Exam Context</h3><div id="mm-context-values">Select a course, section and exam</div><p id="mm-context-rules">Rules: Subject limits follow exam setup</p></div><div class="pane-header">
+                <h2><i class="ph-duotone ph-pencil-simple"></i> Enter Exam Marks</h2>
+                <p>Input student scores via high-performance editable grid. Select criteria below to load marksheet.</p>
+            </div>
+
+            <div class="filter-bar flat-card flex-row" style="gap: 15px;">
+                <div class="filter-group">
+                    <label for="mm-course">Course</label>
+                    <select id="mm-course"></select>
+                </div>
+                <div class="filter-group">
+                    <label for="mm-section">Section</label>
+                    <select id="mm-section"></select>
+                </div>
+                <div class="filter-group">
+                    <label for="mm-exam">Exam</label>
+                    <select id="mm-exam"></select>
+                </div>
+                <div class="filter-group" style="align-self: flex-end;">
+                    <button id="mm-load-marksheet" class="btn btn-primary erp-action-load" aria-describedby="mm-load-hint" onclick="marksEngine.loadMarks()"><i class="ph ph-magnifying-glass"></i> Load Marksheet</button>
+                    <span id="mm-load-hint" class="mm-load-hint" role="status" hidden><span aria-hidden="true">↑</span> Exam selected. Click Load Marksheet to continue.</span>
+                </div>
+            </div>
+            <div style="margin-top:10px;color:#4F46E5;font-weight:700;" id="mm-current-year-note">Current Academic Year: ---</div>
+            <div class="mm-progress-panel hidden" id="mm-progress-panel" aria-live="polite">
+                <div class="mm-progress-top">
+                    <strong id="mm-progress-title">Preparing marksheet</strong>
+                    <span id="mm-progress-percent">0%</span>
+                </div>
+                <div class="mm-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mm-progress-track">
+                    <div class="mm-progress-fill" id="mm-progress-fill"></div>
+                </div>
+                <div class="mm-progress-detail" id="mm-progress-detail">Waiting for action...</div>
+            </div>
+
+            <section class="mm-stats"><div><i class="ph ph-users"></i><strong id="mm-students">0</strong><span>Students Loaded</span></div><div><i class="ph ph-stack"></i><strong id="mm-subjects">0</strong><span>Subjects</span></div><div><i class="ph ph-check-circle"></i><strong id="mm-completed">0</strong><span>Completed Entries</span></div><div><i class="ph ph-warning"></i><strong id="mm-pending">0</strong><span>Pending Validations</span></div><div><i class="ph ph-clock"></i><span>Last Saved</span><b id="mm-last-saved">Not saved yet</b></div><div class="mm-entry-progress"><b>Marks Entry Progress</b><span id="mm-entry-label">0% (0 of 0 students)</span><progress id="mm-entry-progress" max="100" value="0"></progress></div></section><div class="grid-body-container mt-4" style="flex:1; display:flex; flex-direction:column; min-height: 0;">
+                <div class="action-bar mb-2" style="display:flex; justify-content: space-between; align-items: center;">
+                    <div>
+                         <button class="btn btn-secondary btn-sm" onclick="marksEngine.provisionMarks()"><i class="ph ph-plus-circle"></i> Provision Missing Students</button>
+                    </div>
+                    <div style="display:flex; gap: 10px;">
+                        <button id="mm-copy" class="btn btn-secondary"><i class="ph ph-copy"></i> Copy Previous Exam Marks</button><button class="btn btn-secondary" onclick="marksEngine.markSelectedAbsent()"><i class="ph ph-user-minus"></i> Mark Absent</button><button class="btn btn-secondary" onclick="marksEngine.clearSelectedRow()"><i class="ph ph-eraser"></i> Clear Row</button><button class="btn btn-secondary" onclick="marksEngine.exportExcel()"><i class="ph ph-file-xls"></i> Export Excel</button>
+                        <button id="mm-save" class="btn btn-success erp-action-save" onclick="marksEngine.saveMarks()"><i class="ph ph-floppy-disk"></i> Save Changes</button>
+                    </div>
+                </div>
+                <section id="mm-tools" class="mm-tools" hidden aria-label="Marks tools">
+                    <label>Find student<input id="mm-search" type="search" placeholder="Name, ID or admission number"></label>
+                    <label>Show<select id="mm-filter"><option value="all">All students</option><option value="completed">Completed</option><option value="incomplete">Incomplete</option><option value="failed">Failed</option><option value="absent">Absent</option><option value="invalid">Invalid entries</option><option value="edited">Edited</option><option value="selected">Selected students</option></select></label>
+                    <button id="mm-select-visible" class="btn btn-secondary">Select visible</button><button id="mm-clear-selection" class="btn btn-secondary">Clear selection</button><span id="mm-selection-count">0 selected</span>
+                    <button id="mm-undo" class="btn btn-secondary">Undo</button><button id="mm-redo" class="btn btn-secondary">Redo</button>
+                    <button id="mm-import" class="btn btn-secondary">Import Excel</button><input id="mm-import-file" type="file" accept=".xlsx,.xls,.csv" hidden>
+                    <button id="mm-grades" class="btn btn-secondary">Grade rules</button><button id="mm-history" class="btn btn-secondary">Edit history</button><button id="mm-review" class="btn btn-secondary">Review &amp; lock</button><span id="mm-review-state">Draft</span>
+                </section>
+                <div id="mm-input-error" role="alert" class="mm-input-error"></div>
+                <section class="mm-mobile" aria-label="Student marks entry"><label for="mm-mobile-student">Student</label><select id="mm-mobile-student"></select><span id="mm-mobile-count"></span><div id="mm-mobile-card"></div></section>
+                <div id="mm-grid" data-table-tools="off" class="ag-theme-quartz-dark grid-container" style="height: 600px; width: 100%;"></div>
+            </div>
+<div class="mm-keyboard"><b>⌨ &nbsp; Keyboard Tips:</b><span><kbd>Tab</kbd> → Next cell</span><span><kbd>Enter</kbd> → Next row</span><span><kbd>Shift + Tab</kbd> → Previous cell</span><span><kbd>Ctrl + S</kbd> → Save changes</span><label class="mm-autosave"><input id="mm-auto" type="checkbox"> Auto-save: <b id="mm-auto-label">Off</b></label><button id="mm-tools-toggle" class="mm-tools-toggle" aria-expanded="false" aria-controls="mm-tools">More tools</button><span id="mm-dirty" role="status">All changes saved</span></div>
+<div id="mm-save-result" role="status" class="mm-save-result"></div>
+        </main>
+    </div>
+
+    <dialog id="mm-dialog" aria-labelledby="mm-dialog-title"><h2 id="mm-dialog-title"></h2><div id="mm-dialog-body"></div><div id="mm-dialog-actions"></div></dialog>
+    <!-- Generic Full screen Loading overlay -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <div class="loader-text">Loading...</div>
+    </div>
+    
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    
+    <div class="theme-fab-wrap">
+        <button class="theme-fab-btn" id="themeFabToggle" type="button" aria-label="Theme settings">
+            <span>🎨</span>
+        </button>
+        <div class="theme-fab-panel hidden" id="themeFabPanel">
+            <label for="globalThemeSelect">Theme</label>
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+    
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="MasteringMarks.js?v=20261105-workspace"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

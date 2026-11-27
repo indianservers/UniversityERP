@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College Term Promotion</title>
+    <link rel="stylesheet" href="./common/common.css">
+    <link rel="stylesheet" href="./CollegeSubjectAttendance.css">
+</head>
+<body data-defer-offline-warmup="true">
+<main class="college-attendance">
+    <header class="ca-topbar">
+        <div><h1>College Term Promotion</h1><p>Review academic standing before opening the next term.</p></div>
+        <a class="ca-button secondary" id="promotion-home" href="./CollegeAcademics.html">College academics</a>
+        <a class="ca-button secondary" id="promotion-registration" href="./CollegeTermRegistration.html" hidden>Term registration</a>
+    </header>
+    <p id="attendance-status" role="status" hidden></p>
+    <details class="ca-panel" id="promotion-rules" hidden>
+        <summary>Configure progression rules</summary>
+        <p>For the final term, use the curriculum’s programme completion policy and minimum credits.</p>
+        <form id="promotion-rule-form" class="ca-settings-form">
+            <div class="ca-fields">
+                <label>Curriculum and regulation<select name="curriculum_id" required></select></label>
+                <label>Source term<select name="source_term" required></select></label>
+                <label>Transition<select name="target_term" required></select></label>
+                <label>Minimum earned credits<input type="number" name="minimum_credits" min="0" max="9999" step=".01" value="0" required></label>
+                <label>Maximum backlogs<input type="number" name="max_backlogs" min="0" max="200" value="0" required></label>
+                <label>Minimum registration credits<input type="number" name="min_registration_credits" min="0" max="9999" step=".01" value="0" required></label>
+                <label>Maximum registration credits<input type="number" name="max_registration_credits" min="0" max="9999" step=".01" value="30" required></label>
+                <label>Mandatory passes<select name="mandatory_passes" multiple size="3"></select></label>
+            </div>
+            <button type="submit" class="ca-button primary">Save Rule Version</button>
+        </form>
+    </details>
+    <form id="promotion-preview" class="ca-panel" hidden>
+        <h2>Batch preview</h2>
+        <div class="ca-fields">
+            <label>Progression rule<select name="rule_id" required></select></label>
+            <label>Source academic year<select name="source_year" required></select></label>
+            <label>Target academic year<select name="target_year" required></select></label>
+            <label>Section<select name="section"></select></label>
+        </div>
+        <p><button type="submit" class="ca-button primary">Preview Cohort</button></p>
+    </form>
+    <form id="promotion-submit" class="ca-panel" hidden>
+        <h2>Proposed decisions</h2>
+        <p><button type="button" id="select-promotion-rows" class="ca-button secondary">Select all</button>
+        <button type="button" id="clear-promotion-rows" class="ca-button secondary">Clear selection</button></p>
+        <div id="promotion-rows" class="ca-table-scroll"></div>
+        <p><button type="submit" class="ca-button primary">Submit for Review</button></p>
+    </form>
+    <section class="ca-panel">
+        <h2>Promotion batches</h2>
+        <div id="promotion-batches" class="ca-table-scroll"></div>
+    </section>
+    <section class="ca-panel" id="promotion-batch-detail" hidden>
+        <h2 id="promotion-batch-heading"></h2>
+        <p id="promotion-batch-audit"></p>
+        <div id="promotion-batch-rows" class="ca-table-scroll"></div>
+        <p><button type="button" id="review-batch" class="ca-button primary" hidden>Mark Reviewed</button>
+        <button type="button" id="apply-batch" class="ca-button success" hidden>Approve and Apply</button></p>
+    </section>
+</main>
+<script type="module" src="./CollegePromotion.js"></script>
+</body>
+</html>

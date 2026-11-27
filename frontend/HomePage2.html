@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Page 2 - Institute ERP</title>
+  <script src="vendor/icons/phosphor/index.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common/common.css">
+  <style>
+    :root {
+      --hp2-bg: #eef3f8;
+      --hp2-panel: #ffffff;
+      --hp2-text: #172033;
+      --hp2-muted: #5d6b82;
+      --hp2-line: #d8e1ec;
+      --hp2-blue: #2563eb;
+      --hp2-green: #0f9f6e;
+      --hp2-amber: #c77905;
+      --hp2-red: #dc2626;
+      --hp2-ink: #243142;
+      --hp2-shadow: 0 16px 36px rgba(23, 32, 51, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.hp2-home {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Inter, sans-serif;
+      color: var(--hp2-text);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(238, 243, 248, 0.88) 280px),
+        var(--hp2-bg);
+    }
+
+    .hp2-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px 0 34px;
+    }
+
+    .hp2-topbar,
+    .hp2-hero,
+    .hp2-strip {
+      border: 1px solid var(--hp2-line);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--hp2-shadow);
+    }
+
+    .hp2-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    .hp2-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .hp2-logo {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #0f9f6e);
+      font: 800 1rem Outfit, sans-serif;
+      overflow: hidden;
+    }
+
+    .hp2-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hp2-brand h1 {
+      margin: 0;
+      font: 800 clamp(1.25rem, 2vw, 1.75rem) Outfit, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .hp2-brand p {
+      margin: 4px 0 0;
+      color: var(--hp2-muted);
+      font-size: 0.9rem;
+    }
+
+    .hp2-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hp2-button,
+    .hp2-actions a,
+    .hp2-actions button {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid var(--hp2-line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--hp2-ink);
+      font: 700 0.88rem Inter, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hp2-actions button {
+      color: var(--hp2-red);
+      border-color: rgba(220, 38, 38, 0.24);
+    }
+
+    .hp2-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 18px;
+      margin-top: 14px;
+      padding: 22px;
+      border-radius: 8px;
+      align-items: center;
+    }
+
+    .hp2-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--hp2-green);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .hp2-hero h2 {
+      margin: 10px 0 8px;
+      max-width: 720px;
+      font: 800 clamp(2rem, 4vw, 3.5rem) Outfit, sans-serif;
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hp2-hero p {
+      max-width: 680px;
+      margin: 0;
+      color: var(--hp2-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .hp2-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--hp2-line);
+      border-radius: 8px;
+      background: #f8fbff;
+    }
+
+    .hp2-search i {
+      color: var(--hp2-blue);
+      font-size: 1.18rem;
+    }
+
+    .hp2-search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--hp2-text);
+      font: 700 0.95rem Inter, sans-serif;
+    }
+
+    .hp2-quick {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .hp2-quick a {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--hp2-line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--hp2-ink);
+      box-shadow: 0 10px 22px rgba(23, 32, 51, 0.07);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .hp2-quick i {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--hp2-blue);
+      font-size: 1.15rem;
+      flex: 0 0 auto;
+    }
+
+    .hp2-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    .hp2-strip strong {
+      font: 800 1rem Outfit, sans-serif;
+    }
+
+    .hp2-strip span {
+      color: var(--hp2-muted);
+      font-size: 0.9rem;
+    }
+
+    .hp2-alert-widget {
+      margin-bottom: 14px;
+      padding: 12px;
+      border: 1px solid rgba(217, 119, 6, 0.2);
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fffbeb, #ffffff);
+      box-shadow: 0 10px 22px rgba(23, 32, 51, 0.06);
+    }
+
+    .hp2-alert-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--hp2-ink);
+      font-weight: 900;
+    }
+
+    .hp2-alert-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hp2-alert-heading i {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #9f6707;
+      color: #fff;
+      font-size: 1.1rem;
+      flex: 0 0 auto;
+    }
+
+    .hp2-alert-refresh {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      border-radius: 8px;
+      background: #fff;
+      color: #ae5f05;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .hp2-alert-refresh.is-loading i {
+      animation: hp2-spin 0.8s linear infinite;
+    }
+
+    .hp2-alert-progress {
+      height: 4px;
+      margin: 10px 0;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(217, 119, 6, 0.12);
+    }
+
+    .hp2-alert-progress::before {
+      content: '';
+      display: block;
+      width: 42%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f59e0b, #e11d48);
+      transform: translateX(-110%);
+    }
+
+    .hp2-alert-progress.is-loading::before {
+      animation: hp2-progress 1.05s ease-in-out infinite;
+    }
+
+    .hp2-alert-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .hp2-alert-item {
+      display: grid;
+      gap: 4px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .hp2-alert-item strong {
+      color: var(--hp2-text);
+      font: 900 1.35rem Outfit, sans-serif;
+      line-height: 1;
+    }
+
+    .hp2-alert-item span {
+      color: var(--hp2-muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hp2-alert-item small {
+      color: var(--hp2-muted);
+      font-size: 0.68rem;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    .hp2-alert-item.is-critical {
+      border-color: rgba(225, 29, 72, 0.2);
+      background: #fff1f2;
+    }
+
+    .hp2-alert-item.is-info {
+      border-color: rgba(37, 99, 235, 0.17);
+      background: #eff6ff;
+    }
+
+    .hp2-alert-action {
+      min-height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--hp2-blue);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    @keyframes hp2-spin { to { transform: rotate(360deg); } }
+    @keyframes hp2-progress {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(250%); }
+    }
+
+    .hp2-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hp2-card {
+      min-height: 244px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid var(--hp2-line);
+      border-top: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--hp2-panel);
+      box-shadow: 0 12px 28px rgba(23, 32, 51, 0.08);
+    }
+
+    .hp2-card.is-hidden {
+      display: none;
+    }
+
+    .hp2-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hp2-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid rgba(var(--accent-rgb), 0.18);
+      font-size: 1.3rem;
+      flex: 0 0 auto;
+    }
+
+    .hp2-card h3 {
+      margin: 0;
+      font: 800 1.05rem Outfit, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .hp2-card p {
+      margin: 4px 0 0;
+      color: var(--hp2-muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .hp2-links {
+      display: grid;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .hp2-links a {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid rgba(var(--accent-rgb), 0.16);
+      border-radius: 8px;
+      background: rgba(var(--accent-rgb), 0.055);
+      color: var(--hp2-ink);
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .hp2-links a:hover,
+    .hp2-quick a:hover,
+    .hp2-actions a:hover,
+    .hp2-actions button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px rgba(23, 32, 51, 0.12);
+    }
+
+    .students { --accent: #2563eb; --accent-rgb: 37, 99, 235; }
+    .fees { --accent: #0f9f6e; --accent-rgb: 15, 159, 110; }
+    .attendance { --accent: #c77905; --accent-rgb: 199, 121, 5; }
+    .exams { --accent: #7c3aed; --accent-rgb: 124, 58, 237; }
+    .communication { --accent: #0284c7; --accent-rgb: 2, 132, 199; }
+    .transport { --accent: #0d9488; --accent-rgb: 13, 148, 136; }
+    .parent { --accent: #16a34a; --accent-rgb: 22, 163, 74; }
+    .admin { --accent: #475569; --accent-rgb: 71, 85, 105; }
+
+    .hp2-empty {
+      display: none;
+      margin-top: 14px;
+      padding: 18px;
+      border: 1px dashed var(--hp2-line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.74);
+      color: var(--hp2-muted);
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .hp2-empty.is-visible {
+      display: block;
+    }
+
+    .hp2-footer {
+      padding: 20px 0 0;
+      color: var(--hp2-muted);
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 1040px) {
+      .hp2-grid,
+      .hp2-quick {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hp2-alert-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hp2-shell {
+        width: min(100% - 20px, 1180px);
+        padding-top: 10px;
+      }
+
+      .hp2-topbar,
+      .hp2-hero,
+      .hp2-strip {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hp2-actions {
+        justify-content: stretch;
+      }
+
+      .hp2-actions a,
+      .hp2-actions button {
+        flex: 1 1 auto;
+      }
+
+      .hp2-hero {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .hp2-grid,
+      .hp2-quick,
+      .hp2-alert-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+</head>
+<body class="hp2-home">
+  <main class="hp2-shell">
+    <header class="hp2-topbar">
+      <div class="hp2-brand">
+        <div class="hp2-logo" id="hp2Logo"><span>SE</span></div>
+        <div>
+          <h1 id="hp2SchoolName">Institute ERP</h1>
+          <p id="hp2SchoolMeta">Core operations home</p>
+        </div>
+      </div>
+      <nav class="hp2-actions" aria-label="Home page navigation">
+        <a href="index.html"><i class="ph ph-house"></i><span>Simple Home</span></a>
+        <a href="AdvancedHome.html"><i class="ph ph-squares-four"></i><span>Advanced</span></a>
+        <button type="button" id="hp2Logout"><i class="ph ph-sign-out"></i><span>Logout</span></button>
+      </nav>
+    </header>
+
+    <section class="hp2-hero">
+      <div>
+        <span class="hp2-kicker"><i class="ph ph-compass"></i> Home page 2</span>
+        <h2>Core school workflows</h2>
+        <p>Focused access to everyday ERP pages for students, fees, attendance, exams, communication, transport, parents, and administration.</p>
+      </div>
+      <label class="hp2-search" for="hp2Search">
+        <i class="ph ph-magnifying-glass"></i>
+        <input id="hp2Search" type="search" placeholder="Search core features" autocomplete="off">
+      </label>
+    </section>
+
+    <nav class="hp2-quick" aria-label="Quick actions">
+      <a href="SearchStudent.html"><span>Search Student</span><i class="ph ph-magnifying-glass"></i></a>
+      <a href="FeePayment.html"><span>Fee Payment</span><i class="ph ph-currency-inr"></i></a>
+      <a href="StudentAttendance.html"><span>Attendance</span><i class="ph ph-calendar-check"></i></a>
+      <a href="addStudent.html"><span>Add Student</span><i class="ph ph-user-plus"></i></a>
+    </nav>
+
+    <section class="hp2-alert-widget" aria-label="Student data quality alerts">
+      <div class="hp2-alert-title">
+        <span class="hp2-alert-heading"><i class="ph ph-warning-circle"></i><span>Student Data Alerts</span></span>
+        <button class="hp2-alert-refresh" id="hp2QualityRefreshBtn" type="button" aria-label="Refresh data quality alerts"><i class="ph ph-arrows-clockwise"></i></button>
+      </div>
+      <div class="hp2-alert-progress" id="hp2QualityProgress" aria-hidden="true"></div>
+      <div class="hp2-alert-list" id="hp2QualityList">
+        <div class="hp2-alert-item"><strong>--</strong><span>Checking records</span><small>Loading alerts</small></div>
+      </div>
+      <a class="hp2-alert-action" href="SearchStudent.html">Review student records <i class="ph ph-arrow-right"></i></a>
+    </section>
+
+    <section class="hp2-strip" aria-label="Page scope">
+      <strong>Core Features Only</strong>
+      <span>Daily-use pages grouped into eight compact modules.</span>
+    </section>
+
+    <section class="hp2-grid" id="hp2Grid" aria-label="Core modules">
+      <article class="hp2-card students" data-search="students admission add edit search classwise certificates transfer">
+        <div class="hp2-card-head">
+          <div class="hp2-icon"><i class="ph ph-student"></i></div>
+          <div>
+            <h3>Students</h3>
+            <p>Student admission, search, editing, and records.</p>
+          </div>
+        </div>
+        <div class="hp2-links">
+          <a href="SearchStudent.html">Search Student <i class="ph ph-arrow-right"></i></a>
+          <a href="addStudent.html">Add Student <i class="ph ph-arrow-right"></i></a>
+          <a href="editStudent.html">Edit Student <i class="ph ph-arrow-right"></i></a>
+          <a href="BrowserStudents.html">Students Browser <i class="ph ph-arrow-right"></i></a>
+          <a href="ClasswiseView.html">Classwise View <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="hp2-card fees" data-search="fees payment reports mastering concessions statistics cashbook">
+        <div class="hp2-card-head">
+          <div class="hp2-icon"><i class="ph ph-currency-inr"></i></div>
+          <div>
+            <h3>Fees</h3>
+            <p>Fee collection, reports, setup, and finance view.</p>
+          </div>
+        </div>
+        <div class="hp2-links">
+          <a href="FeePayment.html">Fee Payment <i class="ph ph-arrow-right"></i></a>
+          <a href="FeeReports.html">Fee Reports <i class="ph ph-arrow-right"></i></a>
+          <a href="FeeMastering.html">Fee Mastering <i class="ph ph-arrow-right"></i></a>
+          <a href="Cashbook.html">Cashbook <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="hp2-card attendance" data-search="attendance student faculty face analysis timetable">
+        <div class="hp2-card-head">
+          <div class="hp2-icon"><i class="ph ph-calendar-check"></i></div>
+          <div>
+            <h3>Attendance</h3>
+            <p>Mark attendance and review daily attendance trends.</p>
+          </div>
+        </div>
+        <div class="hp2-links">
+          <a href="StudentAttendance.html">Student Attendance <i class="ph ph-arrow-right"></i></a>
+          <a href="AttendanceAnalysis.html">Attendance Analysis <i class="ph ph-arrow-right"></i></a>
+          <a href="FaceAttendanceViewer.html">Face Attendance <i class="ph ph-arrow-right"></i></a>
+          <a href="FacultyAttendance.html">Faculty Attendance <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="hp2-card exams" data-search="exams marks grades hall tickets progress reports analysis assignments">
+        <div class="hp2-card-head">
+          <div class="hp2-icon"><i class="ph ph-exam"></i></div>
+          <div>
+            <h3>Exams</h3>
+            <p>Exam setup, marks, hall tickets, and progress reports.</p>
+          </div>
+        </div>
+        <div class="hp2-links">
+          <a href="MasteringExams.html">Master Exams <i class="ph ph-arrow-right"></i></a>
+          <a href="MarksAnalysis.html">Marks Analysis <i class="ph ph-arrow-right"></i></a>
+          <a href="HallTickets.html">Hall Tickets <i class="ph ph-arrow-right"></i></a>
+          <a href="ProgressReport.html">Progress Report <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="hp2-card communication" data-search="communication messages sms whatsapp templates parent updates">
+        <div class="hp2-card-head">
+          <div class="hp2-icon"><i class="ph ph-chat-circle-dots"></i></div>
+          <div>
+            <h3>Communication</h3>
+            <p>Messaging, templates, queues, and parent updates.</p>
+          </div>
+        </div>
+        <div class="hp2-links">
+          <a href="MegaCommunication.html">Mega Communication <i class="ph ph-arrow-right"></i></a>
+          <a href="WhatsAppWebCommunication.html">WhatsApp Web <i class="ph ph-arrow-right"></i></a>
+          <a href="MessageQueue.html">Message Queue <i class="ph ph-arrow-right"></i></a>
+          <a href="MessageTemplates.html">Templates <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="hp2-card transport" data-search="transport bus routes timetable visitor hostel events">
+        <div class="hp2-card-head">
+          <div class="hp2-icon"><i class="ph ph-bus"></i></div>
+          <div>
+            <h3>Operations</h3>
+            <p>Transport, timetable, visitors, hostel, and events.</p>
+          </div>
+        </div>
+        <div class="hp2-links">
+          <a href="TransportManagement.html">Transport <i class="ph ph-arrow-right"></i></a>
+          <a href="TimetableBuilder.html">Timetable <i class="ph ph-arrow-right"></i></a>
+          <a href="VisitorManagement.html">Visitors <i class="ph ph-arrow-right"></i></a>
+          <a href="HostelManagement.html">Hostel <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="hp2-card parent" data-search="parent portal login dashboard management">
+        <div class="hp2-card-head">
+          <div class="hp2-icon"><i class="ph ph-users"></i></div>
+          <div>
+            <h3>Parent Portal</h3>
+            <p>Parent login, parent dashboard, and profile management.</p>
+          </div>
+        </div>
+        <div class="hp2-links">
+          <a href="ParentLogin.html">Parent Login <i class="ph ph-arrow-right"></i></a>
+          <a href="ParentDashboard.html">Parent Dashboard <i class="ph ph-arrow-right"></i></a>
+          <a href="ParentManagement.html">Parent Management <i class="ph ph-arrow-right"></i></a>
+          <a href="GrievanceManagement.html">Grievance <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+
+      <article class="hp2-card admin" data-search="admin setup users institute details import excel logs repair">
+        <div class="hp2-card-head">
+          <div class="hp2-icon"><i class="ph ph-gear-six"></i></div>
+          <div>
+            <h3>Admin Setup</h3>
+            <p>School setup, users, import, logs, and maintenance.</p>
+          </div>
+        </div>
+        <div class="hp2-links">
+          <a href="SetUpSchoolDetails.html">Institute Details <i class="ph ph-arrow-right"></i></a>
+          <a href="UserManagement.html">User Management <i class="ph ph-arrow-right"></i></a>
+          <a href="ImportFromExcel.html">Import Excel <i class="ph ph-arrow-right"></i></a>
+          <a href="Administration.html">Administration <i class="ph ph-arrow-right"></i></a>
+        </div>
+      </article>
+    </section>
+
+    <div class="hp2-empty" id="hp2Empty">No core features match your search.</div>
+    <footer class="hp2-footer">Indian Servers Private Limited - Institute ERP</footer>
+  </main>
+
+  <script type="module">
+    import { apiClient, getSchoolProfileCached, logoutAsync } from './common/common.js?v=20260619-tenant-branding';
+
+    const searchInput = document.getElementById('hp2Search');
+    const cards = [...document.querySelectorAll('.hp2-card')];
+    const empty = document.getElementById('hp2Empty');
+    const formatCount = (value) => new Intl.NumberFormat('en-IN').format(Number(value || 0));
+    const escapeHtml = (value) => String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    searchInput?.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const haystack = `${card.textContent} ${card.dataset.search || ''}`.toLowerCase();
+        const matched = !query || haystack.includes(query);
+        card.classList.toggle('is-hidden', !matched);
+        if (matched) visible += 1;
+      });
+      empty?.classList.toggle('is-visible', visible === 0);
+    });
+
+    document.getElementById('hp2Logout')?.addEventListener('click', async () => {
+      try {
+        await logoutAsync();
+      } finally {
+        window.location.href = 'Login.html';
+      }
+    });
+
+    async function loadSchoolBranding() {
+      try {
+        const profile = await getSchoolProfileCached();
+        const name = profile?.school_name || profile?.SchoolName || profile?.name;
+        const rawLogo = profile?.logo_url || profile?.logo_base64 || profile?.logo || profile?.logo_path;
+        const logo = rawLogo && !String(rawLogo).startsWith('data:') && !String(rawLogo).startsWith('http') && !String(rawLogo).startsWith('/')
+          ? `data:image/*;base64,${rawLogo}`
+          : rawLogo;
+        if (name) {
+          document.getElementById('hp2SchoolName').textContent = name;
+        }
+        if (logo) {
+          document.getElementById('hp2Logo').innerHTML = `<img src="${String(logo).replace(/"/g, '&quot;')}" alt="">`;
+        }
+      } catch (error) {
+        console.debug('School branding unavailable for Home Page 2', error);
+      }
+    }
+
+    async function loadStudentDataAlerts() {
+      const button = document.getElementById('hp2QualityRefreshBtn');
+      const progress = document.getElementById('hp2QualityProgress');
+      button?.classList.add('is-loading');
+      button?.setAttribute('disabled', 'disabled');
+      progress?.classList.add('is-loading');
+      try {
+        const result = await apiClient.get('/stats/student-data-quality');
+        const data = result?.data || result || {};
+        renderStudentDataAlerts(data.checks || []);
+      } catch (error) {
+        console.debug('Student data alerts unavailable for Home Page 2', error);
+        renderStudentDataAlerts([{ count: 0, label: 'Unavailable', description: 'Could not load alerts now', severity: 'info' }]);
+      } finally {
+        button?.classList.remove('is-loading');
+        button?.removeAttribute('disabled');
+        progress?.classList.remove('is-loading');
+      }
+    }
+
+    function renderStudentDataAlerts(checks = []) {
+      const target = document.getElementById('hp2QualityList');
+      if (!target) return;
+      const rows = checks.length
+        ? checks.slice(0, 8)
+        : [{ count: 0, label: 'All clear', description: 'No open student data alerts', severity: 'info' }];
+      target.innerHTML = rows.map((item) => `
+        <div class="hp2-alert-item is-${escapeHtml(item.severity || 'info')}">
+          <strong>${formatCount(item.count || 0)}</strong>
+          <span>${escapeHtml(item.label || 'Data alert')}</span>
+          <small>${escapeHtml(item.description || '')}</small>
+        </div>
+      `).join('');
+    }
+
+    loadSchoolBranding();
+    loadStudentDataAlerts();
+    document.getElementById('hp2QualityRefreshBtn')?.addEventListener('click', () => {
+      loadStudentDataAlerts();
+    });
+  </script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Analysis</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="vendor/icons/phosphor/regular/style.css">
+    <script src="./vendor/js/xlsx.full.min.js"></script>
+    <style>
+        body { margin:0; background:#f5f8fc; color:#13263d; }
+        .page { max-width:1500px; margin:0 auto; padding:22px; }
+        .topbar { display:flex; justify-content:space-between; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:18px; }
+        .topbar h1 { margin:0; }
+        .topbar p { margin:6px 0 0; color:#5f738c; }
+        .actions { display:flex; gap:10px; flex-wrap:wrap; }
+        .panel { background:#fff; border:1px solid #d8e2ee; border-radius:18px; padding:18px; box-shadow:0 10px 24px rgba(15,23,42,.05); margin-bottom:16px; }
+        .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); }
+        .field { display:grid; gap:6px; }
+        .field label { font-size:.88rem; font-weight:700; color:#35506f; }
+        .field select, .field input { width:100%; padding:11px 12px; border:1px solid #cad8e6; border-radius:12px; background:#fff; color:#12263f; }
+        .field input[readonly] { background:#f3f7fb; color:#35506f; font-weight:800; cursor:default; }
+        .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+        .btn { border:none; border-radius:12px; padding:11px 14px; font-weight:700; cursor:pointer; }
+        .btn.primary { background:#2563eb; color:#fff; }
+        .grid-tools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:12px 0; }
+        .grid-tools input, .grid-tools select {
+            min-height:40px; padding:9px 12px; border:1px solid #cad8e6; border-radius:11px;
+            background:#fff; color:#12263f; font-weight:650;
+        }
+        .grid-tools input { min-width:min(320px, 100%); flex:1 1 240px; }
+        .grid-tools select { flex:0 1 220px; }
+        .sort-btn {
+            appearance:none; border:0; background:transparent; color:inherit; font:inherit; font-weight:900;
+            display:inline-flex; align-items:center; gap:6px; cursor:pointer; padding:0; text-align:left;
+        }
+        .sort-btn::after { content:"↕"; color:#64748b; font-size:.78rem; }
+        .sort-btn.asc::after { content:"↑"; color:#1d4ed8; }
+        .sort-btn.desc::after { content:"↓"; color:#1d4ed8; }
+        .analysis-tabs { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 14px; }
+        .analysis-tab {
+            border:1px solid #c7d8ea; background:#fff; color:#18385c; border-radius:12px; padding:11px 15px;
+            font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+        }
+        .analysis-tab.active { background:#102a48; color:#fff; border-color:#102a48; box-shadow:0 10px 20px rgba(16,42,72,.16); }
+        .summary-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); margin-top:14px; }
+        .summary-card { border:1px solid #dbe5f0; border-radius:16px; padding:14px; background:#f9fbff; }
+        .summary-card h3 { margin:0 0 6px; font-size:1rem; }
+        .summary-card p { margin:4px 0; color:#4e6782; }
+        .stats-strip { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:16px; }
+        .stat-card { border:1px solid #dbe5f0; border-radius:16px; padding:14px; background:#f8fbff; }
+        .stat-card span { display:block; color:#60748d; font-size:.78rem; font-weight:900; text-transform:uppercase; letter-spacing:.05em; }
+        .stat-card strong { display:block; margin-top:6px; color:#10233a; font-size:1.45rem; }
+        .table-wrap { overflow:auto; border:1px solid #dbe5f0; border-radius:16px; }
+        table { width:100%; border-collapse:collapse; min-width:800px; }
+        th, td { padding:10px 12px; border-bottom:1px solid #e6edf4; text-align:left; vertical-align:top; }
+        th { background:#eef5ff; color:#1d4ed8; }
+        .month-grid-table { min-width:1400px; }
+        .expand-btn { width:32px; height:32px; border:1px solid #c7d8ea; background:#fff; border-radius:9px; font-weight:900; cursor:pointer; }
+        .month-cell { min-width:110px; }
+        .month-cell strong { display:block; color:#10233a; }
+        .month-cell span { display:block; color:#64748b; font-size:.78rem; margin-top:3px; }
+        .detail-row td { background:#f8fbff; padding:0; }
+        .detail-box { padding:12px 16px; }
+        .detail-table { min-width:720px; background:#fff; border:1px solid #dbe5f0; border-radius:12px; overflow:hidden; }
+        .detail-table th { color:#35506f; background:#f3f7fb; }
+        .attendance-high td { background:#f0fdf4; }
+        .attendance-medium td { background:#fffbeb; }
+        .attendance-low td { background:#fff1f2; }
+        .attendance-none td { background:#f8fafc; }
+        .percent-pill { display:inline-flex; align-items:center; justify-content:center; min-width:64px; border-radius:999px; padding:6px 10px; font-weight:900; }
+        .percent-pill.high { background:#dcfce7; color:#166534; border:1px solid #86efac; }
+        .percent-pill.medium { background:#fef3c7; color:#92400e; border:1px solid #fbbf24; }
+        .percent-pill.low { background:#ffe4e6; color:#be123c; border:1px solid #fda4af; }
+        .percent-pill.none { background:#e2e8f0; color:#475569; border:1px solid #cbd5e1; }
+        .empty { padding:24px; text-align:center; color:#64748b; }
+    </style>
+  <link rel="stylesheet" href="mobile-ready.css">
+  <link rel="stylesheet" href="report-view-mobile.css">
+<link rel="stylesheet" href="vendor/icons/lucide/lucide.css">
+<link rel="stylesheet" href="attendance-analysis.css">
+<link rel="stylesheet" href="attendance-analysis-grids.css">
+</head>
+<body class="aa-app theme-light" data-default-theme="theme-light">
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>Attendance Analysis</h1>
+                <p>Understand every day. Identify every missed session.</p>
+            </div>
+            <div class="actions"><a class="btn primary" href="AttendanceIntelligence.html">Attendance Intelligence</a>
+                <a href="index.html" class="nav-link"><i class="ph ph-house"></i> Home</a>
+                <a href="StudentAttendance.html" class="nav-link"><i class="ph ph-calendar-check"></i> Mark Attendance</a>
+            </div>
+        </div>
+
+        <section class="panel">
+            <nav class="analysis-tabs" role="tablist" aria-label="Attendance analytics">
+                <button class="analysis-tab active" role="tab" aria-selected="true" data-view="overview"><i class="icon icon-chart-no-axes-combined"></i> Overview</button>
+                <button class="analysis-tab" role="tab" aria-selected="false" data-view="period"><i class="icon icon-layers"></i> Period-wise</button>
+                <button class="analysis-tab" role="tab" aria-selected="false" data-view="month"><i class="icon icon-calendar-days"></i> Month-wise</button>
+            </nav>
+            <button id="aa-filters-toggle" aria-expanded="false" aria-controls="aa-filter-fields">Analysis filters</button>
+            <div id="aa-filter-fields" class="aa-filter-fields"><div class="grid">
+                <div class="field">
+                    <label for="analysis-course">Class / Course</label>
+                    <select id="analysis-course"></select>
+                </div>
+                <div class="field">
+                    <label for="analysis-section">Section</label>
+                    <select id="analysis-section"></select>
+                </div>
+                <div class="field">
+                    <label for="analysis-academic-year">Academic Year</label>
+                    <select id="analysis-academic-year" required></select>
+                </div>
+                <div class="field">
+                    <label for="analysis-start-month">Starting Month</label>
+                    <select id="analysis-start-month">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6" selected>June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="analysis-start-year-label">Academic Start Year</label>
+                    <input id="analysis-start-year-label" type="text" readonly aria-readonly="true">
+                </div>
+            </div>
+            <div class="toolbar">
+                <label class="field">Attendance model<select id="aa-model"><option value="period_wise">Period Wise Daily</option><option value="month_wise">Direct Monthly</option></select></label>
+                <label class="field">From month<select id="aa-from"><option value="">Entire academic year</option></select></label>
+                <label class="field">To month<select id="aa-to"><option value="">Entire academic year</option></select></label>
+                <button class="btn primary" id="load-analysis-btn">Analyze</button>
+            </div></div>
+        </section>
+
+        <div id="aa-status" role="status" aria-live="polite"></div>
+        <div id="aa-workspace" role="tabpanel" aria-label="Attendance analysis view"></div>
+        <section class="panel">
+            <h2 style="margin:0 0 8px;">Classwise Summary</h2>
+            <div class="grid-tools">
+                <input id="summary-grid-filter" type="search" placeholder="Filter class, section, working days">
+                <select id="summary-grid-sort" aria-label="Sort classwise summary">
+                    <option value="Course:asc">Class A-Z</option>
+                    <option value="working_days:desc">Working Days High-Low</option>
+                    <option value="working_days:asc">Working Days Low-High</option>
+                    <option value="total_absent_marks:desc">Absent Marks High-Low</option>
+                </select>
+            </div>
+            <div id="overall-stats" class="stats-strip"></div>
+            <div id="summary-grid" class="summary-grid"></div>
+        </section>
+
+        <section class="panel">
+            <h2 style="margin:0 0 8px;">Daily Attendance Register</h2>
+            <div class="grid-tools">
+                <input id="daily-grid-filter" type="search" placeholder="Filter date, class, section, hours, absentees">
+            </div>
+            <div class="table-wrap">
+                <table id="daily-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                            <th>Working Hours</th>
+                            <th>Absent Students</th>
+                            <th>Absent Period Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+                <h2 style="margin:0;">Student Academic Year Grid</h2>
+                <div class="actions">
+                    <button class="btn primary" id="export-main-grid-btn" type="button"><i class="ph ph-file-xls"></i> Export Main Grid</button>
+                    <button class="btn" id="export-detail-grid-btn" type="button"><i class="ph ph-list-plus"></i> Export Subgrid</button>
+                </div>
+            </div>
+            <div class="aa-student-toolbar">
+                <label class="field">Class<select id="student-class-filter"><option value="">All classes</option></select></label>
+                <label class="field">Section<select id="student-section-filter"><option value="">All sections</option></select></label>
+                <label class="field aa-student-search">Find a student<input id="student-grid-filter" type="search" placeholder="Search name or student ID…"></label>
+                <label class="field">Attendance range<select id="student-band-filter" aria-label="Filter attendance percentage">
+                    <option value="">All Percentages</option>
+                    <option value="high">90% and above</option>
+                    <option value="medium">75% to 89.99%</option>
+                    <option value="low">Below 75%</option>
+                    <option value="none">No working days</option>
+                </select>
+                </label>
+                <button id="student-clear-filters" type="button" title="Reset filters in this grid">Reset filters</button>
+                <label class="field">Row spacing<select id="student-grid-density"><option value="compact">Compact</option><option value="comfortable">Comfortable</option></select></label>
+            </div>
+            <div id="student-grid-feedback" class="aa-student-feedback" role="status" aria-live="polite"></div>
+            <details class="aa-detail-filter"><summary>Search absence details</summary><label class="field"><span class="sr-only">Search expanded absence details</span><input id="detail-grid-filter" type="search" placeholder="Search dates, marks or source in expanded rows"></label></details>
+            <div class="aa-grid-caption"><span><span id="student-grid-units">Monthly cells: present / working</span></span><span>— No eligible record · Click a month for details</span>
+            </div>
+            <div class="table-wrap">
+                <table id="student-table" class="month-grid-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div class="theme-fab-wrap">
+        <button class="theme-fab-btn" id="themeFabToggle" type="button" aria-label="Theme settings">
+            <span>Theme</span>
+        </button>
+        <div class="theme-fab-panel hidden" id="themeFabPanel">
+            <label for="globalThemeSelect">Theme</label>
+            <select class="theme-select" id="globalThemeSelect">
+                <option value="default">Neo Dark</option>
+                <option value="theme-light">Light Mode</option>
+                <option value="theme-ocean">Ocean Deep</option>
+                <option value="theme-neo-tactile">Neo Tactile</option>
+                <option value="theme-ember-graphite">Ember Graphite</option>
+                <option value="theme-harvest-pulse">Harvest Pulse</option>
+                <option value="theme-aurora-bloom">Aurora Bloom</option>
+                <option value="theme-arctic-breeze">Arctic Breeze</option>
+            </select>
+        </div>
+    </div>
+
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="attendance-analysis-workspace.mjs"></script>
+    <script type="module" src="common/table-tools.js"></script>
+</body>
+</html>
+

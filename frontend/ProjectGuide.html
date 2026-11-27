@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Project Guide</title>
+    <link rel="stylesheet" href="common/common.css">
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="priority-workspaces.css">
+    <link rel="stylesheet" href="bottom-ten.css">
+</head>
+<body class="ui-workspace ui-guide">
+    <main class="shell">
+        <section class="hero">
+            <h1>School ERP User Guide</h1>
+            <p>
+                A simple guide for school staff to understand which module to open, what work can be done there,
+                and what to check before saving important records.
+            </p>
+            <label class="guide-search-label" for="guide-search">Find a task or module</label><input id="guide-search" type="search" placeholder="Try fees, admission, or attendance"><p id="guide-search-status" role="status" aria-live="polite"></p><div class="chips">
+                <a class="chip" href="SearchStudent.html">Students ↗</a>
+                <a class="chip" href="AdmissionsPipeline.html">Admissions ↗</a>
+                <a class="chip" href="FeePayment.html">Fees ↗</a>
+                <a class="chip" href="StudentAttendance.html">Attendance ↗</a>
+                <a class="chip" href="MasteringExams.html">Exams ↗</a>
+                <a class="chip" href="ParentManagement.html">Parents ↗</a>
+                <a class="chip" href="Statistics.html">Reports ↗</a>
+            </div>
+        </section>
+
+        <section class="card full">
+            <h2>How To Use This Guide</h2>
+            <p class="lead">
+                Open the section that matches your department or daily task. Each section explains the purpose of the module,
+                the normal steps to follow, and the important checks to avoid mistakes.
+            </p>
+            <div class="mod-list">
+                <div class="mod-item">
+                    <strong>Start From Dashboard</strong>
+                    <span>Use the main dashboard menu to open student, fee, attendance, exam, parent, and setup modules.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Search Before Editing</strong>
+                    <span>Always confirm the correct student by name, class, admission number, or mobile before making changes.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Use Save Buttons Carefully</strong>
+                    <span>Review class, section, academic year, date, and student details before saving attendance, fees, marks, or certificates.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Use Reports For Review</strong>
+                    <span>Use report and statistics pages for checking totals, dues, attendance trends, admissions, and academic performance.</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid">
+            <section class="card">
+                <h2>Basic Working Rules</h2>
+                <ul>
+                    <li>Login with your assigned user name and password.</li>
+                    <li>Open only the modules assigned to your role.</li>
+                    <li>Do not share your login with other staff members.</li>
+                    <li>Use search filters to confirm the correct student before editing.</li>
+                    <li>Use reports after data entry to verify that records are saved correctly.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Common Checks Before Saving</h2>
+                <ul>
+                    <li>Academic year is correct.</li>
+                    <li>Class and section are correct.</li>
+                    <li>Student name, admission number, and mobile number match.</li>
+                    <li>Date is correct for attendance, payment, follow-up, or certificate work.</li>
+                    <li>Amount, payment mode, marks, and remarks are reviewed before final save.</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="card full">
+            <h2>Daily Work Guide</h2>
+            <p class="lead">
+                Use this section as a quick answer sheet for staff. If the question is "which module should I open for this work?",
+                start here.
+            </p>
+
+            <div class="accordion-list" id="guide-sections">
+                <details class="accordion" open>
+                    <summary>
+                        Student Admission, Search, Edit, And Profiles
+                        <span>Use these pages for student entry, correction, lookup, and complete profile review.</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Work To Do</th>
+                                    <th>Use This Page</th>
+                                    <th>What To Do There</th>
+                                    <th>Important Check</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Add a new student</td>
+                                    <td><a href="addStudent.html">Add Student ↗</a></td>
+                                    <td>Enter student profile, parent details, course, section, and admission data, then save the record.</td>
+                                    <td>Make sure the student appears in search and classwise pages after saving.</td>
+                                </tr>
+                                <tr>
+                                    <td>Modify an existing student</td>
+                                    <td><a href="editStudent.html">Edit Student ↗</a></td>
+                                    <td>Search by student ID, name, mobile, or admission number, open the student, change required fields, and update.</td>
+                                    <td>This is the main correction page for mobile number, class, section, hostel flag, and deactive status.</td>
+                                </tr>
+                                <tr>
+                                    <td>Deactivate a student without deleting data</td>
+                                    <td><a href="editStudent.html">Edit Student ↗</a></td>
+                                    <td>Open the student and use the Deactivate Student option to stop showing the student in active operational lists.</td>
+                                    <td>Use this for discontinued or inactive students when previous records must remain available.</td>
+                                </tr>
+                                <tr>
+                                    <td>Find a student quickly across the institute</td>
+                                    <td><a href="SearchStudent.html">Search Student ↗</a></td>
+                                    <td>Search with name, mobile, ID, admission number, class, or other filters to open the correct student.</td>
+                                    <td>Use this when staff do not know the exact class or section.</td>
+                                </tr>
+                                <tr>
+                                    <td>See all students of one class and section</td>
+                                    <td><a href="ClasswiseView.html">Classwise View ↗</a></td>
+                                    <td>Choose class and section, load students, review the grid, and open the selected student's details in the same workspace.</td>
+                                    <td>Best page for class teachers, office review, comparison, risks, and quick student preview.</td>
+                                </tr>
+                                <tr>
+                                    <td>See complete student dashboard</td>
+                                    <td>Student Detailed View</td>
+                                    <td>Open a student’s full record to review profile, attendance, marks, fees, and related history in one page.</td>
+                                    <td>Use this when one student needs detailed investigation or parent discussion.</td>
+                                </tr>
+                                <tr>
+                                    <td>Track new admission enquiries and follow-ups</td>
+                                    <td>Admissions Pipeline</td>
+                                    <td>Create enquiry leads, update status, record follow-up notes, and move prospects toward admission.</td>
+                                    <td>This is for pre-admission leads, not direct student master entry.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="accordion">
+                    <summary>
+                        Attendance, Fees, Exams, And Reports
+                        <span>Use these pages for daily academic operations after the student is already in the system.</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Work To Do</th>
+                                    <th>Use This Page</th>
+                                    <th>What To Do There</th>
+                                    <th>Important Check</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mark daily attendance</td>
+                                    <td><a href="StudentAttendance.html">Student Attendance ↗</a></td>
+                                    <td>Select academic year, class, section, date, and attendance mode, load students, mark present or absent, then save attendance.</td>
+                                    <td>Confirm you are on the correct date and section before saving, especially when taking period-wise attendance.</td>
+                                </tr>
+                                <tr>
+                                    <td>Review attendance summary</td>
+                                    <td><a href="StudentAttendance.html">Student Attendance ↗</a></td>
+                                    <td>Use its class, section, and institute summary views to verify attendance trends and absentees.</td>
+                                    <td>Export absentees when needed for follow-up calls or SMS.</td>
+                                </tr>
+                                <tr>
+                                    <td>Collect fee from a student</td>
+                                    <td><a href="FeePayment.html">Fee Payment ↗</a></td>
+                                    <td>Search the student, review due amount, choose fee heads or payment mode, process payment, and print or share the receipt.</td>
+                                    <td>Use the optional student photo confirmation while collecting fee if parent verification is needed.</td>
+                                </tr>
+                                <tr>
+                                    <td>Check fee pending and collection reports</td>
+                                    <td><a href="FeeReports.html">Fee Reports ↗</a></td>
+                                    <td>Run classwise, sectionwise, or datewise fee reports for outstanding and received amounts.</td>
+                                    <td>Use this page for reporting and analysis, not for direct fee collection.</td>
+                                </tr>
+                                <tr>
+                                    <td>Enter or manage exam marks</td>
+                                    <td><a href="MasteringExams.html">Mastering Exams ↗</a></td>
+                                    <td>Choose exam, class, section, subject, and enter or update marks for students.</td>
+                                    <td>Verify exam name, max marks, and subject before final save.</td>
+                                </tr>
+                                <tr>
+                                    <td>Generate student progress reports</td>
+                                    <td><a href="ProgressReport.html">Progress Report ↗</a></td>
+                                    <td>Select class, section, student, and exams, then generate report cards with attendance, remarks, and export or print options.</td>
+                                    <td>Use this for single-student, section, or class-wide report generation.</td>
+                                </tr>
+                                <tr>
+                                    <td>Study academic intelligence and risk signals</td>
+                                    <td>AI Academic Intelligence</td>
+                                    <td>Review class trends, fee risk, attendance concern, hostel split, visitors, and event-aware academic signals.</td>
+                                    <td>Best for principal and admin review, not raw data entry.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="accordion">
+                    <summary>
+                        Faculty, Timetable, Lesson Plan, And Operations
+                        <span>Use these pages for teacher assignment, teaching execution, institute visits, events, and setup support.</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Work To Do</th>
+                                    <th>Use This Page</th>
+                                    <th>What To Do There</th>
+                                    <th>Important Check</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Create or review faculty records</td>
+                                    <td>Faculty Profile and Faculty Management pages</td>
+                                    <td>Maintain faculty profile, subject assignment, workload, and related academic information.</td>
+                                    <td>Teacher, subject, and class mapping should match timetable and lesson plan data.</td>
+                                </tr>
+                                <tr>
+                                    <td>Check faculty attendance and performance linkage</td>
+                                    <td>Faculty attendance and performance pages from dashboard</td>
+                                    <td>Review teacher-wise daily presence, performance records, and connected timetable responsibilities.</td>
+                                    <td>Use this when timetable, attendance, and lesson plan execution need cross-checking.</td>
+                                </tr>
+                                <tr>
+                                    <td>Create and save timetable</td>
+                                    <td>Timetable Builder</td>
+                                    <td>Configure classes, sections, rooms, subjects, faculty, mappings, constraints, generate the timetable, and save class-section wise schedules.</td>
+                                    <td>Selecting a class and section should later show the saved timetable for that section.</td>
+                                </tr>
+                                <tr>
+                                    <td>Plan and execute lessons in real time</td>
+                                    <td>Lessons Plan</td>
+                                    <td>Create lesson plans linked to faculty, class, section, and subjects, then update them with execution status, notes, and completion trail.</td>
+                                    <td>Use this after faculty and timetable mappings are ready so lesson execution reflects actual periods.</td>
+                                </tr>
+                                <tr>
+                                    <td>Manage hostellers</td>
+                                    <td>Hostel module pages from dashboard</td>
+                                    <td>Use the hostel module to assign hostel-specific fields while keeping common student data in the student tables.</td>
+                                    <td>Student master and hostel master should stay aligned for hosteller fee and profile usage.</td>
+                                </tr>
+                                <tr>
+                                    <td>Record institute visitors</td>
+                                    <td>Visitor management page from dashboard</td>
+                                    <td>Enter visitor details, purpose, meeting target, entry and exit logs, and track institute visit history.</td>
+                                    <td>Useful for security desk and office records.</td>
+                                </tr>
+                                <tr>
+                                    <td>View institute events and readiness</td>
+                                    <td>School Event Planner</td>
+                                    <td>Open the event calendar board to review upcoming events, coordinators, venue, budget, and task completion.</td>
+                                    <td>Use this page for monitoring and review without entering edit mode.</td>
+                                </tr>
+                                <tr>
+                                    <td>Create or edit institute events and tasks</td>
+                                    <td>Event Management</td>
+                                    <td>Create events like Independence Day, farewell, PTM, annual day, exam week, and assign operational tasks to staff.</td>
+                                    <td>Use this page for actual data entry, task assignment, edits, and deletion.</td>
+                                </tr>
+                                <tr>
+                                    <td>Repair tables or complete installation</td>
+                                    <td>Admin Setup / System Maintenance</td>
+                                    <td>Use administrator-approved maintenance tools only when support asks you to verify or repair setup.</td>
+                                    <td>Do not use maintenance actions without permission from the school administrator.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card full">
+            <h2>Role Wise Guide</h2>
+            <p class="lead">
+                If staff are trained by role instead of by module, use this section. It tells each department which screens
+                they will use most often and what their normal workflow should look like.
+            </p>
+
+            <div class="accordion-list">
+                <details class="accordion" open>
+                    <summary>
+                        Admin / Principal
+                        <span>Best for overall control, review, approval, analytics, and school supervision.</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Main Need</th>
+                                    <th>Use This Screen</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Review overall student operations</td>
+                                    <td><a href="ClasswiseView.html">Classwise View ↗</a></td>
+                                    <td>Monitor class strength, risk badges, class insights, and selected student details in one place.</td>
+                                </tr>
+                                <tr>
+                                    <td>Investigate one student deeply</td>
+                                    <td>Student Detailed View</td>
+                                    <td>Check complete profile, fee position, attendance, marks, and overall academic history.</td>
+                                </tr>
+                                <tr>
+                                    <td>Review school performance</td>
+                                    <td>Statistics and AI Academic Intelligence</td>
+                                    <td>See attendance risk, fee concern, hostel split, event impact, admissions, and other school-wide signals.</td>
+                                </tr>
+                                <tr>
+                                    <td>Supervise timetable and lesson execution</td>
+                                    <td>Timetable Builder and Lessons Plan</td>
+                                    <td>Ensure timetable is published correctly and teaching execution is happening as planned.</td>
+                                </tr>
+                                <tr>
+                                    <td>Control staff access</td>
+                                    <td>User Management</td>
+                                    <td>Assign page-wise access so non-admin users can open only the screens approved for their role.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="accordion">
+                    <summary>
+                        Front Office / Admissions Desk
+                        <span>Best for enquiry handling, student registration, search, and visitor-facing operations.</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Main Need</th>
+                                    <th>Use This Screen</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Capture enquiry and follow-up</td>
+                                    <td>Admissions Pipeline</td>
+                                    <td>Register lead data, contact history, follow-up status, and convert serious enquiries toward admission.</td>
+                                </tr>
+                                <tr>
+                                    <td>Create student record after admission</td>
+                                    <td><a href="addStudent.html">Add Student ↗</a></td>
+                                    <td>Enter new student master data after admission is confirmed.</td>
+                                </tr>
+                                <tr>
+                                    <td>Correct student details later</td>
+                                    <td><a href="editStudent.html">Edit Student ↗</a></td>
+                                    <td>Fix spelling, contact details, class, section, hostel, active status, and other profile changes.</td>
+                                </tr>
+                                <tr>
+                                    <td>Search any student quickly</td>
+                                    <td><a href="SearchStudent.html">Search Student ↗</a></td>
+                                    <td>Use when a parent or staff member only knows partial details like name or mobile number.</td>
+                                </tr>
+                                <tr>
+                                    <td>Record campus visitors</td>
+                                    <td>Visitor Management</td>
+                                    <td>Register entry, purpose of visit, whom they met, and exit details.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="accordion">
+                    <summary>
+                        Accounts / Cashier
+                        <span>Best for fee collection, receipts, dues follow-up, and fee reporting.</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Main Need</th>
+                                    <th>Use This Screen</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Collect fees and issue receipt</td>
+                                    <td><a href="FeePayment.html">Fee Payment ↗</a></td>
+                                    <td>Search student, confirm dues, take payment, print receipt, and send communication if enabled.</td>
+                                </tr>
+                                <tr>
+                                    <td>Review dues and collections</td>
+                                    <td><a href="FeeReports.html">Fee Reports ↗</a></td>
+                                    <td>Run reports for pending fee, daily collection, and classwise recovery review.</td>
+                                </tr>
+                                <tr>
+                                    <td>Cross-check student fee status</td>
+                                    <td>Student Detailed View</td>
+                                    <td>See complete fee history when there is a parent dispute or adjustment need.</td>
+                                </tr>
+                                <tr>
+                                    <td>Review fee dashboard</td>
+                                    <td><a href="Statistics.html">Statistics ↗</a></td>
+                                    <td>Check collection totals, pending totals, payment modes, and daily activity.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="accordion">
+                    <summary>
+                        Faculty / Class Teacher
+                        <span>Best for attendance, classroom review, marks, lesson execution, and student follow-up.</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Main Need</th>
+                                    <th>Use This Screen</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Take daily attendance</td>
+                                    <td><a href="StudentAttendance.html">Student Attendance ↗</a></td>
+                                    <td>Mark class attendance by date, period, and mode, then review absentees and summaries.</td>
+                                </tr>
+                                <tr>
+                                    <td>Review own class students</td>
+                                    <td><a href="ClasswiseView.html">Classwise View ↗</a></td>
+                                    <td>Load one class-section and inspect profile, fee, marks, attendance, comparison, and summary.</td>
+                                </tr>
+                                <tr>
+                                    <td>Enter or review exam marks</td>
+                                    <td>Mastering Exams / Mastering Marks</td>
+                                    <td>Submit marks for subject-wise exams and update corrected values where needed.</td>
+                                </tr>
+                                <tr>
+                                    <td>Generate or verify progress report</td>
+                                    <td><a href="ProgressReport.html">Progress Report ↗</a></td>
+                                    <td>Review how exam combinations, attendance, remarks, and report presentation will appear.</td>
+                                </tr>
+                                <tr>
+                                    <td>Execute planned teaching</td>
+                                    <td>Lessons Plan</td>
+                                    <td>Create lesson plans, mark actual execution, and note partial or skipped classes.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+
+                <details class="accordion">
+                    <summary>
+                        Parent Communication / Office Staff
+                        <span>Best for parent records, notices, messaging, and service requests.</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Main Need</th>
+                                    <th>Use This Screen</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Maintain parent details</td>
+                                    <td><a href="ParentManagement.html">Parent Management ↗</a></td>
+                                    <td>Review parent profiles, student mapping, contact details, and parent access status.</td>
+                                </tr>
+                                <tr>
+                                    <td>Send school communication</td>
+                                    <td>Mega Communication / Message Queue</td>
+                                    <td>Prepare messages, review delivery queue, and track failed messages for retry.</td>
+                                </tr>
+                                <tr>
+                                    <td>Manage message templates</td>
+                                    <td>Message Templates</td>
+                                    <td>Keep reusable SMS, WhatsApp, and email messages ready for common school notices.</td>
+                                </tr>
+                                <tr>
+                                    <td>Review parent activity</td>
+                                    <td>Statistics and Parent Management</td>
+                                    <td>Check parent login activity, unread notices, and service request status.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card full">
+            <h2>Main Modules</h2>
+            <div class="mod-list">
+                <div class="mod-item">
+                    <strong>Dashboard</strong>
+                    <span>Start here to open modules, review shortcuts, and see important school status information.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Student Management</strong>
+                    <span>Add, edit, search, view, deactivate, and review student profile information.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Admissions Pipeline</strong>
+                    <span>Track enquiries, follow-ups, lead stages, counsellor actions, and admission closing.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Fee Management</strong>
+                    <span>Collect fees, review dues, print receipts, and check collection reports.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Attendance</strong>
+                    <span>Mark daily attendance, review absentees, and check attendance summaries.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Exams And Marks</strong>
+                    <span>Create exams, enter marks, manage grades, and generate progress reports.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Parents Module</strong>
+                    <span>Manage parent records, notices, parent dashboard activity, and communication tracking.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Hostel, Transport, Visitors, And Events</strong>
+                    <span>Manage daily campus operations beyond classroom and fee work.</span>
+                </div>
+                <div class="mod-item">
+                    <strong>Statistics</strong>
+                    <span>Review student strength, admissions, fee, attendance, academics, communication, campus, and system health summaries.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card full">
+            <h2>When Something Looks Wrong</h2>
+            <ul>
+                <li>Confirm you selected the correct academic year, class, section, and date.</li>
+                <li>Search the student again using admission number or mobile number.</li>
+                <li>Refresh the page and check whether the saved record appears in the report or list.</li>
+                <li>If a button is not visible, ask the administrator to check your page access.</li>
+                <li>If data is still missing, report the student name, admission number, screen name, and what action you performed.</li>
+            </ul>
+            <div class="note">
+                For sensitive actions like deleting records, resetting data, changing user access, or restoring backup, contact the school administrator.
+            </div>
+        </section>
+    </main>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+<script type="module" src="bottom-ten-interactions.js"></script></body>
+</html>
+

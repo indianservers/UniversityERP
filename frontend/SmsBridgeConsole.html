@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Bridge Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="common/menu.css">
+    <link rel="stylesheet" href="SmsBridgeConsole.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+<link href="priority-workspaces.css" rel="stylesheet"/><link href="ui-batch-three.css" rel="stylesheet"/></head>
+<body class="ui-batch-three ui-sms ui-workspace">
+<details class="b3-navigation"><summary>School navigation</summary><div id="menuMount"></div></details>
+<main class="sms-shell"><section class="b3-intro"><h1>SMS device bridge</h1><p>Connect an Android phone and track SMS delivery.</p></section>
+        <section class="sms-console-bar glass-panel">
+            <div class="sms-console-bar__meta">
+                <span class="sms-chip"><i class="ph ph-link"></i> Live updates <strong id="smsSocketState">Connecting</strong></span>
+                <span class="sms-chip"><i class="ph ph-device-mobile"></i> Connected phones <strong id="smsConnectedDevices">0</strong></span>
+                <span class="sms-chip"><i class="ph ph-check-circle"></i> Delivered <strong id="smsDeliveredCount">0</strong></span>
+                <span class="sms-chip"><i class="ph ph-warning-circle"></i> Failed <strong id="smsFailedCount">0</strong></span>
+            </div>
+            <div class="sms-console-bar__side">
+                <div class="input-group">
+                    <label for="globalThemeSelect">Theme</label>
+                    <select id="globalThemeSelect" class="theme-select">
+                        <option value="default">Neo Dark</option>
+                        <option value="theme-light">Light Mode</option>
+                        <option value="theme-ocean">Ocean Deep</option>
+                        <option value="theme-neo-tactile">Neo Tactile</option>
+                        <option value="theme-ember-graphite">Ember Graphite</option>
+                        <option value="theme-harvest-pulse">Harvest Pulse</option>
+                        <option value="theme-aurora-bloom">Aurora Bloom</option>
+                        <option value="theme-arctic-breeze">Arctic Breeze</option>
+                    </select>
+                </div>
+                <div class="sms-live-note"><i class="ph ph-broadcast"></i> Auto refresh is ON</div>
+            </div>
+        </section>
+        <section class="sms-grid sms-grid--top">
+            <article class="glass-panel sms-card">
+                <div class="sms-card__head">
+                    <div>
+                        <h2><i class="ph ph-path"></i> Live SMS Bridge Setup</h2>
+                        <ol>
+                            <li>In BestSchool SMS on Android, choose the ERP server shown below and sign in as a school administrator.</li>
+                            <li>Open <strong>Live SMS Bridge</strong> and tap <strong>Connect and allow web sending</strong>.</li>
+                            <li>Follow the phone’s SMS permission prompts and check that it appears under <strong>Connected Devices</strong>.</li>
+                        </ol>
+                        <a class="sms-full-console-link" href="SmsBridgeConsole.html" target="_blank" rel="noopener">Open full SMS Bridge Console</a>
+                    </div>
+                </div>
+                <div id="smsConnectionInfo" class="sms-setup-grid">
+                    <div class="sms-empty">Loading connection details...</div>
+                </div>
+            </article>
+            <article class="glass-panel sms-card">
+                <div class="sms-card__head">
+                    <div>
+                        <h2><i class="ph ph-broadcast"></i> Connected Devices</h2>
+                        <p>Device connection updates appear automatically. Manual refresh is only a fallback now.</p>
+                    </div>
+                </div>
+                <div id="smsDeviceList" class="sms-device-list"></div>
+            </article>
+        </section>
+        <section class="sms-grid sms-grid--compose">
+            <article class="glass-panel sms-card">
+                <div class="sms-card__head">
+                    <div>
+                        <h2><i class="ph ph-paper-plane-tilt"></i> Send Single SMS</h2>
+                        <p>For quick reminders, OTP-like notices, or one-off manual communication.</p>
+                    </div>
+                </div>
+                <div class="sms-form-grid">
+                    <div class="input-group">
+                        <label for="smsSelectedDevice">Target Device</label>
+                        <select id="smsSelectedDevice">
+                            <option value="">Auto-select connected device</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="smsSingleRecipient">Recipient Name</label>
+                        <input id="smsSingleRecipient" type="text" placeholder="Parent / Student / Staff">
+                    </div>
+                    <div class="input-group">
+                        <label for="smsSingleMobile">Mobile Number</label>
+                        <input id="smsSingleMobile" type="text" placeholder="+91 9876543210">
+                    </div>
+                    <div class="input-group">
+                        <label for="smsSingleReference">Reference ID</label>
+                        <input id="smsSingleReference" type="text" placeholder="Fee-Reminder-001">
+                    </div>
+                    <div class="input-group sms-form-grid__wide">
+                        <label for="smsSingleMessage">Message</label>
+                        <textarea id="smsSingleMessage" rows="5" placeholder="Type the SMS text here"></textarea>
+                    </div>
+                </div>
+                <div class="sms-actions">
+                    <button id="smsSendSingleBtn" class="btn-primary"><i class="ph ph-paper-plane-right"></i> Queue Single SMS</button>
+                </div>
+            </article>
+            <article class="glass-panel sms-card">
+                <div class="sms-card__head">
+                    <div>
+                        <h2><i class="ph ph-stack"></i> Send Batch SMS</h2>
+                        <p>Paste JSON array or pipe-separated rows in this format: <code>Name|Mobile|Message|Reference</code></p>
+                    </div>
+                </div>
+                <div class="sms-form-grid">
+                    <div class="input-group sms-form-grid__wide">
+                        <label for="smsBatchLabel">Batch Label</label>
+                        <input id="smsBatchLabel" type="text" placeholder="Fee Reminder Batch / Absentees / Greetings">
+                    </div>
+                    <div class="input-group sms-form-grid__wide">
+                        <label for="smsBatchPayload">Batch Payload</label>
+                        <textarea id="smsBatchPayload" rows="10" placeholder='[{"recipient_name":"Asha","mobile_number":"9876543210","message_body":"Fee due reminder","reference_id":"fee-1"}]'></textarea>
+                    </div>
+                </div>
+                <div class="sms-actions">
+                    <button id="smsSendBatchBtn" class="btn-primary"><i class="ph ph-stack-plus"></i> Queue Batch SMS</button>
+                </div>
+            </article>
+        </section>
+        <section class="sms-grid sms-grid--bottom">
+            <article class="glass-panel sms-card">
+                <div class="sms-card__head">
+                    <div>
+                        <h2><i class="ph ph-code-block"></i> Outbound JSON Preview</h2>
+                        <p>This is the shape the web app queues for the mobile app to process.</p>
+                    </div>
+                </div>
+                <pre id="smsJsonPreview" class="sms-json-preview">{}</pre>
+            </article>
+            <article class="glass-panel sms-card">
+                <div class="sms-card__head">
+                    <div>
+                        <h2><i class="ph ph-clock-counter-clockwise"></i> Status Summary</h2>
+                        <p>Queue outcomes are persisted so later we can merge this into the broader Communication module.</p>
+                    </div>
+                </div>
+                <div id="smsStatusGrid" class="sms-status-grid"></div>
+            </article>
+        </section>
+        <section class="glass-panel sms-card">
+            <div class="sms-card__head">
+                <div>
+                    <h2><i class="ph ph-list-checks"></i> SMS History</h2>
+                    <p>Includes sent, delivered, rejected, invalid-number, no-mobile-number, and no-device outcomes.</p>
+                </div>
+                <div class="sms-filter-row">
+                    <select id="smsHistoryStatus">
+                        <option value="">All statuses</option>
+                        <option value="queued">Queued</option>
+                        <option value="waiting_device">Waiting Device</option>
+                        <option value="dispatched">Dispatched</option>
+                        <option value="accepted">Accepted</option>
+                        <option value="sent">Sent</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="failed">Failed</option>
+                        <option value="invalid_number">Invalid Number</option>
+                        <option value="no_mobile_number">No Mobile Number</option>
+                        <option value="no_device">No Device</option>
+                    </select>
+                    <button id="smsLoadHistoryBtn" class="btn-outline erp-action-load"><i class="ph ph-funnel"></i> Load History</button>
+                </div>
+            </div>
+            <div class="sms-table-wrap">
+                <table class="sms-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Recipient</th>
+                            <th>Mobile</th>
+                            <th>Device</th>
+                            <th>Batch</th>
+                            <th>Message</th>
+                            <th>Ack</th>
+                            <th>Queued</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="smsHistoryBody">
+                        <tr><td colspan="9" class="sms-empty-cell">No SMS history loaded yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="SmsBridgeConsole.js?v=android-setup-v1"></script>
+    <script type="module" src="common/table-tools.js"></script>
+<script src="ui-batch-three.mjs" type="module"></script></body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "version": "2026-11-09",
+  "currency": "INR",
+  "includedRequests": 5000,
+  "perThousand": 20,
+  "annualDiscount": 0.15,
+  "tiers": [
+    { "max": 100, "price": 0, "label": "Up to 100" },
+    { "max": 200, "price": 499, "label": "101–200" },
+    { "max": 400, "price": 899, "label": "201–400" },
+    { "max": 700, "price": 1499, "label": "401–700" },
+    { "max": 1500, "price": 2499, "label": "701–1,500" }
+  ]
+}

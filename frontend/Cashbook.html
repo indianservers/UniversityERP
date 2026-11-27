@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petty Cash Book</title>
+    <link rel="stylesheet" href="common/common.css">
+    <link rel="stylesheet" href="Cashbook.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="mobile-ready.css">
+    <link rel="stylesheet" href="common/button-colors.css">
+</head>
+<body data-defer-offline-warmup="true">
+    <section class="cw-school-strip erp-page-topbar">
+        <div class="cw-school-brand">
+            <div class="cw-school-logo" id="cw-school-logo">IS</div>
+            <div>
+                <p>Indian Servers Private Limited</p>
+                <h2 id="cw-school-name">Institute ERP</h2>
+                <span id="cw-school-meta">Accounts desk workspace</span>
+            </div>
+        </div>
+        <div class="cw-school-actions">
+            <a class="erp-nav-chip" href="index.html"><i class="ph ph-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="erp-page-purpose">
+        <div>
+            <h1>Petty Cash Book</h1>
+            <p>A simple real-time register for every small cash receipt and payment.</p>
+        </div>
+        <span class="cashbook-live"><i></i> Live <small id="cb-updated">Waiting for data</small></span>
+    </section>
+
+    <main class="cashbook-shell">
+        <section class="cashbook-card entry-card">
+            <div class="cashbook-card-title">
+                <div>
+                    <h2><i class="ph ph-notebook"></i> <span id="cb-form-title">New Entry</span></h2>
+                    <p id="cb-form-note">Save daily income or expense entries. Select a row below to view or edit.</p>
+                </div>
+                <span id="cb-edit-chip" class="cashbook-chip hidden">Editing</span>
+            </div>
+            <input id="cb-entry-id" type="hidden">
+            <div class="cashbook-type-toggle" role="group" aria-label="Entry type">
+                <button class="active income" type="button" data-entry-type="income"><i class="ph ph-arrow-down-left"></i> Cash In</button>
+                <button class="expense" type="button" data-entry-type="expense"><i class="ph ph-arrow-up-right"></i> Cash Out</button>
+            </div>
+            <div class="cashbook-form">
+                <label class="hidden">Type<select id="cb-type"><option value="income">Income</option><option value="expense">Expense</option></select></label>
+                <label>Date<input id="cb-date" type="date"></label>
+                <label>Time<input id="cb-time" type="time"></label>
+                <label>Category<input id="cb-category" list="cb-category-list" placeholder="Fees, stationery, maintenance..."></label>
+                <label>Amount<input id="cb-amount" type="number" min="0" step="0.01"></label>
+                <label>Mode<select id="cb-mode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Card</option><option>Cheque</option></select></label>
+                <label>By<input id="cb-paid-by" placeholder="Paid by / source"></label>
+                <label>To / Whom<input id="cb-paid-to" placeholder="Paid to / whom"></label>
+                <label>Received By<input id="cb-received-by" placeholder="Cashier / staff"></label>
+                <label>Reference<input id="cb-ref" placeholder="Receipt, UTR, bill no."></label>
+                <label class="span-all">Remarks<textarea id="cb-remarks" rows="3" placeholder="Short purpose or note"></textarea></label>
+            </div>
+            <datalist id="cb-category-list"></datalist>
+            <div class="cashbook-form-actions">
+                <button class="btn btn-primary erp-action-save" id="cb-save"><i class="ph ph-floppy-disk"></i> Save Entry</button>
+                <button class="btn btn-secondary hidden" id="cb-cancel-edit" type="button"><i class="ph ph-x"></i> Cancel Edit</button>
+                <button class="btn btn-secondary" id="cb-clear-form" type="button"><i class="ph ph-arrow-counter-clockwise"></i> Clear</button>
+            </div>
+        </section>
+
+        <section class="cashbook-card">
+            <div class="cashbook-head">
+                <div>
+                    <h2><i class="ph ph-chart-donut"></i> Cashbook Report</h2>
+                    <p>Filter by dates, type, or search text.</p>
+                </div>
+                <div class="cashbook-quick-filters">
+                    <button type="button" data-range="today">Today</button>
+                    <button type="button" data-range="week">7 Days</button>
+                    <button type="button" data-range="month">This Month</button>
+                    <button type="button" data-range="all">All</button>
+                </div>
+                <div class="cashbook-filters">
+                    <input id="cb-from" type="date">
+                    <input id="cb-to" type="date">
+                    <select id="cb-filter-type"><option value="ALL">All</option><option value="income">Income</option><option value="expense">Expense</option></select>
+                    <input id="cb-search" placeholder="Search category, by, to, ref">
+                    <button class="btn btn-secondary erp-action-load" id="cb-load">Load</button>
+                    <button class="btn btn-secondary" id="cb-print" type="button"><i class="ph ph-printer"></i> Print</button>
+                </div>
+            </div>
+            <div class="cashbook-kpis">
+                <article class="opening"><span>Opening Balance</span><strong id="cb-opening">₹0</strong></article>
+                <article class="today-in"><span>Today In</span><strong id="cb-today-income">₹0</strong></article>
+                <article class="today-out"><span>Today Out</span><strong id="cb-today-expense">₹0</strong></article>
+                <article class="today-net"><span>Today Net</span><strong id="cb-today-balance">₹0</strong></article>
+                <article><span>Income</span><strong id="cb-income">₹0</strong></article>
+                <article><span>Expense</span><strong id="cb-expense">₹0</strong></article>
+                <article><span>Balance</span><strong id="cb-balance">₹0</strong></article>
+                <article><span>Entries</span><strong id="cb-count">0</strong></article>
+            </div>
+            <div class="cashbook-breakdowns">
+                <section>
+                    <h3><i class="ph ph-calendar"></i> Datewise Total</h3>
+                    <div id="cb-datewise" class="cashbook-mini-list"></div>
+                </section>
+                <section>
+                    <h3><i class="ph ph-credit-card"></i> Payment Mode</h3>
+                    <div id="cb-modewise" class="cashbook-mini-list"></div>
+                </section>
+                <section>
+                    <h3><i class="ph ph-tag"></i> Category Total</h3>
+                    <div id="cb-categorywise" class="cashbook-mini-list"></div>
+                </section>
+            </div>
+            <div class="cashbook-table-wrap">
+                <table class="cashbook-table">
+                    <thead><tr><th>Date</th><th>Time</th><th>Voucher No.</th><th>Type</th><th>Category</th><th>Amount</th><th>Mode</th><th>By</th><th>To</th><th>Reference</th><th>Running Balance</th><th>Actions</th></tr></thead>
+                    <tbody id="cb-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cashbook-card detail-card hidden" id="cb-detail-card">
+            <div class="cashbook-card-title">
+                <div>
+                    <h2><i class="ph ph-eye"></i> Entry Details</h2>
+                    <p id="cb-detail-subtitle">Selected cashbook record.</p>
+                </div>
+                <button class="btn btn-secondary" id="cb-close-detail" type="button"><i class="ph ph-x"></i> Close</button>
+            </div>
+            <div id="cb-detail-grid" class="cashbook-detail-grid"></div>
+        </section>
+    </main>
+
+    <section id="cb-print-sheet" class="cashbook-print-sheet" aria-hidden="true"></section>
+    <script type="module" src="common/common.js"></script>
+    <script type="module" src="Cashbook.js"></script>
+    <script type="module" src="common/table-tools.js"></script>
+    <script type="module" src="inventory-cash-operations.js"></script>
+    <script type="module" src="cashbook-workspace.js"></script>
+</body>
+</html>
+

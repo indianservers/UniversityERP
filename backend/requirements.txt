@@ -1,0 +1,34 @@
+# ERP backend dependencies for both cloud tenants and standalone school installs.
+#
+# Online install:
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install --upgrade pip
+#   .venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+#
+# Offline school install:
+#   On an internet-connected Windows machine with the same Python version:
+#     py -3.12 -m pip download -r backend\requirements.txt -d offline_packages\python
+#   Copy offline_packages\python to the school computer, then run:
+#     .venv\Scripts\python.exe -m pip install --no-index --find-links offline_packages\python -r backend\requirements.txt
+#
+# Required system software for standalone schools:
+#   - Windows 10/11 or Windows Server 2019/2022, 64-bit
+#   - MySQL Community Server 8.0.x LTS
+#   - Python 3.12.x, 64-bit
+#   - Node.js 22.x LTS for the frontend Vite server
+#   - Chrome or Edge offline installer
+#
+# Optional internet update notification:
+#   Set ERP_UPDATE_MANIFEST_URL to a public JSON manifest URL. When the school PC
+#   later has internet, the frontend will show "New version available" if the
+#   manifest version is newer than the local app version.
+
+fastapi==0.135.3
+uvicorn[standard]==0.42.0
+websockets==16.0
+mysql-connector-python==9.6.0
+pydantic==2.12.5
+python-multipart==0.0.33
+cryptography==50.0.2
+defusedxml==0.7.1
+tzdata==2026.6
