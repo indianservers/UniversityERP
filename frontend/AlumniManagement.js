@@ -27,8 +27,8 @@ async function load() {
   state.profiles = profiles.profiles || [];
   state.events = events.events || [];
   document.querySelectorAll('#mentor-profile,#donor-profile').forEach(select => { select.innerHTML = state.profiles.map(profile => `<option value="${Number(profile.id)}">${escapeHtml(profile.student_id)}${profile.username ? ` — ${escapeHtml(profile.username)}` : ''}</option>`).join(''); });
-  document.getElementById('mentorship-list').innerHTML = (mentorships.mentorships || []).map(row => `<p>${escapeHtml(row.mentor_student_id)} → ${escapeHtml(row.mentee_student_id)} · ${escapeHtml(row.status)}${row.focus_area ? ` · ${escapeHtml(row.focus_area)}` : ''}</p>`).join('') || '<p>No mentorship records.</p>';
-  document.getElementById('donation-list').innerHTML = (donations.donations || []).map(row => `<p>${escapeHtml(row.student_id)} · ${escapeHtml(row.amount)} · ${escapeHtml(row.purpose)} · ${escapeHtml(row.status)}</p>`).join('') || '<p>No donations recorded.</p>';
+  document.getElementById('mentorship-list').innerHTML = (mentorships.mentorships || []).map(row => `<p>${escapeHtml(row.mentor_student_id)} → ${escapeHtml(row.mentee_student_id)} · <span>${escapeHtml(row.status)}</span>${row.focus_area ? ` · ${escapeHtml(row.focus_area)}` : ''} <select data-mentorship-status="${Number(row.id)}">${['requested','accepted','active','completed','declined','cancelled'].map(status => `<option${status === row.status ? ' selected' : ''}>${status}</option>`).join('')}</select><button class="btn btn-secondary" type="button" data-mentorship-update="${Number(row.id)}">Update</button></p>`).join('') || '<p>No mentorship records.</p>';
+  document.getElementById('donation-list').innerHTML = (donations.donations || []).map(row => `<p>${escapeHtml(row.student_id)} · ${escapeHtml(row.amount)} · ${escapeHtml(row.purpose)} · <span>${escapeHtml(row.status)}</span> <select data-donation-status="${Number(row.id)}">${['pledged','received','refunded','cancelled'].map(status => `<option${status === row.status ? ' selected' : ''}>${status}</option>`).join('')}</select><button class="btn btn-secondary" type="button" data-donation-update="${Number(row.id)}">Update</button></p>`).join('') || '<p>No donations recorded.</p>';
   document.getElementById('alumni-rows').innerHTML = state.profiles.length
     ? state.profiles.map(row => `<tr data-profile-id="${Number(row.id)}" tabindex="0"><td>${escapeHtml(row.student_id)}</td><td>${escapeHtml(row.programme || '—')}</td><td>${escapeHtml(row.graduation_year || '—')}</td><td>${escapeHtml(row.employer || '—')}</td><td>${escapeHtml(row.city || '—')}</td><td>${row.consent_to_contact ? 'Yes' : 'No'}</td></tr>`).join('')
     : '<tr><td colspan="6">No alumni profiles found.</td></tr>';
@@ -44,6 +44,18 @@ async function load() {
     try { await apiClient.post(`/alumni/events/${eventId}/registrations`, { profile_id: profileId, response: 'registered' }); showToast('Registered for event', 'success'); }
     catch (error) { showToast(error.message || 'Unable to register', 'error'); }
     finally { button.disabled = false; }
+  }));
+  document.querySelectorAll('[data-mentorship-update]').forEach(button => button.addEventListener('click', async () => {
+    const id = Number(button.dataset.mentorshipUpdate);
+    const status = document.querySelector(`[data-mentorship-status="${id}"]`)?.value;
+    try { await apiClient.put(`/alumni/mentorships/${id}`, { status }); showToast('Mentorship updated', 'success'); await load(); }
+    catch (error) { showToast(error.message || 'Unable to update mentorship', 'error'); }
+  }));
+  document.querySelectorAll('[data-donation-update]').forEach(button => button.addEventListener('click', async () => {
+    const id = Number(button.dataset.donationUpdate);
+    const status = document.querySelector(`[data-donation-status="${id}"]`)?.value;
+    try { await apiClient.put(`/alumni/donations/${id}`, { status }); showToast('Donation updated', 'success'); await load(); }
+    catch (error) { showToast(error.message || 'Unable to update donation', 'error'); }
   }));
 }
 
