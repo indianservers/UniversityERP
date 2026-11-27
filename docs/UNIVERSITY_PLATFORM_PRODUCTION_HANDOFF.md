@@ -4,7 +4,7 @@ This checklist covers evidence that cannot be produced from the local source tre
 
 ## Before deployment
 
-- [ ] Provision managed object storage for COE answer sheets; configure the tenant-specific bucket/container and authenticated private access.
+- [ ] Provision managed object storage for COE answer sheets; configure the tenant-specific bucket/container and authenticated private access. Set `ERP_COE_STORAGE_BUCKET`, optional `ERP_COE_STORAGE_ENDPOINT`/`ERP_COE_STORAGE_REGION`, and either the standard cloud credential chain or `ERP_COE_STORAGE_ACCESS_KEY`/`ERP_COE_STORAGE_SECRET_KEY`; keep `ERP_COE_STORAGE_SSE` at the provider-approved server-side encryption mode.
 - [ ] Store `ERP_AUTH_SECRET`, `ERP_COE_DOCUMENT_KEY`, `ERP_COMMUNICATION_WEBHOOK_SECRET`, database credentials and provider credentials in managed secret custody. Do not place them in Git or the database.
 - [ ] Configure `OPENAI_API_KEY`, model, daily request limit and completion-token cap only when the institution approves external AI processing.
 - [ ] Configure email/SMS/WhatsApp provider callback URLs to `/api/mega-communication/provider/webhook` and sign the exact JSON body with the tenant webhook secret.
@@ -21,6 +21,7 @@ This checklist covers evidence that cannot be produced from the local source tre
 ## COE and communications smoke checks
 
 - [ ] Upload one answer-sheet PDF for a test examination/attempt; verify hash, immutable version, encrypted content, access audit and retention metadata.
+- [ ] Confirm `/api/coe/storage-health` reports `object_storage.ready=true`, retrieve the PDF through intake/evaluator/reviewer/AI extraction paths, and test the encrypted database fallback by temporarily making the object unavailable.
 - [ ] View, evaluate, moderate, approve and publish test marks; verify AI suggestions cannot publish without human decision.
 - [ ] Execute one signed provider callback and verify the existing delivery receipt ledger updates.
 - [ ] Verify attachment access remains authenticated and tenant-scoped.
