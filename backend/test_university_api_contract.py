@@ -22,6 +22,7 @@ class UniversityApiContractTests(unittest.TestCase):
             ("GET", "/api/university-organization/tree"),
             ("GET", "/api/university-communication/threads"),
             ("GET", "/api/coe/papers/{offering_id}/analytics"),
+            ("GET", "/api/coe/storage-health"),
             ("GET", "/api/alumni/profiles"),
             ("GET", "/api/faculty-hrm/manage/{faculty_id}"),
             ("POST", "/api/mega-communication/provider/webhook"),
